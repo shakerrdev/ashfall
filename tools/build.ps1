@@ -92,7 +92,7 @@ $latest = Get-ChildItem -Path $logs -Recurse -Filter 'console.log' | Sort-Object
 $errors = @()
 if ($latest) {
     Copy-Item $latest.FullName $logCopy -Force
-    $errors = @(Select-String -Path $latest.FullName -Pattern '\(E\)|Can''t compile' | ForEach-Object { $_.Line.Trim() })
+    $errors = @(Select-String -Path $latest.FullName -Pattern 'SCRIPT\s+\(E\)|Can''t compile|cannot be packed|\(E\).*(Ashfall|ASH_)' | ForEach-Object { $_.Line.Trim() })
 }
 
 $pak = Join-Path $out 'data.pak'

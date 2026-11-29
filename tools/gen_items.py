@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 import argparse
 import hashlib
-import json
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from item_table import ITEMS
 
 ROOT = Path(__file__).resolve().parent.parent
 ITEM_BASE = "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et"
@@ -103,13 +105,12 @@ def meta(resource):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate Ashfall consumable item prefabs from tools/items.json")
+    parser = argparse.ArgumentParser(description="Generate Ashfall consumable item prefabs from tools/item_table.py")
     parser.add_argument("--allow-missing-mesh", action="store_true", help="also write items that have no mesh yet")
     args = parser.parse_args()
 
-    data = json.loads((ROOT / "tools" / "items.json").read_text())
     written, skipped = [], []
-    for item in data["items"]:
+    for item in ITEMS:
         if not item.get("mesh") and not args.allow_missing_mesh:
             skipped.append(item["id"])
             continue
