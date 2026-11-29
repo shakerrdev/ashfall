@@ -76,6 +76,18 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 		super.OnDelete(owner);
 	}
 
+	int GetSitePositions(notnull array<vector> positions)
+	{
+		positions.Clear();
+		foreach (ASH_CrashSiteRecord site : m_aSites)
+		{
+			if (site.m_Wreck)
+				positions.Insert(site.m_Wreck.GetOrigin());
+		}
+
+		return positions.Count();
+	}
+
 	int GetSiteCount()
 	{
 		return m_aSites.Count();

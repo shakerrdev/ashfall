@@ -342,6 +342,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		AddButton(row, "Teleport", ASH_DevButton.Local("coords"), false);
 
 		AddPlaces();
+		AddCrashSites();
 
 		AddHeading("Players");
 		PlayerManager playerManager = GetGame().GetPlayerManager();
@@ -363,6 +364,25 @@ class ASH_DevMenuUI : ChimeraMenuBase
 
 			AddButton(row, "Go to", ASH_DevButton.Remote(ASH_EAdminAction.GOTO, target: playerId), false);
 			AddButton(row, "Bring", ASH_DevButton.Remote(ASH_EAdminAction.BRING, target: playerId), false);
+		}
+	}
+
+	protected void AddCrashSites()
+	{
+		ASH_CrashSiteManagerComponent crashes = ASH_CrashSiteManagerComponent.GetInstance();
+		if (!crashes || !Replication.IsServer())
+			return;
+
+		array<vector> positions = {};
+		if (crashes.GetSitePositions(positions) == 0)
+			return;
+
+		AddHeading("Crash sites");
+		Widget row = AddRow();
+		foreach (int i, vector position : positions)
+		{
+			string label = string.Format("Crash site %1 (X %2 Z %3)", i + 1, ASH_AdminActions.WholeNumber(position[0]), ASH_AdminActions.WholeNumber(position[2]));
+			AddButton(row, label, ASH_DevButton.Remote(ASH_EAdminAction.TELEPORT, position[0] + 12, position[2]));
 		}
 	}
 
