@@ -31,6 +31,7 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 - [ ] Killed zombies sometimes drop an item, kills show on the F7 monitor
 - [ ] Soldier zombies appear near military buildings
 - [ ] Zombies far away from everyone disappear
+- [ ] Set `"zombiesSprintExperimental": 1` in the settings file: zombies sprint at you instead of walking
 
 ## Humanity
 
