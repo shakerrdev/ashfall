@@ -138,6 +138,34 @@ class ASH_PlayerStatsComponent : ScriptComponent
 		Replication.BumpMe();
 	}
 
+	protected static const ref array<string> TIPS = {
+		"Houses, sheds and military buildings hold loot. Search them.",
+		"Wells and water pumps give clean water. Look at one and drink.",
+		"Crouch or go prone to sneak past zombies. Sprinting and gunshots draw them in.",
+		"Wet clothes and nights outside make you cold. Light a fire with firewood to warm up.",
+		"Zombie hits can infect you. Only antibiotics cure an infection.",
+		"Press F7 to see your humanity, kills and time alive.",
+		"Abandoned cars sit in towns with almost no fuel left."
+	};
+
+	void NotifyFreshSpawn()
+	{
+		if (GetOwner() == GetGame().GetPlayerController())
+		{
+			RpcDo_ShowWelcome(m_iLives);
+			return;
+		}
+
+		Rpc(RpcDo_ShowWelcome, m_iLives);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
+	protected void RpcDo_ShowWelcome(int life)
+	{
+		string text = "You washed up on the coast with almost nothing. Find food, water and shelter.\n\nTip: " + TIPS.GetRandomElement();
+		SCR_HintManagerComponent.ShowCustomHint(text, string.Format("Life #%1", life), 20);
+	}
+
 	void NotifyDeath()
 	{
 		int minutes = GetMinutesAlive();

@@ -51,7 +51,10 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
 		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(entity);
 		if (stats && !(survival && survival.WasRestored()))
+		{
 			stats.StartLife();
+			stats.NotifyFreshSpawn();
+		}
 	}
 
 	override void OnPlayerKilled(notnull SCR_InstigatorContextData instigatorContextData)
