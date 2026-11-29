@@ -341,6 +341,8 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		m_CoordZ = AddEditBox(row, "Z");
 		AddButton(row, "Teleport", ASH_DevButton.Local("coords"), false);
 
+		AddPlaces();
+
 		AddHeading("Players");
 		PlayerManager playerManager = GetGame().GetPlayerManager();
 		array<int> playerIds = {};
@@ -361,6 +363,56 @@ class ASH_DevMenuUI : ChimeraMenuBase
 
 			AddButton(row, "Go to", ASH_DevButton.Remote(ASH_EAdminAction.GOTO, target: playerId), false);
 			AddButton(row, "Bring", ASH_DevButton.Remote(ASH_EAdminAction.BRING, target: playerId), false);
+		}
+	}
+
+	protected void AddPlaces()
+	{
+		SCR_EditableEntityCore core = SCR_EditableEntityCore.Cast(SCR_EditableEntityCore.GetInstance(SCR_EditableEntityCore));
+		if (!core)
+			return;
+
+		set<SCR_EditableEntityComponent> entities = new set<SCR_EditableEntityComponent>();
+		core.GetAllEntities(entities);
+
+		map<string, vector> places = new map<string, vector>();
+		foreach (SCR_EditableEntityComponent editable : entities)
+		{
+			if (!editable || editable.GetEntityType() != EEditableEntityType.COMMENT)
+				continue;
+
+			IEntity owner = editable.GetOwner();
+			SCR_MapDescriptorComponent descriptor = SCR_MapDescriptorComponent.Cast(owner.FindComponent(SCR_MapDescriptorComponent));
+			if (!descriptor || !descriptor.Item())
+				continue;
+
+			string name = WidgetManager.Translate(descriptor.Item().GetDisplayName());
+			if (name.IsEmpty() || places.Contains(name))
+				continue;
+
+			places.Insert(name, owner.GetOrigin());
+		}
+
+		if (places.IsEmpty())
+			return;
+
+		array<string> names = {};
+		foreach (string placeName, vector position : places)
+		{
+			names.Insert(placeName);
+		}
+
+		names.Sort();
+		AddHeading("Places");
+
+		Widget row;
+		foreach (int i, string placeName : names)
+		{
+			if (i % 4 == 0)
+				row = AddRow();
+
+			vector position = places.Get(placeName);
+			AddButton(row, placeName, ASH_DevButton.Remote(ASH_EAdminAction.TELEPORT, position[0], position[2]));
 		}
 	}
 
