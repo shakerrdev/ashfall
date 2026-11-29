@@ -167,19 +167,22 @@ class ASH_PlayerStatsComponent : ScriptComponent
 
 	void NotifyFreshSpawn()
 	{
+		string motd = ASH_ServerSettings.GetString("welcomeMessage", string.Empty);
 		if (GetOwner() == GetGame().GetPlayerController())
 		{
-			RpcDo_ShowWelcome(m_iLives);
+			RpcDo_ShowWelcome(m_iLives, motd);
 			return;
 		}
 
-		Rpc(RpcDo_ShowWelcome, m_iLives);
+		Rpc(RpcDo_ShowWelcome, m_iLives, motd);
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
-	protected void RpcDo_ShowWelcome(int life)
+	protected void RpcDo_ShowWelcome(int life, string motd)
 	{
 		string text = "You washed up on the coast with almost nothing. Find food, water and shelter.\n\nTip: " + TIPS.GetRandomElement();
+		if (!motd.IsEmpty())
+			text = motd + "\n\n" + text;
 		SCR_HintManagerComponent.ShowCustomHint(text, string.Format("Life #%1", life), 20);
 	}
 

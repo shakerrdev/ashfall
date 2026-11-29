@@ -48,7 +48,7 @@ The scenario uses the game's own persistence system (`Configs/Systems/AshfallSys
 
 ## Settings file
 
-On first start the server writes `profile/Ashfall/settings.json` with every tunable value and its default. Edit it and restart the server:
+On first start the server writes `profile/Ashfall/settings.json` with every tunable value and its default. Edit it and restart the server. `welcomeMessage` is shown to players above the tip on every fresh spawn:
 
 ```json
 {
@@ -71,6 +71,7 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "humanityBanditKillReward": 500,
  "survivalDrainRate": 1,
  "spawnWithPistol": 1,
+ "welcomeMessage": "",
  "crashSitesEnabled": 1,
  "crashSitesIntervalMinutes": 45,
  "crashSitesLifetimeMinutes": 60,

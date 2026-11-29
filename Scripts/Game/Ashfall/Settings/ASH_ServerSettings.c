@@ -7,6 +7,8 @@ class ASH_ServerSettings
 	protected static bool s_bLoadAttempted;
 	protected static ref map<string, float> s_mValues = new map<string, float>();
 	protected static ref array<string> s_aKeys = {};
+	protected static ref map<string, string> s_mStrings = new map<string, string>();
+	protected static ref array<string> s_aStringKeys = {};
 
 	static float GetFloat(string key, float defaultValue)
 	{
@@ -20,6 +22,22 @@ class ASH_ServerSettings
 			s_aKeys.Insert(key);
 
 		s_mValues.Set(key, value);
+		ScheduleSave();
+		return value;
+	}
+
+	static string GetString(string key, string defaultValue)
+	{
+		Load();
+
+		string value = defaultValue;
+		if (s_Loaded)
+			s_Loaded.ReadValue(key, value);
+
+		if (!s_aStringKeys.Contains(key))
+			s_aStringKeys.Insert(key);
+
+		s_mStrings.Set(key, value);
 		ScheduleSave();
 		return value;
 	}
@@ -76,6 +94,11 @@ class ASH_ServerSettings
 		foreach (string key : s_aKeys)
 		{
 			context.WriteValue(key, s_mValues.Get(key));
+		}
+
+		foreach (string stringKey : s_aStringKeys)
+		{
+			context.WriteValue(stringKey, s_mStrings.Get(stringKey));
 		}
 
 		if (!context.SaveToFile(FILE))
