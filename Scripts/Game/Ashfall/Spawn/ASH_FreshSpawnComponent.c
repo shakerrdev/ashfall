@@ -27,6 +27,16 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 
 	protected bool m_bSpawnBlocked;
 
+	protected static const ref array<ResourceName> HERO_ITEMS = {
+		"{11C398696DE64673}Prefabs/Items/Food/FieldRation/ASH_FieldRation.et",
+		"{630FB4AD4A735264}Prefabs/Items/Equipment/Canteens/Canteen_US_01.et",
+		"{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et"
+	};
+
+	protected static const ref array<ResourceName> BANDIT_ITEMS = {
+		"{C0F7DD85A86B2900}Prefabs/Weapons/Handguns/PM/Handgun_PM.et"
+	};
+
 	protected ref array<ResourceName> m_aDefaultItems = {
 		"{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et",
 		"{0D9A5DCF89AE7AA9}Prefabs/Items/Medicine/MorphineInjection_01/MorphineInjection_01.et",
@@ -70,6 +80,25 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 		{
 			if (!item.IsEmpty())
 				storageManager.TrySpawnPrefabToStorage(item);
+		}
+
+		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(character);
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if (!stats)
+			return;
+
+		array<ResourceName> bonus;
+		if (stats.IsHero())
+			bonus = HERO_ITEMS;
+		else if (stats.IsBandit())
+			bonus = BANDIT_ITEMS;
+
+		if (!bonus)
+			return;
+
+		foreach (ResourceName bonusItem : bonus)
+		{
+			storageManager.TrySpawnPrefabToStorage(bonusItem);
 		}
 	}
 
