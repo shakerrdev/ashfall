@@ -330,8 +330,10 @@ class ASH_AdminCommand : ScrServerCommand
 			return Err("No time and weather manager in this world");
 
 		float hour = Math.Clamp(args[1].ToFloat(), 0, 23.99);
-		weather.SetTimeOfTheDay(hour, true);
-		return Ok("Time set to " + hour.ToString(-1, 2));
+		int hours = Math.Floor(hour);
+		int minutes = Math.Floor((hour - hours) * 60);
+		weather.SetTime(TimeContainer.FromHoursMinutesSeconds(hours, minutes, 0));
+		return Ok(string.Format("Time set to %1:%2", hours, minutes.ToString(2)));
 	}
 
 	protected ScrServerCmdResult Spawn(array<string> args, int issuerId)
