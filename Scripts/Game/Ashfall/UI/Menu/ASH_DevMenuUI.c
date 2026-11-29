@@ -755,8 +755,26 @@ class ASH_DevMenuUI : ChimeraMenuBase
 			float hour = GetCurrentHour();
 			int hours = Math.Floor(hour);
 			int minutes = Math.Floor((hour - hours) * 60);
-			m_wClock.SetText(string.Format("World time %1:%2   drain x%3%4", hours.ToString(2), minutes.ToString(2), ASH_SurvivalGlobals.s_fRateMultiplier, PausedSuffix()));
+			m_wClock.SetText(string.Format("World time %1:%2   drain x%3%4", hours.ToString(2), minutes.ToString(2), ASH_SurvivalGlobals.s_fRateMultiplier, PausedSuffix()) + FormatWorldCounts());
 		}
+	}
+
+	protected string FormatWorldCounts()
+	{
+		string text;
+		ASH_ZombieManagerComponent zombies = ASH_ZombieManagerComponent.GetInstance();
+		if (zombies && Replication.IsServer())
+			text += string.Format("   zombies %1", zombies.GetZombieCount());
+
+		ASH_LootManagerComponent loot = ASH_LootManagerComponent.GetInstance();
+		if (loot && Replication.IsServer())
+			text += string.Format("   loot %1", loot.GetLootCount());
+
+		ASH_VehicleManagerComponent vehicles = ASH_VehicleManagerComponent.GetInstance();
+		if (vehicles && Replication.IsServer())
+			text += string.Format("   vehicles %1", vehicles.GetVehicleCount());
+
+		return text;
 	}
 
 	protected string PausedSuffix()
