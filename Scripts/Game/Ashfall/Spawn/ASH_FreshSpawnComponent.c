@@ -18,14 +18,14 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 		"{575EA58E67448C2A}Prefabs/Items/Equipment/Flashlights/Flashlight_Soviet_01/Flashlight_Soviet_01.et"
 	};
 
-	override void OnPlayerSpawned(int playerId, IEntity controlledEntity)
+	override void OnPlayerSpawnFinalize_S(SCR_SpawnRequestComponent requestComponent, SCR_SpawnHandlerComponent handlerComponent, SCR_SpawnData data, IEntity entity)
 	{
-		super.OnPlayerSpawned(playerId, controlledEntity);
+		super.OnPlayerSpawnFinalize_S(requestComponent, handlerComponent, data, entity);
 
-		if (!Replication.IsServer() || !controlledEntity)
+		if (!entity)
 			return;
 
-		GetGame().GetCallqueue().CallLater(ApplyLoadout, APPLY_DELAY_MS, false, controlledEntity);
+		GetGame().GetCallqueue().CallLater(ApplyLoadout, APPLY_DELAY_MS, false, entity);
 	}
 
 	protected void ApplyLoadout(IEntity character)
