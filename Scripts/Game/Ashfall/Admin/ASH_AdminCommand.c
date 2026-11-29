@@ -105,6 +105,9 @@ class ASH_AdminCommand : ScrServerCommand
 				if (args.Count() > 1 && args[1] == "clear")
 					return Run(0, ASH_EAdminAction.LOOT_CLEAR, 0);
 
+				if (args.Count() > 1 && args[1] == "debug")
+					return ToCmdResult(ASH_AdminActions.DiagnoseLoot(issuerId));
+
 				return Run(0, ASH_EAdminAction.LOOT_SPAWN, 0);
 		}
 

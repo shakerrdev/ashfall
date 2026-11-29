@@ -354,6 +354,16 @@ class ASH_AdminActions
 		return Ok(string.Format("Spawned %1 loot items nearby, %2 in the world", spawned, loot.GetLootCount()));
 	}
 
+	static ASH_AdminResult DiagnoseLoot(int playerId)
+	{
+		ASH_LootManagerComponent loot = ASH_LootManagerComponent.GetInstance();
+		IEntity character = GetCharacter(playerId);
+		if (!loot || !character)
+			return Fail("No loot manager or no player");
+
+		return Ok(loot.Diagnose(character.GetOrigin()));
+	}
+
 	static ASH_AdminResult ClearLoot()
 	{
 		ASH_LootManagerComponent loot = ASH_LootManagerComponent.GetInstance();

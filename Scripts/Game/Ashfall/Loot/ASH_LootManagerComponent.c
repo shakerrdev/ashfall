@@ -93,6 +93,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 	protected ref map<IEntity, float> m_mNextSpawn = new map<IEntity, float>();
 	protected ref array<ref ASH_LootRecord> m_aLoot = {};
 	protected ref array<IEntity> m_aFoundBuildings = {};
+	protected ref array<IEntity> m_aDiagEntities = {};
 
 	static ASH_LootManagerComponent GetInstance()
 	{
@@ -156,6 +157,53 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 	{
 		ResetCooldowns();
 		return Scan(true);
+	}
+
+	string Diagnose(vector position)
+	{
+		m_aDiagEntities.Clear();
+		GetGame().GetWorld().QueryEntitiesBySphere(position, m_fSpawnRadius, OnDiagEntity, null, EQueryEntitiesFlags.STATIC);
+
+		int withPrefab;
+		int structures;
+		int buildings;
+		int spots;
+		array<string> printed = {};
+		foreach (IEntity entity : m_aDiagEntities)
+		{
+			EntityPrefabData prefabData = entity.GetPrefabData();
+			if (!prefabData)
+				continue;
+
+			string prefab = prefabData.GetPrefabName();
+			if (prefab.IsEmpty())
+				continue;
+
+			withPrefab++;
+			if (!prefab.Contains("Structures"))
+				continue;
+
+			structures++;
+			if (!printed.Contains(prefab) && printed.Count() < 40)
+			{
+				printed.Insert(prefab);
+				Print(string.Format("[Ashfall] loot diag: %1 -> %2", prefab, typename.EnumToString(ASH_ELootTable, GetTable(entity))), LogLevel.NORMAL);
+			}
+
+			if (GetTable(entity) == ASH_ELootTable.NONE)
+				continue;
+
+			buildings++;
+			spots += FindSpots(entity).Count();
+		}
+
+		return string.Format("%1 static entities, %2 with prefab, %3 structures, %4 loot buildings, %5 floor spots", m_aDiagEntities.Count(), withPrefab, structures, buildings, spots);
+	}
+
+	protected bool OnDiagEntity(IEntity entity)
+	{
+		m_aDiagEntities.Insert(entity);
+		return true;
 	}
 
 	protected void OnScanTimer()
