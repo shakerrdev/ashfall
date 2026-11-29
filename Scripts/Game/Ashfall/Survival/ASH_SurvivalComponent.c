@@ -64,6 +64,12 @@ class ASH_SurvivalComponent : ScriptComponent
 
 	protected static const float FIRE_RADIUS = 4;
 	protected static const float HERO_REGEN_MULTIPLIER = 1.5;
+	protected static const int WARNING_HUNGRY = 1;
+	protected static const int WARNING_THIRSTY = 2;
+	protected static const int WARNING_COLD = 4;
+	protected static const int WARNING_INFECTED = 8;
+
+	protected int m_iWarningsShown;
 
 	protected float m_fAppliedRegenScale = -1;
 	protected static const float INFECTION_SPREAD_RANGE = 3;
@@ -364,6 +370,7 @@ class ASH_SurvivalComponent : ScriptComponent
 		UpdateSickness(dt);
 		UpdateBlood(dt);
 		UpdateRegeneration();
+		CheckWarnings();
 
 		Replication.BumpMe();
 	}
@@ -644,6 +651,35 @@ class ASH_SurvivalComponent : ScriptComponent
 		m_fAppliedRegenScale = scale;
 		m_bRegenBlocked = !healthy;
 		damageManager.SetRegenScale(scale, scale != m_fDefaultRegenScale);
+	}
+
+	protected void CheckWarnings()
+	{
+		Warn(WARNING_HUNGRY, m_fFood < 0.2, "Hungry", "Your stomach is almost empty. Eat something soon or you start losing blood.");
+		Warn(WARNING_THIRSTY, m_fWater < 0.2, "Thirsty", "You are badly dehydrated. Drink at a well, a pond or from a canteen.");
+		Warn(WARNING_COLD, m_fTemperature < m_fColdThreshold, "Freezing", "You are getting cold. Get dry, find shelter or light a fire before you get sick.");
+		Warn(WARNING_INFECTED, IsInfected(), "Infected", "You are sick. You slowly lose blood until you take antibiotics.");
+	}
+
+	protected void Warn(int flag, bool active, string title, string text)
+	{
+		bool shown = (m_iWarningsShown & flag) != 0;
+		if (!active)
+		{
+			if (shown)
+				m_iWarningsShown &= ~flag;
+
+			return;
+		}
+
+		if (shown)
+			return;
+
+		m_iWarningsShown |= flag;
+		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(GetOwner());
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if (stats)
+			stats.ShowMessage(title, text);
 	}
 
 	protected float GetStandingRegenMultiplier()
