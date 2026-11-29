@@ -1,0 +1,286 @@
+class ASH_ZombieManagerComponentClass : SCR_BaseGameModeComponentClass
+{
+}
+
+class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
+{
+	static const ResourceName ZOMBIE_PREFAB = "{8F2D4B6A1C3E5079}Prefabs/Characters/Zombies/ASH_Zombie.et";
+
+	[Attribute("1", desc: "Spawn zombies around players", category: "Zombies")]
+	protected bool m_bEnabled;
+
+	[Attribute("10", desc: "Seconds between zombie spawn checks", category: "Zombies")]
+	protected float m_fInterval;
+
+	[Attribute("8", desc: "Most zombies around one player", category: "Zombies")]
+	protected int m_iPerPlayer;
+
+	[Attribute("60", desc: "Most zombies in the world", category: "Zombies")]
+	protected int m_iMaxZombies;
+
+	[Attribute("3", desc: "Most zombies spawned per player per check", category: "Zombies")]
+	protected int m_iSpawnPerCheck;
+
+	[Attribute("60", desc: "Closest spawn distance to a player", category: "Zombies")]
+	protected float m_fMinSpawnDistance;
+
+	[Attribute("130", desc: "Furthest spawn distance from a player", category: "Zombies")]
+	protected float m_fMaxSpawnDistance;
+
+	[Attribute("220", desc: "Zombies further than this from every player are removed", category: "Zombies")]
+	protected float m_fDespawnDistance;
+
+	[Attribute("300", desc: "Seconds a dead zombie stays", category: "Zombies")]
+	protected float m_fBodySeconds;
+
+	protected static ASH_ZombieManagerComponent s_Instance;
+
+	protected ref array<IEntity> m_aZombies = {};
+	protected ref map<IEntity, float> m_mDeaths = new map<IEntity, float>();
+
+	static ASH_ZombieManagerComponent GetInstance()
+	{
+		return s_Instance;
+	}
+
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		s_Instance = this;
+	}
+
+	override void OnGameModeStart()
+	{
+		super.OnGameModeStart();
+		if (Replication.IsServer())
+			GetGame().GetCallqueue().CallLater(Update, m_fInterval * 1000, true);
+	}
+
+	override void OnDelete(IEntity owner)
+	{
+		GetGame().GetCallqueue().Remove(Update);
+		super.OnDelete(owner);
+	}
+
+	override void OnControllableDestroyed(notnull SCR_InstigatorContextData instigatorContextData)
+	{
+		super.OnControllableDestroyed(instigatorContextData);
+		if (!Replication.IsServer())
+			return;
+
+		IEntity victim = instigatorContextData.GetVictimEntity();
+		if (!ASH_ZombieComponent.Find(victim))
+			return;
+
+		m_mDeaths.Set(victim, GetGame().GetWorld().GetWorldTime());
+
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(instigatorContextData.GetKillerPlayerID());
+		if (stats)
+			stats.AddZombieKill();
+	}
+
+	bool IsEnabled()
+	{
+		return m_bEnabled;
+	}
+
+	void SetEnabled(bool enabled)
+	{
+		m_bEnabled = enabled;
+	}
+
+	int GetZombieCount()
+	{
+		Prune();
+		return m_aZombies.Count();
+	}
+
+	int SpawnAround(vector center, int count)
+	{
+		int spawned;
+		for (int i = 0; i < count; i++)
+		{
+			vector position;
+			if (FindSpawnPosition(center, 8, 25, position) && SpawnZombie(position))
+				spawned++;
+		}
+
+		return spawned;
+	}
+
+	int RemoveAll()
+	{
+		Prune();
+		int removed = m_aZombies.Count();
+		foreach (IEntity zombie : m_aZombies)
+		{
+			SCR_EntityHelper.DeleteEntityAndChildren(zombie);
+		}
+
+		m_aZombies.Clear();
+		m_mDeaths.Clear();
+		return removed;
+	}
+
+	protected void Update()
+	{
+		Prune();
+		RemoveBodies();
+
+		array<vector> players = GetPlayerPositions();
+		RemoveFarZombies(players);
+
+		if (!m_bEnabled)
+			return;
+
+		foreach (vector player : players)
+		{
+			if (m_aZombies.Count() >= m_iMaxZombies)
+				return;
+
+			int nearby = CountZombiesNear(player, m_fMaxSpawnDistance);
+			int toSpawn = Math.Min(m_iPerPlayer - nearby, m_iSpawnPerCheck);
+			for (int i = 0; i < toSpawn; i++)
+			{
+				vector position;
+				if (!FindSpawnPosition(player, m_fMinSpawnDistance, m_fMaxSpawnDistance, position))
+					continue;
+
+				if (IsNearAnyPlayer(position, players, m_fMinSpawnDistance))
+					continue;
+
+				SpawnZombie(position);
+			}
+		}
+	}
+
+	protected IEntity SpawnZombie(vector position)
+	{
+		Resource resource = Resource.Load(ZOMBIE_PREFAB);
+		if (!resource || !resource.IsValid())
+			return null;
+
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		vector transform[4];
+		Math3D.AnglesToMatrix(Vector(Math.RandomFloat(0, 360), 0, 0), transform);
+		transform[3] = position;
+		params.Transform = transform;
+
+		IEntity zombie = GetGame().SpawnEntityPrefab(resource, GetGame().GetWorld(), params);
+		if (zombie)
+			m_aZombies.Insert(zombie);
+
+		return zombie;
+	}
+
+	protected bool FindSpawnPosition(vector center, float minDistance, float maxDistance, out vector position)
+	{
+		BaseWorld world = GetGame().GetWorld();
+		float sea = 0;
+		if (world.IsOcean())
+			sea = world.GetOceanBaseHeight();
+
+		for (int attempt = 0; attempt < 12; attempt++)
+		{
+			float angle = Math.RandomFloat(0, Math.PI2);
+			float distance = Math.RandomFloat(minDistance, maxDistance);
+			float x = center[0] + Math.Cos(angle) * distance;
+			float z = center[2] + Math.Sin(angle) * distance;
+			float y = world.GetSurfaceY(x, z);
+			if (y < sea + 0.5)
+				continue;
+
+			position = Vector(x, y, z);
+			return true;
+		}
+
+		return false;
+	}
+
+	protected void Prune()
+	{
+		for (int i = m_aZombies.Count() - 1; i >= 0; i--)
+		{
+			if (!m_aZombies[i])
+				m_aZombies.Remove(i);
+		}
+	}
+
+	protected void RemoveBodies()
+	{
+		float now = GetGame().GetWorld().GetWorldTime();
+		array<IEntity> expired = {};
+		foreach (IEntity body, float diedAt : m_mDeaths)
+		{
+			if (!body || now - diedAt > m_fBodySeconds * 1000)
+				expired.Insert(body);
+		}
+
+		foreach (IEntity body : expired)
+		{
+			m_mDeaths.Remove(body);
+			if (body)
+			{
+				m_aZombies.RemoveItem(body);
+				SCR_EntityHelper.DeleteEntityAndChildren(body);
+			}
+		}
+	}
+
+	protected void RemoveFarZombies(array<vector> players)
+	{
+		for (int i = m_aZombies.Count() - 1; i >= 0; i--)
+		{
+			IEntity zombie = m_aZombies[i];
+			if (IsNearAnyPlayer(zombie.GetOrigin(), players, m_fDespawnDistance))
+				continue;
+
+			m_aZombies.Remove(i);
+			m_mDeaths.Remove(zombie);
+			SCR_EntityHelper.DeleteEntityAndChildren(zombie);
+		}
+	}
+
+	protected int CountZombiesNear(vector position, float distance)
+	{
+		int count;
+		float distanceSq = distance * distance;
+		foreach (IEntity zombie : m_aZombies)
+		{
+			if (!m_mDeaths.Contains(zombie) && vector.DistanceSqXZ(zombie.GetOrigin(), position) < distanceSq)
+				count++;
+		}
+
+		return count;
+	}
+
+	protected array<vector> GetPlayerPositions()
+	{
+		array<vector> positions = {};
+		array<int> playerIds = {};
+		PlayerManager playerManager = GetGame().GetPlayerManager();
+		playerManager.GetPlayers(playerIds);
+
+		foreach (int playerId : playerIds)
+		{
+			IEntity character = playerManager.GetPlayerControlledEntity(playerId);
+			if (character)
+				positions.Insert(character.GetOrigin());
+		}
+
+		return positions;
+	}
+
+	protected bool IsNearAnyPlayer(vector position, array<vector> players, float distance)
+	{
+		float distanceSq = distance * distance;
+		foreach (vector player : players)
+		{
+			if (vector.DistanceSqXZ(position, player) < distanceSq)
+				return true;
+		}
+
+		return false;
+	}
+}

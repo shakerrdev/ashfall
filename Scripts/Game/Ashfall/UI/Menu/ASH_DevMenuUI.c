@@ -490,6 +490,12 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		AddButton(row, "Spawn loot nearby now", ASH_DevButton.Remote(ASH_EAdminAction.LOOT_SPAWN));
 		AddButton(row, "Remove all loot", ASH_DevButton.Remote(ASH_EAdminAction.LOOT_CLEAR));
 
+		AddHeading("Zombies");
+		row = AddRow();
+		AddButton(row, "Spawn 3 near target", ASH_DevButton.Remote(ASH_EAdminAction.ZOMBIES_SPAWN, 3));
+		AddButton(row, "Remove all zombies", ASH_DevButton.Remote(ASH_EAdminAction.ZOMBIES_CLEAR));
+		AddButton(row, "Spawning on / off", ASH_DevButton.Remote(ASH_EAdminAction.ZOMBIES_TOGGLE));
+
 		AddHeading("Camera and editor");
 		row = AddRow();
 		AddButton(row, "Free camera (F6 to leave)", ASH_DevButton.Local("freecam"));

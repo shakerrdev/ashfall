@@ -78,6 +78,12 @@ class ASH_AdminActions
 				return ClearLoot();
 			case ASH_EAdminAction.ADD_HUMANITY:
 				return AddHumanity(targetId, a);
+			case ASH_EAdminAction.ZOMBIES_SPAWN:
+				return SpawnZombies(targetId, a);
+			case ASH_EAdminAction.ZOMBIES_CLEAR:
+				return ClearZombies();
+			case ASH_EAdminAction.ZOMBIES_TOGGLE:
+				return ToggleZombies();
 		}
 
 		return Fail("Unknown action");
@@ -358,6 +364,42 @@ class ASH_AdminActions
 
 		stats.AddHumanity(amount);
 		return Ok(string.Format("%1 now has %2 humanity (%3)", GetPlayerName(targetId), stats.GetHumanity(), stats.GetStanding()));
+	}
+
+	static ASH_AdminResult SpawnZombies(int targetId, float amount)
+	{
+		ASH_ZombieManagerComponent zombies = ASH_ZombieManagerComponent.GetInstance();
+		IEntity character = GetCharacter(targetId);
+		if (!zombies)
+			return Fail("No zombie manager in this scenario");
+
+		if (!character)
+			return NoTarget();
+
+		int spawned = zombies.SpawnAround(character.GetOrigin(), Math.ClampInt(amount, 1, 20));
+		return Ok(string.Format("Spawned %1 zombies near %2", spawned, GetPlayerName(targetId)));
+	}
+
+	static ASH_AdminResult ClearZombies()
+	{
+		ASH_ZombieManagerComponent zombies = ASH_ZombieManagerComponent.GetInstance();
+		if (!zombies)
+			return Fail("No zombie manager in this scenario");
+
+		return Ok(string.Format("Removed %1 zombies", zombies.RemoveAll()));
+	}
+
+	static ASH_AdminResult ToggleZombies()
+	{
+		ASH_ZombieManagerComponent zombies = ASH_ZombieManagerComponent.GetInstance();
+		if (!zombies)
+			return Fail("No zombie manager in this scenario");
+
+		zombies.SetEnabled(!zombies.IsEnabled());
+		if (zombies.IsEnabled())
+			return Ok("Zombie spawning on");
+
+		return Ok("Zombie spawning off");
 	}
 
 	static ASH_AdminResult SpawnLoot()
