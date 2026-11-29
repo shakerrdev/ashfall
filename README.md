@@ -38,7 +38,7 @@ Early development. The first milestone is the core survival layer and admin tool
 - **Crash sites**: every 45 minutes or so a helicopter wreck with military loot appears somewhere on the map. Look for the smoke.
 - **Stash crates** set up a wooden storage box wherever you use them.
 - **Zombies** roam around buildings near players, soldiers around military sites. They need to see you unless you are close. Crouching or going prone makes them notice you later, sprinting earlier, and gunshots draw every zombie within 120 m. You are safe from their hits inside a vehicle.
-- **Humanity** starts at 2 500. Killing survivors costs 2 000, killing bandits gives 500. At -2 000 you are a bandit, at 5 000 a hero. Heroes respawn with a ration, a canteen and a bandage, bandits with a pistol. Press F7 for the survivor monitor.
+- **Humanity** starts at 2 500. Killing survivors costs 2 000, killing bandits gives 500. At -2 000 you are a bandit, at 5 000 a hero. Heroes regenerate blood faster and respawn with a ration, a canteen and a bandage, bandits respawn with a pistol. Press F7 for the survivor monitor.
 
 ## Dev menu
 
