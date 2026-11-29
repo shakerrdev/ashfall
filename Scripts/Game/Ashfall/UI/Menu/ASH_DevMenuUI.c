@@ -292,6 +292,10 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		AddButton(row, "Start bleeding", ASH_DevButton.Remote(ASH_EAdminAction.BLEED));
 
 		row = AddRow();
+		AddButton(row, "Give test kit", ASH_DevButton.Remote(ASH_EAdminAction.KIT));
+		AddButton(row, "Strip inventory", ASH_DevButton.Remote(ASH_EAdminAction.STRIP));
+
+		row = AddRow();
 		AddButton(row, "Humanity -2500", ASH_DevButton.Remote(ASH_EAdminAction.ADD_HUMANITY, -2500));
 		AddButton(row, "Humanity +2500", ASH_DevButton.Remote(ASH_EAdminAction.ADD_HUMANITY, 2500));
 

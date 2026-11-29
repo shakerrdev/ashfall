@@ -13,6 +13,19 @@ class ASH_AdminResult
 class ASH_AdminActions
 {
 	static const int MAX_SPAWN_COUNT = 20;
+	static const ref array<ResourceName> KIT = {
+		"{06B68C58B72EAAC6}Prefabs/Items/Equipment/Backpacks/Backpack_ALICE_Medium.et",
+		"{FA5C25BF66A53DCF}Prefabs/Weapons/Rifles/AK74/Rifle_AK74.et",
+		"{BBB50A815A2F916B}Prefabs/Weapons/Magazines/Magazine_545x39_AK_30rnd_Ball.et",
+		"{BBB50A815A2F916B}Prefabs/Weapons/Magazines/Magazine_545x39_AK_30rnd_Ball.et",
+		"{BBB50A815A2F916B}Prefabs/Weapons/Magazines/Magazine_545x39_AK_30rnd_Ball.et",
+		"{630FB4AD4A735264}Prefabs/Items/Equipment/Canteens/Canteen_US_01.et",
+		"{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et",
+		"{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et",
+		"{11C398696DE64673}Prefabs/Items/Food/FieldRation/ASH_FieldRation.et",
+		"{C8A2FB078F9C46A9}Prefabs/Items/Medicine/Antibiotics/ASH_Antibiotics.et"
+	};
+
 	static const ref array<string> WEATHER_STATES = {"Clear", "Cloudy", "Overcast", "Rainy"};
 
 	static bool IsAdmin(int playerId)
@@ -86,6 +99,10 @@ class ASH_AdminActions
 				return ToggleZombies();
 			case ASH_EAdminAction.VEHICLES_REFILL:
 				return RefillVehicles();
+			case ASH_EAdminAction.STRIP:
+				return Strip(targetId);
+			case ASH_EAdminAction.KIT:
+				return GiveKit(targetId);
 		}
 
 		return Fail("Unknown action");
@@ -402,6 +419,58 @@ class ASH_AdminActions
 			return Ok("Zombie spawning on");
 
 		return Ok("Zombie spawning off");
+	}
+
+	static ASH_AdminResult Strip(int targetId)
+	{
+		IEntity character = GetCharacter(targetId);
+		if (!character)
+			return NoTarget();
+
+		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(character.FindComponent(SCR_InventoryStorageManagerComponent));
+		if (!storage)
+			return Fail("No inventory");
+
+		array<IEntity> items = {};
+		storage.GetItems(items);
+		int removed;
+		foreach (IEntity item : items)
+		{
+			if (!item || item.FindComponent(BaseLoadoutClothComponent))
+				continue;
+
+			if (storage.TryDeleteItem(item))
+				removed++;
+		}
+
+		return Ok(string.Format("Removed %1 items from %2", removed, GetPlayerName(targetId)));
+	}
+
+	static ASH_AdminResult GiveKit(int targetId)
+	{
+		IEntity character = GetCharacter(targetId);
+		if (!character)
+			return NoTarget();
+
+		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(character.FindComponent(SCR_InventoryStorageManagerComponent));
+		if (!storage)
+			return Fail("No inventory");
+
+		int given;
+		foreach (ResourceName prefab : KIT)
+		{
+			if (storage.TrySpawnPrefabToStorage(prefab))
+			{
+				given++;
+				continue;
+			}
+
+			Resource resource = Resource.Load(prefab);
+			if (resource && resource.IsValid())
+				SpawnOnGround(resource, character, false);
+		}
+
+		return Ok(string.Format("Gave %1 a test kit (%2 of %3 items in the inventory)", GetPlayerName(targetId), given, KIT.Count()));
 	}
 
 	static ASH_AdminResult RefillVehicles()
