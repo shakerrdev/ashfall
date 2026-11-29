@@ -57,13 +57,13 @@ class ASH_ZombieComponent : ScriptComponent
 		if (!Replication.IsServer() || SCR_Global.IsEditMode(owner))
 			return;
 
-		GetGame().GetCallqueue().CallLater(Activate, 100, false);
+		GetGame().GetCallqueue().CallLater(StartZombie, 100, false);
 	}
 
 	override void OnDelete(IEntity owner)
 	{
 		GetGame().GetCallqueue().Remove(Think);
-		GetGame().GetCallqueue().Remove(Activate);
+		GetGame().GetCallqueue().Remove(StartZombie);
 		ClearWaypoint();
 
 		if (m_Group)
@@ -85,7 +85,7 @@ class ASH_ZombieComponent : ScriptComponent
 		return controller && controller.GetLifeState() != ECharacterLifeState.DEAD;
 	}
 
-	protected void Activate()
+	protected void StartZombie()
 	{
 		IEntity owner = GetOwner();
 		m_vHome = owner.GetOrigin();

@@ -126,7 +126,11 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.GetLocal();
 		if (stats && (stats.IsBandit() || stats.IsHero()))
-			parts.Insert(stats.GetStanding().ToUpper());
+		{
+			string standing = stats.GetStanding();
+			standing.ToUpper();
+			parts.Insert(standing);
+		}
 
 		string text;
 		foreach (int i, string part : parts)
