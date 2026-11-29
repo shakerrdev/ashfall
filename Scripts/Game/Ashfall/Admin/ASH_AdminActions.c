@@ -109,6 +109,8 @@ class ASH_AdminActions
 				return Broadcast(text);
 			case ASH_EAdminAction.HEAL_ALL:
 				return HealAll();
+			case ASH_EAdminAction.BEACH:
+				return TeleportToBeach(targetId);
 		}
 
 		return Fail("Unknown action");
@@ -477,6 +479,23 @@ class ASH_AdminActions
 		}
 
 		return Ok(string.Format("Gave %1 a test kit (%2 of %3 items in the inventory)", GetPlayerName(targetId), given, KIT.Count()));
+	}
+
+	static ASH_AdminResult TeleportToBeach(int targetId)
+	{
+		ASH_FreshSpawnComponent spawns = ASH_FreshSpawnComponent.GetInstance();
+		if (!spawns)
+			return Fail("No fresh spawn component in this scenario");
+
+		if (!GetCharacter(targetId))
+			return NoTarget();
+
+		vector position;
+		if (!spawns.FindRandomBeach(position))
+			return Fail("No beach found");
+
+		SCR_Global.TeleportPlayer(targetId, position);
+		return Ok(string.Format("Sent %1 to a random beach at X %2 Z %3", GetPlayerName(targetId), WholeNumber(position[0]), WholeNumber(position[2])));
 	}
 
 	static ASH_AdminResult HealAll()

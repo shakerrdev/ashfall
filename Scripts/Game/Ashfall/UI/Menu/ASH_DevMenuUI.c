@@ -338,6 +338,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 
 		Widget row = AddRow();
 		AddButton(row, "Open map and pick a spot", ASH_DevButton.Local("map"), true);
+		AddButton(row, "Random beach", ASH_DevButton.Remote(ASH_EAdminAction.BEACH), false);
 
 		AddHeading("Coordinates");
 		row = AddRow();

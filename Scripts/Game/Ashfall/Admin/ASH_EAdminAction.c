@@ -32,5 +32,6 @@ enum ASH_EAdminAction
 	KIT,
 	CRASH_SITE,
 	BROADCAST,
-	HEAL_ALL
+	HEAL_ALL,
+	BEACH
 }

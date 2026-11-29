@@ -27,6 +27,8 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 
 	protected bool m_bSpawnBlocked;
 
+	protected static ASH_FreshSpawnComponent s_Instance;
+
 	protected static const ref array<ResourceName> HERO_ITEMS = {
 		"{11C398696DE64673}Prefabs/Items/Food/FieldRation/ASH_FieldRation.et",
 		"{630FB4AD4A735264}Prefabs/Items/Equipment/Canteens/Canteen_US_01.et",
@@ -125,6 +127,22 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 		vector position;
 		if (FindBeachPosition(character.GetWorld(), position))
 			SCR_Global.TeleportPlayer(playerId, position);
+	}
+
+	static ASH_FreshSpawnComponent GetInstance()
+	{
+		return s_Instance;
+	}
+
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		s_Instance = this;
+	}
+
+	bool FindRandomBeach(out vector position)
+	{
+		return FindBeachPosition(GetGame().GetWorld(), position);
 	}
 
 	protected bool FindBeachPosition(BaseWorld world, out vector position)
