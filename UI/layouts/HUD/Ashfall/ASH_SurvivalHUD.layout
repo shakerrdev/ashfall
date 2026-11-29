@@ -9,10 +9,10 @@ FrameWidgetClass {
     OffsetLeft -24
     PositionY 0
     OffsetTop 0
-    SizeX 250
-    OffsetRight -226
-    SizeY 168
-    OffsetBottom -168
+    SizeX 220
+    OffsetRight -196
+    SizeY 170
+    OffsetBottom -170
     Alignment 1 0.5
    }
    {
@@ -22,17 +22,17 @@ FrameWidgetClass {
       HorizontalAlign 3
       VerticalAlign 3
      }
-     Opacity 1
+     Opacity 0.6
      Color 0 0 0 1
-     Texture "{6B1061B6BBB6F27C}UI/Textures/Common/GradientShadow-Diamond_UI.edds"
-     Size 0 0
+     Texture "{A821DEDAD2C401BA}UI/Textures/VON/round-edges-radius8pt-64px_ui.edds"
+     Size 64 64
     }
     VerticalLayoutWidgetClass "{9222CE936A5C5121}" {
      Name "Stats"
      Slot OverlayWidgetSlot "{53298290ABEFBC9F}" {
       HorizontalAlign 3
       VerticalAlign 0
-      Padding 40 10 14 10
+      Padding 16 10 16 10
      }
      {
       SizeLayoutWidgetClass "{E2ECA9A2A6B5FF66}" {
@@ -50,13 +50,13 @@ FrameWidgetClass {
          }
          Clipping Ancestor
          Text "BLOOD 12000"
-         "Font Size" 22
+         "Font Size" 20
          "Min Font Size" 12
          "Horizontal Alignment" Left
          "Vertical Alignment" Center
          FontProperties FontProperties "{7A8290F1C83AAF8B}" {
           Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-          ShadowSize 8
+          ShadowSize 4
           ShadowOffset 1 1
          }
         }
@@ -77,13 +77,13 @@ FrameWidgetClass {
          }
          Clipping Ancestor
          Text "FOOD 100%"
-         "Font Size" 22
+         "Font Size" 20
          "Min Font Size" 12
          "Horizontal Alignment" Left
          "Vertical Alignment" Center
          FontProperties FontProperties "{840032B7EB3D1371}" {
           Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-          ShadowSize 8
+          ShadowSize 4
           ShadowOffset 1 1
          }
         }
@@ -104,13 +104,13 @@ FrameWidgetClass {
          }
          Clipping Ancestor
          Text "WATER 100%"
-         "Font Size" 22
+         "Font Size" 20
          "Min Font Size" 12
          "Horizontal Alignment" Left
          "Vertical Alignment" Center
          FontProperties FontProperties "{A38A02C76FA1D1F9}" {
           Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-          ShadowSize 8
+          ShadowSize 4
           ShadowOffset 1 1
          }
         }
@@ -131,13 +131,13 @@ FrameWidgetClass {
          }
          Clipping Ancestor
          Text "TEMP 37.0 C"
-         "Font Size" 22
+         "Font Size" 20
          "Min Font Size" 12
          "Horizontal Alignment" Left
          "Vertical Alignment" Center
          FontProperties FontProperties "{57BB2030267148A4}" {
           Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-          ShadowSize 8
+          ShadowSize 4
           ShadowOffset 1 1
          }
         }
@@ -164,7 +164,7 @@ FrameWidgetClass {
          "Vertical Alignment" Center
          FontProperties FontProperties "{D0A80C4FDCD73E06}" {
           Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-          ShadowSize 8
+          ShadowSize 4
           ShadowOffset 1 1
          }
         }
