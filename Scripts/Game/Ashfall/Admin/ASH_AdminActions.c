@@ -84,6 +84,8 @@ class ASH_AdminActions
 				return ClearZombies();
 			case ASH_EAdminAction.ZOMBIES_TOGGLE:
 				return ToggleZombies();
+			case ASH_EAdminAction.VEHICLES_REFILL:
+				return RefillVehicles();
 		}
 
 		return Fail("Unknown action");
@@ -400,6 +402,16 @@ class ASH_AdminActions
 			return Ok("Zombie spawning on");
 
 		return Ok("Zombie spawning off");
+	}
+
+	static ASH_AdminResult RefillVehicles()
+	{
+		ASH_VehicleManagerComponent vehicles = ASH_VehicleManagerComponent.GetInstance();
+		if (!vehicles)
+			return Fail("No vehicle manager in this scenario");
+
+		int spawned = vehicles.Refill();
+		return Ok(string.Format("Spawned %1 vehicles, %2 abandoned vehicles on the map", spawned, vehicles.GetVehicleCount()));
 	}
 
 	static ASH_AdminResult SpawnLoot()

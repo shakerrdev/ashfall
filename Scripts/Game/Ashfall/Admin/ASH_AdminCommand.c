@@ -113,6 +113,8 @@ class ASH_AdminCommand : ScrServerCommand
 					zombieCount = args[1].ToFloat();
 
 				return Run(issuerId, ASH_EAdminAction.ZOMBIES_SPAWN, issuerId, zombieCount);
+			case "vehicles":
+				return Run(0, ASH_EAdminAction.VEHICLES_REFILL, 0);
 			case "humanity":
 				if (args.Count() < 2)
 					return Err("Usage: #ash humanity <amount> [player]");
@@ -137,7 +139,7 @@ class ASH_AdminCommand : ScrServerCommand
 		text += "#ash set <food|water|blood|temp|wet> <value> [player]\n";
 		text += "#ash rate <x> | pause | time <hour> | weather <clear|cloudy|overcast|rainy|dynamic>\n";
 		text += "#ash tp <x> <z> [player] | goto <player> | bring <player>\n";
-		text += "#ash spawn <prefab> [count] | loot [clear|debug] | humanity <amount> [player] | zombies [count|clear|toggle] | debug";
+		text += "#ash spawn <prefab> [count] | loot [clear|debug] | humanity <amount> [player] | zombies [count|clear|toggle] | vehicles | debug";
 		return Ok(text);
 	}
 

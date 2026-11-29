@@ -496,6 +496,10 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		AddButton(row, "Remove all zombies", ASH_DevButton.Remote(ASH_EAdminAction.ZOMBIES_CLEAR));
 		AddButton(row, "Spawning on / off", ASH_DevButton.Remote(ASH_EAdminAction.ZOMBIES_TOGGLE));
 
+		AddHeading("Vehicles");
+		row = AddRow();
+		AddButton(row, "Refill abandoned vehicles", ASH_DevButton.Remote(ASH_EAdminAction.VEHICLES_REFILL));
+
 		AddHeading("Camera and editor");
 		row = AddRow();
 		AddButton(row, "Free camera (F6 to leave)", ASH_DevButton.Local("freecam"));

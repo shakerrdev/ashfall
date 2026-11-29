@@ -33,9 +33,27 @@ class ASH_VehicleManagerComponent : SCR_BaseGameModeComponent
 	protected static const float PARKING_DISTANCE = 9;
 	protected static const float CLEARANCE = 3;
 
+	protected static ASH_VehicleManagerComponent s_Instance;
+
 	protected ref array<IEntity> m_aVehicles = {};
 	protected ref array<IEntity> m_aBuildings = {};
 	protected bool m_bBlocked;
+
+	static ASH_VehicleManagerComponent GetInstance()
+	{
+		return s_Instance;
+	}
+
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		s_Instance = this;
+	}
+
+	int GetVehicleCount()
+	{
+		return m_aVehicles.Count();
+	}
 
 	override void OnGameModeStart()
 	{
