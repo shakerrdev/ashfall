@@ -555,6 +555,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		AddHeading("Vehicles");
 		row = AddRow();
 		AddButton(row, "Refill abandoned vehicles", ASH_DevButton.Remote(ASH_EAdminAction.VEHICLES_REFILL));
+		AddButton(row, "Crash site near target", ASH_DevButton.Remote(ASH_EAdminAction.CRASH_SITE));
 
 		AddHeading("Camera and editor");
 		row = AddRow();

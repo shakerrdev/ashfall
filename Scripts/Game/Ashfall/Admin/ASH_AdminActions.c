@@ -103,6 +103,8 @@ class ASH_AdminActions
 				return Strip(targetId);
 			case ASH_EAdminAction.KIT:
 				return GiveKit(targetId);
+			case ASH_EAdminAction.CRASH_SITE:
+				return SpawnCrashSite(targetId);
 		}
 
 		return Fail("Unknown action");
@@ -471,6 +473,23 @@ class ASH_AdminActions
 		}
 
 		return Ok(string.Format("Gave %1 a test kit (%2 of %3 items in the inventory)", GetPlayerName(targetId), given, KIT.Count()));
+	}
+
+	static ASH_AdminResult SpawnCrashSite(int targetId)
+	{
+		ASH_CrashSiteManagerComponent crashes = ASH_CrashSiteManagerComponent.GetInstance();
+		IEntity character = GetCharacter(targetId);
+		if (!crashes)
+			return Fail("No crash site manager in this scenario");
+
+		if (!character)
+			return NoTarget();
+
+		vector position;
+		if (!crashes.SpawnNear(character.GetOrigin(), position))
+			return Fail("No flat ground for a crash site nearby");
+
+		return Ok(string.Format("Crash site at X %1 Z %2", WholeNumber(position[0]), WholeNumber(position[2])));
 	}
 
 	static ASH_AdminResult RefillVehicles()

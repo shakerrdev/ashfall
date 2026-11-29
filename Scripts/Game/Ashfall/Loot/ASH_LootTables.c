@@ -94,6 +94,28 @@ class ASH_LootTables
 		"1|{4805E67E2AE30F8D}Prefabs/Items/Equipment/Backpacks/Backpack_Medical_M5.et"
 	};
 
+	static const ref array<string> CRASH = {
+		"3|{3EB02CDAD5F23C82}Prefabs/Weapons/Rifles/SVD/Rifle_SVD.et|{9CCB46C6EE632C1A}Prefabs/Weapons/Magazines/Magazine_762x54_SVD_10rnd_Sniper.et",
+		"3|{B31929F65F0D0279}Prefabs/Weapons/Rifles/M14/Rifle_M21.et|{BCB5E5C608ECFF50}Prefabs/Weapons/Magazines/Magazine_762x51_M14_20rnd_M80.et",
+		"4|{3E413771E1834D2F}Prefabs/Weapons/Rifles/M16/Rifle_M16A2.et|{2EBF60EF24B108FC}Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_M855_Ball.et",
+		"4|{FA5C25BF66A53DCF}Prefabs/Weapons/Rifles/AK74/Rifle_AK74.et|{BBB50A815A2F916B}Prefabs/Weapons/Magazines/Magazine_545x39_AK_30rnd_Ball.et",
+		"3|{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et|{48720FC416263FC1}Prefabs/Weapons/Magazines/Vz58/Magazine_762x39_Vz58_30rnd_Ball.et",
+		"3|{1353C6EAD1DCFE43}Prefabs/Weapons/Handguns/M9/Handgun_M9.et|{9C05543A503DB80E}Prefabs/Weapons/Magazines/Magazine_9x19_M9_15rnd_Ball.et",
+		"2|{156DC7109CEE6F69}Prefabs/Characters/Vests/Vest_ALICE/Variants/Vest_ALICE_AR.et",
+		"2|{ADE19B33DCBB9005}Prefabs/Characters/Vests/Vest_6B2/Vest_6B2.et",
+		"2|{B74A4FF0DD8BB116}Prefabs/Characters/HeadGear/Helmet_PASGT_01/Helmet_PASGT_01.et",
+		"2|{3D74845B9D0867B0}Prefabs/Characters/HeadGear/Helmet_SSh68_01/Helmet_SSh68_01_cover.et",
+		"3|{06B68C58B72EAAC6}Prefabs/Items/Equipment/Backpacks/Backpack_ALICE_Medium.et",
+		"2|{0CF54B9A85D8E0D4}Prefabs/Items/Equipment/Binoculars/Binoculars_M22/Binoculars_M22.et",
+		"2|{73950FBA2D7DB5C5}Prefabs/Items/Equipment/Radios/Radio_ANPRC68.et",
+		"4|{11C398696DE64673}Prefabs/Items/Food/FieldRation/ASH_FieldRation.et",
+		"3|{0D9A5DCF89AE7AA9}Prefabs/Items/Medicine/MorphineInjection_01/MorphineInjection_01.et",
+		"2|{00E36F41CA310E2A}Prefabs/Items/Medicine/SalineBag_01/SalineBag_US_01.et",
+		"3|{C8A2FB078F9C46A9}Prefabs/Items/Medicine/Antibiotics/ASH_Antibiotics.et",
+		"2|{E8F00BF730225B00}Prefabs/Weapons/Grenades/Grenade_M67.et",
+		"2|{645C73791ECA1698}Prefabs/Weapons/Grenades/Grenade_RGD5.et"
+	};
+
 	static const ref array<string> MILITARY = {
 		"6|{11C398696DE64673}Prefabs/Items/Food/FieldRation/ASH_FieldRation.et",
 		"6|{34BD9216227FD959}Prefabs/Items/Food/ArmyCrackers/ASH_ArmyCrackers.et",
@@ -111,7 +133,7 @@ class ASH_LootTables
 		"2|{3E413771E1834D2F}Prefabs/Weapons/Rifles/M16/Rifle_M16A2.et|{2EBF60EF24B108FC}Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_M855_Ball.et",
 		"2|{F97A4AC994231900}Prefabs/Weapons/Rifles/M16/Rifle_M16A2_carbine.et|{2EBF60EF24B108FC}Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_M855_Ball.et",
 		"2|{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et|{48720FC416263FC1}Prefabs/Weapons/Magazines/Vz58/Magazine_762x39_Vz58_30rnd_Ball.et",
-		"1|{B31929F65F0D0279}Prefabs/Weapons/Rifles/M14/Rifle_M21.et",
+		"1|{B31929F65F0D0279}Prefabs/Weapons/Rifles/M14/Rifle_M21.et|{BCB5E5C608ECFF50}Prefabs/Weapons/Magazines/Magazine_762x51_M14_20rnd_M80.et",
 		"1|{3EB02CDAD5F23C82}Prefabs/Weapons/Rifles/SVD/Rifle_SVD.et|{9CCB46C6EE632C1A}Prefabs/Weapons/Magazines/Magazine_762x54_SVD_10rnd_Sniper.et",
 		"2|{1353C6EAD1DCFE43}Prefabs/Weapons/Handguns/M9/Handgun_M9.et|{9C05543A503DB80E}Prefabs/Weapons/Magazines/Magazine_9x19_M9_15rnd_Ball.et",
 		"2|{C0F7DD85A86B2900}Prefabs/Weapons/Handguns/PM/Handgun_PM.et|{8B853CDD11BA916E}Prefabs/Weapons/Magazines/Magazine_9x18_PM_8rnd_Ball.et",
