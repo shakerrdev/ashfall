@@ -1,5 +1,6 @@
 modded class PauseMenuUI
 {
+	protected static const ref array<string> ASH_BUTTONS_AFTER = {"Separator1", "Exit", "Rewind"};
 	protected static const ResourceName ASH_BUTTON_LAYOUT = "{9ECCD201BCF07E95}UI/layouts/Menus/PauseMenu/PauseMenuButton.layout";
 
 	override void OnMenuOpen()
@@ -24,6 +25,16 @@ modded class PauseMenuUI
 
 		button.SetText("Ashfall Dev Menu");
 		button.m_OnClicked.Insert(ASH_OnDevMenu);
+
+		foreach (string name : ASH_BUTTONS_AFTER)
+		{
+			Widget widget = column.FindAnyWidget(name);
+			if (!widget || widget.GetParent() != column)
+				continue;
+
+			column.RemoveChild(widget);
+			column.AddChild(widget);
+		}
 	}
 
 	protected void ASH_OnDevMenu()
