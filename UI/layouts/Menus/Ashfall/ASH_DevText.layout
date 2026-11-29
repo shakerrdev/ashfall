@@ -1,0 +1,12 @@
+RichTextWidgetClass {
+ Name "Text"
+ Text " "
+ "Font Size" 20
+ "Min Font Size" 14
+ "Vertical Alignment" Center
+ FontProperties FontProperties "{6C1E3A9B52D74F10}" {
+  Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+  ShadowSize 3
+  ShadowOffset 1 1
+ }
+}

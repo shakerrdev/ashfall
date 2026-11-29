@@ -1,24 +1,6 @@
 FrameWidgetClass {
  Name "ASH_DevMenu"
  {
-  ImageWidgetClass "{76E31B45DA788D94}" {
-   Name "Dim"
-   Slot FrameWidgetSlot "{1FFB2D766E3C05AF}" {
-    Anchor 0 0 1 1
-    PositionX 0
-    OffsetLeft 0
-    PositionY 0
-    OffsetTop 0
-    SizeX 0
-    OffsetRight 0
-    SizeY 0
-    OffsetBottom 0
-   }
-   Opacity 0.45
-   Color 0 0 0 1
-   Texture "{A821DEDAD2C401BA}UI/Textures/VON/round-edges-radius8pt-64px_ui.edds"
-   Size 64 64
-  }
   OverlayWidgetClass "{E805E1BB6DDE3792}" {
    Name "Panel"
    Slot FrameWidgetSlot "{776636F4F347E35E}" {

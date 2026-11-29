@@ -50,7 +50,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 	static const ResourceName SLIDER_LAYOUT = "{4A41296C0E9A889F}UI/layouts/WidgetLibrary/WLib_Slider.layout";
 	static const ResourceName EDIT_LAYOUT = "{0022F0B45ADBC5AC}UI/layouts/WidgetLibrary/EditBox/WLib_EditBox.layout";
 	static const ResourceName SEARCH_LAYOUT = "{67B4F07635959DC7}UI/layouts/WidgetLibrary/EditBox/WLib_EditBoxSearch.layout";
-	static const ResourceName TEXT_LAYOUT = "{E256BCCAE8821432}UI/layouts/WidgetLibrary/RichTextWidgets/RichText_Body.layout";
+	static const ResourceName TEXT_LAYOUT = "{5B90E2C4D17A3F6E}UI/layouts/Menus/Ashfall/ASH_DevText.layout";
 	static const ResourceName HEADING_LAYOUT = "{49E53FCB0ADB1CF7}UI/layouts/WidgetLibrary/RichTextWidgets/RichText_Heading4.layout";
 	static const ResourceName ROW_LAYOUT = "{3D8C51A7E6F20B94}UI/layouts/Menus/Ashfall/ASH_DevRow.layout";
 
@@ -249,9 +249,9 @@ class ASH_DevMenuUI : ChimeraMenuBase
 	{
 		Widget row = AddRow();
 		m_wTargetName = AddText(row, string.Empty, TEXT_LAYOUT, true);
-		AddButton(row, "  <  ", ASH_DevButton.Local("target", -1));
-		AddButton(row, "  >  ", ASH_DevButton.Local("target", 1));
-		AddButton(row, "Me", ASH_DevButton.Local("target", 0));
+		AddButton(row, "Previous", ASH_DevButton.Local("target", -1), false);
+		AddButton(row, "Next", ASH_DevButton.Local("target", 1), false);
+		AddButton(row, "Me", ASH_DevButton.Local("target", 0), false);
 	}
 
 	protected void BuildPlayerTab()
@@ -311,7 +311,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		row = AddRow();
 		m_CoordX = AddEditBox(row, "X");
 		m_CoordZ = AddEditBox(row, "Z");
-		AddButton(row, "Teleport", ASH_DevButton.Local("coords"));
+		AddButton(row, "Teleport", ASH_DevButton.Local("coords"), false);
 
 		AddHeading("Players");
 		PlayerManager playerManager = GetGame().GetPlayerManager();
@@ -327,12 +327,12 @@ class ASH_DevMenuUI : ChimeraMenuBase
 				name += " (you)";
 
 			AddText(row, name, TEXT_LAYOUT, true);
-			AddButton(row, "Select", ASH_DevButton.Local("select", playerId));
+			AddButton(row, "Select", ASH_DevButton.Local("select", playerId), false);
 			if (playerId == localId)
 				continue;
 
-			AddButton(row, "Go to", ASH_DevButton.Remote(ASH_EAdminAction.GOTO, target: playerId));
-			AddButton(row, "Bring", ASH_DevButton.Remote(ASH_EAdminAction.BRING, target: playerId));
+			AddButton(row, "Go to", ASH_DevButton.Remote(ASH_EAdminAction.GOTO, target: playerId), false);
+			AddButton(row, "Bring", ASH_DevButton.Remote(ASH_EAdminAction.BRING, target: playerId), false);
 		}
 	}
 
@@ -825,7 +825,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		LayoutSlot.SetPadding(root, 0, 16, 0, 4);
 	}
 
-	protected SCR_ButtonTextComponent AddButton(Widget parent, string label, ASH_DevButton data, bool fill = false)
+	protected SCR_ButtonTextComponent AddButton(Widget parent, string label, ASH_DevButton data, bool fill = true)
 	{
 		Widget root = GetGame().GetWorkspace().CreateWidgets(BUTTON_LAYOUT, parent);
 		SCR_ButtonTextComponent button = SCR_ButtonTextComponent.FindButtonTextComponent(root);
@@ -836,6 +836,19 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		LayoutSlot.SetPadding(root, 0, 0, 8, 0);
 		if (fill)
 			LayoutSlot.SetSizeMode(root, LayoutSizeMode.Fill);
+
+		Widget sizeLayout = root.FindAnyWidget("SizeLayout");
+		SizeLayoutWidget size = SizeLayoutWidget.Cast(sizeLayout);
+		if (size)
+		{
+			size.EnableHeightOverride(true);
+			size.SetHeightOverride(36);
+			if (!fill)
+			{
+				size.EnableWidthOverride(true);
+				size.SetWidthOverride(130);
+			}
+		}
 
 		return button;
 	}
@@ -864,7 +877,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		slider.SetMax(max);
 		slider.SetStep(step);
 		slider.SetFormatText(format);
-		slider.SetValue(value, false);
+		slider.SetValue(Math.Round(value / step) * step, false);
 		m_bSyncing = false;
 
 		m_mSliders.Insert(slider, action);
