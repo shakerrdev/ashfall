@@ -364,6 +364,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 			if (playerId == localId)
 				continue;
 
+			AddButton(row, "Watch", ASH_DevButton.Local("watch", playerId), false);
 			AddButton(row, "Go to", ASH_DevButton.Remote(ASH_EAdminAction.GOTO, target: playerId), false);
 			AddButton(row, "Bring", ASH_DevButton.Remote(ASH_EAdminAction.BRING, target: playerId), false);
 		}
@@ -652,6 +653,9 @@ class ASH_DevMenuUI : ChimeraMenuBase
 				if (m_Broadcast && !m_Broadcast.GetValue().IsEmpty())
 					Send(ASH_EAdminAction.BROADCAST, 0, 0, 0, m_Broadcast.GetValue());
 				return;
+			case "watch":
+				WatchPlayer(data.m_fA);
+				return;
 			case "freecam":
 				ToggleFreeCamera();
 				return;
@@ -698,6 +702,24 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		}
 
 		Send(ASH_EAdminAction.TELEPORT, GetTargetId(), x.ToFloat(), z.ToFloat());
+	}
+
+	protected void WatchPlayer(int playerId)
+	{
+		IEntity character = GetGame().GetPlayerManager().GetPlayerControlledEntity(playerId);
+		if (!character)
+		{
+			SetStatus(false, "That player is dead or too far away to watch");
+			return;
+		}
+
+		if (!ASH_FreeCamera.StartAt(character.GetOrigin() + Vector(0, 3, -6)))
+		{
+			SetStatus(false, "Free camera could not start");
+			return;
+		}
+
+		Close();
 	}
 
 	protected void ToggleFreeCamera()

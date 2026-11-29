@@ -20,7 +20,13 @@ class ASH_FreeCamera
 		return Start();
 	}
 
-	static bool Start()
+	static bool StartAt(vector position)
+	{
+		Stop();
+		return Start(position, true);
+	}
+
+	static bool Start(vector position = vector.Zero, bool usePosition = false)
 	{
 		if (s_Camera)
 			return true;
@@ -32,6 +38,8 @@ class ASH_FreeCamera
 
 		vector transform[4];
 		world.GetCurrentCamera(transform);
+		if (usePosition)
+			transform[3] = position;
 
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;
