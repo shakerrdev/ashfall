@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ITEM_BASE = "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et"
+PLATFORMS = ["PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"]
+
+
+def guid(*parts):
+    return hashlib.sha1("/".join(("ashfall",) + parts).encode()).hexdigest()[:16].upper()
+
+
+def num(value):
+    text = f"{value:.4f}".rstrip("0").rstrip(".")
+    return text or "0"
+
+
+def effect_block(item, item_id):
+    lines = [f'   m_ConsumableEffect ASH_ConsumableEffect "{{{guid(item_id, "effect")}}}" {{']
+    for key, attr in (("food", "m_fFood"), ("water", "m_fWater"), ("blood", "m_fBlood"), ("warmth", "m_fWarmth")):
+        if item.get(key):
+            lines.append(f"    {attr} {num(item[key])}")
+    if item.get("cures_infection"):
+        lines.append("    m_bCuresInfection 1")
+    if item.get("only_when_needed"):
+        lines.append("    m_bOnlyWhenNeeded 1")
+    lines.append(f"    m_eAnimationType {item.get('animation', 'MORPHINE')}")
+    lines.append("   }")
+    return "\n".join(lines)
+
+
+def prefab(item):
+    item_id = item["id"]
+    dims = " ".join(str(d) for d in item.get("dimensions", [5, 5, 5]))
+    mesh = item.get("mesh")
+    mesh_block = ""
+    if mesh:
+        mesh_block = f"""  MeshObject "{{{guid(item_id, "mesh")}}}" {{
+   Object "{mesh}"
+  }}
+"""
+    return f"""GenericEntity : "{ITEM_BASE}" {{
+ ID "508AB2013EEE1E00"
+ components {{
+  InventoryItemComponent "{{5222EB4D0C73006B}}" {{
+   Attributes SCR_ItemAttributeCollection "{{5222EB4D0A2B466B}}" {{
+    ItemDisplayName SCR_InventoryUIInfo "{{5222EB4D07D865FA}}" {{
+     Name "{item["name"]}"
+     Description "{item["description"]}"
+    }}
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {{
+     SizeSetupStrategy Manual
+     ItemDimensions {dims}
+     ItemVolume {item.get("volume", 100)}
+    }}
+    ItemAnimationAttributes ItemAnimationAttributes "{{{guid(item_id, "anim")}}}" {{
+     AnimationInstance "{{4FCBEA45CAEBC9C0}}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{{3E5C93E85F05C6B5}}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
+     HandAdditiveRotation 180 -90 0
+     HandAdditiveTranslation 0 0.005 0
+    }}
+    CustomAttributes {{
+     ItemActionAnimAttributes "{{{guid(item_id, "action")}}}" {{
+      AnimationGraphTemplate "{{DFFC0A34A77ADCB4}}anims/workspaces/player/player_main.agr"
+      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimDuration {num(item.get("use_seconds", 4))}
+      AllowMovementDuringAction 1
+     }}
+     PreviewRenderAttributes "{{{guid(item_id, "preview")}}}" {{
+      CameraPreset Top
+      CameraOrbitAngles 0 0 -45
+      CameraDistanceToItem 0.1
+      LodModel 0
+     }}
+    }}
+   }}
+  }}
+{mesh_block}  RigidBody "{{{guid(item_id, "rigidbody")}}}" {{
+  }}
+  SCR_ConsumableItemComponent "{{{guid(item_id, "consumable")}}}" {{
+{effect_block(item, item_id)}
+  }}
+ }}
+}}
+"""
+
+
+def meta(resource):
+    configs = "\n".join(
+        f"  EntityTemplateResourceClass {p} {{\n  }}" if p == "PC" else f"  EntityTemplateResourceClass {p} : PC {{\n  }}"
+        for p in PLATFORMS
+    )
+    return f"""MetaFileClass {{
+ Name "{resource}"
+ Configurations {{
+{configs}
+ }}
+}}
+"""
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Generate Ashfall consumable item prefabs from tools/items.json")
+    parser.add_argument("--allow-missing-mesh", action="store_true", help="also write items that have no mesh yet")
+    args = parser.parse_args()
+
+    data = json.loads((ROOT / "tools" / "items.json").read_text())
+    written, skipped = [], []
+    for item in data["items"]:
+        if not item.get("mesh") and not args.allow_missing_mesh:
+            skipped.append(item["id"])
+            continue
+        rel = f"Prefabs/Items/{item['folder']}/{item['id']}/ASH_{item['id']}.et"
+        path = ROOT / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(prefab(item))
+        meta_path = path.with_name(path.name + ".meta")
+        if not meta_path.exists():
+            meta_path.write_text(meta(f"{{{guid(item['id'], 'prefab')}}}{rel}"))
+        written.append(f"{{{guid(item['id'], 'prefab')}}}{rel}")
+
+    for resource in written:
+        print(resource)
+    if skipped:
+        print(f"skipped (no mesh yet): {', '.join(skipped)}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
