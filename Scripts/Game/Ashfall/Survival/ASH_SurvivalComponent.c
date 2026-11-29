@@ -60,6 +60,9 @@ class ASH_SurvivalComponent : ScriptComponent
 	protected int m_iFlags = 0;
 
 	protected bool m_bRestored;
+	protected bool m_bFireFound;
+
+	protected static const float FIRE_RADIUS = 4;
 
 	protected vector m_vLastPosition;
 	protected bool m_bHasLastPosition;
@@ -391,6 +394,24 @@ class ASH_SurvivalComponent : ScriptComponent
 		SetFlag(ASH_ESurvivalFlags.SWIMMING, swimming);
 		SetFlag(ASH_ESurvivalFlags.IN_RAIN, inRain);
 		SetFlag(ASH_ESurvivalFlags.BLEEDING, bleeding);
+		SetFlag(ASH_ESurvivalFlags.NEAR_FIRE, IsNearFire(character));
+	}
+
+	protected bool IsNearFire(IEntity character)
+	{
+		m_bFireFound = false;
+		character.GetWorld().QueryEntitiesBySphere(character.GetOrigin(), FIRE_RADIUS, OnFireCandidate, null, EQueryEntitiesFlags.ALL);
+		return m_bFireFound;
+	}
+
+	protected bool OnFireCandidate(IEntity entity)
+	{
+		SCR_BaseInteractiveLightComponent light = SCR_BaseInteractiveLightComponent.Cast(entity.FindComponent(SCR_FireplaceComponent));
+		if (!light || !light.IsOn())
+			return true;
+
+		m_bFireFound = true;
+		return false;
 	}
 
 	protected void UpdateTemperature(float dt, float speed)
@@ -420,6 +441,12 @@ class ASH_SurvivalComponent : ScriptComponent
 			perMinute += 0.4;
 		else if (speed >= 0.3)
 			perMinute += 0.15;
+
+		if (HasFlag(ASH_ESurvivalFlags.NEAR_FIRE))
+		{
+			perMinute += 1.2;
+			m_fWetness = Math.Max(0, m_fWetness - dt / 120);
+		}
 
 		if (inVehicle)
 			perMinute += 0.3;

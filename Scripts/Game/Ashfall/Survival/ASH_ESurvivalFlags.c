@@ -6,5 +6,6 @@ enum ASH_ESurvivalFlags
 	IN_VEHICLE = 8,
 	IN_RAIN = 16,
 	SWIMMING = 32,
-	BLEEDING = 64
+	BLEEDING = 64,
+	NEAR_FIRE = 128
 }

@@ -171,6 +171,9 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 		if (m_Survival.IsGodMode())
 			parts.Insert("GOD");
 
+		if (m_Survival.HasFlag(ASH_ESurvivalFlags.NEAR_FIRE))
+			parts.Insert("WARM");
+
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.GetLocal();
 		if (stats && (stats.IsBandit() || stats.IsHero()))
 		{
