@@ -9,8 +9,8 @@ FrameWidgetClass {
     OffsetLeft -24
     PositionY 0
     OffsetTop 0
-    SizeX 200
-    OffsetRight -176
+    SizeX 220
+    OffsetRight -196
     SizeY 168
     OffsetBottom -168
     Alignment 1 0.5
@@ -22,9 +22,10 @@ FrameWidgetClass {
       HorizontalAlign 3
       VerticalAlign 3
      }
-     Opacity 0.55
+     Opacity 0.75
      Color 0 0 0 1
-     Size 4 4
+     Texture "{6B1061B6BBB6F27C}UI/Textures/Common/GradientShadow-Diamond_UI.edds"
+     Size 0 0
     }
     VerticalLayoutWidgetClass "{9222CE936A5C5121}" {
      Name "Stats"
@@ -50,7 +51,7 @@ FrameWidgetClass {
          Clipping Ancestor
          Text "BLOOD 12000"
          "Font Size" 22
-         "Min Font Size" 22
+         "Min Font Size" 12
          "Horizontal Alignment" Left
          "Vertical Alignment" Center
          FontProperties FontProperties "{7A8290F1C83AAF8B}" {
@@ -77,7 +78,7 @@ FrameWidgetClass {
          Clipping Ancestor
          Text "FOOD 100%"
          "Font Size" 22
-         "Min Font Size" 22
+         "Min Font Size" 12
          "Horizontal Alignment" Left
          "Vertical Alignment" Center
          FontProperties FontProperties "{840032B7EB3D1371}" {
@@ -104,7 +105,7 @@ FrameWidgetClass {
          Clipping Ancestor
          Text "WATER 100%"
          "Font Size" 22
-         "Min Font Size" 22
+         "Min Font Size" 12
          "Horizontal Alignment" Left
          "Vertical Alignment" Center
          FontProperties FontProperties "{A38A02C76FA1D1F9}" {
@@ -131,7 +132,7 @@ FrameWidgetClass {
          Clipping Ancestor
          Text "TEMP 37.0 C"
          "Font Size" 22
-         "Min Font Size" 22
+         "Min Font Size" 12
          "Horizontal Alignment" Left
          "Vertical Alignment" Center
          FontProperties FontProperties "{57BB2030267148A4}" {
@@ -158,7 +159,7 @@ FrameWidgetClass {
          Clipping Ancestor
          Text ""
          "Font Size" 16
-         "Min Font Size" 16
+         "Min Font Size" 12
          "Horizontal Alignment" Left
          "Vertical Alignment" Center
          FontProperties FontProperties "{D0A80C4FDCD73E06}" {
