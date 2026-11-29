@@ -16,6 +16,9 @@ class ASH_VehicleManagerComponent : SCR_BaseGameModeComponent
 	[Attribute("0.25", desc: "Most fuel in a spawned vehicle (0..1)", category: "Vehicles")]
 	protected float m_fMaxFuel;
 
+	[Attribute("0.4", desc: "Chance each vehicle part starts damaged", category: "Vehicles")]
+	protected float m_fPartDamageChance;
+
 	[Attribute("30", desc: "Minutes between checks that refill missing vehicles", category: "Vehicles")]
 	protected float m_fRespawnMinutes;
 
@@ -243,6 +246,25 @@ class ASH_VehicleManagerComponent : SCR_BaseGameModeComponent
 		if (fuel)
 			fuel.SetTotalFuelPercentage(Math.RandomFloat(m_fMinFuel, m_fMaxFuel));
 
+		DamageParts(vehicle);
 		return vehicle;
+	}
+
+	protected void DamageParts(IEntity vehicle)
+	{
+		DamageManagerComponent damage = DamageManagerComponent.Cast(vehicle.FindComponent(DamageManagerComponent));
+		if (!damage)
+			return;
+
+		HitZone root = damage.GetDefaultHitZone();
+		array<HitZone> hitZones = {};
+		damage.GetAllHitZonesInHierarchy(hitZones);
+		foreach (HitZone hitZone : hitZones)
+		{
+			if (hitZone == root || Math.RandomFloat01() > m_fPartDamageChance)
+				continue;
+
+			hitZone.SetHealthScaled(Math.RandomFloat(0.25, 0.6));
+		}
 	}
 }
