@@ -63,6 +63,10 @@ class ASH_SurvivalComponent : ScriptComponent
 	protected bool m_bFireFound;
 
 	protected static const float FIRE_RADIUS = 4;
+	protected static const float INFECTION_SPREAD_RANGE = 3;
+	protected static const float INFECTION_SPREAD_CHANCE = 0.05;
+
+	protected float m_fSpreadSeconds;
 	protected static const float FRESH_WATER_PER_SECOND = 0.04;
 	protected static const float FRESH_WATER_LITERS_PER_SECOND = 0.05;
 	protected static const float INSULATION_PER_CLOTH = 0.08;
@@ -409,6 +413,32 @@ class ASH_SurvivalComponent : ScriptComponent
 		SetFlag(ASH_ESurvivalFlags.NEAR_FIRE, IsNearFire(character));
 	}
 
+	protected void SpreadInfection(float dt)
+	{
+		if (!IsInfected())
+			return;
+
+		m_fSpreadSeconds += dt;
+		if (m_fSpreadSeconds < 60)
+			return;
+
+		m_fSpreadSeconds = 0;
+		array<int> playerIds = {};
+		GetGame().GetPlayerManager().GetPlayers(playerIds);
+		vector origin = GetOwner().GetOrigin();
+
+		foreach (int playerId : playerIds)
+		{
+			IEntity other = GetGame().GetPlayerManager().GetPlayerControlledEntity(playerId);
+			if (!other || other == GetOwner() || vector.Distance(origin, other.GetOrigin()) > INFECTION_SPREAD_RANGE)
+				continue;
+
+			ASH_SurvivalComponent otherSurvival = Find(other);
+			if (otherSurvival && !otherSurvival.IsGodMode() && Math.RandomFloat01() < INFECTION_SPREAD_CHANCE)
+				otherSurvival.SetInfected(true);
+		}
+	}
+
 	protected bool IsInFreshWater(IEntity character)
 	{
 		vector feet = character.GetOrigin() + Vector(0, 0.15, 0);
@@ -550,6 +580,8 @@ class ASH_SurvivalComponent : ScriptComponent
 
 	protected void UpdateSickness(float dt)
 	{
+		SpreadInfection(dt);
+
 		if (m_fTemperature >= m_fColdThreshold)
 		{
 			m_fColdSeconds = 0;
