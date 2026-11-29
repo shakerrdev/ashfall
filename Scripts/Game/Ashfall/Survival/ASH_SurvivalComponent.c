@@ -483,7 +483,7 @@ class ASH_SurvivalComponent : ScriptComponent
 
 		m_bRegenBlocked = blocked;
 		if (blocked)
-			damageManager.SetRegenScale(0, false);
+			damageManager.SetRegenScale(0, true);
 		else
 			damageManager.SetRegenScale(m_fDefaultRegenScale, false);
 	}
