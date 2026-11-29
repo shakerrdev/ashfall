@@ -33,6 +33,9 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 	[Attribute("300", desc: "Seconds a dead zombie stays", category: "Zombies")]
 	protected float m_fBodySeconds;
 
+	[Attribute("0.25", desc: "Chance per missing zombie to spawn one in the wild when no town is near", category: "Zombies")]
+	protected float m_fWildernessChance;
+
 	[Attribute("0.35", desc: "Chance a killed zombie drops an item", category: "Zombies")]
 	protected float m_fDropChance;
 
@@ -147,11 +150,25 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 
 			int nearby = CountZombiesNear(player, m_fMaxSpawnDistance);
 			int toSpawn = Math.Min(m_iPerPlayer - nearby, m_iSpawnPerCheck);
+			if (toSpawn <= 0)
+				continue;
+
+			array<IEntity> buildings = {};
+			ASH_LootManagerComponent loot = ASH_LootManagerComponent.GetInstance();
+			if (loot)
+				loot.CollectBuildings(player, m_fMaxSpawnDistance, buildings);
+
 			for (int i = 0; i < toSpawn; i++)
 			{
 				vector position;
-				if (!FindSpawnPosition(player, m_fMinSpawnDistance, m_fMaxSpawnDistance, position))
-					continue;
+				if (!FindTownPosition(buildings, player, position))
+				{
+					if (Math.RandomFloat01() > m_fWildernessChance)
+						continue;
+
+					if (!FindSpawnPosition(player, m_fMinSpawnDistance, m_fMaxSpawnDistance, position))
+						continue;
+				}
 
 				if (IsNearAnyPlayer(position, players, m_fMinSpawnDistance))
 					continue;
@@ -199,6 +216,24 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 			m_aZombies.Insert(zombie);
 
 		return zombie;
+	}
+
+	protected bool FindTownPosition(array<IEntity> buildings, vector player, out vector position)
+	{
+		if (buildings.IsEmpty())
+			return false;
+
+		for (int attempt = 0; attempt < 6; attempt++)
+		{
+			IEntity building = buildings.GetRandomElement();
+			if (!building || vector.DistanceXZ(building.GetOrigin(), player) < m_fMinSpawnDistance)
+				continue;
+
+			if (FindSpawnPosition(building.GetOrigin(), 5, 10, position))
+				return true;
+		}
+
+		return false;
 	}
 
 	protected bool FindSpawnPosition(vector center, float minDistance, float maxDistance, out vector position)

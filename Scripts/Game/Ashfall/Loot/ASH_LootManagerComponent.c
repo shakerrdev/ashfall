@@ -133,6 +133,15 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		return m_aLoot.Count();
 	}
 
+	int CollectBuildings(vector center, float radius, notnull array<IEntity> buildings)
+	{
+		m_aFoundBuildings.Clear();
+		GetGame().GetWorld().QueryEntitiesBySphere(center, radius, OnEntityFound, null, EQueryEntitiesFlags.STATIC);
+		buildings.Copy(m_aFoundBuildings);
+		m_aFoundBuildings.Clear();
+		return buildings.Count();
+	}
+
 	void TrackItem(IEntity item)
 	{
 		if (!item)
