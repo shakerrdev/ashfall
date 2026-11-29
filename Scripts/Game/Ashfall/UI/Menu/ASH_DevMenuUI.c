@@ -89,9 +89,9 @@ class ASH_DevMenuUI : ChimeraMenuBase
 	static void Toggle()
 	{
 		MenuManager menuManager = GetGame().GetMenuManager();
-		MenuBase map = menuManager.FindMenuByPreset(ChimeraMenuPreset.ASH_TeleportMapMenu);
-		if (map)
-			map.Close();
+		MenuBase mapMenu = menuManager.FindMenuByPreset(ChimeraMenuPreset.ASH_TeleportMapMenu);
+		if (mapMenu)
+			mapMenu.Close();
 
 		MenuBase menu = menuManager.FindMenuByPreset(ChimeraMenuPreset.ASH_DevMenu);
 		if (menu)
@@ -220,7 +220,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		}
 
 		m_fStatsTimer = 0;
-		if (m_aTabButtons.IsValidIndex(tab))
+		if (tab < m_aTabButtons.Count())
 			GetGame().GetWorkspace().SetFocusedWidget(m_aTabButtons[tab].GetRootWidget());
 	}
 
