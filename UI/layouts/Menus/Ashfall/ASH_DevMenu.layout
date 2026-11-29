@@ -1,0 +1,139 @@
+FrameWidgetClass {
+ Name "ASH_DevMenu"
+ {
+  ImageWidgetClass "{76E31B45DA788D94}" {
+   Name "Dim"
+   Slot FrameWidgetSlot "{1FFB2D766E3C05AF}" {
+    Anchor 0 0 1 1
+    PositionX 0
+    OffsetLeft 0
+    PositionY 0
+    OffsetTop 0
+    SizeX 0
+    OffsetRight 0
+    SizeY 0
+    OffsetBottom 0
+   }
+   Opacity 0.45
+   Color 0 0 0 1
+   Texture "{A821DEDAD2C401BA}UI/Textures/VON/round-edges-radius8pt-64px_ui.edds"
+   Size 64 64
+  }
+  OverlayWidgetClass "{E805E1BB6DDE3792}" {
+   Name "Panel"
+   Slot FrameWidgetSlot "{776636F4F347E35E}" {
+    Anchor 0.5 0.5 0.5 0.5
+    PositionX 0
+    OffsetLeft 0
+    PositionY 0
+    OffsetTop 0
+    SizeX 1120
+    OffsetRight -1120
+    SizeY 780
+    OffsetBottom -780
+    Alignment 0.5 0.5
+   }
+   {
+    ImageWidgetClass "{2B16F41A7A8EE432}" {
+     Name "PanelBackground"
+     Slot OverlayWidgetSlot "{C67DE475F07C4DA4}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Opacity 0.94
+     Color 0.055 0.06 0.058 1
+     Texture "{A821DEDAD2C401BA}UI/Textures/VON/round-edges-radius8pt-64px_ui.edds"
+     Size 64 64
+    }
+    VerticalLayoutWidgetClass "{2E29812B201CC409}" {
+     Name "Body"
+     Slot OverlayWidgetSlot "{B80CC11F3417C03D}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+      Padding 28 20 28 18
+     }
+     {
+      HorizontalLayoutWidgetClass "{925955654C599B5A}" {
+       Name "Header"
+       Slot LayoutSlot "{51D07D29F8ED10C7}" {
+       }
+       {
+        RichTextWidgetClass "{53C359240002C9F0}" {
+         Name "Title"
+          Slot LayoutSlot "{85A3153AA96CA639}" {
+           SizeMode Fill
+          }
+         Text "ASHFALL  DEV MENU"
+         "Font Size" 30
+         "Min Font Size" 12
+         "Horizontal Alignment" Left
+         "Vertical Alignment" Center
+         FontProperties FontProperties "{28EC76318BE59ED4}" {
+          Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+          ShadowSize 3
+          ShadowOffset 1 1
+         }
+        }
+        RichTextWidgetClass "{C57E38A477D82AAA}" {
+         Name "Hint"
+          Slot LayoutSlot "{6F4BF3ED3C3E8927}" {
+          }
+         Text "F6 or Esc to close"
+         "Font Size" 18
+         "Min Font Size" 12
+         "Horizontal Alignment" Right
+         "Vertical Alignment" Center
+         Color 0.75 0.75 0.75 1
+         FontProperties FontProperties "{BCF0C93E2BFB9EA8}" {
+          Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+          ShadowSize 3
+          ShadowOffset 1 1
+         }
+        }
+       }
+      }
+      HorizontalLayoutWidgetClass "{045802AC7D6E1C7F}" {
+       Name "Tabs"
+       Slot LayoutSlot "{A019246707B70AD2}" {
+        Padding 0 14 0 10
+       }
+      }
+      ScrollLayoutWidgetClass "{C86EE22252C5014E}" {
+       Name "Scroll"
+       Slot LayoutSlot "{670B562DBCEDBBEA}" {
+        SizeMode Fill
+       }
+       {
+        VerticalLayoutWidgetClass "{7A92C560629E90CB}" {
+         Name "Content"
+         Slot AlignableSlot "{D96A5F7F8E43D5E5}" {
+          HorizontalAlign 3
+          VerticalAlign 0
+          Padding 0 0 16 0
+         }
+        }
+       }
+      }
+      RichTextWidgetClass "{D6E4318A6D70D724}" {
+       Name "Status"
+        Slot LayoutSlot "{E4CDD5AF9355804F}" {
+         Padding 0 10 0 0
+        }
+       Text " "
+       "Font Size" 18
+       "Min Font Size" 12
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       Color 0.75 0.75 0.75 1
+       FontProperties FontProperties "{F621FD4D41230153}" {
+        Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+        ShadowSize 3
+        ShadowOffset 1 1
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
