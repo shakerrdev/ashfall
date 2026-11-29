@@ -51,6 +51,8 @@ class ASH_LootTables
 		"3|{5B29F970DC4022D5}Prefabs/Characters/Uniforms/Pants_Fisherman_01/Pants_Fisherman_01_orange.et",
 		"2|{4B000BC3E2F9DD85}Prefabs/Items/Misc/WoodSaw/ASH_WoodSaw.et",
 		"1|{5C44D8777DE0AB0B}Prefabs/Items/Misc/StashCrate/ASH_StashCrate.et",
+		"4|{12D5AD21E383B768}Prefabs/Items/Fuel/Jerrycan_01/Jerrycan_01_item.et",
+		"3|{33B2DFDCD0EBA3DB}Prefabs/Items/Equipment/Kits/RepairKit_01/RepairKit_01_wrench.et",
 		"2|{3DE0155EC9767B98}Prefabs/Items/Equipment/Backpacks/Backpack_Veshmeshok.et",
 		"1|{06B68C58B72EAAC6}Prefabs/Items/Equipment/Backpacks/Backpack_ALICE_Medium.et",
 		"3|{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et",
@@ -161,6 +163,8 @@ class ASH_LootTables
 		"2|{3DE0155EC9767B98}Prefabs/Items/Equipment/Backpacks/Backpack_Veshmeshok.et",
 		"1|{0CF54B9A85D8E0D4}Prefabs/Items/Equipment/Binoculars/Binoculars_M22/Binoculars_M22.et",
 		"2|{5C44D8777DE0AB0B}Prefabs/Items/Misc/StashCrate/ASH_StashCrate.et",
+		"2|{12D5AD21E383B768}Prefabs/Items/Fuel/Jerrycan_01/Jerrycan_01_item.et",
+		"2|{33B2DFDCD0EBA3DB}Prefabs/Items/Equipment/Kits/RepairKit_01/RepairKit_01_wrench.et",
 		"2|{61D4F80E49BF9B12}Prefabs/Items/Equipment/Compass/Compass_SY183.et",
 		"1|{73950FBA2D7DB5C5}Prefabs/Items/Equipment/Radios/Radio_ANPRC68.et",
 		"3|{3A421547BC29F679}Prefabs/Items/Equipment/Flashlights/Flashlight_MX991/Flashlight_MX991.et"

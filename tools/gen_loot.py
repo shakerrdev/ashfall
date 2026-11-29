@@ -21,7 +21,7 @@ TABLES = {
         ("Soda", 6), ("Canned Pasta", 4), ("Heat Pack", 4), ("Firewood", 6), ("Canteen US 01", 3),
         ("ETool ALICE", 4), ("ETool MPL50", 4), ("Hat Hard 01 yellow", 3), ("Hat Hard 01 green", 3),
         ("Flashlight Soviet 01", 5), ("Flashlight MX991", 3), ("Radio RF10", 1), ("Jacket Raincoat 01 orange", 3),
-        ("Pants Fisherman 01 orange", 3), ("Wood Saw", 2), ("Stash Crate", 1), ("Backpack Veshmeshok", 2), ("Backpack ALICE Medium", 1),
+        ("Pants Fisherman 01 orange", 3), ("Wood Saw", 2), ("Stash Crate", 1), ("Jerrycan 01 item", 4), ("RepairKit 01 wrench", 3), ("Backpack Veshmeshok", 2), ("Backpack ALICE Medium", 1),
         ("FieldDressing US 01", 3), ("Binoculars B8", 1),
     ],
     "COMMERCIAL": [
@@ -57,7 +57,7 @@ TABLES = {
         ("Vest ALICE AR", 1), ("Vest SovietHarness assembled", 1), ("Vest Lifchik", 1), ("Vest 6B2", 1),
         ("Helmet PASGT 01", 1), ("Helmet SSh68 01 cover", 1), ("Hat Boonie US olive", 2), ("Hat Panama Soviet 01 v2", 2),
         ("Jacket US BDU 02", 1), ("Jacket M88", 1), ("Backpack ALICE Medium", 2), ("Backpack Veshmeshok", 2),
-        ("Binoculars M22", 1), ("Stash Crate", 2), ("Compass SY183", 2), ("Radio ANPRC68", 1), ("Flashlight MX991", 3),
+        ("Binoculars M22", 1), ("Stash Crate", 2), ("Jerrycan 01 item", 2), ("RepairKit 01 wrench", 2), ("Compass SY183", 2), ("Radio ANPRC68", 1), ("Flashlight MX991", 3),
     ],
 }
 

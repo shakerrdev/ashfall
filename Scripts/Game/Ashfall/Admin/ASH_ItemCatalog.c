@@ -352,6 +352,7 @@ class ASH_ItemCatalog
 		"Misc|IntelligenceFolder E 01|{6D56FED1E55A8F84}Prefabs/Items/Misc/IntelligenceFolder_E_01/IntelligenceFolder_E_01.et",
 		"Misc|Part Sandbag Burlap|{07BC23F8D9223863}Prefabs/Items/Misc/Sandbags/Part_Sandbag_Burlap.et",
 		"Misc|Part Sandbag Plastic|{1742632597955A55}Prefabs/Items/Misc/Sandbags/Part_Sandbag_Plastic.et",
+		"Tools|Jerrycan 01 item|{12D5AD21E383B768}Prefabs/Items/Fuel/Jerrycan_01/Jerrycan_01_item.et",
 		"Vests|Vest 6B2|{ADE19B33DCBB9005}Prefabs/Characters/Vests/Vest_6B2/Vest_6B2.et",
 		"Vests|Vest 6B3|{4CBDC206FEF9897C}Prefabs/Characters/Vests/Vest_6B3/Vest_6B3.et",
 		"Vests|Vest ALICE AR|{156DC7109CEE6F69}Prefabs/Characters/Vests/Vest_ALICE/Variants/Vest_ALICE_AR.et",

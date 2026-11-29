@@ -18,6 +18,7 @@ VANILLA_GROUPS = [
     ("Food", r"Prefabs/Items/Food/"),
     ("Equipment", r"Prefabs/Items/Equipment/(?!Tents|Mortars|Tripods|Test|BallisticTable)"),
     ("Misc", r"Prefabs/Items/Misc/"),
+    ("Tools", r"Prefabs/Items/(Fuel|Equipment/Kits/RepairKit)"),
     ("Backpacks", r"Prefabs/Characters/Backpacks/"),
     ("Vests", r"Prefabs/Characters/Vests/"),
     ("Headgear", r"Prefabs/Characters/HeadGear/"),
