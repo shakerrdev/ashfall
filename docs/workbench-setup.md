@@ -37,7 +37,7 @@ Once the mod and the game are installed, double-click `tools\Start Dev Loop.cmd`
 
 For a single build, double-click `tools\Build Once.cmd`.
 
-To playtest, double-click `tools\Play Ashfall.cmd`. It starts Arma Reforger in a window with the latest build loaded straight into the Ashfall Arland scenario, and writes the game logs to `work\game-logs` so Claude can read them.
+To playtest, double-click `tools\Play Ashfall.cmd`. It starts Arma Reforger in a window with the latest build loaded straight into the Ashfall Arland scenario, and writes the game logs to `work\game-logs` so Claude can read them. While the dev loop runs, a `work\play-request` file next to a build request makes the loop start the game after a successful build.
 
 ## 5. Quick test on Arland
 
