@@ -94,6 +94,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 	protected ref array<ref ASH_LootRecord> m_aLoot = {};
 	protected ref array<IEntity> m_aFoundBuildings = {};
 	protected ref array<IEntity> m_aDiagEntities = {};
+	protected bool m_bDiagTrace;
 
 	static ASH_LootManagerComponent GetInstance()
 	{
@@ -194,7 +195,16 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 				continue;
 
 			buildings++;
+			m_bDiagTrace = buildings == 1;
+			if (m_bDiagTrace)
+			{
+				vector mins, maxs;
+				entity.GetBounds(mins, maxs);
+				Print(string.Format("[Ashfall] loot building %1 at %2 bounds %3 %4", entity.ClassName(), entity.GetOrigin(), mins, maxs), LogLevel.NORMAL);
+			}
+
 			spots += FindSpots(entity).Count();
+			m_bDiagTrace = false;
 		}
 
 		string nearest = FindNearestLootBuilding(position);
@@ -388,6 +398,9 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 			trace.TargetLayers = EPhysicsLayerPresets.Projectile;
 
 			float fraction = world.TraceMove(trace, null);
+			if (m_bDiagTrace)
+				PrintTrace(building, start, bottomPoint, fraction, trace.TraceEnt);
+
 			if (fraction >= 1)
 				return;
 
@@ -404,6 +417,22 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 			ceiling = hit[1];
 			start = hit - Vector(0, 0.25, 0);
 		}
+	}
+
+	protected void PrintTrace(IEntity building, vector start, vector end, float fraction, IEntity hitEntity)
+	{
+		string hitName = "nothing";
+		if (hitEntity)
+		{
+			hitName = hitEntity.ClassName();
+			if (hitEntity.GetPrefabData())
+				hitName += " " + hitEntity.GetPrefabData().GetPrefabName();
+
+			if (hitEntity.GetRootParent() == building)
+				hitName += " (building)";
+		}
+
+		Print(string.Format("[Ashfall] loot trace %1 -> %2 fraction %3 hit %4", start, end, fraction, hitName), LogLevel.NORMAL);
 	}
 
 	protected IEntity SpawnItem(ResourceName prefab, vector position)
