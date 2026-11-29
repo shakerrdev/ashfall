@@ -32,6 +32,10 @@ def effect_block(item, item_id):
         lines.append("    m_bOnlyWhenNeeded 1")
     if item.get("lights_fire"):
         lines.append("    m_bLightsFire 1")
+    if item.get("cuts_wood"):
+        lines.append("    m_bCutsWood 1")
+    if item.get("reusable"):
+        lines.append("    m_bDeleteOnUse 0")
     lines.append("   }")
     return "\n".join(lines)
 

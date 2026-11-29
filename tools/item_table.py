@@ -111,4 +111,17 @@ ITEMS = [
         "mass": 2.0,
         "use_seconds": 5,
     },
+    {
+        "id": "WoodSaw",
+        "folder": "Misc",
+        "name": "Camp Shovel",
+        "description": "A sturdy folding shovel with a saw edge. Use it next to a tree to cut firewood.",
+        "cuts_wood": True,
+        "reusable": True,
+        "mesh": "{1875570185471308}Assets/Items/Equipment/Accessories/ETool_MPL50/ETool_MPL50.xob",
+        "dimensions": [12, 45, 6],
+        "volume": 1200,
+        "mass": 1.2,
+        "use_seconds": 8,
+    },
 ]

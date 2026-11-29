@@ -22,6 +22,13 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 	[Attribute("0", desc: "Spawns a lit campfire in front of the user", category: "Ashfall")]
 	protected bool m_bLightsFire;
 
+	[Attribute("0", desc: "Cuts firewood when used next to a tree", category: "Ashfall")]
+	protected bool m_bCutsWood;
+
+	protected static const ResourceName FIREWOOD_PREFAB = "{74B8AA54313F8DEF}Prefabs/Items/Misc/Firewood/ASH_Firewood.et";
+	protected static const float TREE_REACH = 4;
+	protected static bool s_bTreeFound;
+
 	protected static const ResourceName FIREPLACE_PREFAB = "{D9842C11742C00CF}Prefabs/Props/Civilian/Fireplace_01.et";
 	protected static const float FIRE_MINUTES = 20;
 
@@ -30,6 +37,15 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(target);
 		if (!survival)
 			return false;
+
+		if (m_bCutsWood)
+		{
+			if (IsNearTree(user))
+				return true;
+
+			failReason = SCR_EConsumableFailReason.UNDAMAGED;
+			return false;
+		}
 
 		if (m_bLightsFire || !m_bOnlyWhenNeeded || WouldHelp(survival))
 			return true;
@@ -50,6 +66,9 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 
 		if (m_bLightsFire)
 			LightFire(user);
+
+		if (m_bCutsWood)
+			CutWood(user);
 
 		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(target);
 		if (survival)
@@ -80,6 +99,41 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 			fireplace.ToggleLight(true);
 
 		GetGame().GetCallqueue().CallLater(PutOutFire, FIRE_MINUTES * 60000, false, fire);
+	}
+
+	protected static bool IsNearTree(IEntity user)
+	{
+		s_bTreeFound = false;
+		user.GetWorld().QueryEntitiesBySphere(user.GetOrigin(), TREE_REACH, OnTreeCandidate, null, EQueryEntitiesFlags.STATIC);
+		return s_bTreeFound;
+	}
+
+	protected static bool OnTreeCandidate(IEntity entity)
+	{
+		if (!Tree.Cast(entity))
+			return true;
+
+		s_bTreeFound = true;
+		return false;
+	}
+
+	protected void CutWood(IEntity user)
+	{
+		if (!IsNearTree(user))
+			return;
+
+		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(user.FindComponent(SCR_InventoryStorageManagerComponent));
+		if (storage && storage.TrySpawnPrefabToStorage(FIREWOOD_PREFAB))
+			return;
+
+		Resource resource = Resource.Load(FIREWOOD_PREFAB);
+		if (!resource || !resource.IsValid())
+			return;
+
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform[3] = user.GetOrigin() + Vector(0, 0.3, 0);
+		GetGame().SpawnEntityPrefab(resource, user.GetWorld(), params);
 	}
 
 	protected static void PutOutFire(IEntity fire)
