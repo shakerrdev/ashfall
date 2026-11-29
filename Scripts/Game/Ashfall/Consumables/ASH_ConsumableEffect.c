@@ -22,6 +22,11 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 	[Attribute("0", desc: "Spawns a lit campfire in front of the user", category: "Ashfall")]
 	protected bool m_bLightsFire;
 
+	[Attribute("0", desc: "Sets up a storage crate in front of the user", category: "Ashfall")]
+	protected bool m_bPlacesStash;
+
+	protected static const ResourceName STASH_PREFAB = "{EBBC859CCD94D96D}Prefabs/Props/EmptyStorages/USSR_AmmoBox_empty.et";
+
 	[Attribute("0", desc: "Cuts firewood when used next to a tree", category: "Ashfall")]
 	protected bool m_bCutsWood;
 
@@ -47,7 +52,7 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 			return false;
 		}
 
-		if (m_bLightsFire || !m_bOnlyWhenNeeded || WouldHelp(survival))
+		if (m_bLightsFire || m_bPlacesStash || !m_bOnlyWhenNeeded || WouldHelp(survival))
 			return true;
 
 		failReason = SCR_EConsumableFailReason.UNDAMAGED;
@@ -69,6 +74,9 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 
 		if (m_bCutsWood)
 			CutWood(user);
+
+		if (m_bPlacesStash)
+			SpawnInFront(user, STASH_PREFAB, 1.2);
 
 		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(target);
 		if (survival)
@@ -99,6 +107,24 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 			fireplace.ToggleLight(true);
 
 		GetGame().GetCallqueue().CallLater(PutOutFire, FIRE_MINUTES * 60000, false, fire);
+	}
+
+	protected static IEntity SpawnInFront(IEntity user, ResourceName prefab, float distance)
+	{
+		Resource resource = Resource.Load(prefab);
+		if (!resource || !resource.IsValid())
+			return null;
+
+		vector transform[4];
+		user.GetWorldTransform(transform);
+		vector position = transform[3] + transform[2] * distance;
+		position[1] = user.GetWorld().GetSurfaceY(position[0], position[2]);
+		transform[3] = position;
+
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform = transform;
+		return GetGame().SpawnEntityPrefab(resource, user.GetWorld(), params);
 	}
 
 	protected static bool IsNearTree(IEntity user)

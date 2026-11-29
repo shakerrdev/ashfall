@@ -124,4 +124,16 @@ ITEMS = [
         "mass": 1.2,
         "use_seconds": 8,
     },
+    {
+        "id": "StashCrate",
+        "folder": "Misc",
+        "name": "Stash Crate",
+        "description": "A flat-packed wooden crate. Use it to set up a storage box in front of you. Anyone can open it, so hide it well.",
+        "places_stash": True,
+        "mesh": "{9E1DFF036BCE913E}Assets/Props/Military/AmmoBox/EquipmentBoxWooden_01/EquipmentBoxWooden_Ammunition_01.xob",
+        "dimensions": [60, 15, 40],
+        "volume": 6000,
+        "mass": 6.0,
+        "use_seconds": 6,
+    },
 ]

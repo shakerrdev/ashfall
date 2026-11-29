@@ -1,0 +1,46 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "508AB2013EEE1E00"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Stash Crate"
+     Description "A flat-packed wooden crate. Use it to set up a storage box in front of you. Anyone can open it, so hide it well."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 60 15 40
+     ItemVolume 6000
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{134C55A8B47C0F7C}" {
+     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
+     HandAdditiveRotation 180 -90 0
+     HandAdditiveTranslation 0 0.005 0
+    }
+    CustomAttributes {
+     ItemActionAnimAttributes "{CE352D56995B703F}" {
+      AnimationGraphTemplate "{DFFC0A34A77ADCB4}anims/workspaces/player/player_main.agr"
+      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimDuration 6
+      AllowMovementDuringAction 1
+     }
+    }
+   }
+  }
+  MeshObject "{A2CA9B373302FB6F}" {
+   Object "{9E1DFF036BCE913E}Assets/Props/Military/AmmoBox/EquipmentBoxWooden_01/EquipmentBoxWooden_Ammunition_01.xob"
+  }
+  RigidBody "{84F2F332B2AF3C6B}" {
+   Mass 6
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+  SCR_ConsumableItemComponent "{FA1D4C1B84DB0791}" {
+   m_ConsumableEffect ASH_ConsumableEffect "{36E2979A54AE4C2D}" {
+    m_bPlacesStash 1
+   }
+  }
+ }
+}
