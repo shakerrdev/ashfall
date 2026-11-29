@@ -395,7 +395,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 			trace.Start = start;
 			trace.End = bottomPoint;
 			trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
-			trace.TargetLayers = EPhysicsLayerPresets.Projectile;
+			trace.LayerMask = EPhysicsLayerPresets.Projectile;
 
 			float fraction = world.TraceMove(trace, null);
 			if (m_bDiagTrace)

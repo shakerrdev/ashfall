@@ -494,10 +494,22 @@ class ASH_SurvivalComponent : ScriptComponent
 		trace.Start = owner.GetOrigin() + Vector(0, 1.8, 0);
 		trace.End = trace.Start + Vector(0, 30, 0);
 		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
-		trace.TargetLayers = EPhysicsLayerPresets.Building;
+		trace.LayerMask = EPhysicsLayerPresets.Projectile;
 		trace.Exclude = owner;
 
-		return owner.GetWorld().TraceMove(trace, null) < 1;
+		if (owner.GetWorld().TraceMove(trace, null) >= 1 || !trace.TraceEnt)
+			return false;
+
+		IEntity roof = trace.TraceEnt.GetRootParent();
+		if (SCR_DestructibleBuildingEntity.Cast(roof))
+			return true;
+
+		EntityPrefabData prefabData = roof.GetPrefabData();
+		if (!prefabData)
+			return false;
+
+		string prefab = prefabData.GetPrefabName();
+		return prefab.Contains("Structures/");
 	}
 
 	protected float GetRainIntensity(vector position)
