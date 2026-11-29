@@ -75,12 +75,15 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "survivalInfectedBloodLossPerSecond": 3,
  "spawnWithPistol": 1,
  "welcomeMessage": "",
+ "restartEveryHours": 0,
  "crashSitesEnabled": 1,
  "crashSitesIntervalMinutes": 45,
  "crashSitesLifetimeMinutes": 60,
  "crashSitesMax": 2
 }
 ```
+
+`restartEveryHours` (dedicated servers only, 0 = off) warns players 30, 15, 5 and 1 minutes ahead and then shuts the server down. Run the server under a tool that starts it again (a service, a scheduled task or your host's panel).
 
 ## Tuning in Workbench
 

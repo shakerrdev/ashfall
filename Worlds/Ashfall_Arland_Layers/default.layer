@@ -12,6 +12,8 @@ SCR_BaseGameMode GameMode_Ashfall : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/Ga
   }
   ASH_CrashSiteManagerComponent "{5C2A8E4F17B93D65}" {
   }
+  ASH_RestartComponent "{5C2A8E4F17B93D66}" {
+  }
   SCR_PerceivedFactionManagerComponent "{61AA7E6E0C6A76F9}" {
    m_sAIFallbackFaction ""
   }
