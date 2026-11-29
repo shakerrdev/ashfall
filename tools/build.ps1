@@ -40,7 +40,7 @@ function Find-SteamApp([string]$relative) {
 function Write-Result([string]$status, [string[]]$details) {
     $commit = ''
     if (Get-Command git -ErrorAction SilentlyContinue) {
-        $commit = (git -C $repo rev-parse --short HEAD 2>$null)
+        $commit = (git -c "safe.directory=$($repo -replace '\\', '/')" -C $repo rev-parse --short HEAD 2>$null)
     }
     $lines = @("status: $status", "time: $(Get-Date -Format s)", "commit: $commit") + $details
     Set-Content -Path $resultFile -Value $lines -Encoding UTF8
@@ -51,7 +51,7 @@ New-Item -ItemType Directory -Force -Path $work | Out-Null
 
 if ($Pull) {
     if (Get-Command git -ErrorAction SilentlyContinue) {
-        git -C $repo pull --ff-only
+        git -c "safe.directory=$($repo -replace '\\', '/')" -C $repo pull --ff-only
     } else {
         Write-Host 'git not found, building the files as they are'
     }
