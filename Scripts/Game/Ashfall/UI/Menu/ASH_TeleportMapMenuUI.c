@@ -6,6 +6,7 @@ class ASH_TeleportMapMenuUI : SCR_MapMenuUI
 	protected static int s_iTargetId;
 
 	protected Widget m_wOverlay;
+	protected ref array<ref SCR_MapMarkerBase> m_aPlayerMarkers = {};
 	protected TextWidget m_wInfo;
 	protected bool m_bHasPick;
 	protected float m_fPickX;
@@ -42,6 +43,7 @@ class ASH_TeleportMapMenuUI : SCR_MapMenuUI
 
 	override void OnMenuClose()
 	{
+		RemovePlayerMarkers();
 		SCR_MapEntity.GetOnSelection().Remove(OnMapSelection);
 		SCR_MapEntity.GetOnMapOpen().Remove(OnMapOpened);
 
@@ -58,8 +60,50 @@ class ASH_TeleportMapMenuUI : SCR_MapMenuUI
 		GetGame().GetInputManager().ActivateContext(ASH_AdminComponent.INPUT_CONTEXT);
 	}
 
+	protected void AddPlayerMarkers()
+	{
+		SCR_MapMarkerManagerComponent markers = SCR_MapMarkerManagerComponent.GetInstance();
+		if (!markers)
+			return;
+
+		PlayerManager playerManager = GetGame().GetPlayerManager();
+		array<int> playerIds = {};
+		playerManager.GetPlayers(playerIds);
+
+		foreach (int playerId : playerIds)
+		{
+			IEntity character = playerManager.GetPlayerControlledEntity(playerId);
+			if (!character)
+				continue;
+
+			vector position = character.GetOrigin();
+			SCR_MapMarkerBase marker = new SCR_MapMarkerBase();
+			marker.SetType(SCR_EMapMarkerType.PLACED_CUSTOM);
+			marker.SetWorldPos(position[0], position[2]);
+			marker.SetCustomText(playerManager.GetPlayerName(playerId));
+			markers.InsertStaticMarker(marker, true);
+			m_aPlayerMarkers.Insert(marker);
+		}
+	}
+
+	protected void RemovePlayerMarkers()
+	{
+		SCR_MapMarkerManagerComponent markers = SCR_MapMarkerManagerComponent.GetInstance();
+		if (markers)
+		{
+			foreach (SCR_MapMarkerBase marker : m_aPlayerMarkers)
+			{
+				markers.RemoveStaticMarker(marker);
+			}
+		}
+
+		m_aPlayerMarkers.Clear();
+	}
+
 	protected void OnMapOpened(MapConfiguration config)
 	{
+		AddPlayerMarkers();
+
 		IEntity target = GetGame().GetPlayerManager().GetPlayerControlledEntity(s_iTargetId);
 		if (!target || !m_MapEntity)
 			return;
