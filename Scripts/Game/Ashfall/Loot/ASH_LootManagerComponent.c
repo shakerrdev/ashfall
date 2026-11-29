@@ -374,6 +374,9 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 				continue;
 
 			m_mNextSpawn.Set(building, now + m_fRespawnMinutes * 60000);
+			if (CountLootIn(building) >= m_iMaxPerBuilding)
+				continue;
+
 			spawned += FillBuilding(building, GetTable(building), now);
 			filled++;
 		}
@@ -431,6 +434,18 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 			return ASH_ELootTable.RESIDENTIAL;
 
 		return ASH_ELootTable.NONE;
+	}
+
+	protected int CountLootIn(IEntity building)
+	{
+		int count;
+		foreach (ASH_LootRecord record : m_aLoot)
+		{
+			if (record.m_Building == building && record.m_Item && !record.m_Item.GetParent())
+				count++;
+		}
+
+		return count;
 	}
 
 	protected int FillBuilding(IEntity building, ASH_ELootTable tableType, float now)
