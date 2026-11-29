@@ -21,7 +21,7 @@ TABLES = {
         ("Soda", 6), ("Canned Pasta", 4), ("Heat Pack", 4), ("Firewood", 6), ("Canteen US 01", 3),
         ("ETool ALICE", 4), ("ETool MPL50", 4), ("Hat Hard 01 yellow", 3), ("Hat Hard 01 green", 3),
         ("Flashlight Soviet 01", 5), ("Flashlight MX991", 3), ("Radio RF10", 1), ("Jacket Raincoat 01 orange", 3),
-        ("Pants Fisherman 01 orange", 3), ("Camp Shovel", 2), ("Backpack Veshmeshok", 2), ("Backpack ALICE Medium", 1),
+        ("Pants Fisherman 01 orange", 3), ("Wood Saw", 2), ("Backpack Veshmeshok", 2), ("Backpack ALICE Medium", 1),
         ("FieldDressing US 01", 3), ("Binoculars B8", 1),
     ],
     "MILITARY": [
