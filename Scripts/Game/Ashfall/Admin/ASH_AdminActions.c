@@ -1,0 +1,448 @@
+class ASH_AdminResult
+{
+	bool m_bOk;
+	string m_sMessage;
+
+	void ASH_AdminResult(bool ok, string message)
+	{
+		m_bOk = ok;
+		m_sMessage = message;
+	}
+}
+
+class ASH_AdminActions
+{
+	static const int MAX_SPAWN_COUNT = 20;
+	static const ref array<string> WEATHER_STATES = {"Clear", "Cloudy", "Overcast", "Rainy"};
+
+	static bool IsAdmin(int playerId)
+	{
+#ifdef WORKBENCH
+		return true;
+#endif
+		if (!Replication.IsRunning())
+			return true;
+
+		return SCR_Global.IsAdmin(playerId);
+	}
+
+	static ASH_AdminResult Execute(int issuerId, ASH_EAdminAction action, int targetId, float a, float b, string text)
+	{
+		switch (action)
+		{
+			case ASH_EAdminAction.HEAL:
+				return Heal(targetId);
+			case ASH_EAdminAction.RESET_STATS:
+				return ResetStats(targetId);
+			case ASH_EAdminAction.SET_FOOD:
+				return SetStat(targetId, "food", a);
+			case ASH_EAdminAction.SET_WATER:
+				return SetStat(targetId, "water", a);
+			case ASH_EAdminAction.SET_BLOOD:
+				return SetStat(targetId, "blood", a);
+			case ASH_EAdminAction.SET_TEMPERATURE:
+				return SetStat(targetId, "temp", a);
+			case ASH_EAdminAction.SET_WETNESS:
+				return SetStat(targetId, "wet", a);
+			case ASH_EAdminAction.INFECT:
+				return SetInfected(targetId, true);
+			case ASH_EAdminAction.CURE:
+				return SetInfected(targetId, false);
+			case ASH_EAdminAction.BLEED:
+				return Bleed(targetId);
+			case ASH_EAdminAction.GOD:
+				return ToggleGod(targetId);
+			case ASH_EAdminAction.KILL:
+				return Kill(targetId);
+			case ASH_EAdminAction.TELEPORT:
+				return Teleport(targetId, a, b);
+			case ASH_EAdminAction.GOTO:
+				return GoTo(issuerId, targetId);
+			case ASH_EAdminAction.BRING:
+				return Bring(issuerId, targetId);
+			case ASH_EAdminAction.TIME:
+				return SetTime(a);
+			case ASH_EAdminAction.WEATHER:
+				return SetWeather(text);
+			case ASH_EAdminAction.RATE:
+				return SetRate(a);
+			case ASH_EAdminAction.PAUSE:
+				return TogglePause();
+			case ASH_EAdminAction.SPAWN:
+				return Spawn(targetId, text, a, true);
+			case ASH_EAdminAction.SPAWN_GROUND:
+				return Spawn(targetId, text, a, false);
+		}
+
+		return Fail("Unknown action");
+	}
+
+	static ASH_AdminResult Stats(int targetId)
+	{
+		ASH_SurvivalComponent survival = GetSurvival(targetId);
+		if (!survival)
+			return NoTarget();
+
+		string text = string.Format("%1: blood %2, food %3%, water %4%, temp %5 C, wet %6%",
+			GetPlayerName(targetId),
+			WholeNumber(survival.GetBlood()),
+			WholeNumber(survival.GetFood() * 100),
+			WholeNumber(survival.GetWater() * 100),
+			survival.GetTemperature().ToString(-1, 1),
+			WholeNumber(survival.GetWetness() * 100));
+
+		if (survival.IsInfected())
+			text += ", infected";
+
+		if (survival.HasFlag(ASH_ESurvivalFlags.BLEEDING))
+			text += ", bleeding";
+
+		if (survival.IsGodMode())
+			text += ", god mode";
+
+		return Ok(text);
+	}
+
+	static ASH_AdminResult Heal(int targetId)
+	{
+		ASH_SurvivalComponent survival = GetSurvival(targetId);
+		if (!survival)
+			return NoTarget();
+
+		survival.FullHeal();
+		return Ok("Healed " + GetPlayerName(targetId));
+	}
+
+	static ASH_AdminResult ResetStats(int targetId)
+	{
+		ASH_SurvivalComponent survival = GetSurvival(targetId);
+		if (!survival)
+			return NoTarget();
+
+		survival.ResetStats();
+		return Ok("Reset stats of " + GetPlayerName(targetId));
+	}
+
+	static ASH_AdminResult SetStat(int targetId, string stat, float value)
+	{
+		ASH_SurvivalComponent survival = GetSurvival(targetId);
+		if (!survival)
+			return NoTarget();
+
+		switch (stat)
+		{
+			case "food":
+				survival.SetFood(value / 100);
+				break;
+			case "water":
+				survival.SetWater(value / 100);
+				break;
+			case "blood":
+				survival.SetBlood(value);
+				break;
+			case "temp":
+				survival.SetTemperature(value);
+				break;
+			case "wet":
+				survival.SetWetness(value / 100);
+				break;
+			default:
+				return Fail("Unknown stat '" + stat + "'. Use food, water, blood, temp or wet");
+		}
+
+		return Ok(string.Format("Set %1 to %2 for %3", stat, WholeNumber(value), GetPlayerName(targetId)));
+	}
+
+	static ASH_AdminResult SetInfected(int targetId, bool infected)
+	{
+		ASH_SurvivalComponent survival = GetSurvival(targetId);
+		if (!survival)
+			return NoTarget();
+
+		survival.SetInfected(infected);
+
+		if (infected)
+			return Ok(GetPlayerName(targetId) + " is now infected");
+
+		return Ok(GetPlayerName(targetId) + " is cured");
+	}
+
+	static ASH_AdminResult Bleed(int targetId)
+	{
+		SCR_CharacterDamageManagerComponent damageManager = GetDamageManager(targetId);
+		if (!damageManager)
+			return NoTarget();
+
+		damageManager.AddRandomBleeding();
+		return Ok(GetPlayerName(targetId) + " is bleeding");
+	}
+
+	static ASH_AdminResult ToggleGod(int targetId)
+	{
+		ASH_SurvivalComponent survival = GetSurvival(targetId);
+		if (!survival)
+			return NoTarget();
+
+		bool enabled = !survival.IsGodMode();
+		survival.SetGodMode(enabled);
+
+		if (enabled)
+			return Ok("God mode on for " + GetPlayerName(targetId));
+
+		return Ok("God mode off for " + GetPlayerName(targetId));
+	}
+
+	static ASH_AdminResult Kill(int targetId)
+	{
+		SCR_CharacterDamageManagerComponent damageManager = GetDamageManager(targetId);
+		if (!damageManager)
+			return NoTarget();
+
+		ASH_SurvivalComponent survival = GetSurvival(targetId);
+		if (survival && survival.IsGodMode())
+			survival.SetGodMode(false);
+
+		damageManager.Kill(damageManager.GetInstigator());
+		return Ok("Killed " + GetPlayerName(targetId));
+	}
+
+	static ASH_AdminResult Teleport(int targetId, float x, float z)
+	{
+		if (!GetCharacter(targetId))
+			return NoTarget();
+
+		BaseWorld world = GetGame().GetWorld();
+		vector position = Vector(x, world.GetSurfaceY(x, z), z);
+		SCR_Global.TeleportPlayer(targetId, position);
+		return Ok(string.Format("Teleported %1 to %2 %3", GetPlayerName(targetId), WholeNumber(x), WholeNumber(z)));
+	}
+
+	static ASH_AdminResult GoTo(int issuerId, int targetId)
+	{
+		IEntity target = GetCharacter(targetId);
+		if (!target || !GetCharacter(issuerId))
+			return NoTarget();
+
+		if (issuerId == targetId)
+			return Fail("Pick another player");
+
+		SCR_Global.TeleportPlayer(issuerId, target.GetOrigin() + Vector(1, 0, 1));
+		return Ok("Teleported to " + GetPlayerName(targetId));
+	}
+
+	static ASH_AdminResult Bring(int issuerId, int targetId)
+	{
+		IEntity issuer = GetCharacter(issuerId);
+		if (!issuer || !GetCharacter(targetId))
+			return NoTarget();
+
+		if (issuerId == targetId)
+			return Fail("Pick another player");
+
+		SCR_Global.TeleportPlayer(targetId, issuer.GetOrigin() + Vector(1, 0, 1));
+		return Ok("Brought " + GetPlayerName(targetId));
+	}
+
+	static ASH_AdminResult SetTime(float hour)
+	{
+		TimeAndWeatherManagerEntity weather = GetWeatherManager();
+		if (!weather)
+			return Fail("No time and weather manager in this world");
+
+		hour = Math.Clamp(hour, 0, 23.99);
+		int hours = Math.Floor(hour);
+		int minutes = Math.Floor((hour - hours) * 60);
+		weather.SetTime(TimeContainer.FromHoursMinutesSeconds(hours, minutes, 0));
+		return Ok(string.Format("Time set to %1:%2", hours.ToString(2), minutes.ToString(2)));
+	}
+
+	static ASH_AdminResult SetWeather(string state)
+	{
+		TimeAndWeatherManagerEntity weather = GetWeatherManager();
+		if (!weather)
+			return Fail("No time and weather manager in this world");
+
+		if (state.IsEmpty())
+		{
+			weather.ForceWeatherTo(false);
+			return Ok("Weather is dynamic again");
+		}
+
+		foreach (string known : WEATHER_STATES)
+		{
+			string lowerKnown = known;
+			lowerKnown.ToLower();
+			string lowerState = state;
+			lowerState.ToLower();
+			if (lowerKnown != lowerState)
+				continue;
+
+			weather.ForceWeatherTo(true, known, 0);
+			return Ok("Weather set to " + known);
+		}
+
+		return Fail("Unknown weather '" + state + "'. Use clear, cloudy, overcast, rainy or dynamic");
+	}
+
+	static ASH_AdminResult SetRate(float rate)
+	{
+		if (rate < 0 || rate > 1000)
+			return Fail("Rate must be between 0 and 1000");
+
+		ASH_SurvivalGlobals.s_fRateMultiplier = rate;
+		return Ok("Stat drain rate set to x" + rate.ToString());
+	}
+
+	static ASH_AdminResult TogglePause()
+	{
+		ASH_SurvivalGlobals.s_bPaused = !ASH_SurvivalGlobals.s_bPaused;
+		if (ASH_SurvivalGlobals.s_bPaused)
+			return Ok("Stat drain paused");
+
+		return Ok("Stat drain resumed");
+	}
+
+	static ASH_AdminResult Spawn(int targetId, ResourceName prefab, float amount, bool toInventory)
+	{
+		IEntity character = GetCharacter(targetId);
+		if (!character)
+			return NoTarget();
+
+		Resource resource = Resource.Load(prefab);
+		if (!resource || !resource.IsValid())
+			return Fail("Prefab not found: " + prefab);
+
+		int count = Math.ClampInt(amount, 1, MAX_SPAWN_COUNT);
+		int stored;
+
+		SCR_InventoryStorageManagerComponent storageManager;
+		if (toInventory)
+			storageManager = SCR_InventoryStorageManagerComponent.Cast(character.FindComponent(SCR_InventoryStorageManagerComponent));
+
+		for (int i = 0; i < count; i++)
+		{
+			if (storageManager && storageManager.TrySpawnPrefabToStorage(prefab))
+			{
+				stored++;
+				continue;
+			}
+
+			SpawnOnGround(resource, character);
+		}
+
+		string name = FileName(prefab);
+		if (stored == count)
+			return Ok(string.Format("Added %1x %2 to the inventory of %3", count, name, GetPlayerName(targetId)));
+
+		if (stored > 0)
+			return Ok(string.Format("Added %1x %2 to the inventory, dropped %3 on the ground", stored, name, count - stored));
+
+		return Ok(string.Format("Dropped %1x %2 next to %3", count, name, GetPlayerName(targetId)));
+	}
+
+	static int FindPlayer(string token)
+	{
+		PlayerManager playerManager = GetGame().GetPlayerManager();
+		array<int> playerIds = {};
+		playerManager.GetPlayers(playerIds);
+
+		int asNumber = token.ToInt();
+		if (asNumber > 0 && playerIds.Contains(asNumber))
+			return asNumber;
+
+		string needle = token;
+		needle.ToLower();
+
+		foreach (int playerId : playerIds)
+		{
+			string name = playerManager.GetPlayerName(playerId);
+			name.ToLower();
+			if (name.Contains(needle))
+				return playerId;
+		}
+
+		return 0;
+	}
+
+	static IEntity GetCharacter(int playerId)
+	{
+		if (playerId <= 0)
+			return null;
+
+		return GetGame().GetPlayerManager().GetPlayerControlledEntity(playerId);
+	}
+
+	static ASH_SurvivalComponent GetSurvival(int playerId)
+	{
+		return ASH_SurvivalComponent.Find(GetCharacter(playerId));
+	}
+
+	static string GetPlayerName(int playerId)
+	{
+		return GetGame().GetPlayerManager().GetPlayerName(playerId);
+	}
+
+	static string FileName(ResourceName prefab)
+	{
+		string path = prefab.GetPath();
+		int slash = path.LastIndexOf("/");
+		if (slash >= 0)
+			path = path.Substring(slash + 1, path.Length() - slash - 1);
+
+		path.Replace(".et", "");
+		return path;
+	}
+
+	static string WholeNumber(float value)
+	{
+		int rounded = Math.Round(value);
+		return rounded.ToString();
+	}
+
+	protected static void SpawnOnGround(Resource resource, IEntity character)
+	{
+		vector transform[4];
+		character.GetWorldTransform(transform);
+
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform[0] = transform[0];
+		params.Transform[1] = transform[1];
+		params.Transform[2] = transform[2];
+		params.Transform[3] = transform[3] + transform[2] * 1.5 + Vector(Math.RandomFloat(-0.5, 0.5), 0.3, Math.RandomFloat(-0.5, 0.5));
+		GetGame().SpawnEntityPrefab(resource, character.GetWorld(), params);
+	}
+
+	protected static TimeAndWeatherManagerEntity GetWeatherManager()
+	{
+		ChimeraWorld world = GetGame().GetWorld();
+		if (!world)
+			return null;
+
+		return world.GetTimeAndWeatherManager();
+	}
+
+	protected static SCR_CharacterDamageManagerComponent GetDamageManager(int playerId)
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(GetCharacter(playerId));
+		if (!character)
+			return null;
+
+		return SCR_CharacterDamageManagerComponent.Cast(character.GetDamageManager());
+	}
+
+	protected static ASH_AdminResult NoTarget()
+	{
+		return Fail("Player not found or not alive");
+	}
+
+	protected static ASH_AdminResult Ok(string message)
+	{
+		return new ASH_AdminResult(true, message);
+	}
+
+	protected static ASH_AdminResult Fail(string message)
+	{
+		return new ASH_AdminResult(false, message);
+	}
+}
