@@ -12,11 +12,8 @@ class ASH_RestartComponent : SCR_BaseGameModeComponent
 	override void OnGameModeStart()
 	{
 		super.OnGameModeStart();
-		if (!Replication.IsServer() || RplSession.Mode() != RplMode.Dedicated)
-			return;
-
 		float hours = ASH_ServerSettings.GetFloat("restartEveryHours", 0);
-		if (hours <= 0)
+		if (hours <= 0 || !Replication.IsServer() || RplSession.Mode() != RplMode.Dedicated)
 			return;
 
 		m_fRestartAtMs = GetGame().GetWorld().GetWorldTime() + hours * 3600000;
