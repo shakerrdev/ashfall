@@ -268,6 +268,10 @@ class ASH_ZombieComponent : ScriptComponent
 		if (!controller || controller.GetLifeState() == ECharacterLifeState.DEAD)
 			return false;
 
+		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(chimera);
+		if (survival && survival.IsGodMode())
+			return false;
+
 		return vector.Distance(position, chimera.GetOrigin()) <= range;
 	}
 

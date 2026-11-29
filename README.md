@@ -63,7 +63,7 @@ Type in chat. Admin only on servers; open to everyone when playing from Workbenc
 | `#ash set <food\|water\|blood\|temp\|wet> <value> [player]` | set a stat (food/water/wet in %, blood 0-12000, temp in °C) |
 | `#ash infect [player]` / `#ash cure [player]` | toggle infection |
 | `#ash bleed [player]` | add a random bleeding wound |
-| `#ash god [player]` | toggle god mode (no damage, no stat drain) |
+| `#ash god [player]` | toggle god mode (no damage, no stat drain, zombies ignore you) |
 | `#ash kill [player]` | kill |
 | `#ash rate <multiplier>` | global stat drain speed, e.g. `10` for fast testing |
 | `#ash pause` | pause or resume stat drain for everyone |
