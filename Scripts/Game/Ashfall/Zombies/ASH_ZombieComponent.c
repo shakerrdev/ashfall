@@ -242,6 +242,19 @@ class ASH_ZombieComponent : ScriptComponent
 		if (!chimera)
 			return m_fAggroRange;
 
+		if (chimera.IsInVehicle())
+		{
+			IEntity vehicle = chimera.GetRootParent();
+			BaseVehicleControllerComponent vehicleController;
+			if (vehicle)
+				vehicleController = BaseVehicleControllerComponent.Cast(vehicle.FindComponent(BaseVehicleControllerComponent));
+
+			if (vehicleController && vehicleController.IsEngineOn())
+				return m_fAggroRange * 2;
+
+			return m_fAggroRange * 0.5;
+		}
+
 		CharacterControllerComponent controller = chimera.GetCharacterController();
 		if (!controller)
 			return m_fAggroRange;
