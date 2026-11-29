@@ -12,6 +12,7 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 - [ ] Use the camp shovel next to a tree: you get firewood, the shovel stays
 - [ ] Use a well or water pump: water goes up and canteens refill
 - [ ] Crouch still in a pond or river: status shows DRINKING
+- [ ] Stand next to an infected player for a few minutes: you may get infected too
 - [ ] Use a stash crate: a wooden box appears and you can store items in it
 
 ## Loot
