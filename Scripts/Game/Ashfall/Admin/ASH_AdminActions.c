@@ -105,6 +105,8 @@ class ASH_AdminActions
 				return GiveKit(targetId);
 			case ASH_EAdminAction.CRASH_SITE:
 				return SpawnCrashSite(targetId);
+			case ASH_EAdminAction.BROADCAST:
+				return Broadcast(text);
 		}
 
 		return Fail("Unknown action");
@@ -473,6 +475,27 @@ class ASH_AdminActions
 		}
 
 		return Ok(string.Format("Gave %1 a test kit (%2 of %3 items in the inventory)", GetPlayerName(targetId), given, KIT.Count()));
+	}
+
+	static ASH_AdminResult Broadcast(string text)
+	{
+		if (text.IsEmpty())
+			return Fail("Nothing to say");
+
+		array<int> playerIds = {};
+		GetGame().GetPlayerManager().GetPlayers(playerIds);
+		int sent;
+		foreach (int playerId : playerIds)
+		{
+			ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+			if (!stats)
+				continue;
+
+			stats.ShowMessage("Server message", text);
+			sent++;
+		}
+
+		return Ok(string.Format("Message sent to %1 players", sent));
 	}
 
 	static ASH_AdminResult SpawnCrashSite(int targetId)

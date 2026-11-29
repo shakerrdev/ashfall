@@ -117,6 +117,8 @@ class ASH_AdminCommand : ScrServerCommand
 				return OnTarget(ASH_EAdminAction.KIT, args, 1, issuerId);
 			case "strip":
 				return OnTarget(ASH_EAdminAction.STRIP, args, 1, issuerId);
+			case "say":
+				return Say(args);
 			case "crash":
 				return OnTarget(ASH_EAdminAction.CRASH_SITE, args, 1, issuerId);
 			case "vehicles":
@@ -145,7 +147,7 @@ class ASH_AdminCommand : ScrServerCommand
 		text += "#ash set <food|water|blood|temp|wet> <value> [player]\n";
 		text += "#ash rate <x> | pause | time <hour> | weather <clear|cloudy|overcast|rainy|dynamic>\n";
 		text += "#ash tp <x> <z> [player] | goto <player> | bring <player>\n";
-		text += "#ash spawn <prefab> [count] | loot [clear|debug] | humanity <amount> [player] | zombies [count|clear|toggle] | vehicles | crash [player] | kit [player] | strip [player] | debug";
+		text += "#ash spawn <prefab> [count] | loot [clear|debug] | humanity <amount> [player] | zombies [count|clear|toggle] | vehicles | crash [player] | say <message> | kit [player] | strip [player] | debug";
 		return Ok(text);
 	}
 
@@ -219,6 +221,23 @@ class ASH_AdminCommand : ScrServerCommand
 			count = args[2].ToInt();
 
 		return Run(issuerId, ASH_EAdminAction.SPAWN_GROUND, issuerId, count, 0, args[1]);
+	}
+
+	protected ScrServerCmdResult Say(array<string> args)
+	{
+		if (args.Count() < 2)
+			return Err("Usage: #ash say <message>");
+
+		string text;
+		for (int i = 1; i < args.Count(); i++)
+		{
+			if (i > 1)
+				text += " ";
+
+			text += args[i];
+		}
+
+		return Run(0, ASH_EAdminAction.BROADCAST, 0, 0, 0, text);
 	}
 
 	protected ScrServerCmdResult Run(int issuerId, ASH_EAdminAction action, int targetId, float a = 0, float b = 0, string text = string.Empty)

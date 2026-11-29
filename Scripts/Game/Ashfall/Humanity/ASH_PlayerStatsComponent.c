@@ -148,6 +148,23 @@ class ASH_PlayerStatsComponent : ScriptComponent
 		"Abandoned cars sit in towns with almost no fuel left."
 	};
 
+	void ShowMessage(string title, string text)
+	{
+		if (GetOwner() == GetGame().GetPlayerController())
+		{
+			RpcDo_ShowMessage(title, text);
+			return;
+		}
+
+		Rpc(RpcDo_ShowMessage, title, text);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
+	protected void RpcDo_ShowMessage(string title, string text)
+	{
+		SCR_HintManagerComponent.ShowCustomHint(text, title, 15);
+	}
+
 	void NotifyFreshSpawn()
 	{
 		if (GetOwner() == GetGame().GetPlayerController())
