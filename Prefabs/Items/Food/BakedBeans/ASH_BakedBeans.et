@@ -1,0 +1,53 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "508AB2013EEE1E00"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Baked Beans"
+     Description "A can of baked beans. Filling, and good for your blood."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 7 11 7
+     ItemVolume 300
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{FBC74D7773BB4BBB}" {
+     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
+     HandAdditiveRotation 180 -90 0
+     HandAdditiveTranslation 0 0.005 0
+    }
+    CustomAttributes {
+     ItemActionAnimAttributes "{F06436A0565A4C99}" {
+      AnimationGraphTemplate "{DFFC0A34A77ADCB4}anims/workspaces/player/player_main.agr"
+      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimDuration 4
+      AllowMovementDuringAction 1
+     }
+     PreviewRenderAttributes "{0CDB06C816016391}" {
+      CameraPreset Top
+      CameraOrbitAngles 0 0 -45
+      CameraDistanceToItem 0.1
+      LodModel 0
+     }
+    }
+   }
+  }
+  MeshObject "{5233C0CDB0AC1AD3}" {
+   Object "{FACB1ED350C087F9}Assets/Props/Garbage/Generic/LitterInterior_01/LitterInterior_01_TinCan_01.xob"
+  }
+  RigidBody "{C7E529CD4A32F4D1}" {
+   Mass 0.45
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+  SCR_ConsumableItemComponent "{B48D03D7CF726B61}" {
+   m_ConsumableEffect ASH_ConsumableEffect "{237F2F5C39D9C352}" {
+    m_fFood 0.45
+    m_fBlood 800
+   }
+  }
+ }
+}

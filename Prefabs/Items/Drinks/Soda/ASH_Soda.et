@@ -1,0 +1,53 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "508AB2013EEE1E00"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Soda"
+     Description "A warm bottle of soda. Sugar and water."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 7 24 7
+     ItemVolume 500
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{56E159184E1F4D87}" {
+     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
+     HandAdditiveRotation 180 -90 0
+     HandAdditiveTranslation 0 0.005 0
+    }
+    CustomAttributes {
+     ItemActionAnimAttributes "{697516E3C7E0EFB1}" {
+      AnimationGraphTemplate "{DFFC0A34A77ADCB4}anims/workspaces/player/player_main.agr"
+      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimDuration 4
+      AllowMovementDuringAction 1
+     }
+     PreviewRenderAttributes "{E0350F94F4A38994}" {
+      CameraPreset Top
+      CameraOrbitAngles 0 0 -45
+      CameraDistanceToItem 0.1
+      LodModel 0
+     }
+    }
+   }
+  }
+  MeshObject "{73149211AE181977}" {
+   Object "{1B98D6F1E0135F12}Assets/Props/Civilian/SodaBottle_01/SodaBottle_01.xob"
+  }
+  RigidBody "{0D7C5F091BECE964}" {
+   Mass 0.55
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+  SCR_ConsumableItemComponent "{BE98DD7111561755}" {
+   m_ConsumableEffect ASH_ConsumableEffect "{A870065C616F87B8}" {
+    m_fFood 0.05
+    m_fWater 0.4
+   }
+  }
+ }
+}

@@ -1,0 +1,53 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "508AB2013EEE1E00"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Canned Pasta"
+     Description "Pasta in tomato sauce. Tastes like tin."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 7 11 7
+     ItemVolume 300
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{C5C4EB4D30FF5BB1}" {
+     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
+     HandAdditiveRotation 180 -90 0
+     HandAdditiveTranslation 0 0.005 0
+    }
+    CustomAttributes {
+     ItemActionAnimAttributes "{3E5E449CC9E3ECAA}" {
+      AnimationGraphTemplate "{DFFC0A34A77ADCB4}anims/workspaces/player/player_main.agr"
+      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimDuration 4
+      AllowMovementDuringAction 1
+     }
+     PreviewRenderAttributes "{9C34C0811D2824FF}" {
+      CameraPreset Top
+      CameraOrbitAngles 0 0 -45
+      CameraDistanceToItem 0.1
+      LodModel 0
+     }
+    }
+   }
+  }
+  MeshObject "{B5D2AA995526DE55}" {
+   Object "{63D5A74A4D27B669}Assets/Props/Garbage/Generic/LitterInterior_01/LitterInterior_01_TinCan_02.xob"
+  }
+  RigidBody "{CCFEE22A5EA4B7A5}" {
+   Mass 0.45
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+  SCR_ConsumableItemComponent "{7F38DEFCE6A0437A}" {
+   m_ConsumableEffect ASH_ConsumableEffect "{3A284BF27498DBF3}" {
+    m_fFood 0.5
+    m_fBlood 800
+   }
+  }
+ }
+}

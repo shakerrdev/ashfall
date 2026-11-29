@@ -1,0 +1,54 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "508AB2013EEE1E00"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Army Crackers"
+     Description "Dry army crackers. They keep forever and make you thirsty."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 10 3 14
+     ItemVolume 200
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{A36BF340FA4DB29E}" {
+     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
+     HandAdditiveRotation 180 -90 0
+     HandAdditiveTranslation 0 0.005 0
+    }
+    CustomAttributes {
+     ItemActionAnimAttributes "{29DC63B7750AA774}" {
+      AnimationGraphTemplate "{DFFC0A34A77ADCB4}anims/workspaces/player/player_main.agr"
+      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimDuration 4
+      AllowMovementDuringAction 1
+     }
+     PreviewRenderAttributes "{BF7BEB9FDCC031E9}" {
+      CameraPreset Top
+      CameraOrbitAngles 0 0 -45
+      CameraDistanceToItem 0.1
+      LodModel 0
+     }
+    }
+   }
+  }
+  MeshObject "{19A17F44886A63FD}" {
+   Object "{A47ED22E6647430A}Assets/Items/Food/ArmyCrackers_Soviet_01.xob"
+  }
+  RigidBody "{816CFC2E383C4483}" {
+   Mass 0.2
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+  SCR_ConsumableItemComponent "{EFF0CBF3F64CF274}" {
+   m_ConsumableEffect ASH_ConsumableEffect "{0DB71C1A8C7EBAD8}" {
+    m_fFood 0.25
+    m_fWater -0.05
+    m_fBlood 300
+   }
+  }
+ }
+}

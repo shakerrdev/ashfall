@@ -1,0 +1,54 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "508AB2013EEE1E00"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Field Ration"
+     Description "A sealed military ration. A full meal and a little water."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 15 4 20
+     ItemVolume 600
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{4860FE39D4092FCF}" {
+     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
+     HandAdditiveRotation 180 -90 0
+     HandAdditiveTranslation 0 0.005 0
+    }
+    CustomAttributes {
+     ItemActionAnimAttributes "{BE7E2181EB77DE9B}" {
+      AnimationGraphTemplate "{DFFC0A34A77ADCB4}anims/workspaces/player/player_main.agr"
+      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimDuration 6
+      AllowMovementDuringAction 1
+     }
+     PreviewRenderAttributes "{B6C6B0892142EE04}" {
+      CameraPreset Top
+      CameraOrbitAngles 0 0 -45
+      CameraDistanceToItem 0.1
+      LodModel 0
+     }
+    }
+   }
+  }
+  MeshObject "{E19D985061271DCB}" {
+   Object "{250B64167B3A6475}Assets/Items/Food/MRE_01.xob"
+  }
+  RigidBody "{61950171E4E55F5D}" {
+   Mass 0.6
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+  SCR_ConsumableItemComponent "{60638C3CF6FB6421}" {
+   m_ConsumableEffect ASH_ConsumableEffect "{0080076EBAA89A30}" {
+    m_fFood 0.8
+    m_fWater 0.1
+    m_fBlood 1200
+   }
+  }
+ }
+}
