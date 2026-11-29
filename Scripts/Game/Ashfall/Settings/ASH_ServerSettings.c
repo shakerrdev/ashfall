@@ -19,10 +19,12 @@ class ASH_ServerSettings
 			s_Loaded.ReadValue(key, value);
 
 		if (!s_aKeys.Contains(key))
+		{
 			s_aKeys.Insert(key);
+			ScheduleSave();
+		}
 
 		s_mValues.Set(key, value);
-		ScheduleSave();
 		return value;
 	}
 
@@ -35,10 +37,12 @@ class ASH_ServerSettings
 			s_Loaded.ReadValue(key, value);
 
 		if (!s_aStringKeys.Contains(key))
+		{
 			s_aStringKeys.Insert(key);
+			ScheduleSave();
+		}
 
 		s_mStrings.Set(key, value);
-		ScheduleSave();
 		return value;
 	}
 

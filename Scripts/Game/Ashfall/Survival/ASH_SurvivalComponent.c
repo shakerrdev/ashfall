@@ -105,6 +105,9 @@ class ASH_SurvivalComponent : ScriptComponent
 		if (!GetGame().InPlayMode() || !Replication.IsServer())
 			return;
 
+		m_fFoodMinutes = ASH_ServerSettings.GetFloat("survivalFoodMinutes", m_fFoodMinutes);
+		m_fWaterMinutes = ASH_ServerSettings.GetFloat("survivalWaterMinutes", m_fWaterMinutes);
+		m_fInfectedBloodLoss = ASH_ServerSettings.GetFloat("survivalInfectedBloodLossPerSecond", m_fInfectedBloodLoss);
 		GetGame().GetCallqueue().CallLater(Tick, TICK_MS, true);
 	}
 
