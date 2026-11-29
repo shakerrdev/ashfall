@@ -25,12 +25,6 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
       ActionAnimDuration 4
       AllowMovementDuringAction 1
      }
-     PreviewRenderAttributes "{0CDB06C816016391}" {
-      CameraPreset Top
-      CameraOrbitAngles 0 0 -45
-      CameraDistanceToItem 0.1
-      LodModel 0
-     }
     }
    }
   }

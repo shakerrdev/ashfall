@@ -71,12 +71,6 @@ def prefab(item):
       ActionAnimDuration {num(item.get("use_seconds", 4))}
       AllowMovementDuringAction 1
      }}
-     PreviewRenderAttributes "{{{guid(item_id, "preview")}}}" {{
-      CameraPreset Top
-      CameraOrbitAngles 0 0 -45
-      CameraDistanceToItem 0.1
-      LodModel 0
-     }}
     }}
    }}
   }}
