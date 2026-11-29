@@ -1,0 +1,64 @@
+FrameWidgetClass {
+ Name "ASH_TeleportOverlay"
+ {
+  OverlayWidgetClass "{F8D1DDC64170C301}" {
+   Name "Panel"
+   Slot FrameWidgetSlot "{15F343DD28D6FC3E}" {
+    Anchor 0.5 0 0.5 0
+    PositionX 0
+    OffsetLeft 0
+    PositionY 24
+    OffsetTop 24
+    SizeX 720
+    OffsetRight -720
+    SizeY 120
+    OffsetBottom -144
+    Alignment 0.5 0
+   }
+   {
+    ImageWidgetClass "{4E01246ACC9CE005}" {
+     Name "Background"
+     Slot OverlayWidgetSlot "{70F5BA7A0BE94C21}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Opacity 0.88
+     Color 0.055 0.06 0.058 1
+     Texture "{A821DEDAD2C401BA}UI/Textures/VON/round-edges-radius8pt-64px_ui.edds"
+     Size 64 64
+    }
+    VerticalLayoutWidgetClass "{FA9DA727C8FDB042}" {
+     Name "Body"
+     Slot OverlayWidgetSlot "{F574ADC1A387566A}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+      Padding 20 12 20 12
+     }
+     {
+      RichTextWidgetClass "{B85EE3118DF7E04D}" {
+       Name "Info"
+        Slot LayoutSlot "{D12CDD3105C4B8A5}" {
+        }
+       Text "Click the map to pick a spot"
+       "Font Size" 22
+       "Min Font Size" 12
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{E68FCFF0B7024314}" {
+        Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+        ShadowSize 3
+        ShadowOffset 1 1
+       }
+      }
+      HorizontalLayoutWidgetClass "{5E9F55AD1C4F2E74}" {
+       Name "Buttons"
+       Slot LayoutSlot "{BF2A3734E39F8DF8}" {
+        Padding 0 8 0 0
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

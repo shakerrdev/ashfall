@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9E27B4D1A35C6F08}UI/layouts/Menus/Ashfall/ASH_TeleportOverlay.layout"
+ Configurations {
+  LayoutResourceClass PC {
+  }
+  LayoutResourceClass XBOX_ONE : PC {
+  }
+  LayoutResourceClass XBOX_SERIES : PC {
+  }
+  LayoutResourceClass PS4 : PC {
+  }
+  LayoutResourceClass PS5 : PC {
+  }
+  LayoutResourceClass HEADLESS : PC {
+  }
+ }
+}
