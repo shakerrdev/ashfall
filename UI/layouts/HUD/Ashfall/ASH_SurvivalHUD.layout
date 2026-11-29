@@ -1,112 +1,176 @@
 FrameWidgetClass {
  Name "rootFrame"
- Slot FrameWidgetSlot "{653D9333BB463B53}" {
-  OffsetLeft 0
-  OffsetTop 0
-  SizeX 1920
-  OffsetRight -1920
-  SizeY 1080
-  OffsetBottom -1080
- }
  {
-  VerticalLayoutWidgetClass "{9205BB648841E3BB}" {
-   Name "Stats"
-   Slot FrameWidgetSlot "{C93D77E39F996DE3}" {
+  OverlayWidgetClass "{9770508EEBAE710E}" {
+   Name "Panel"
+   Slot FrameWidgetSlot "{32C704796686EE71}" {
     Anchor 1 0.5 1 0.5
-    OffsetLeft -32
+    PositionX -24
+    OffsetLeft -24
+    PositionY 0
     OffsetTop 0
-    SizeX 260
-    OffsetRight -228
-    SizeY 160
-    OffsetBottom -160
+    SizeX 200
+    OffsetRight -176
+    SizeY 168
+    OffsetBottom -168
     Alignment 1 0.5
    }
    {
-   RichTextWidgetClass "{6DCE065176893842}" {
-    Name "Blood"
-    Slot LayoutSlot "{79F861DBBAD6B7D5}" {
-     HorizontalAlign 2
-     Padding 0 2 0 2
+    ImageWidgetClass "{91ABD62C62E2D377}" {
+     Name "Background"
+     Slot OverlayWidgetSlot "{0B8F420FE4E09892}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Opacity 0.55
+     Color 0 0 0 1
+     Size 4 4
     }
-    Text "BLOOD 12000"
-    "Font Size" 20
-    "Min Font Size" 20
-    "Horizontal Alignment" Right
-    "Vertical Alignment" Center
-    FontProperties FontProperties "{5632A987973064D5}" {
-     Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-     ShadowSize 10
-     ShadowColor 0 0 0 0.8
+    VerticalLayoutWidgetClass "{9222CE936A5C5121}" {
+     Name "Stats"
+     Slot OverlayWidgetSlot "{53298290ABEFBC9F}" {
+      HorizontalAlign 3
+      VerticalAlign 0
+      Padding 14 8 14 8
+     }
+     {
+      SizeLayoutWidgetClass "{E2ECA9A2A6B5FF66}" {
+       Name "BloodRow"
+       Slot LayoutSlot "{D1CED10FBB7A8A71}" {
+       }
+       AllowHeightOverride 1
+       HeightOverride 30
+       {
+        RichTextWidgetClass "{8E0089D3FCC7EBDF}" {
+         Name "Blood"
+         Slot AlignableSlot "{AC43332D1608115B}" {
+          HorizontalAlign 3
+          VerticalAlign 1
+         }
+         Clipping Ancestor
+         Text "BLOOD 12000"
+         "Font Size" 22
+         "Min Font Size" 22
+         "Horizontal Alignment" Left
+         "Vertical Alignment" Center
+         FontProperties FontProperties "{7A8290F1C83AAF8B}" {
+          Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+          ShadowSize 4
+          ShadowOffset 2 2
+         }
+        }
+       }
+      }
+      SizeLayoutWidgetClass "{37533A1129C520F0}" {
+       Name "FoodRow"
+       Slot LayoutSlot "{E583ED18A3EB1510}" {
+       }
+       AllowHeightOverride 1
+       HeightOverride 30
+       {
+        RichTextWidgetClass "{9CCC172B5B324AE4}" {
+         Name "Food"
+         Slot AlignableSlot "{5BE27415AF31A830}" {
+          HorizontalAlign 3
+          VerticalAlign 1
+         }
+         Clipping Ancestor
+         Text "FOOD 100%"
+         "Font Size" 22
+         "Min Font Size" 22
+         "Horizontal Alignment" Left
+         "Vertical Alignment" Center
+         FontProperties FontProperties "{840032B7EB3D1371}" {
+          Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+          ShadowSize 4
+          ShadowOffset 2 2
+         }
+        }
+       }
+      }
+      SizeLayoutWidgetClass "{B97896E35F7E5720}" {
+       Name "WaterRow"
+       Slot LayoutSlot "{BB850350D3A6C393}" {
+       }
+       AllowHeightOverride 1
+       HeightOverride 30
+       {
+        RichTextWidgetClass "{1734F5BF33ABDA43}" {
+         Name "Water"
+         Slot AlignableSlot "{31C9409DCA2D1131}" {
+          HorizontalAlign 3
+          VerticalAlign 1
+         }
+         Clipping Ancestor
+         Text "WATER 100%"
+         "Font Size" 22
+         "Min Font Size" 22
+         "Horizontal Alignment" Left
+         "Vertical Alignment" Center
+         FontProperties FontProperties "{A38A02C76FA1D1F9}" {
+          Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+          ShadowSize 4
+          ShadowOffset 2 2
+         }
+        }
+       }
+      }
+      SizeLayoutWidgetClass "{64A0C28B98D5DDBE}" {
+       Name "TemperatureRow"
+       Slot LayoutSlot "{58C00A1F012F9FCA}" {
+       }
+       AllowHeightOverride 1
+       HeightOverride 30
+       {
+        RichTextWidgetClass "{5CF2C6170393FCE3}" {
+         Name "Temperature"
+         Slot AlignableSlot "{C5D5AD9B1D7C9440}" {
+          HorizontalAlign 3
+          VerticalAlign 1
+         }
+         Clipping Ancestor
+         Text "TEMP 37.0 C"
+         "Font Size" 22
+         "Min Font Size" 22
+         "Horizontal Alignment" Left
+         "Vertical Alignment" Center
+         FontProperties FontProperties "{57BB2030267148A4}" {
+          Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+          ShadowSize 4
+          ShadowOffset 2 2
+         }
+        }
+       }
+      }
+      SizeLayoutWidgetClass "{C34DFCA7A99E722F}" {
+       Name "StatusRow"
+       Slot LayoutSlot "{7B112E1EE61B3081}" {
+       }
+       AllowHeightOverride 1
+       HeightOverride 24
+       {
+        RichTextWidgetClass "{5701A0364555F12E}" {
+         Name "Status"
+         Slot AlignableSlot "{6A009630188A83A6}" {
+          HorizontalAlign 3
+          VerticalAlign 1
+         }
+         Clipping Ancestor
+         Text ""
+         "Font Size" 16
+         "Min Font Size" 16
+         "Horizontal Alignment" Left
+         "Vertical Alignment" Center
+         FontProperties FontProperties "{D0A80C4FDCD73E06}" {
+          Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+          ShadowSize 4
+          ShadowOffset 2 2
+         }
+        }
+       }
+      }
+     }
     }
-   }
-   RichTextWidgetClass "{1B8402B6C7CECE39}" {
-    Name "Food"
-    Slot LayoutSlot "{A25932F62256DEA9}" {
-     HorizontalAlign 2
-     Padding 0 2 0 2
-    }
-    Text "FOOD 100%"
-    "Font Size" 20
-    "Min Font Size" 20
-    "Horizontal Alignment" Right
-    "Vertical Alignment" Center
-    FontProperties FontProperties "{C70061971A4DDDC0}" {
-     Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-     ShadowSize 10
-     ShadowColor 0 0 0 0.8
-    }
-   }
-   RichTextWidgetClass "{6A8336E41B0A82CB}" {
-    Name "Water"
-    Slot LayoutSlot "{1283C77CD536B2C3}" {
-     HorizontalAlign 2
-     Padding 0 2 0 2
-    }
-    Text "WATER 100%"
-    "Font Size" 20
-    "Min Font Size" 20
-    "Horizontal Alignment" Right
-    "Vertical Alignment" Center
-    FontProperties FontProperties "{21DCBA10FB33211B}" {
-     Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-     ShadowSize 10
-     ShadowColor 0 0 0 0.8
-    }
-   }
-   RichTextWidgetClass "{79D9021EDF8E0F57}" {
-    Name "Temperature"
-    Slot LayoutSlot "{446ED0970445D4FA}" {
-     HorizontalAlign 2
-     Padding 0 2 0 2
-    }
-    Text "TEMP 37.0 C"
-    "Font Size" 20
-    "Min Font Size" 20
-    "Horizontal Alignment" Right
-    "Vertical Alignment" Center
-    FontProperties FontProperties "{98DA7E4F309FF506}" {
-     Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-     ShadowSize 10
-     ShadowColor 0 0 0 0.8
-    }
-   }
-   RichTextWidgetClass "{DCB7D32C59DCFF71}" {
-    Name "Status"
-    Slot LayoutSlot "{73A65A56639B92E0}" {
-     HorizontalAlign 2
-     Padding 0 2 0 2
-    }
-    Text ""
-    "Font Size" 16
-    "Min Font Size" 16
-    "Horizontal Alignment" Right
-    "Vertical Alignment" Center
-    FontProperties FontProperties "{76D5C6C6C96D653A}" {
-     Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-     ShadowSize 10
-     ShadowColor 0 0 0 0.8
-    }
-   }
    }
   }
  }
