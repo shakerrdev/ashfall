@@ -36,7 +36,7 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 
 - [ ] F7 shows humanity, kills and time alive
 - [ ] Death shows a summary, respawn shows a welcome tip
-- [ ] `#ash humanity -5000` makes you a bandit (HUD tag), respawn gives a pistol
+- [ ] `#ash humanity -5000` makes you a bandit (HUD tag), respawn gives two spare pistol magazines
 - [ ] `#ash humanity 5000` makes you a hero, respawn gives extra supplies
 
 ## Vehicles

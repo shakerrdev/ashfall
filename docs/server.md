@@ -69,6 +69,7 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "humanityMurderPenalty": -2000,
  "humanityBanditKillReward": 500,
  "survivalDrainRate": 1,
+ "spawnWithPistol": 1,
  "crashSitesEnabled": 1,
  "crashSitesIntervalMinutes": 45,
  "crashSitesLifetimeMinutes": 60,

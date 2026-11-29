@@ -34,7 +34,13 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 	};
 
 	protected static const ref array<ResourceName> BANDIT_ITEMS = {
-		"{C0F7DD85A86B2900}Prefabs/Weapons/Handguns/PM/Handgun_PM.et"
+		"{8B853CDD11BA916E}Prefabs/Weapons/Magazines/Magazine_9x18_PM_8rnd_Ball.et",
+		"{8B853CDD11BA916E}Prefabs/Weapons/Magazines/Magazine_9x18_PM_8rnd_Ball.et"
+	};
+
+	protected static const ref array<ResourceName> PISTOL_ITEMS = {
+		"{C0F7DD85A86B2900}Prefabs/Weapons/Handguns/PM/Handgun_PM.et",
+		"{8B853CDD11BA916E}Prefabs/Weapons/Magazines/Magazine_9x18_PM_8rnd_Ball.et"
 	};
 
 	protected ref array<ResourceName> m_aDefaultItems = {
@@ -80,6 +86,14 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 		{
 			if (!item.IsEmpty())
 				storageManager.TrySpawnPrefabToStorage(item);
+		}
+
+		if (ASH_ServerSettings.GetBool("spawnWithPistol", true))
+		{
+			foreach (ResourceName pistolItem : PISTOL_ITEMS)
+			{
+				storageManager.TrySpawnPrefabToStorage(pistolItem);
+			}
 		}
 
 		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(character);
