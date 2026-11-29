@@ -5,9 +5,21 @@ class ASH_FreshSpawnComponentClass : SCR_BaseGameModeComponentClass
 class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 {
 	protected static const int APPLY_DELAY_MS = 250;
+	protected static const int BEACH_SEARCH_ATTEMPTS = 400;
+	protected static const float BEACH_SHORE_DISTANCE = 40;
+	protected static const float MAP_EDGE_MARGIN = 50;
 
 	[Attribute("1", desc: "Remove everything the spawned character carries except clothing and bags", category: "Fresh spawn")]
 	protected bool m_bStripLoadout;
+
+	[Attribute("1", desc: "Move fresh spawns to a random beach", category: "Fresh spawn")]
+	protected bool m_bRandomBeachSpawn;
+
+	[Attribute("0.5", desc: "Lowest ground height above sea level for a beach spawn", category: "Fresh spawn")]
+	protected float m_fBeachMinHeight;
+
+	[Attribute("4", desc: "Highest ground height above sea level for a beach spawn", category: "Fresh spawn")]
+	protected float m_fBeachMaxHeight;
 
 	[Attribute(desc: "Items every fresh spawn gets. Leave empty to use the default bandage, painkillers and flashlight", params: "et", category: "Fresh spawn")]
 	protected ref array<ResourceName> m_aStartingItems;
@@ -37,6 +49,9 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 		if (!storageManager)
 			return;
 
+		if (m_bRandomBeachSpawn)
+			MoveToBeach(character);
+
 		if (m_bStripLoadout)
 			StripLoadout(storageManager);
 
@@ -49,6 +64,59 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 			if (!item.IsEmpty())
 				storageManager.TrySpawnPrefabToStorage(item);
 		}
+	}
+
+	protected void MoveToBeach(IEntity character)
+	{
+		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(character);
+		if (playerId == 0)
+			return;
+
+		vector position;
+		if (FindBeachPosition(character.GetWorld(), position))
+			SCR_Global.TeleportPlayer(playerId, position);
+	}
+
+	protected bool FindBeachPosition(BaseWorld world, out vector position)
+	{
+		if (!world || !world.IsOcean())
+			return false;
+
+		float sea = world.GetOceanBaseHeight();
+		vector min, max;
+		world.GetBoundBox(min, max);
+
+		for (int attempt = 0; attempt < BEACH_SEARCH_ATTEMPTS; attempt++)
+		{
+			float x = Math.RandomFloat(min[0] + MAP_EDGE_MARGIN, max[0] - MAP_EDGE_MARGIN);
+			float z = Math.RandomFloat(min[2] + MAP_EDGE_MARGIN, max[2] - MAP_EDGE_MARGIN);
+			float y = world.GetSurfaceY(x, z);
+
+			if (y < sea + m_fBeachMinHeight || y > sea + m_fBeachMaxHeight)
+				continue;
+
+			if (!IsNextToSea(world, x, z, sea))
+				continue;
+
+			position = Vector(x, y, z);
+			return true;
+		}
+
+		return false;
+	}
+
+	protected bool IsNextToSea(BaseWorld world, float x, float z, float sea)
+	{
+		for (int i = 0; i < 8; i++)
+		{
+			float angle = i * Math.PI2 / 8;
+			float sampleX = x + Math.Cos(angle) * BEACH_SHORE_DISTANCE;
+			float sampleZ = z + Math.Sin(angle) * BEACH_SHORE_DISTANCE;
+			if (world.GetSurfaceY(sampleX, sampleZ) < sea - 1)
+				return true;
+		}
+
+		return false;
 	}
 
 	protected void StripLoadout(SCR_InventoryStorageManagerComponent storageManager)
