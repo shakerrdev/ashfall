@@ -213,6 +213,7 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 				IEntity building;
 				if (!FindTownPosition(buildings, player, position, building))
 				{
+					building = null;
 					if (Math.RandomFloat01() > m_fWildernessChance)
 						continue;
 
