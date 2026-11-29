@@ -36,6 +36,7 @@ class ASH_ZombieComponent : ScriptComponent
 	protected static const float CHASE_REPATH_SECONDS = 1.5;
 	protected static const float WANDER_RADIUS = 15;
 	protected static const float HEARING_RANGE = 12;
+	protected static const float NIGHT_SIGHT_FACTOR = 0.6;
 
 	protected SCR_AIGroup m_Group;
 	protected AIWaypoint m_Waypoint;
@@ -213,6 +214,24 @@ class ASH_ZombieComponent : ScriptComponent
 	}
 
 	protected float GetAggroRange(IEntity character)
+	{
+		return GetStanceAggroRange(character) * GetLightFactor();
+	}
+
+	protected float GetLightFactor()
+	{
+		ChimeraWorld world = GetGame().GetWorld();
+		if (!world)
+			return 1;
+
+		TimeAndWeatherManagerEntity weather = world.GetTimeAndWeatherManager();
+		if (weather && weather.IsNightHour(weather.GetTime().ToTimeOfTheDay()))
+			return NIGHT_SIGHT_FACTOR;
+
+		return 1;
+	}
+
+	protected float GetStanceAggroRange(IEntity character)
 	{
 		ChimeraCharacter chimera = ChimeraCharacter.Cast(character);
 		if (!chimera)
