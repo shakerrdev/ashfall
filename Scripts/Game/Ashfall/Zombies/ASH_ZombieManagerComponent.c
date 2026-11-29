@@ -43,6 +43,9 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 	[Attribute("120", desc: "Zombies within this distance of a gunshot go for the shooter", category: "Zombies")]
 	protected float m_fGunshotRange;
 
+	[Attribute("1.5", desc: "More zombies around each player at night", category: "Zombies")]
+	protected float m_fNightMultiplier;
+
 	[Attribute("0.35", desc: "Chance a killed zombie drops an item", category: "Zombies")]
 	protected float m_fDropChance;
 
@@ -195,13 +198,17 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		if (!m_bEnabled)
 			return;
 
+		int perPlayer = m_iPerPlayer;
+		if (IsNight())
+			perPlayer = Math.Round(m_iPerPlayer * m_fNightMultiplier);
+
 		foreach (vector player : players)
 		{
 			if (m_aZombies.Count() >= m_iMaxZombies)
 				return;
 
 			int nearby = CountZombiesNear(player, m_fMaxSpawnDistance);
-			int toSpawn = Math.Min(m_iPerPlayer - nearby, m_iSpawnPerCheck);
+			int toSpawn = Math.Min(perPlayer - nearby, m_iSpawnPerCheck);
 			if (toSpawn <= 0)
 				continue;
 
@@ -270,6 +277,19 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 			m_aZombies.Insert(zombie);
 
 		return zombie;
+	}
+
+	protected bool IsNight()
+	{
+		ChimeraWorld world = GetGame().GetWorld();
+		if (!world)
+			return false;
+
+		TimeAndWeatherManagerEntity weather = world.GetTimeAndWeatherManager();
+		if (!weather)
+			return false;
+
+		return weather.IsNightHour(weather.GetTime().ToTimeOfTheDay());
 	}
 
 	protected ResourceName PickPrefab(IEntity building)
