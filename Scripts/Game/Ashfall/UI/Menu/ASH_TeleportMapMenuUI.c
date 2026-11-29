@@ -28,8 +28,8 @@ class ASH_TeleportMapMenuUI : SCR_MapMenuUI
 
 		m_wInfo = TextWidget.Cast(m_wOverlay.FindAnyWidget("Info"));
 		Widget buttons = m_wOverlay.FindAnyWidget("Buttons");
-		AddButton(buttons, "Teleport here", OnTeleport);
-		AddButton(buttons, "Back", OnBack);
+		AddButton(buttons, "Teleport here").m_OnClicked.Insert(OnTeleport);
+		AddButton(buttons, "Back").m_OnClicked.Insert(OnBack);
 		UpdateInfo();
 
 		SCR_MapEntity.GetOnSelection().Insert(OnMapSelection);
@@ -141,12 +141,12 @@ class ASH_TeleportMapMenuUI : SCR_MapMenuUI
 			m_wInfo.SetColor(Color.FromSRGBA(255, 120, 100, 255));
 	}
 
-	protected void AddButton(Widget parent, string label, func callback)
+	protected SCR_ButtonTextComponent AddButton(Widget parent, string label)
 	{
 		Widget root = GetGame().GetWorkspace().CreateWidgets(ASH_DevMenuUI.BUTTON_LAYOUT, parent);
 		SCR_ButtonTextComponent button = SCR_ButtonTextComponent.FindButtonTextComponent(root);
 		button.SetText(label);
-		button.m_OnClicked.Insert(callback);
 		LayoutSlot.SetPadding(root, 0, 0, 8, 0);
+		return button;
 	}
 }
