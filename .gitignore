@@ -3,3 +3,4 @@ UserMaps.desc
 Thumbs.db
 .vscode/
 work/
+__pycache__/
