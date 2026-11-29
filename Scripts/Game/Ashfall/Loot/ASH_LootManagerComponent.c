@@ -349,7 +349,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		float now = GetGame().GetWorld().GetWorldTime();
 		Cleanup(now);
 
-		array<vector> players = GetPlayerPositions();
+		array<vector> players = ASH_WorldUtils.GetPlayerPositions();
 		if (players.IsEmpty())
 			return 0;
 
@@ -371,7 +371,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 			if (m_mNextSpawn.Find(building, next) && now < next)
 				continue;
 
-			if (IsNearAnyPlayer(building.GetOrigin(), players, m_fMinPlayerDistance))
+			if (ASH_WorldUtils.IsNearAnyPlayer(building.GetOrigin(), players, m_fMinPlayerDistance))
 				continue;
 
 			m_mNextSpawn.Set(building, now + m_fRespawnMinutes * 60000);
@@ -588,7 +588,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 
 	protected void Cleanup(float now)
 	{
-		array<vector> players = GetPlayerPositions();
+		array<vector> players = ASH_WorldUtils.GetPlayerPositions();
 		float maxAge = m_fCleanupMinutes * 60000;
 
 		for (int i = m_aLoot.Count() - 1; i >= 0; i--)
@@ -600,40 +600,11 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 				continue;
 			}
 
-			if (now - record.m_fSpawnedAt < maxAge || IsNearAnyPlayer(record.m_Item.GetOrigin(), players, CLEANUP_PLAYER_DISTANCE))
+			if (now - record.m_fSpawnedAt < maxAge || ASH_WorldUtils.IsNearAnyPlayer(record.m_Item.GetOrigin(), players, CLEANUP_PLAYER_DISTANCE))
 				continue;
 
 			SCR_EntityHelper.DeleteEntityAndChildren(record.m_Item);
 			m_aLoot.Remove(i);
 		}
-	}
-
-	protected array<vector> GetPlayerPositions()
-	{
-		array<vector> positions = {};
-		array<int> playerIds = {};
-		PlayerManager playerManager = GetGame().GetPlayerManager();
-		playerManager.GetPlayers(playerIds);
-
-		foreach (int playerId : playerIds)
-		{
-			IEntity character = playerManager.GetPlayerControlledEntity(playerId);
-			if (character)
-				positions.Insert(character.GetOrigin());
-		}
-
-		return positions;
-	}
-
-	protected bool IsNearAnyPlayer(vector position, array<vector> players, float distance)
-	{
-		float distanceSq = distance * distance;
-		foreach (vector player : players)
-		{
-			if (vector.DistanceSqXZ(position, player) < distanceSq)
-				return true;
-		}
-
-		return false;
 	}
 }

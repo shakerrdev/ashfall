@@ -192,7 +192,7 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		Prune();
 		RemoveBodies();
 
-		array<vector> players = GetPlayerPositions();
+		array<vector> players = ASH_WorldUtils.GetPlayerPositions();
 		RemoveFarZombies(players);
 
 		if (!m_bEnabled)
@@ -231,7 +231,7 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 						continue;
 				}
 
-				if (IsNearAnyPlayer(position, players, m_fMinSpawnDistance))
+				if (ASH_WorldUtils.IsNearAnyPlayer(position, players, m_fMinSpawnDistance))
 					continue;
 
 				SpawnZombie(position, PickPrefab(building));
@@ -378,7 +378,7 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		for (int i = m_aZombies.Count() - 1; i >= 0; i--)
 		{
 			IEntity zombie = m_aZombies[i];
-			if (IsNearAnyPlayer(zombie.GetOrigin(), players, m_fDespawnDistance))
+			if (ASH_WorldUtils.IsNearAnyPlayer(zombie.GetOrigin(), players, m_fDespawnDistance))
 				continue;
 
 			m_aZombies.Remove(i);
@@ -398,34 +398,5 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		}
 
 		return count;
-	}
-
-	protected array<vector> GetPlayerPositions()
-	{
-		array<vector> positions = {};
-		array<int> playerIds = {};
-		PlayerManager playerManager = GetGame().GetPlayerManager();
-		playerManager.GetPlayers(playerIds);
-
-		foreach (int playerId : playerIds)
-		{
-			IEntity character = playerManager.GetPlayerControlledEntity(playerId);
-			if (character)
-				positions.Insert(character.GetOrigin());
-		}
-
-		return positions;
-	}
-
-	protected bool IsNearAnyPlayer(vector position, array<vector> players, float distance)
-	{
-		float distanceSq = distance * distance;
-		foreach (vector player : players)
-		{
-			if (vector.DistanceSqXZ(position, player) < distanceSq)
-				return true;
-		}
-
-		return false;
 	}
 }

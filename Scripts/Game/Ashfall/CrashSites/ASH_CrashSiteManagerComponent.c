@@ -127,7 +127,7 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 		if (world.IsOcean())
 			sea = world.GetOceanBaseHeight();
 
-		array<vector> players = GetPlayerPositions();
+		array<vector> players = ASH_WorldUtils.GetPlayerPositions();
 		for (int attempt = 0; attempt < 40; attempt++)
 		{
 			float angle = Math.RandomFloat(0, Math.PI2);
@@ -143,7 +143,7 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 				continue;
 
 			position = Vector(x, y, z);
-			if (playerDistance > 0 && IsNearAnyPlayer(position, players, playerDistance))
+			if (playerDistance > 0 && ASH_WorldUtils.IsNearAnyPlayer(position, players, playerDistance))
 				continue;
 
 			return true;
@@ -200,7 +200,7 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 			if (now - site.m_fSpawnedAt < lifetime)
 				continue;
 
-			if (site.m_Wreck && IsNearAnyPlayer(site.m_Wreck.GetOrigin(), GetPlayerPositions(), 150))
+			if (site.m_Wreck && ASH_WorldUtils.IsNearAnyPlayer(site.m_Wreck.GetOrigin(), ASH_WorldUtils.GetPlayerPositions(), 150))
 				continue;
 
 			foreach (IEntity item : site.m_aLoot)
@@ -233,34 +233,5 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 		params.TransformMode = ETransformMode.WORLD;
 		params.Transform = transform;
 		return GetGame().SpawnEntityPrefab(resource, GetGame().GetWorld(), params);
-	}
-
-	protected array<vector> GetPlayerPositions()
-	{
-		array<vector> positions = {};
-		array<int> playerIds = {};
-		PlayerManager playerManager = GetGame().GetPlayerManager();
-		playerManager.GetPlayers(playerIds);
-
-		foreach (int playerId : playerIds)
-		{
-			IEntity character = playerManager.GetPlayerControlledEntity(playerId);
-			if (character)
-				positions.Insert(character.GetOrigin());
-		}
-
-		return positions;
-	}
-
-	protected bool IsNearAnyPlayer(vector position, array<vector> players, float distance)
-	{
-		float distanceSq = distance * distance;
-		foreach (vector player : players)
-		{
-			if (vector.DistanceSqXZ(position, player) < distanceSq)
-				return true;
-		}
-
-		return false;
 	}
 }
