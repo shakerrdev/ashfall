@@ -10,6 +10,7 @@ class ASH_LootTable
 {
 	ref array<ResourceName> m_aPrefabs = {};
 	ref array<float> m_aWeights = {};
+	ref array<ResourceName> m_aCompanions = {};
 	float m_fTotalWeight;
 
 	void ASH_LootTable(array<string> entries)
@@ -24,21 +25,32 @@ class ASH_LootTable
 			float weight = parts[0].ToFloat();
 			m_aPrefabs.Insert(parts[1]);
 			m_aWeights.Insert(weight);
+
+			ResourceName companion;
+			if (parts.Count() > 2)
+				companion = parts[2];
+
+			m_aCompanions.Insert(companion);
 			m_fTotalWeight += weight;
 		}
 	}
 
-	ResourceName Pick()
+	int PickIndex()
 	{
 		float roll = Math.RandomFloat(0, m_fTotalWeight);
 		foreach (int i, float weight : m_aWeights)
 		{
 			roll -= weight;
 			if (roll <= 0)
-				return m_aPrefabs[i];
+				return i;
 		}
 
-		return m_aPrefabs[m_aPrefabs.Count() - 1];
+		return m_aPrefabs.Count() - 1;
+	}
+
+	ResourceName Pick()
+	{
+		return m_aPrefabs[PickIndex()];
 	}
 }
 
@@ -371,19 +383,38 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		{
 			vector spot = spots.GetRandomElement();
 
-			IEntity item = SpawnItem(table.Pick(), spot);
-			if (!item)
+			int index = table.PickIndex();
+			if (!SpawnRecorded(table.m_aPrefabs[index], spot, building, now))
 				continue;
 
-			ASH_LootRecord record = new ASH_LootRecord();
-			record.m_Item = item;
-			record.m_Building = building;
-			record.m_fSpawnedAt = now;
-			m_aLoot.Insert(record);
 			spawned++;
+			ResourceName companion = table.m_aCompanions[index];
+			if (companion.IsEmpty())
+				continue;
+
+			int extras = Math.RandomIntInclusive(1, 2);
+			for (int j = 0; j < extras; j++)
+			{
+				if (SpawnRecorded(companion, spot + Vector(0, 0.05 * (j + 1), 0), building, now))
+					spawned++;
+			}
 		}
 
 		return spawned;
+	}
+
+	protected bool SpawnRecorded(ResourceName prefab, vector spot, IEntity building, float now)
+	{
+		IEntity item = SpawnItem(prefab, spot);
+		if (!item)
+			return false;
+
+		ASH_LootRecord record = new ASH_LootRecord();
+		record.m_Item = item;
+		record.m_Building = building;
+		record.m_fSpawnedAt = now;
+		m_aLoot.Insert(record);
+		return true;
 	}
 
 	protected array<vector> FindSpots(IEntity building)

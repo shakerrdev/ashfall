@@ -15,7 +15,7 @@ TABLES = {
         ("Hat FlatCap 01 blue", 2), ("Hat Knitted 01 red", 2), ("Hat TruckerCap 01 everon", 2),
         ("Jacket Denim 01 brownShirt", 2), ("Jacket Raincoat 01 orange", 2), ("Pants Trousers 01 DarkBrown", 2),
         ("Shirt CottonShirt 01 V1", 2), ("Backpack Kolobok", 1), ("Backpack M70 Swiss", 1),
-        ("Handgun PM", 1), ("Magazine 9x18 PM 8rnd Ball", 2),
+        ("Handgun PM", 1, "Magazine 9x18 PM 8rnd Ball"), ("Magazine 9x18 PM 8rnd Ball", 2),
     ],
     "INDUSTRIAL": [
         ("Soda", 6), ("Canned Pasta", 4), ("Heat Pack", 4), ("Firewood", 6), ("Canteen US 01", 3),
@@ -28,8 +28,8 @@ TABLES = {
         ("Field Ration", 6), ("Army Crackers", 6), ("ArmyCrackers Soviet 01", 4), ("Canteen US 01", 4), ("Canteen Soviet 01", 4),
         ("FieldDressing US 01", 6), ("FieldDressing USSR 01", 6), ("MorphineInjection 01", 3), ("Tourniquet US 01", 2),
         ("SalineBag US 01", 1), ("Antibiotics", 2),
-        ("Rifle AK74", 2), ("Rifle AKS74U", 2), ("Rifle M16A2", 2), ("Rifle M16A2 carbine", 2), ("Rifle VZ58P", 2),
-        ("Rifle M21", 1), ("Rifle SVD", 1), ("Handgun M9", 2), ("Handgun PM", 2),
+        ("Rifle AK74", 2, "Magazine 545x39 AK 30rnd Ball"), ("Rifle AKS74U", 2, "Magazine 545x39 AK 30rnd Ball"), ("Rifle M16A2", 2, "Magazine 556x45 STANAG 30rnd M855 Ball"), ("Rifle M16A2 carbine", 2, "Magazine 556x45 STANAG 30rnd M855 Ball"), ("Rifle VZ58P", 2, "Magazine 762x39 Vz58 30rnd Ball"),
+        ("Rifle M21", 1), ("Rifle SVD", 1, "Magazine 762x54 SVD 10rnd Sniper"), ("Handgun M9", 2, "Magazine 9x19 M9 15rnd Ball"), ("Handgun PM", 2, "Magazine 9x18 PM 8rnd Ball"),
         ("Magazine 545x39 AK 30rnd Ball", 6), ("Magazine 556x45 STANAG 30rnd M855 Ball", 6),
         ("Magazine 762x39 Vz58 30rnd Ball", 4), ("Magazine 762x54 SVD 10rnd Sniper", 2),
         ("Magazine 9x19 M9 15rnd Ball", 4), ("Magazine 9x18 PM 8rnd Ball", 4),
@@ -55,12 +55,20 @@ def main():
     blocks = []
     for table, entries in TABLES.items():
         rows = []
-        for name, weight in entries:
+        for entry in entries:
+            name, weight = entry[0], entry[1]
             resource = catalog.get(name)
             if not resource:
                 missing.append(name)
                 continue
-            rows.append(f'\t\t"{weight}|{resource}"')
+            row = f"{weight}|{resource}"
+            if len(entry) > 2:
+                companion = catalog.get(entry[2])
+                if not companion:
+                    missing.append(entry[2])
+                    continue
+                row += f"|{companion}"
+            rows.append(f'\t\t"{row}"')
         blocks.append(f"\tstatic const ref array<string> {table} = {{\n" + ",\n".join(rows) + "\n\t};")
 
     if missing:
