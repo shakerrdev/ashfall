@@ -117,6 +117,8 @@ class ASH_AdminCommand : ScrServerCommand
 				return OnTarget(ASH_EAdminAction.KIT, args, 1, issuerId);
 			case "strip":
 				return OnTarget(ASH_EAdminAction.STRIP, args, 1, issuerId);
+			case "healall":
+				return Run(0, ASH_EAdminAction.HEAL_ALL, 0);
 			case "say":
 				return Say(args);
 			case "crash":
@@ -147,7 +149,7 @@ class ASH_AdminCommand : ScrServerCommand
 		text += "#ash set <food|water|blood|temp|wet> <value> [player]\n";
 		text += "#ash rate <x> | pause | time <hour> | weather <clear|cloudy|overcast|rainy|dynamic>\n";
 		text += "#ash tp <x> <z> [player] | goto <player> | bring <player>\n";
-		text += "#ash spawn <prefab> [count] | loot [clear|debug] | humanity <amount> [player] | zombies [count|clear|toggle] | vehicles | crash [player] | say <message> | kit [player] | strip [player] | debug";
+		text += "#ash spawn <prefab> [count] | loot [clear|debug] | humanity <amount> [player] | zombies [count|clear|toggle] | vehicles | crash [player] | say <message> | healall | kit [player] | strip [player] | debug";
 		return Ok(text);
 	}
 

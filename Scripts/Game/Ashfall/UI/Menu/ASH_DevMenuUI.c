@@ -579,6 +579,10 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		AddButton(row, "Refill abandoned vehicles", ASH_DevButton.Remote(ASH_EAdminAction.VEHICLES_REFILL));
 		AddButton(row, "Crash site near target", ASH_DevButton.Remote(ASH_EAdminAction.CRASH_SITE));
 
+		AddHeading("All players");
+		row = AddRow();
+		AddButton(row, "Heal everyone", ASH_DevButton.Remote(ASH_EAdminAction.HEAL_ALL));
+
 		AddHeading("Message all players");
 		row = AddRow();
 		m_Broadcast = AddEditBox(row, "Text", "Server restart in 10 minutes");

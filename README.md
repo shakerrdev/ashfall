@@ -78,6 +78,7 @@ Type in chat. Admin only on servers; open to everyone when playing from Workbenc
 | `#ash vehicles` | refill abandoned vehicles |
 | `#ash crash [player]` | spawn a crash site near a player |
 | `#ash say <message>` | show a message to every player |
+| `#ash healall` | heal every player |
 | `#ash kit [player]` / `#ash strip [player]` | give a test kit or empty the inventory |
 | `#ash humanity <amount> [player]` | change humanity |
 | `#ash debug` | toggle the local debug overlay |

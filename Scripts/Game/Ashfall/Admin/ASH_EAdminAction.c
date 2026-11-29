@@ -31,5 +31,6 @@ enum ASH_EAdminAction
 	STRIP,
 	KIT,
 	CRASH_SITE,
-	BROADCAST
+	BROADCAST,
+	HEAL_ALL
 }

@@ -107,6 +107,8 @@ class ASH_AdminActions
 				return SpawnCrashSite(targetId);
 			case ASH_EAdminAction.BROADCAST:
 				return Broadcast(text);
+			case ASH_EAdminAction.HEAL_ALL:
+				return HealAll();
 		}
 
 		return Fail("Unknown action");
@@ -475,6 +477,24 @@ class ASH_AdminActions
 		}
 
 		return Ok(string.Format("Gave %1 a test kit (%2 of %3 items in the inventory)", GetPlayerName(targetId), given, KIT.Count()));
+	}
+
+	static ASH_AdminResult HealAll()
+	{
+		array<int> playerIds = {};
+		GetGame().GetPlayerManager().GetPlayers(playerIds);
+		int healed;
+		foreach (int playerId : playerIds)
+		{
+			ASH_SurvivalComponent survival = GetSurvival(playerId);
+			if (!survival)
+				continue;
+
+			survival.FullHeal();
+			healed++;
+		}
+
+		return Ok(string.Format("Healed %1 players", healed));
 	}
 
 	static ASH_AdminResult Broadcast(string text)
