@@ -61,6 +61,11 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 
 		int victimId = instigatorContextData.GetVictimPlayerID();
 		int killerId = instigatorContextData.GetKillerPlayerID();
+
+		ASH_PlayerStatsComponent deadStats = ASH_PlayerStatsComponent.Find(victimId);
+		if (deadStats)
+			deadStats.NotifyDeath();
+
 		if (victimId <= 0 || killerId <= 0 || victimId == killerId)
 			return;
 

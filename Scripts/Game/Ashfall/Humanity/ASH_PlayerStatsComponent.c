@@ -138,6 +138,29 @@ class ASH_PlayerStatsComponent : ScriptComponent
 		Replication.BumpMe();
 	}
 
+	void NotifyDeath()
+	{
+		int minutes = GetMinutesAlive();
+		if (GetOwner() == GetGame().GetPlayerController())
+		{
+			RpcDo_ShowDeath(minutes, m_iZombieKills, m_iMurders, m_iBanditKills);
+			return;
+		}
+
+		Rpc(RpcDo_ShowDeath, minutes, m_iZombieKills, m_iMurders, m_iBanditKills);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
+	protected void RpcDo_ShowDeath(int minutes, int zombieKills, int murders, int banditKills)
+	{
+		string survived = string.Format("You survived %1 minutes", minutes);
+		if (minutes >= 120)
+			survived = string.Format("You survived %1 hours %2 minutes", minutes / 60, minutes % 60);
+
+		string text = string.Format("%1.\nZombies killed: %2\nMurders: %3\nBandits killed: %4", survived, zombieKills, murders, banditKills);
+		SCR_HintManagerComponent.ShowCustomHint(text, "You are dead", 15);
+	}
+
 	void Restore(ASH_PlayerRecord record)
 	{
 		m_iHumanity = record.m_iHumanity;
