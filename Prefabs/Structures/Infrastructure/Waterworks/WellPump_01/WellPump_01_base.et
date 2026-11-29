@@ -1,0 +1,28 @@
+GenericEntity : "{533AC2E8A0F5272A}Prefabs/Structures/BuildingParts/BuildingParts_Base.et" {
+ ID "5272E317A914F6DB"
+ components {
+  ActionsManagerComponent "{7525557C959BAC6C}" {
+   ActionContexts {
+    UserActionContext "{1FDB784E4146F236}" {
+     ContextName "ash_water"
+     Position PointInfo "{36C920B0D9DBCDA8}" {
+      Offset 0 1 0
+     }
+     Radius 2.5
+    }
+   }
+   additionalActions {
+    ASH_DrinkWaterAction "{8C09BDAB82C3BFB2}" {
+     ParentContextList {
+      "ash_water"
+     }
+     UIInfo UIInfo "{42AE95935FF63CFF}" {
+      Name "Drink water"
+     }
+     VisibilityRange 3
+     Duration 3
+    }
+   }
+  }
+ }
+}

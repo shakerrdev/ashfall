@@ -1,0 +1,28 @@
+StaticModelEntity : "{A52C6DE05FE53B3B}Prefabs/Structures/Core/StaticObject_base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  ActionsManagerComponent "{191FD4691B0DF01E}" {
+   ActionContexts {
+    UserActionContext "{C30716057F7B04CD}" {
+     ContextName "ash_water"
+     Position PointInfo "{CF8C116113829C31}" {
+      Offset 0 1 0
+     }
+     Radius 2.5
+    }
+   }
+   additionalActions {
+    ASH_DrinkWaterAction "{41843598ADECADA8}" {
+     ParentContextList {
+      "ash_water"
+     }
+     UIInfo UIInfo "{79114218094B141D}" {
+      Name "Drink water"
+     }
+     VisibilityRange 3
+     Duration 3
+    }
+   }
+  }
+ }
+}

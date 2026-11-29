@@ -1,0 +1,28 @@
+SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Building_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  ActionsManagerComponent "{D09E0D406CA673A4}" {
+   ActionContexts {
+    UserActionContext "{EA15EE438DE3D274}" {
+     ContextName "ash_water"
+     Position PointInfo "{FABEE67997D2E635}" {
+      Offset 0 1 0
+     }
+     Radius 2.5
+    }
+   }
+   additionalActions {
+    ASH_DrinkWaterAction "{5ACFA61698F5DFD3}" {
+     ParentContextList {
+      "ash_water"
+     }
+     UIInfo UIInfo "{0C520C5C3A2D7711}" {
+      Name "Drink water"
+     }
+     VisibilityRange 3
+     Duration 3
+    }
+   }
+  }
+ }
+}
