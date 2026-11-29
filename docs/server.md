@@ -1,0 +1,59 @@
+# Running an Ashfall server
+
+Ashfall runs on the normal Arma Reforger dedicated server. Until it is on the Workshop, copy the packed addon (`work/build`) into the server's addons folder.
+
+## server.json
+
+```json
+{
+  "bindAddress": "",
+  "bindPort": 2001,
+  "publicAddress": "",
+  "publicPort": 2001,
+  "game": {
+    "name": "Ashfall | Arland",
+    "password": "",
+    "passwordAdmin": "change-me",
+    "admins": [],
+    "scenarioId": "{EE5BF01CECC9F3B4}Missions/Ashfall_Arland.conf",
+    "maxPlayers": 32,
+    "visible": true,
+    "gameProperties": {
+      "serverMaxViewDistance": 2500,
+      "networkViewDistance": 1500,
+      "disableThirdPerson": true,
+      "battlEye": true
+    },
+    "mods": [
+      {
+        "modId": "E5EC9E1C2AB2B3B3",
+        "name": "Ashfall"
+      }
+    ]
+  },
+  "operating": {
+    "playerSaveTime": 120,
+    "aiLimit": 80
+  }
+}
+```
+
+## Admins
+
+Players in `admins` (or logged in with `#login <passwordAdmin>`) can use the F6 dev menu and the `#ash` chat commands.
+
+## Persistence
+
+The scenario uses the game's own persistence system (`Configs/Systems/AshfallSystems.conf`). Survival stats and humanity are saved with the player and come back after a reconnect or a server restart, together with the character and its inventory.
+
+## Tuning
+
+Everything below lives as attributes on the game mode entity in `Worlds/Ashfall_Arland_Layers/default.layer` and can be changed in Workbench:
+
+| Component | What you can tune |
+| --- | --- |
+| `ASH_FreshSpawnComponent` | beach spawns, stripping the loadout, starting items |
+| `ASH_LootManagerComponent` | spawn radius, items per building, respawn and cleanup times, world cap |
+| `ASH_ZombieManagerComponent` | zombies per player, world cap, spawn and despawn distances, gunshot range, drop chance |
+| `ASH_HumanityManagerComponent` | murder penalty, bandit kill reward, recovery per minute |
+| `ASH_VehicleManagerComponent` | number of abandoned vehicles, fuel range, prefabs, refill interval |
