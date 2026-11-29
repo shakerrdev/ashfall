@@ -77,6 +77,7 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		m_iMaxZombies = ASH_ServerSettings.GetInt("zombiesMax", m_iMaxZombies);
 		m_fGunshotRange = ASH_ServerSettings.GetFloat("zombiesGunshotRange", m_fGunshotRange);
 		m_fDropChance = ASH_ServerSettings.GetFloat("zombiesDropChance", m_fDropChance);
+		ASH_ZombieComponent.s_bRunners = ASH_ServerSettings.GetBool("zombiesSprintExperimental", false);
 		if (Replication.IsServer())
 			GetGame().GetCallqueue().CallLater(Update, m_fInterval * 1000, true);
 	}

@@ -38,6 +38,8 @@ class ASH_ZombieComponent : ScriptComponent
 	protected static const float HEARING_RANGE = 12;
 	protected static const float NIGHT_SIGHT_FACTOR = 0.6;
 
+	static bool s_bRunners;
+
 	protected SCR_AIGroup m_Group;
 	protected AIWaypoint m_Waypoint;
 	protected IEntity m_Target;
@@ -165,6 +167,9 @@ class ASH_ZombieComponent : ScriptComponent
 		if (now >= m_fNextRepath)
 		{
 			m_fNextRepath = now + CHASE_REPATH_SECONDS;
+			if (s_bRunners && SprintTo(m_Target))
+				return;
+
 			MoveTo(m_Target.GetOrigin(), CHASE_WAYPOINT);
 		}
 	}
@@ -324,6 +329,26 @@ class ASH_ZombieComponent : ScriptComponent
 		vector target = m_vHome + Vector(Math.Cos(angle) * radius, 0, Math.Sin(angle) * radius);
 		target[1] = GetOwner().GetWorld().GetSurfaceY(target[0], target[2]);
 		MoveTo(target, WANDER_WAYPOINT);
+	}
+
+	protected bool SprintTo(IEntity target)
+	{
+		AIControlComponent control = AIControlComponent.Cast(GetOwner().FindComponent(AIControlComponent));
+		if (!control)
+			return false;
+
+		AIAgent agent = control.GetControlAIAgent();
+		if (!agent)
+			return false;
+
+		AICommunicationComponent mailbox = agent.GetCommunicationComponent();
+		if (!mailbox)
+			return false;
+
+		ClearWaypoint();
+		SCR_AIMessage_Move message = SCR_AIMessage_Move.Create(target, vector.Zero, EMovementType.SPRINT, false, null);
+		message.SetReceiver(agent);
+		return mailbox.RequestBroadcast(message, agent);
 	}
 
 	protected void MoveTo(vector target, ResourceName waypointPrefab)
