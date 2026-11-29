@@ -36,6 +36,9 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 	[Attribute("0.25", desc: "Chance per missing zombie to spawn one in the wild when no town is near", category: "Zombies")]
 	protected float m_fWildernessChance;
 
+	[Attribute("120", desc: "Zombies within this distance of a gunshot go for the shooter", category: "Zombies")]
+	protected float m_fGunshotRange;
+
 	[Attribute("0.35", desc: "Chance a killed zombie drops an item", category: "Zombies")]
 	protected float m_fDropChance;
 
@@ -69,6 +72,36 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 	{
 		GetGame().GetCallqueue().Remove(Update);
 		super.OnDelete(owner);
+	}
+
+	override void OnPlayerSpawnFinalize_S(SCR_SpawnRequestComponent requestComponent, SCR_SpawnHandlerComponent handlerComponent, SCR_SpawnData data, IEntity entity)
+	{
+		super.OnPlayerSpawnFinalize_S(requestComponent, handlerComponent, data, entity);
+		if (!entity)
+			return;
+
+		EventHandlerManagerComponent events = EventHandlerManagerComponent.Cast(entity.FindComponent(EventHandlerManagerComponent));
+		if (events)
+			events.RegisterScriptHandler("OnProjectileShot", this, OnPlayerShot);
+	}
+
+	protected void OnPlayerShot(int playerId, BaseWeaponComponent weapon, IEntity entity)
+	{
+		IEntity shooter = GetGame().GetPlayerManager().GetPlayerControlledEntity(playerId);
+		if (!shooter)
+			return;
+
+		vector origin = shooter.GetOrigin();
+		float rangeSq = m_fGunshotRange * m_fGunshotRange;
+		foreach (IEntity zombie : m_aZombies)
+		{
+			if (!zombie || vector.DistanceSqXZ(zombie.GetOrigin(), origin) > rangeSq)
+				continue;
+
+			ASH_ZombieComponent component = ASH_ZombieComponent.Find(zombie);
+			if (component)
+				component.Alert(shooter);
+		}
 	}
 
 	override void OnControllableDestroyed(notnull SCR_InstigatorContextData instigatorContextData)

@@ -70,6 +70,12 @@ class ASH_ZombieComponent : ScriptComponent
 			SCR_EntityHelper.DeleteEntityAndChildren(m_Group);
 	}
 
+	void Alert(IEntity target)
+	{
+		if (!m_Target && IsValidTarget(target, GetOwner().GetOrigin(), m_fLoseRange))
+			m_Target = target;
+	}
+
 	IEntity GetTarget()
 	{
 		return m_Target;
