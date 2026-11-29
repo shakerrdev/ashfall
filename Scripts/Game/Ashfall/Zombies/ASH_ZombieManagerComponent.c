@@ -92,7 +92,10 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 
 		EventHandlerManagerComponent events = EventHandlerManagerComponent.Cast(entity.FindComponent(EventHandlerManagerComponent));
 		if (events)
+		{
 			events.RegisterScriptHandler("OnProjectileShot", this, OnPlayerShot);
+			events.RegisterScriptHandler("OnGrenadeThrown", this, OnPlayerShot);
+		}
 	}
 
 	protected void OnPlayerShot(int playerId, BaseWeaponComponent weapon, IEntity entity)
