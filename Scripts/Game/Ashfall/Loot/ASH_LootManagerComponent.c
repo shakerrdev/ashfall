@@ -310,10 +310,9 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		}
 
 		BaseWorld world = GetGame().GetWorld();
-		vector mins, maxs;
-		world.GetBoundBox(mins, maxs);
-		vector center = (mins + maxs) * 0.5;
-		float radius = Math.Max(maxs[0] - mins[0], maxs[2] - mins[2]) * 0.75;
+		vector center;
+		float radius;
+		ASH_WorldUtils.GetMapCircle(center, radius);
 		world.QueryEntitiesBySphere(center, radius, OnExistingLoot, null, EQueryEntitiesFlags.DYNAMIC);
 	}
 

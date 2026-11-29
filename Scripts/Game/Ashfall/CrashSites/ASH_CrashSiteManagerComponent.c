@@ -154,13 +154,13 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 
 	protected bool SpawnSite(vector position)
 	{
-		IEntity wreck = SpawnAt(WRECKS.GetRandomElement(), position, Math.RandomFloat(0, 360));
+		IEntity wreck = ASH_WorldUtils.SpawnPrefab(WRECKS.GetRandomElement(), position, Math.RandomFloat(0, 360));
 		if (!wreck)
 			return false;
 
 		ASH_CrashSiteRecord site = new ASH_CrashSiteRecord();
 		site.m_Wreck = wreck;
-		site.m_Smoke = SpawnAt(SMOKE_PREFAB, position + Vector(0, 1, 0), 0);
+		site.m_Smoke = ASH_WorldUtils.SpawnPrefab(SMOKE_PREFAB, position + Vector(0, 1, 0), 0);
 		site.m_fSpawnedAt = GetGame().GetWorld().GetWorldTime();
 
 		BaseWorld world = GetGame().GetWorld();
@@ -173,7 +173,7 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 			vector spot = Vector(x, world.GetSurfaceY(x, z) + 0.1, z);
 
 			int index = m_Table.PickIndex();
-			IEntity item = SpawnAt(m_Table.m_aPrefabs[index], spot, Math.RandomFloat(0, 360));
+			IEntity item = ASH_WorldUtils.SpawnPrefab(m_Table.m_aPrefabs[index], spot, Math.RandomFloat(0, 360));
 			if (item)
 				site.m_aLoot.Insert(item);
 
@@ -181,7 +181,7 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 			if (companion.IsEmpty())
 				continue;
 
-			IEntity extra = SpawnAt(companion, spot + Vector(0.2, 0.05, 0.2), Math.RandomFloat(0, 360));
+			IEntity extra = ASH_WorldUtils.SpawnPrefab(companion, spot + Vector(0.2, 0.05, 0.2), Math.RandomFloat(0, 360));
 			if (extra)
 				site.m_aLoot.Insert(extra);
 		}
@@ -219,19 +219,4 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 		}
 	}
 
-	protected IEntity SpawnAt(ResourceName prefab, vector position, float yaw)
-	{
-		Resource resource = Resource.Load(prefab);
-		if (!resource || !resource.IsValid())
-			return null;
-
-		vector transform[4];
-		Math3D.AnglesToMatrix(Vector(yaw, 0, 0), transform);
-		transform[3] = position;
-
-		EntitySpawnParams params = new EntitySpawnParams();
-		params.TransformMode = ETransformMode.WORLD;
-		params.Transform = transform;
-		return GetGame().SpawnEntityPrefab(resource, GetGame().GetWorld(), params);
-	}
 }
