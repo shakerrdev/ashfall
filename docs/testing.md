@@ -1,0 +1,58 @@
+# Testing checklist
+
+Everything below compiles, but most of it was written without a playtest. Tick items off as you try them in game (`Play Ashfall.cmd`). F6 opens the dev menu, `#ash help` lists chat commands.
+
+## Survival
+
+- [ ] Eat each food and drink, use the heat pack, antibiotics and a vanilla canteen
+- [ ] Rain and swimming make you wet and cold, shelter and vehicles warm you
+- [ ] Wearing more clothes slows cooling (`#ash rate 20` speeds things up)
+- [ ] Stand next to a lit fireplace: status shows WARM and wetness drops
+- [ ] Use firewood: a campfire appears in front of you and goes out after 20 minutes
+- [ ] Use the camp shovel next to a tree: you get firewood, the shovel stays
+- [ ] Use a well or water pump: water goes up and canteens refill
+- [ ] Crouch still in a pond or river: status shows DRINKING
+- [ ] Use a stash crate: a wooden box appears and you can store items in it
+
+## Loot
+
+- [ ] Houses, shops, pubs, drugstores, sheds, farms, fuel stations and military buildings get loot (`#ash loot`, `#ash loot debug`)
+- [ ] Weapons come with magazines
+- [ ] Loot does not appear inside walls
+- [ ] `#ash crash` spawns a wreck with smoke and military loot
+
+## Zombies
+
+- [ ] `#ash zombies 3`: zombies appear near you, wander, notice you, chase and hit
+- [ ] Hits cost blood, sometimes cause bleeding or infection
+- [ ] Crouching and prone let you get closer, sprinting and gunshots draw them in
+- [ ] Zombies cannot hurt you inside a vehicle
+- [ ] Killed zombies sometimes drop an item, kills show on the F7 monitor
+- [ ] Soldier zombies appear near military buildings
+- [ ] Zombies far away from everyone disappear
+
+## Humanity
+
+- [ ] F7 shows humanity, kills and time alive
+- [ ] Death shows a summary, respawn shows a welcome tip
+- [ ] `#ash humanity -5000` makes you a bandit (HUD tag), respawn gives a pistol
+- [ ] `#ash humanity 5000` makes you a hero, respawn gives extra supplies
+
+## Vehicles
+
+- [ ] About 10 civilian cars stand in towns with little fuel and damaged parts
+- [ ] Jerrycans and repair kits turn up as loot and work on them
+
+## Dev menu
+
+- [ ] Every button on every tab, sliders, item search and spawn
+- [ ] Teleport map shows players, click and "Teleport here" works
+- [ ] Places list teleports to towns
+- [ ] Free camera starts, F6 leaves it
+- [ ] Game Master opens for admins
+- [ ] Pause menu shows the Ashfall Dev Menu button above Exit
+
+## Server
+
+- [ ] `profile/Ashfall/settings.json` is written on first start and changes apply after a restart
+- [ ] With persistence on (dedicated server with the mission header), stats and humanity come back after a reconnect
