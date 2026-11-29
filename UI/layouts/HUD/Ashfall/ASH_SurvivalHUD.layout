@@ -176,7 +176,7 @@ FrameWidgetClass {
        Slot LayoutSlot "{7B112E1EE61B3082}" {
        }
        AllowHeightOverride 1
-       HeightOverride 100
+       HeightOverride 120
        {
         RichTextWidgetClass "{5701A0364555F12F}" {
          Name "Monitor"

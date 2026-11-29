@@ -4,7 +4,7 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 
 	protected static const float PANEL_WIDTH = 220;
 	protected static const float PANEL_HEIGHT = 170;
-	protected static const float MONITOR_HEIGHT = 100;
+	protected static const float MONITOR_HEIGHT = 120;
 
 	protected ref Color m_ColorGood = Color.FromSRGBA(230, 230, 230, 255);
 	protected ref Color m_ColorWarn = Color.FromSRGBA(242, 193, 78, 255);
@@ -126,6 +126,65 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 		return m_ColorGood;
 	}
 
+	protected string Bar(float value)
+	{
+		int filled = Math.Round(Math.Clamp(value, 0, 1) * 5);
+		string bar;
+		for (int i = 0; i < 5; i++)
+		{
+			if (i < filled)
+				bar += "|";
+			else
+				bar += ".";
+		}
+
+		return bar;
+	}
+
+	protected float GetVisibility()
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(m_Survival.GetOwner());
+		if (!character)
+			return 0;
+
+		float value = 1;
+		CharacterControllerComponent controller = character.GetCharacterController();
+		if (controller)
+		{
+			if (controller.GetStance() == ECharacterStance.PRONE)
+				value = 0.35;
+			else if (controller.GetStance() == ECharacterStance.CROUCH)
+				value = 0.6;
+		}
+
+		ChimeraWorld world = GetGame().GetWorld();
+		TimeAndWeatherManagerEntity weather;
+		if (world)
+			weather = world.GetTimeAndWeatherManager();
+
+		if (weather && weather.IsNightHour(weather.GetTime().ToTimeOfTheDay()))
+			value *= 0.6;
+
+		return value;
+	}
+
+	protected float GetNoise()
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(m_Survival.GetOwner());
+		if (!character)
+			return 0;
+
+		if (character.IsInVehicle())
+			return 1;
+
+		Physics physics = character.GetPhysics();
+		float speed;
+		if (physics)
+			speed = physics.GetVelocity().Length();
+
+		return Math.Clamp(speed / 6, 0.1, 1);
+	}
+
 	protected void UpdateMonitor()
 	{
 		if (!m_wMonitorRow || !m_wPanel)
@@ -154,6 +213,7 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 		}
 
 		string text = string.Format("HUMANITY %1 (%2)\nZOMBIES KILLED %3\nMURDERS %4  BANDITS %5\nALIVE %6 MIN", stats.GetHumanity(), stats.GetStanding(), stats.GetZombieKills(), stats.GetMurders(), stats.GetBanditKills(), WholeNumber(stats.GetMinutesAlive()));
+		text += "\nSEEN " + Bar(GetVisibility()) + "  HEARD " + Bar(GetNoise());
 		m_wMonitor.SetText(text);
 		m_wMonitor.SetColor(m_ColorGood);
 	}
