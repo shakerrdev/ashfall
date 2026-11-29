@@ -67,7 +67,10 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 		if (m_wStatus)
 		{
 			m_wStatus.SetText(BuildStatusText());
-			m_wStatus.SetColor(m_ColorBad);
+			if (HasBadStatus())
+				m_wStatus.SetColor(m_ColorBad);
+			else
+				m_wStatus.SetColor(m_ColorGood);
 		}
 
 		UpdateMonitor();
@@ -153,6 +156,11 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 		string text = string.Format("HUMANITY %1 (%2)\nZOMBIES KILLED %3\nMURDERS %4  BANDITS %5\nALIVE %6 MIN", stats.GetHumanity(), stats.GetStanding(), stats.GetZombieKills(), stats.GetMurders(), stats.GetBanditKills(), WholeNumber(stats.GetMinutesAlive()));
 		m_wMonitor.SetText(text);
 		m_wMonitor.SetColor(m_ColorGood);
+	}
+
+	protected bool HasBadStatus()
+	{
+		return m_Survival.HasFlag(ASH_ESurvivalFlags.BLEEDING) || m_Survival.IsInfected() || m_Survival.GetWetness() > 0.3;
 	}
 
 	protected string BuildStatusText()
