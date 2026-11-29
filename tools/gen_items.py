@@ -81,6 +81,10 @@ def prefab(item):
    }}
   }}
 {mesh_block}  RigidBody "{{{guid(item_id, "rigidbody")}}}" {{
+   Mass {num(item.get("mass", 0.3))}
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
   }}
   SCR_ConsumableItemComponent "{{{guid(item_id, "consumable")}}}" {{
 {effect_block(item, item_id)}

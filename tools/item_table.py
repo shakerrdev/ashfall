@@ -6,28 +6,10 @@ ITEMS = [
         "description": "A can of baked beans. Filling, and good for your blood.",
         "food": 0.45,
         "blood": 800,
-        "mesh": None,
-        "dimensions": [
-            7,
-            11,
-            7
-        ],
-        "volume": 300
-    },
-    {
-        "id": "Sardines",
-        "folder": "Food",
-        "name": "Sardines",
-        "description": "A flat tin of sardines in oil.",
-        "food": 0.35,
-        "blood": 600,
-        "mesh": None,
-        "dimensions": [
-            10,
-            3,
-            6
-        ],
-        "volume": 150
+        "mesh": "{FACB1ED350C087F9}Assets/Props/Garbage/Generic/LitterInterior_01/LitterInterior_01_TinCan_01.xob",
+        "dimensions": [7, 11, 7],
+        "volume": 300,
+        "mass": 0.45,
     },
     {
         "id": "CannedPasta",
@@ -36,28 +18,22 @@ ITEMS = [
         "description": "Pasta in tomato sauce. Tastes like tin.",
         "food": 0.5,
         "blood": 800,
-        "mesh": None,
-        "dimensions": [
-            7,
-            11,
-            7
-        ],
-        "volume": 300
+        "mesh": "{63D5A74A4D27B669}Assets/Props/Garbage/Generic/LitterInterior_01/LitterInterior_01_TinCan_02.xob",
+        "dimensions": [7, 11, 7],
+        "volume": 300,
+        "mass": 0.45,
     },
     {
-        "id": "SausagesAndBeans",
+        "id": "Sardines",
         "folder": "Food",
-        "name": "Sausages and Beans",
-        "description": "A can of sausages in bean sauce.",
-        "food": 0.5,
-        "blood": 800,
-        "mesh": None,
-        "dimensions": [
-            7,
-            11,
-            7
-        ],
-        "volume": 300
+        "name": "Sardines",
+        "description": "A tin of sardines in oil.",
+        "food": 0.35,
+        "blood": 600,
+        "mesh": "{14DFCFC2B9855919}Assets/Props/Garbage/Generic/LitterInterior_01/LitterInterior_01_TinCan_03.xob",
+        "dimensions": [10, 4, 6],
+        "volume": 150,
+        "mass": 0.15,
     },
     {
         "id": "FieldRation",
@@ -67,57 +43,49 @@ ITEMS = [
         "food": 0.8,
         "water": 0.1,
         "blood": 1200,
-        "mesh": None,
-        "dimensions": [
-            15,
-            4,
-            20
-        ],
-        "volume": 600
+        "mesh": "{250B64167B3A6475}Assets/Items/Food/MRE_01.xob",
+        "dimensions": [15, 4, 20],
+        "volume": 600,
+        "mass": 0.6,
+        "use_seconds": 6,
     },
     {
-        "id": "WaterBottle",
-        "folder": "Drinks",
-        "name": "Water Bottle",
-        "description": "A bottle of clean water.",
-        "water": 0.6,
-        "mesh": None,
-        "dimensions": [
-            7,
-            22,
-            7
-        ],
-        "volume": 500
+        "id": "ArmyCrackers",
+        "folder": "Food",
+        "name": "Army Crackers",
+        "description": "Dry army crackers. They keep forever and make you thirsty.",
+        "food": 0.25,
+        "water": -0.05,
+        "blood": 300,
+        "mesh": "{A47ED22E6647430A}Assets/Items/Food/ArmyCrackers_Soviet_01.xob",
+        "dimensions": [10, 3, 14],
+        "volume": 200,
+        "mass": 0.2,
     },
     {
-        "id": "Cola",
+        "id": "DriedMeat",
+        "folder": "Food",
+        "name": "Dried Meat",
+        "description": "Salted, dried meat. Tough but nourishing.",
+        "food": 0.4,
+        "water": -0.05,
+        "blood": 900,
+        "mesh": "{6073CC0058821B73}Assets/Items/Food/Meat_01_Dry.xob",
+        "dimensions": [12, 4, 20],
+        "volume": 400,
+        "mass": 0.4,
+    },
+    {
+        "id": "Soda",
         "folder": "Drinks",
-        "name": "Cola",
-        "description": "A warm can of cola. Sugar and water.",
+        "name": "Soda",
+        "description": "A warm bottle of soda. Sugar and water.",
         "water": 0.4,
         "food": 0.05,
-        "mesh": None,
-        "dimensions": [
-            7,
-            12,
-            7
-        ],
-        "volume": 330
-    },
-    {
-        "id": "LemonSoda",
-        "folder": "Drinks",
-        "name": "Lemon Soda",
-        "description": "A can of lemon soda.",
-        "water": 0.4,
-        "food": 0.05,
-        "mesh": None,
-        "dimensions": [
-            7,
-            12,
-            7
-        ],
-        "volume": 330
+        "mesh": "{1B98D6F1E0135F12}Assets/Props/Civilian/SodaBottle_01/SodaBottle_01.xob",
+        "dimensions": [7, 24, 7],
+        "volume": 500,
+        "mass": 0.55,
     },
     {
         "id": "HeatPack",
@@ -126,12 +94,9 @@ ITEMS = [
         "description": "Shake to activate. Warms you up when you are cold.",
         "warmth": 4,
         "only_when_needed": True,
-        "mesh": None,
-        "dimensions": [
-            10,
-            2,
-            13
-        ],
-        "volume": 100
-    }
+        "mesh": "{0DD3F35E0FB3E4C5}Assets/Props/Garbage/Military/Food/GarbageFoodMilitary_01/GarbageFoodMilitaryUS_01.xob",
+        "dimensions": [10, 2, 13],
+        "volume": 100,
+        "mass": 0.1,
+    },
 ]
