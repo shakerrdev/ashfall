@@ -110,14 +110,33 @@ class ASH_PlayerStatsComponent : ScriptComponent
 
 	void AddHumanity(int amount)
 	{
+		string before = GetStanding();
 		m_iHumanity += amount;
 		Replication.BumpMe();
+		AnnounceStanding(before);
+	}
+
+	protected void AnnounceStanding(string before)
+	{
+		string after = GetStanding();
+		if (after == before)
+			return;
+
+		string text = "Your humanity is back to normal. You are a survivor again.";
+		if (IsBandit())
+			text = "You have killed too many survivors. Other players will hunt you down for humanity.";
+		else if (IsHero())
+			text = "You are known for protecting survivors. You heal faster and start with more supplies.";
+
+		ShowMessage("You are now a " + after, text);
 	}
 
 	void SetHumanity(int humanity)
 	{
+		string before = GetStanding();
 		m_iHumanity = humanity;
 		Replication.BumpMe();
+		AnnounceStanding(before);
 	}
 
 	void AddZombieKill()
