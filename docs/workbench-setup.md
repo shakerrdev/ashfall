@@ -37,6 +37,8 @@ Once the mod and the game are installed, double-click `tools\Start Dev Loop.cmd`
 
 For a single build, double-click `tools\Build Once.cmd`.
 
+To playtest, double-click `tools\Play Ashfall.cmd`. It starts Arma Reforger in a window with the latest build loaded straight into the Ashfall Arland scenario, and writes the game logs to `work\game-logs` so Claude can read them.
+
 ## 5. Quick test on Arland
 
 The survival component and HUD are attached to every character and player controller through prefab overrides, so they work in any scenario that loads the mod.
