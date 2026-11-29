@@ -8,6 +8,7 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 	protected static const int BEACH_SEARCH_ATTEMPTS = 400;
 	protected static const float BEACH_SHORE_DISTANCE = 40;
 	protected static const float MAP_EDGE_MARGIN = 50;
+	protected static const float SPAWN_CLEARANCE = 1.5;
 
 	[Attribute("1", desc: "Remove everything the spawned character carries except clothing and bags", category: "Fresh spawn")]
 	protected bool m_bStripLoadout;
@@ -23,6 +24,8 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 
 	[Attribute(desc: "Items every fresh spawn gets. Leave empty to use the default bandage, painkillers and flashlight", params: "et", category: "Fresh spawn")]
 	protected ref array<ResourceName> m_aStartingItems;
+
+	protected bool m_bSpawnBlocked;
 
 	protected ref array<ResourceName> m_aDefaultItems = {
 		"{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et",
@@ -99,9 +102,28 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 				continue;
 
 			position = Vector(x, y, z);
+			if (!IsClear(world, position))
+				continue;
+
 			return true;
 		}
 
+		return false;
+	}
+
+	protected bool IsClear(BaseWorld world, vector position)
+	{
+		m_bSpawnBlocked = false;
+		world.QueryEntitiesBySphere(position + Vector(0, 1, 0), SPAWN_CLEARANCE, OnSpawnObstacle);
+		return !m_bSpawnBlocked;
+	}
+
+	protected bool OnSpawnObstacle(IEntity entity)
+	{
+		if (!entity.GetVObject() || GenericTerrainEntity.Cast(entity) || ChimeraCharacter.Cast(entity))
+			return true;
+
+		m_bSpawnBlocked = true;
 		return false;
 	}
 
