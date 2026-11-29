@@ -337,13 +337,13 @@ class ASH_AdminActions
 
 		for (int i = 0; i < count; i++)
 		{
-			if (storageManager && storageManager.TrySpawnPrefabToStorage(prefab))
+			if (storageManager && !IsVehicle(prefab) && storageManager.TrySpawnPrefabToStorage(prefab))
 			{
 				stored++;
 				continue;
 			}
 
-			SpawnOnGround(resource, character);
+			SpawnOnGround(resource, character, IsVehicle(prefab));
 		}
 
 		string name = FileName(prefab);
@@ -490,7 +490,12 @@ class ASH_AdminActions
 		return rounded.ToString();
 	}
 
-	protected static void SpawnOnGround(Resource resource, IEntity character)
+	protected static bool IsVehicle(ResourceName prefab)
+	{
+		return prefab.Contains("Prefabs/Vehicles/");
+	}
+
+	protected static void SpawnOnGround(Resource resource, IEntity character, bool vehicle)
 	{
 		vector transform[4];
 		character.GetWorldTransform(transform);
@@ -500,7 +505,13 @@ class ASH_AdminActions
 		params.Transform[0] = transform[0];
 		params.Transform[1] = transform[1];
 		params.Transform[2] = transform[2];
-		params.Transform[3] = transform[3] + transform[2] * 1.5 + Vector(Math.RandomFloat(-0.5, 0.5), 0.3, Math.RandomFloat(-0.5, 0.5));
+		float distance = 1.5;
+		if (vehicle)
+			distance = 7;
+
+		vector position = transform[3] + transform[2] * distance + Vector(Math.RandomFloat(-0.5, 0.5), 0, Math.RandomFloat(-0.5, 0.5));
+		position[1] = character.GetWorld().GetSurfaceY(position[0], position[2]) + 0.3;
+		params.Transform[3] = position;
 		GetGame().SpawnEntityPrefab(resource, character.GetWorld(), params);
 	}
 

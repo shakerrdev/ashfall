@@ -23,6 +23,7 @@ VANILLA_GROUPS = [
     ("Headgear", r"Prefabs/Characters/HeadGear/"),
     ("Uniforms", r"Prefabs/Characters/Uniforms/"),
     ("Footwear", r"Prefabs/Characters/Footwear/"),
+    ("Vehicles", r"Prefabs/Vehicles/Wheeled/(S105|S1203|UAZ469|Ural4320|M151A2|M998|M923A1|BTR70|BRDM2)/[^/]+\.et$"),
 ]
 
 EXCLUDE = re.compile(
