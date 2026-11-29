@@ -63,6 +63,8 @@ class ASH_SurvivalComponent : ScriptComponent
 	protected bool m_bFireFound;
 
 	protected static const float FIRE_RADIUS = 4;
+	protected static const float FRESH_WATER_PER_SECOND = 0.04;
+	protected static const float FRESH_WATER_LITERS_PER_SECOND = 0.05;
 	protected static const float INSULATION_PER_CLOTH = 0.08;
 	protected static const float MIN_INSULATION_FACTOR = 0.45;
 
@@ -343,6 +345,11 @@ class ASH_SurvivalComponent : ScriptComponent
 		m_fFood = Math.Max(0, m_fFood - dt * activity / (m_fFoodMinutes * 60));
 		m_fWater = Math.Max(0, m_fWater - dt * activity / (m_fWaterMinutes * 60));
 
+		bool drinking = controller.GetStance() == ECharacterStance.CROUCH && speed < 0.3 && IsInFreshWater(character);
+		SetFlag(ASH_ESurvivalFlags.DRINKING, drinking);
+		if (drinking)
+			DrinkFreshWater(character, realDt);
+
 		UpdateTemperature(dt, speed);
 		UpdateSickness(dt);
 		UpdateBlood(dt);
@@ -400,6 +407,40 @@ class ASH_SurvivalComponent : ScriptComponent
 		SetFlag(ASH_ESurvivalFlags.IN_RAIN, inRain);
 		SetFlag(ASH_ESurvivalFlags.BLEEDING, bleeding);
 		SetFlag(ASH_ESurvivalFlags.NEAR_FIRE, IsNearFire(character));
+	}
+
+	protected bool IsInFreshWater(IEntity character)
+	{
+		vector feet = character.GetOrigin() + Vector(0, 0.15, 0);
+		vector surface;
+		EWaterSurfaceType type;
+		vector transform[4];
+		vector extents;
+		if (!ChimeraWorldUtils.TryGetWaterSurface(character.GetWorld(), feet, surface, type, transform, extents))
+			return false;
+
+		return type == EWaterSurfaceType.WST_POND || type == EWaterSurfaceType.WST_RIVER;
+	}
+
+	protected void DrinkFreshWater(IEntity character, float dt)
+	{
+		m_fWater = Math.Min(1, m_fWater + FRESH_WATER_PER_SECOND * dt);
+
+		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(character.FindComponent(SCR_InventoryStorageManagerComponent));
+		if (!storage)
+			return;
+
+		array<IEntity> items = {};
+		storage.GetItems(items);
+		foreach (IEntity item : items)
+		{
+			SCR_WaterContainerComponent container;
+			if (item)
+				container = SCR_WaterContainerComponent.Cast(item.FindComponent(SCR_WaterContainerComponent));
+
+			if (container)
+				container.AddWater_S(FRESH_WATER_LITERS_PER_SECOND * dt);
+		}
 	}
 
 	protected float GetInsulationFactor()

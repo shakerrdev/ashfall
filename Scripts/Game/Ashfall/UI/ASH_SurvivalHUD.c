@@ -174,6 +174,9 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 		if (m_Survival.HasFlag(ASH_ESurvivalFlags.NEAR_FIRE))
 			parts.Insert("WARM");
 
+		if (m_Survival.HasFlag(ASH_ESurvivalFlags.DRINKING))
+			parts.Insert("DRINKING");
+
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.GetLocal();
 		if (stats && (stats.IsBandit() || stats.IsHero()))
 		{
