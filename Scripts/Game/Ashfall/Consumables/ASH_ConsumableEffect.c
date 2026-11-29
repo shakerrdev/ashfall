@@ -19,9 +19,6 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 	[Attribute("0", desc: "Only allow use when the item would actually help", category: "Ashfall")]
 	protected bool m_bOnlyWhenNeeded;
 
-	[Attribute(uiwidget: UIWidgets.SearchComboBox, desc: "Vanilla consumable type, decides the use animation", enums: ParamEnumArray.FromEnum(SCR_EConsumableType), category: "Ashfall")]
-	protected SCR_EConsumableType m_eAnimationType;
-
 	override bool CanApplyEffect(notnull IEntity target, notnull IEntity user, out SCR_EConsumableFailReason failReason)
 	{
 		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(target);
@@ -72,6 +69,6 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 
 	void ASH_ConsumableEffect()
 	{
-		m_eConsumableType = m_eAnimationType;
+		m_eConsumableType = SCR_EConsumableType.MORPHINE;
 	}
 }

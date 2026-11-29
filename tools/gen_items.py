@@ -28,7 +28,6 @@ def effect_block(item, item_id):
         lines.append("    m_bCuresInfection 1")
     if item.get("only_when_needed"):
         lines.append("    m_bOnlyWhenNeeded 1")
-    lines.append(f"    m_eAnimationType {item.get('animation', 'MORPHINE')}")
     lines.append("   }")
     return "\n".join(lines)
 

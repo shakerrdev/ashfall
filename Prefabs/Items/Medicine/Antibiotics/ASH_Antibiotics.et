@@ -13,7 +13,6 @@ GenericEntity : "{3238FC0BDB67AA78}Prefabs/Items/Medicine/MorphineInjection_01/M
    m_ConsumableEffect ASH_ConsumableEffect "{59E68C74C1F3910E}" {
     m_bCuresInfection 1
     m_bOnlyWhenNeeded 1
-    m_eAnimationType MORPHINE
    }
   }
  }
