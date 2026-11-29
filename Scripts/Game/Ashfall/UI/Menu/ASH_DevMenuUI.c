@@ -581,7 +581,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 
 		AddHeading("Message all players");
 		row = AddRow();
-		m_Broadcast = AddEditBox(row, "Text");
+		m_Broadcast = AddEditBox(row, "Text", "Server restart in 10 minutes");
 		AddButton(row, "Send", ASH_DevButton.Local("say"), false);
 
 		AddHeading("Camera and editor");
@@ -1005,7 +1005,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		return button;
 	}
 
-	protected SCR_EditBoxComponent AddEditBox(Widget parent, string label)
+	protected SCR_EditBoxComponent AddEditBox(Widget parent, string label, string placeholder = "0")
 	{
 		Widget root = GetGame().GetWorkspace().CreateWidgets(EDIT_LAYOUT, parent);
 		LayoutSlot.SetSizeMode(root, LayoutSizeMode.Fill);
@@ -1015,7 +1015,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		if (editBox)
 		{
 			editBox.SetLabel(label);
-			editBox.SetPlaceholderText("0");
+			editBox.SetPlaceholderText(placeholder);
 		}
 
 		return editBox;
