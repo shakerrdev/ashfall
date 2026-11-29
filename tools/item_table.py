@@ -99,4 +99,16 @@ ITEMS = [
         "volume": 100,
         "mass": 0.1,
     },
+    {
+        "id": "Firewood",
+        "folder": "Misc",
+        "name": "Firewood",
+        "description": "A bundle of kindling with matches. Use it to light a campfire that keeps you warm and dries you off.",
+        "lights_fire": True,
+        "mesh": "{B91CE31467CC6D56}Assets/Props/Civilian/WoodKindling_01/WoodKindling_01.xob",
+        "dimensions": [30, 15, 15],
+        "volume": 1500,
+        "mass": 2.0,
+        "use_seconds": 5,
+    },
 ]

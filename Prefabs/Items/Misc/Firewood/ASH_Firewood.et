@@ -1,0 +1,46 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "508AB2013EEE1E00"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Firewood"
+     Description "A bundle of kindling with matches. Use it to light a campfire that keeps you warm and dries you off."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 30 15 15
+     ItemVolume 1500
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{B68F5731681EB085}" {
+     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
+     HandAdditiveRotation 180 -90 0
+     HandAdditiveTranslation 0 0.005 0
+    }
+    CustomAttributes {
+     ItemActionAnimAttributes "{F7C665A19AAEA5D9}" {
+      AnimationGraphTemplate "{DFFC0A34A77ADCB4}anims/workspaces/player/player_main.agr"
+      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimDuration 5
+      AllowMovementDuringAction 1
+     }
+    }
+   }
+  }
+  MeshObject "{5F85A4BF0990A97A}" {
+   Object "{B91CE31467CC6D56}Assets/Props/Civilian/WoodKindling_01/WoodKindling_01.xob"
+  }
+  RigidBody "{2E73AEDAED74E3B0}" {
+   Mass 2
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+  SCR_ConsumableItemComponent "{F385C0791D276514}" {
+   m_ConsumableEffect ASH_ConsumableEffect "{FB6FA7EFF4228EC7}" {
+    m_bLightsFire 1
+   }
+  }
+ }
+}

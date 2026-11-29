@@ -19,13 +19,19 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 	[Attribute("0", desc: "Only allow use when the item would actually help", category: "Ashfall")]
 	protected bool m_bOnlyWhenNeeded;
 
+	[Attribute("0", desc: "Spawns a lit campfire in front of the user", category: "Ashfall")]
+	protected bool m_bLightsFire;
+
+	protected static const ResourceName FIREPLACE_PREFAB = "{D9842C11742C00CF}Prefabs/Props/Civilian/Fireplace_01.et";
+	protected static const float FIRE_MINUTES = 20;
+
 	override bool CanApplyEffect(notnull IEntity target, notnull IEntity user, out SCR_EConsumableFailReason failReason)
 	{
 		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(target);
 		if (!survival)
 			return false;
 
-		if (!m_bOnlyWhenNeeded || WouldHelp(survival))
+		if (m_bLightsFire || !m_bOnlyWhenNeeded || WouldHelp(survival))
 			return true;
 
 		failReason = SCR_EConsumableFailReason.UNDAMAGED;
@@ -42,9 +48,44 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		if (!Replication.IsServer())
 			return;
 
+		if (m_bLightsFire)
+			LightFire(user);
+
 		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(target);
 		if (survival)
 			survival.ApplyConsumable(m_fFood, m_fWater, m_fBlood, m_fWarmth, m_bCuresInfection);
+	}
+
+	protected void LightFire(IEntity user)
+	{
+		Resource resource = Resource.Load(FIREPLACE_PREFAB);
+		if (!resource || !resource.IsValid())
+			return;
+
+		vector transform[4];
+		user.GetWorldTransform(transform);
+		vector position = transform[3] + transform[2] * 1.2;
+		position[1] = user.GetWorld().GetSurfaceY(position[0], position[2]);
+
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform[3] = position;
+
+		IEntity fire = GetGame().SpawnEntityPrefab(resource, user.GetWorld(), params);
+		if (!fire)
+			return;
+
+		SCR_FireplaceComponent fireplace = SCR_FireplaceComponent.Cast(fire.FindComponent(SCR_FireplaceComponent));
+		if (fireplace)
+			fireplace.ToggleLight(true);
+
+		GetGame().GetCallqueue().CallLater(PutOutFire, FIRE_MINUTES * 60000, false, fire);
+	}
+
+	protected static void PutOutFire(IEntity fire)
+	{
+		if (fire)
+			SCR_EntityHelper.DeleteEntityAndChildren(fire);
 	}
 
 	protected bool WouldHelp(ASH_SurvivalComponent survival)

@@ -10,6 +10,7 @@ class ASH_ItemCatalog
 		"Ashfall|Sardines|{DC043B491F666521}Prefabs/Items/Food/Sardines/ASH_Sardines.et",
 		"Ashfall|Antibiotics|{C8A2FB078F9C46A9}Prefabs/Items/Medicine/Antibiotics/ASH_Antibiotics.et",
 		"Ashfall|Heat Pack|{8CA2515A4BD34EE4}Prefabs/Items/Medicine/HeatPack/ASH_HeatPack.et",
+		"Ashfall|Firewood|{74B8AA54313F8DEF}Prefabs/Items/Misc/Firewood/ASH_Firewood.et",
 		"Rifles|Rifle AK74|{FA5C25BF66A53DCF}Prefabs/Weapons/Rifles/AK74/Rifle_AK74.et",
 		"Rifles|Rifle AK74 GP25|{63E8322E2ADD4AA7}Prefabs/Weapons/Rifles/AK74/Rifle_AK74_GP25.et",
 		"Rifles|Rifle AK74N|{96DFD2E7E63B3386}Prefabs/Weapons/Rifles/AK74/Rifle_AK74N.et",

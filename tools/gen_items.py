@@ -30,6 +30,8 @@ def effect_block(item, item_id):
         lines.append("    m_bCuresInfection 1")
     if item.get("only_when_needed"):
         lines.append("    m_bOnlyWhenNeeded 1")
+    if item.get("lights_fire"):
+        lines.append("    m_bLightsFire 1")
     lines.append("   }")
     return "\n".join(lines)
 
