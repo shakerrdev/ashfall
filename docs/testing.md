@@ -5,6 +5,7 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 ## Survival
 
 - [ ] Eat each food and drink, use the heat pack, antibiotics and a vanilla canteen
+- [ ] Sprinting while hungry or thirsty drains stamina faster
 - [ ] Rain and swimming make you wet and cold, shelter and vehicles warm you
 - [ ] Wearing more clothes slows cooling (`#ash rate 20` speeds things up)
 - [ ] Stand next to a lit fireplace: status shows WARM and wetness drops
