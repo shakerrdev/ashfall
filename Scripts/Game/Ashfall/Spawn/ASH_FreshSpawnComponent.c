@@ -48,6 +48,10 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 		if (!character)
 			return;
 
+		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(character);
+		if (survival && survival.WasRestored())
+			return;
+
 		SCR_InventoryStorageManagerComponent storageManager = SCR_InventoryStorageManagerComponent.Cast(character.FindComponent(SCR_InventoryStorageManagerComponent));
 		if (!storageManager)
 			return;

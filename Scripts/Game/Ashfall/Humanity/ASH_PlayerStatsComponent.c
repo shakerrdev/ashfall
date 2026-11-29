@@ -161,6 +161,17 @@ class ASH_PlayerStatsComponent : ScriptComponent
 		SCR_HintManagerComponent.ShowCustomHint(text, "You are dead", 15);
 	}
 
+	void RestoreAll(int humanity, int lives, int zombieKills, int murders, int banditKills, float minutesAlive)
+	{
+		m_iHumanity = humanity;
+		m_iLives = lives;
+		m_iZombieKills = zombieKills;
+		m_iMurders = murders;
+		m_iBanditKills = banditKills;
+		m_fLifeStart = GetGame().GetWorld().GetWorldTime() - minutesAlive * 60000;
+		Replication.BumpMe();
+	}
+
 	void Restore(ASH_PlayerRecord record)
 	{
 		m_iHumanity = record.m_iHumanity;

@@ -49,7 +49,8 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 
 		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(entity);
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
-		if (stats)
+		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(entity);
+		if (stats && !(survival && survival.WasRestored()))
 			stats.StartLife();
 	}
 

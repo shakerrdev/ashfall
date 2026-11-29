@@ -59,6 +59,8 @@ class ASH_SurvivalComponent : ScriptComponent
 	[RplProp()]
 	protected int m_iFlags = 0;
 
+	protected bool m_bRestored;
+
 	protected vector m_vLastPosition;
 	protected bool m_bHasLastPosition;
 	protected float m_fColdSeconds;
@@ -118,6 +120,16 @@ class ASH_SurvivalComponent : ScriptComponent
 	bool HasFlag(ASH_ESurvivalFlags flag)
 	{
 		return (m_iFlags & flag) != 0;
+	}
+
+	void MarkRestored()
+	{
+		m_bRestored = true;
+	}
+
+	bool WasRestored()
+	{
+		return m_bRestored;
 	}
 
 	bool IsInfected()
