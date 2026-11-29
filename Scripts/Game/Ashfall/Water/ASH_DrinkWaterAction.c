@@ -11,12 +11,6 @@ class ASH_DrinkWaterAction : ScriptedUserAction
 		if (!survival)
 			return false;
 
-		if (survival.GetWater() >= 0.99)
-		{
-			SetCannotPerformReason("Not thirsty");
-			return false;
-		}
-
 		return true;
 	}
 

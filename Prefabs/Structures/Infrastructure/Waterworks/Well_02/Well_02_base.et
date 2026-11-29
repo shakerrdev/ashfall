@@ -17,7 +17,7 @@ StaticModelEntity : "{A52C6DE05FE53B3B}Prefabs/Structures/Core/StaticObject_base
       "ash_water"
      }
      UIInfo UIInfo "{79114218094B141D}" {
-      Name "Drink water"
+      Name "Drink and fill canteens"
      }
      VisibilityRange 3
      Duration 3

@@ -39,6 +39,26 @@ class ASH_PlayerRequestsComponent : ScriptComponent
 			return;
 
 		survival.SetWater(Math.Min(1, survival.GetWater() + WATER_PER_DRINK));
+		RefillContainers(character);
+	}
+
+	protected void RefillContainers(IEntity character)
+	{
+		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(character.FindComponent(SCR_InventoryStorageManagerComponent));
+		if (!storage)
+			return;
+
+		array<IEntity> items = {};
+		storage.GetItems(items);
+		foreach (IEntity item : items)
+		{
+			if (!item)
+				continue;
+
+			SCR_WaterContainerComponent container = SCR_WaterContainerComponent.Cast(item.FindComponent(SCR_WaterContainerComponent));
+			if (container)
+				container.AddWater_S(container.GetMaximumWater());
+		}
 	}
 
 	protected bool IsNearWell(vector position)

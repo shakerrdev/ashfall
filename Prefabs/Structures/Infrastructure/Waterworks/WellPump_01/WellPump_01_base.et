@@ -17,7 +17,7 @@ GenericEntity : "{533AC2E8A0F5272A}Prefabs/Structures/BuildingParts/BuildingPart
       "ash_water"
      }
      UIInfo UIInfo "{42AE95935FF63CFF}" {
-      Name "Drink water"
+      Name "Drink and fill canteens"
      }
      VisibilityRange 3
      Duration 3

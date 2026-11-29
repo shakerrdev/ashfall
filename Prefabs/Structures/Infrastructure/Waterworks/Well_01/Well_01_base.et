@@ -17,7 +17,7 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
       "ash_water"
      }
      UIInfo UIInfo "{0C520C5C3A2D7711}" {
-      Name "Drink water"
+      Name "Drink and fill canteens"
      }
      VisibilityRange 3
      Duration 3
