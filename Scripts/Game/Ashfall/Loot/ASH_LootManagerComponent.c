@@ -310,7 +310,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		return true;
 	}
 
-	protected ASH_ELootTable GetTable(IEntity entity)
+	ASH_ELootTable GetTable(IEntity entity)
 	{
 		EntityPrefabData prefabData = entity.GetPrefabData();
 		if (!prefabData)
