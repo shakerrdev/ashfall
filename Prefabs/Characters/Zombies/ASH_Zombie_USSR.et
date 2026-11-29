@@ -1,0 +1,7 @@
+SCR_ChimeraCharacter : "{98EB9CDD85B8C92C}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Unarmed.et" {
+ ID "520EC961A090B1EE"
+ components {
+  ASH_ZombieComponent "{6E3A1C9B2D4F5872}" {
+  }
+ }
+}

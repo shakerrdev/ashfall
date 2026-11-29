@@ -5,6 +5,10 @@ class ASH_ZombieManagerComponentClass : SCR_BaseGameModeComponentClass
 class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 {
 	static const ResourceName ZOMBIE_PREFAB = "{8F2D4B6A1C3E5079}Prefabs/Characters/Zombies/ASH_Zombie.et";
+	static const ref array<ResourceName> MILITARY_ZOMBIE_PREFABS = {
+		"{8F2D4B6A1C3E5081}Prefabs/Characters/Zombies/ASH_Zombie_USSR.et",
+		"{8F2D4B6A1C3E5082}Prefabs/Characters/Zombies/ASH_Zombie_US.et"
+	};
 
 	[Attribute("1", desc: "Spawn zombies around players", category: "Zombies")]
 	protected bool m_bEnabled;
@@ -206,7 +210,8 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 			for (int i = 0; i < toSpawn; i++)
 			{
 				vector position;
-				if (!FindTownPosition(buildings, player, position))
+				IEntity building;
+				if (!FindTownPosition(buildings, player, position, building))
 				{
 					if (Math.RandomFloat01() > m_fWildernessChance)
 						continue;
@@ -218,7 +223,7 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 				if (IsNearAnyPlayer(position, players, m_fMinSpawnDistance))
 					continue;
 
-				SpawnZombie(position);
+				SpawnZombie(position, PickPrefab(building));
 			}
 		}
 	}
@@ -243,9 +248,9 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 			loot.TrackItem(item);
 	}
 
-	protected IEntity SpawnZombie(vector position)
+	protected IEntity SpawnZombie(vector position, ResourceName prefab = ZOMBIE_PREFAB)
 	{
-		Resource resource = Resource.Load(ZOMBIE_PREFAB);
+		Resource resource = Resource.Load(prefab);
 		if (!resource || !resource.IsValid())
 			return null;
 
@@ -263,14 +268,23 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		return zombie;
 	}
 
-	protected bool FindTownPosition(array<IEntity> buildings, vector player, out vector position)
+	protected ResourceName PickPrefab(IEntity building)
+	{
+		ASH_LootManagerComponent loot = ASH_LootManagerComponent.GetInstance();
+		if (building && loot && loot.GetTable(building) == ASH_ELootTable.MILITARY && Math.RandomFloat01() < 0.7)
+			return MILITARY_ZOMBIE_PREFABS.GetRandomElement();
+
+		return ZOMBIE_PREFAB;
+	}
+
+	protected bool FindTownPosition(array<IEntity> buildings, vector player, out vector position, out IEntity building)
 	{
 		if (buildings.IsEmpty())
 			return false;
 
 		for (int attempt = 0; attempt < 6; attempt++)
 		{
-			IEntity building = buildings.GetRandomElement();
+			building = buildings.GetRandomElement();
 			if (!building || vector.DistanceXZ(building.GetOrigin(), player) < m_fMinSpawnDistance)
 				continue;
 
