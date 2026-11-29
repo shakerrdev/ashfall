@@ -1,0 +1,10 @@
+enum ASH_ESurvivalFlags
+{
+	INFECTED = 1,
+	GOD_MODE = 2,
+	SHELTERED = 4,
+	IN_VEHICLE = 8,
+	IN_RAIN = 16,
+	SWIMMING = 32,
+	BLEEDING = 64
+}

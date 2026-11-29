@@ -1,0 +1,7 @@
+SCR_ChimeraCharacter {
+ ID "520EC961A090B1EE"
+ components {
+  ASH_SurvivalComponent "{D3C3A63D79F04DA1}" {
+  }
+ }
+}

@@ -1,0 +1,530 @@
+class ASH_SurvivalComponentClass : ScriptComponentClass
+{
+}
+
+class ASH_SurvivalComponent : ScriptComponent
+{
+	static const float BLOOD_UNITS = 12000;
+	static const float TEMPERATURE_MIN = 27;
+	static const float TEMPERATURE_MAX = 42;
+	static const float TEMPERATURE_START = 37;
+	protected static const int TICK_MS = 1000;
+	protected static const float MAX_FOOT_SPEED = 15;
+
+	[Attribute("90", desc: "Minutes for a full stomach to empty while standing still", category: "Hunger and thirst")]
+	protected float m_fFoodMinutes;
+
+	[Attribute("60", desc: "Minutes for full hydration to run out while standing still", category: "Hunger and thirst")]
+	protected float m_fWaterMinutes;
+
+	[Attribute("10", desc: "Blood lost per second while starving (blood scale is 12000)", category: "Hunger and thirst")]
+	protected float m_fStarvingBloodLoss;
+
+	[Attribute("10", desc: "Blood lost per second while dehydrated", category: "Hunger and thirst")]
+	protected float m_fDehydratedBloodLoss;
+
+	[Attribute("3", desc: "Blood lost per second while infected", category: "Infection")]
+	protected float m_fInfectedBloodLoss;
+
+	[Attribute("0.5", desc: "Overall speed of body temperature changes", category: "Temperature")]
+	protected float m_fTemperatureRate;
+
+	[Attribute("34", desc: "Below this body temperature you can get sick", category: "Temperature")]
+	protected float m_fColdThreshold;
+
+	[Attribute("0.08", desc: "Chance per minute to get sick while below the cold threshold", category: "Temperature")]
+	protected float m_fColdSicknessChancePerMinute;
+
+	[Attribute("31", desc: "Below this body temperature hypothermia drains blood", category: "Temperature")]
+	protected float m_fHypothermiaThreshold;
+
+	[Attribute("5", desc: "Blood lost per second while hypothermic", category: "Temperature")]
+	protected float m_fHypothermiaBloodLoss;
+
+	[Attribute("0.6", desc: "Food and water must both be above this for blood to regenerate", category: "Regeneration")]
+	protected float m_fWellFedThreshold;
+
+	[RplProp()]
+	protected float m_fFood = 1;
+
+	[RplProp()]
+	protected float m_fWater = 1;
+
+	[RplProp()]
+	protected float m_fTemperature = 37;
+
+	[RplProp()]
+	protected float m_fWetness = 0;
+
+	[RplProp()]
+	protected int m_iFlags = 0;
+
+	protected vector m_vLastPosition;
+	protected bool m_bHasLastPosition;
+	protected float m_fColdSeconds;
+	protected float m_fDefaultRegenScale = -1;
+	protected bool m_bRegenBlocked;
+
+	static ASH_SurvivalComponent Find(IEntity entity)
+	{
+		if (!entity)
+			return null;
+
+		return ASH_SurvivalComponent.Cast(entity.FindComponent(ASH_SurvivalComponent));
+	}
+
+	override protected void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		SetEventMask(owner, EntityEvent.INIT);
+	}
+
+	override protected void EOnInit(IEntity owner)
+	{
+		super.EOnInit(owner);
+
+		if (!GetGame().InPlayMode() || !Replication.IsServer())
+			return;
+
+		GetGame().GetCallqueue().CallLater(Tick, TICK_MS, true);
+	}
+
+	override protected void OnDelete(IEntity owner)
+	{
+		GetGame().GetCallqueue().Remove(Tick);
+		super.OnDelete(owner);
+	}
+
+	float GetFood()
+	{
+		return m_fFood;
+	}
+
+	float GetWater()
+	{
+		return m_fWater;
+	}
+
+	float GetTemperature()
+	{
+		return m_fTemperature;
+	}
+
+	float GetWetness()
+	{
+		return m_fWetness;
+	}
+
+	bool HasFlag(ASH_ESurvivalFlags flag)
+	{
+		return (m_iFlags & flag) != 0;
+	}
+
+	bool IsInfected()
+	{
+		return HasFlag(ASH_ESurvivalFlags.INFECTED);
+	}
+
+	bool IsGodMode()
+	{
+		return HasFlag(ASH_ESurvivalFlags.GOD_MODE);
+	}
+
+	float GetBlood()
+	{
+		HitZone blood = GetBloodHitZone();
+		if (!blood)
+			return 0;
+
+		return blood.GetHealthScaled() * BLOOD_UNITS;
+	}
+
+	void SetBlood(float units)
+	{
+		HitZone blood = GetBloodHitZone();
+		if (!blood)
+			return;
+
+		float scaled = Math.Clamp(units / BLOOD_UNITS, 0, 1);
+		blood.SetHealth(scaled * blood.GetMaxHealth());
+		CheckBloodDeath();
+	}
+
+	void AddBlood(float units)
+	{
+		SetBlood(GetBlood() + units);
+	}
+
+	void SetFood(float value)
+	{
+		m_fFood = Math.Clamp(value, 0, 1);
+		Replication.BumpMe();
+	}
+
+	void SetWater(float value)
+	{
+		m_fWater = Math.Clamp(value, 0, 1);
+		Replication.BumpMe();
+	}
+
+	void SetTemperature(float value)
+	{
+		m_fTemperature = Math.Clamp(value, TEMPERATURE_MIN, TEMPERATURE_MAX);
+		Replication.BumpMe();
+	}
+
+	void SetWetness(float value)
+	{
+		m_fWetness = Math.Clamp(value, 0, 1);
+		Replication.BumpMe();
+	}
+
+	void SetInfected(bool infected)
+	{
+		SetFlag(ASH_ESurvivalFlags.INFECTED, infected);
+	}
+
+	void SetGodMode(bool enabled)
+	{
+		SetFlag(ASH_ESurvivalFlags.GOD_MODE, enabled);
+
+		SCR_CharacterDamageManagerComponent damageManager = GetDamageManager();
+		if (damageManager)
+			damageManager.EnableDamageHandling(!enabled);
+
+		if (enabled)
+			ResetStats();
+	}
+
+	void ResetStats()
+	{
+		m_fFood = 1;
+		m_fWater = 1;
+		m_fTemperature = TEMPERATURE_START;
+		m_fWetness = 0;
+		m_fColdSeconds = 0;
+		SetFlag(ASH_ESurvivalFlags.INFECTED, false);
+		Replication.BumpMe();
+	}
+
+	void FullHeal()
+	{
+		ResetStats();
+
+		SCR_CharacterDamageManagerComponent damageManager = GetDamageManager();
+		if (damageManager)
+			damageManager.FullHeal();
+	}
+
+	void ApplyConsumable(float food, float water, float blood, float warmth, bool curesInfection)
+	{
+		m_fFood = Math.Clamp(m_fFood + food, 0, 1);
+		m_fWater = Math.Clamp(m_fWater + water, 0, 1);
+		m_fTemperature = Math.Clamp(m_fTemperature + warmth, TEMPERATURE_MIN, TEMPERATURE_MAX);
+
+		if (curesInfection)
+			SetFlag(ASH_ESurvivalFlags.INFECTED, false);
+
+		Replication.BumpMe();
+
+		if (blood != 0)
+			AddBlood(blood);
+	}
+
+	protected void SetFlag(ASH_ESurvivalFlags flag, bool enabled)
+	{
+		int flags = m_iFlags;
+		if (enabled)
+			flags = flags | flag;
+		else
+			flags = flags & ~flag;
+
+		if (flags == m_iFlags)
+			return;
+
+		m_iFlags = flags;
+		Replication.BumpMe();
+	}
+
+	protected SCR_CharacterDamageManagerComponent GetDamageManager()
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(GetOwner());
+		if (!character)
+			return null;
+
+		return SCR_CharacterDamageManagerComponent.Cast(character.GetDamageManager());
+	}
+
+	protected HitZone GetBloodHitZone()
+	{
+		SCR_CharacterDamageManagerComponent damageManager = GetDamageManager();
+		if (!damageManager)
+			return null;
+
+		return damageManager.GetBloodHitZone();
+	}
+
+	protected void CheckBloodDeath()
+	{
+		if (!Replication.IsServer() || IsGodMode())
+			return;
+
+		HitZone blood = GetBloodHitZone();
+		if (!blood || blood.GetHealth() > 0)
+			return;
+
+		SCR_CharacterDamageManagerComponent damageManager = GetDamageManager();
+		if (damageManager && !damageManager.IsDestroyed())
+			damageManager.Kill(damageManager.GetInstigator());
+	}
+
+	protected void Tick()
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(GetOwner());
+		if (!character)
+			return;
+
+		CharacterControllerComponent controller = character.GetCharacterController();
+		if (!controller || controller.GetLifeState() == ECharacterLifeState.DEAD)
+		{
+			GetGame().GetCallqueue().Remove(Tick);
+			return;
+		}
+
+		if (GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(character) == 0)
+		{
+			m_bHasLastPosition = false;
+			return;
+		}
+
+		float realDt = TICK_MS / 1000.0;
+		float speed = MeasureSpeed(character, realDt);
+		UpdateEnvironmentFlags(character, controller);
+
+		if (IsGodMode())
+		{
+			m_fFood = 1;
+			m_fWater = 1;
+			m_fTemperature = TEMPERATURE_START;
+			m_fWetness = 0;
+			Replication.BumpMe();
+			return;
+		}
+
+		if (ASH_SurvivalGlobals.s_bPaused)
+		{
+			Replication.BumpMe();
+			return;
+		}
+
+		float dt = realDt * ASH_SurvivalGlobals.s_fRateMultiplier;
+		float activity = GetActivityMultiplier(speed, character.IsInVehicle());
+
+		m_fFood = Math.Max(0, m_fFood - dt * activity / (m_fFoodMinutes * 60));
+		m_fWater = Math.Max(0, m_fWater - dt * activity / (m_fWaterMinutes * 60));
+
+		UpdateTemperature(dt, speed);
+		UpdateSickness(dt);
+		UpdateBlood(dt);
+		UpdateRegeneration();
+
+		Replication.BumpMe();
+	}
+
+	protected float MeasureSpeed(ChimeraCharacter character, float dt)
+	{
+		vector position = character.GetOrigin();
+		float speed = 0;
+
+		if (m_bHasLastPosition && !character.IsInVehicle())
+		{
+			speed = vector.Distance(position, m_vLastPosition) / dt;
+			if (speed > MAX_FOOT_SPEED)
+				speed = 0;
+		}
+
+		m_vLastPosition = position;
+		m_bHasLastPosition = true;
+		return speed;
+	}
+
+	protected float GetActivityMultiplier(float speed, bool inVehicle)
+	{
+		if (inVehicle || speed < 0.3)
+			return 1;
+
+		if (speed < 2.2)
+			return 1.5;
+
+		if (speed < 4.5)
+			return 2;
+
+		return 3;
+	}
+
+	protected void UpdateEnvironmentFlags(ChimeraCharacter character, CharacterControllerComponent controller)
+	{
+		bool inVehicle = character.IsInVehicle();
+		bool sheltered = !inVehicle && IsSheltered(character);
+		bool swimming = controller.IsSwimming();
+		bool inRain = !inVehicle && !sheltered && GetRainIntensity(character.GetOrigin()) > 0.05;
+
+		SCR_CharacterDamageManagerComponent damageManager = GetDamageManager();
+		bool bleeding = damageManager && damageManager.IsBleeding();
+
+		SetFlag(ASH_ESurvivalFlags.IN_VEHICLE, inVehicle);
+		SetFlag(ASH_ESurvivalFlags.SHELTERED, sheltered);
+		SetFlag(ASH_ESurvivalFlags.SWIMMING, swimming);
+		SetFlag(ASH_ESurvivalFlags.IN_RAIN, inRain);
+		SetFlag(ASH_ESurvivalFlags.BLEEDING, bleeding);
+	}
+
+	protected void UpdateTemperature(float dt, float speed)
+	{
+		float rain = 0;
+		if (HasFlag(ASH_ESurvivalFlags.IN_RAIN))
+			rain = GetRainIntensity(GetOwner().GetOrigin());
+
+		bool sheltered = HasFlag(ASH_ESurvivalFlags.SHELTERED);
+		bool inVehicle = HasFlag(ASH_ESurvivalFlags.IN_VEHICLE);
+		bool covered = sheltered || inVehicle;
+
+		if (HasFlag(ASH_ESurvivalFlags.SWIMMING))
+			m_fWetness = 1;
+		else if (rain > 0)
+			m_fWetness = Math.Min(1, m_fWetness + dt * rain / 240);
+		else if (covered)
+			m_fWetness = Math.Max(0, m_fWetness - dt / 300);
+		else
+			m_fWetness = Math.Max(0, m_fWetness - dt / 900);
+
+		float perMinute = 0;
+
+		if (speed >= 4.5)
+			perMinute += 0.6;
+		else if (speed >= 2.2)
+			perMinute += 0.4;
+		else if (speed >= 0.3)
+			perMinute += 0.15;
+
+		if (inVehicle)
+			perMinute += 0.3;
+		else if (sheltered)
+			perMinute += 0.25;
+
+		if (!covered && IsNight())
+			perMinute -= 0.2;
+
+		perMinute -= rain * 0.5;
+		perMinute -= m_fWetness * 0.5;
+
+		if (HasFlag(ASH_ESurvivalFlags.SWIMMING))
+			perMinute -= 1.5;
+
+		if (perMinute == 0 && m_fTemperature < TEMPERATURE_START && m_fWetness == 0)
+			perMinute = 0.1;
+
+		float temperature = m_fTemperature + perMinute * m_fTemperatureRate * dt / 60;
+		m_fTemperature = Math.Clamp(temperature, TEMPERATURE_MIN, TEMPERATURE_MAX);
+	}
+
+	protected void UpdateSickness(float dt)
+	{
+		if (m_fTemperature >= m_fColdThreshold)
+		{
+			m_fColdSeconds = 0;
+			return;
+		}
+
+		m_fColdSeconds += dt;
+		if (m_fColdSeconds < 60)
+			return;
+
+		m_fColdSeconds -= 60;
+		if (Math.RandomFloat01() < m_fColdSicknessChancePerMinute)
+			SetFlag(ASH_ESurvivalFlags.INFECTED, true);
+	}
+
+	protected void UpdateBlood(float dt)
+	{
+		float loss = 0;
+
+		if (m_fFood <= 0)
+			loss += m_fStarvingBloodLoss;
+
+		if (m_fWater <= 0)
+			loss += m_fDehydratedBloodLoss;
+
+		if (IsInfected())
+			loss += m_fInfectedBloodLoss;
+
+		if (m_fTemperature < m_fHypothermiaThreshold)
+			loss += m_fHypothermiaBloodLoss;
+
+		if (loss > 0)
+			AddBlood(-loss * dt);
+	}
+
+	protected void UpdateRegeneration()
+	{
+		SCR_CharacterDamageManagerComponent damageManager = GetDamageManager();
+		if (!damageManager)
+			return;
+
+		if (m_fDefaultRegenScale < 0)
+			m_fDefaultRegenScale = damageManager.GetRegenScale();
+
+		bool healthy = m_fFood > m_fWellFedThreshold && m_fWater > m_fWellFedThreshold && !IsInfected() && m_fTemperature >= m_fColdThreshold;
+		bool blocked = !healthy;
+		if (blocked == m_bRegenBlocked)
+			return;
+
+		m_bRegenBlocked = blocked;
+		if (blocked)
+			damageManager.SetRegenScale(0, false);
+		else
+			damageManager.SetRegenScale(m_fDefaultRegenScale, false);
+	}
+
+	protected bool IsSheltered(IEntity owner)
+	{
+		TraceParam trace = new TraceParam();
+		trace.Start = owner.GetOrigin() + Vector(0, 1.8, 0);
+		trace.End = trace.Start + Vector(0, 30, 0);
+		trace.Flags = TraceFlags.ENTS;
+		trace.TargetLayers = EPhysicsLayerPresets.Building;
+		trace.Exclude = owner;
+
+		return owner.GetWorld().TraceMove(trace, null) < 1;
+	}
+
+	protected float GetRainIntensity(vector position)
+	{
+		ChimeraWorld world = GetGame().GetWorld();
+		if (!world)
+			return 0;
+
+		TimeAndWeatherManagerEntity weather = world.GetTimeAndWeatherManager();
+		if (!weather)
+			return 0;
+
+		LocalWeatherSituation situation = new LocalWeatherSituation();
+		if (!weather.TryGetCompleteLocalWeather(situation, 0, position))
+			return 0;
+
+		return situation.GetRainIntensity();
+	}
+
+	protected bool IsNight()
+	{
+		ChimeraWorld world = GetGame().GetWorld();
+		if (!world)
+			return false;
+
+		TimeAndWeatherManagerEntity weather = world.GetTimeAndWeatherManager();
+		if (!weather)
+			return false;
+
+		return weather.IsNightHour(weather.GetTimeOfTheDay());
+	}
+}
