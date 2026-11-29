@@ -88,6 +88,12 @@ class ASH_DevMenuUI : ChimeraMenuBase
 
 	static void Toggle()
 	{
+		if (ASH_FreeCamera.IsActive())
+		{
+			ASH_FreeCamera.Stop();
+			return;
+		}
+
 		MenuManager menuManager = GetGame().GetMenuManager();
 		MenuBase mapMenu = menuManager.FindMenuByPreset(ChimeraMenuPreset.ASH_TeleportMapMenu);
 		if (mapMenu)
@@ -477,7 +483,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 
 		AddHeading("Camera and editor");
 		row = AddRow();
-		AddButton(row, "Free camera", ASH_DevButton.Local("freecam"));
+		AddButton(row, "Free camera (F6 to leave)", ASH_DevButton.Local("freecam"));
 		AddButton(row, "Game Master", ASH_DevButton.Local("gamemaster"));
 		AddButton(row, "Photo mode", ASH_DevButton.Local("photo"));
 	}
@@ -585,14 +591,12 @@ class ASH_DevMenuUI : ChimeraMenuBase
 
 	protected void ToggleFreeCamera()
 	{
-		SCR_DebugCameraCore cameraCore = SCR_DebugCameraCore.Cast(SCR_DebugCameraCore.GetInstance(SCR_DebugCameraCore));
-		if (!cameraCore)
+		if (!ASH_FreeCamera.Toggle())
 		{
-			SetStatus(false, "Free camera is not available in this build");
+			SetStatus(false, "Free camera could not start");
 			return;
 		}
 
-		cameraCore.ToggleCamera();
 		Close();
 	}
 
