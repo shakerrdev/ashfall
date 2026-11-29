@@ -10,6 +10,9 @@ SCR_BaseGameMode GameMode_Ashfall : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/Ga
   }
   ASH_VehicleManagerComponent "{5C2A8E4F17B93D63}" {
   }
+  SCR_PerceivedFactionManagerComponent "{61AA7E6E0C6A76F9}" {
+   m_sAIFallbackFaction ""
+  }
   SCR_TimeAndWeatherHandlerComponent "{5C2A8E4F17B93D64}" {
    m_bRandomStartingDaytimeRange 1
    m_iRangeHoursStart 6
