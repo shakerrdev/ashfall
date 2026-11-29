@@ -174,7 +174,11 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;
 		params.Transform[3] = position;
-		GetGame().SpawnEntityPrefab(resource, GetGame().GetWorld(), params);
+		IEntity item = GetGame().SpawnEntityPrefab(resource, GetGame().GetWorld(), params);
+
+		ASH_LootManagerComponent loot = ASH_LootManagerComponent.GetInstance();
+		if (loot)
+			loot.TrackItem(item);
 	}
 
 	protected IEntity SpawnZombie(vector position)

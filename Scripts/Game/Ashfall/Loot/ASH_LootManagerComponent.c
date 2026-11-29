@@ -133,6 +133,17 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		return m_aLoot.Count();
 	}
 
+	void TrackItem(IEntity item)
+	{
+		if (!item)
+			return;
+
+		ASH_LootRecord record = new ASH_LootRecord();
+		record.m_Item = item;
+		record.m_fSpawnedAt = GetGame().GetWorld().GetWorldTime();
+		m_aLoot.Insert(record);
+	}
+
 	void ResetCooldowns()
 	{
 		m_mNextSpawn.Clear();
