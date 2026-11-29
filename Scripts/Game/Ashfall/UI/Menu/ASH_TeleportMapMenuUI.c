@@ -84,6 +84,23 @@ class ASH_TeleportMapMenuUI : SCR_MapMenuUI
 			markers.InsertStaticMarker(marker, true);
 			m_aPlayerMarkers.Insert(marker);
 		}
+
+		ASH_ZombieManagerComponent zombieManager = ASH_ZombieManagerComponent.GetInstance();
+		if (!zombieManager || !Replication.IsServer())
+			return;
+
+		array<IEntity> zombies = {};
+		zombieManager.GetZombies(zombies);
+		foreach (IEntity zombie : zombies)
+		{
+			vector zombiePosition = zombie.GetOrigin();
+			SCR_MapMarkerBase zombieMarker = new SCR_MapMarkerBase();
+			zombieMarker.SetType(SCR_EMapMarkerType.PLACED_CUSTOM);
+			zombieMarker.SetWorldPos(zombiePosition[0], zombiePosition[2]);
+			zombieMarker.SetCustomText("Z");
+			markers.InsertStaticMarker(zombieMarker, true);
+			m_aPlayerMarkers.Insert(zombieMarker);
+		}
 	}
 
 	protected void RemovePlayerMarkers()

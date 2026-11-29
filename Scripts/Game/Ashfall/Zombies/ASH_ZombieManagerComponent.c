@@ -148,6 +148,13 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		m_bEnabled = enabled;
 	}
 
+	int GetZombies(notnull array<IEntity> zombies)
+	{
+		Prune();
+		zombies.Copy(m_aZombies);
+		return zombies.Count();
+	}
+
 	int GetZombieCount()
 	{
 		Prune();
