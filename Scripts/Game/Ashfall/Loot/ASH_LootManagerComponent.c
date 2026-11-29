@@ -197,7 +197,35 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 			spots += FindSpots(entity).Count();
 		}
 
-		return string.Format("%1 static entities, %2 with prefab, %3 structures, %4 loot buildings, %5 floor spots", m_aDiagEntities.Count(), withPrefab, structures, buildings, spots);
+		string nearest = FindNearestLootBuilding(position);
+		return string.Format("%1 static entities, %2 with prefab, %3 structures, %4 loot buildings, %5 floor spots. %6", m_aDiagEntities.Count(), withPrefab, structures, buildings, spots, nearest);
+	}
+
+	protected string FindNearestLootBuilding(vector position)
+	{
+		m_aDiagEntities.Clear();
+		GetGame().GetWorld().QueryEntitiesBySphere(position, 1500, OnDiagEntity, null, EQueryEntitiesFlags.STATIC);
+
+		IEntity best;
+		float bestDistance = float.MAX;
+		foreach (IEntity entity : m_aDiagEntities)
+		{
+			if (GetTable(entity) != ASH_ELootTable.RESIDENTIAL)
+				continue;
+
+			float distance = vector.DistanceXZ(position, entity.GetOrigin());
+			if (distance < 150 || distance >= bestDistance)
+				continue;
+
+			best = entity;
+			bestDistance = distance;
+		}
+
+		if (!best)
+			return "No house within 1.5 km";
+
+		vector origin = best.GetOrigin();
+		return string.Format("Nearest house further than 150 m: X %1 Z %2", Math.Round(origin[0]), Math.Round(origin[2]));
 	}
 
 	protected bool OnDiagEntity(IEntity entity)
@@ -357,7 +385,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 			trace.Start = start;
 			trace.End = bottomPoint;
 			trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
-			trace.TargetLayers = EPhysicsLayerPresets.Building;
+			trace.TargetLayers = EPhysicsLayerPresets.Projectile;
 
 			float fraction = world.TraceMove(trace, null);
 			if (fraction >= 1)
@@ -367,7 +395,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 			IEntity hitEntity = trace.TraceEnt;
 			bool onBuilding = hitEntity && (hitEntity == building || hitEntity.GetRootParent() == building);
 
-			if (onBuilding && ceiling >= 0 && ceiling - hit[1] >= MIN_HEADROOM)
+			if (ceiling >= 0 && ceiling - hit[1] >= MIN_HEADROOM)
 				spots.Insert(hit + Vector(0, 0.05, 0));
 
 			if (!onBuilding)
