@@ -68,7 +68,11 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "vehiclesMaxFuel": 0.25,
  "humanityMurderPenalty": -2000,
  "humanityBanditKillReward": 500,
- "survivalDrainRate": 1
+ "survivalDrainRate": 1,
+ "crashSitesEnabled": 1,
+ "crashSitesIntervalMinutes": 45,
+ "crashSitesLifetimeMinutes": 60,
+ "crashSitesMax": 2
 }
 ```
 
@@ -83,3 +87,4 @@ Everything below lives as attributes on the game mode entity in `Worlds/Ashfall_
 | `ASH_ZombieManagerComponent` | zombies per player, world cap, spawn and despawn distances, gunshot range, drop chance |
 | `ASH_HumanityManagerComponent` | murder penalty, bandit kill reward, recovery per minute |
 | `ASH_VehicleManagerComponent` | number of abandoned vehicles, fuel range, prefabs, refill interval |
+| `ASH_CrashSiteManagerComponent` | interval, lifetime, number of sites, loot per site |

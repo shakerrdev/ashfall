@@ -18,6 +18,7 @@ Early development. The first milestone is the core survival layer and admin tool
 | Zombies that chase, hit, cause bleeding and infection | first version |
 | Humanity, murders, bandit and hero standing | first version |
 | Abandoned low-fuel vehicles in towns | first version |
+| Helicopter crash sites with military loot | first version |
 | Saving survival stats and humanity (native persistence) | first version |
 | Dev menu and `#ash` admin commands | playable |
 | Server settings file (`profile/Ashfall/settings.json`) | first version |
@@ -33,6 +34,7 @@ Early development. The first milestone is the core survival layer and admin tool
 - **Water** comes from drinks, canteens and wells or water pumps. Use a well to drink and refill every canteen you carry, or crouch in a pond or river.
 - **Firewood** lights a campfire for 20 minutes. A camp shovel cuts more firewood when you use it next to a tree.
 - **Loot** spawns on the floors of houses, shops, pubs, drugstores, farms, sheds, fuel stations and military buildings near players and refills after a while. Weapons come with a magazine or two.
+- **Crash sites**: every 45 minutes or so a helicopter wreck with military loot appears somewhere on the map. Look for the smoke.
 - **Stash crates** set up a wooden storage box wherever you use them.
 - **Zombies** roam around buildings near players, soldiers around military sites. They need to see you unless you are close. Crouching or going prone makes them notice you later, sprinting earlier, and gunshots draw every zombie within 120 m. You are safe from their hits inside a vehicle.
 - **Humanity** starts at 2 500. Killing survivors costs 2 000, killing bandits gives 500. At -2 000 you are a bandit, at 5 000 a hero. Heroes respawn with a ration, a canteen and a bandage, bandits with a pistol. Press F7 for the survivor monitor.
@@ -73,6 +75,8 @@ Type in chat. Admin only on servers; open to everyone when playing from Workbenc
 | `#ash loot [clear\|debug]` | spawn loot nearby now, remove all loot, or report loot spots |
 | `#ash zombies [count\|clear\|toggle]` | spawn zombies near you, remove them, or switch spawning |
 | `#ash vehicles` | refill abandoned vehicles |
+| `#ash crash [player]` | spawn a crash site near a player |
+| `#ash kit [player]` / `#ash strip [player]` | give a test kit or empty the inventory |
 | `#ash humanity <amount> [player]` | change humanity |
 | `#ash debug` | toggle the local debug overlay |
 
