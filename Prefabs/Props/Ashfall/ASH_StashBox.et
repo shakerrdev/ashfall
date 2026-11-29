@@ -1,0 +1,19 @@
+GenericEntity : "{EBBC859CCD94D96D}Prefabs/Props/EmptyStorages/USSR_AmmoBox_empty.et" {
+ ID "7C3D9E1A5B2F4083"
+ components {
+  ActionsManagerComponent "{6530845A09302A13}" {
+   additionalActions {
+    ASH_PackStashAction "{7C3D9E1A5B2F4081}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{7C3D9E1A5B2F4082}" {
+      Name "Pack up crate"
+     }
+     VisibilityRange 2
+     Duration 3
+    }
+   }
+  }
+ }
+}

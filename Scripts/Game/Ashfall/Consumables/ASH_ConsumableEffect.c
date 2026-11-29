@@ -25,7 +25,7 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 	[Attribute("0", desc: "Sets up a storage crate in front of the user", category: "Ashfall")]
 	protected bool m_bPlacesStash;
 
-	protected static const ResourceName STASH_PREFAB = "{EBBC859CCD94D96D}Prefabs/Props/EmptyStorages/USSR_AmmoBox_empty.et";
+	protected static const ResourceName STASH_PREFAB = "{7C3D9E1A5B2F4080}Prefabs/Props/Ashfall/ASH_StashBox.et";
 
 	[Attribute("0", desc: "Cuts firewood when used next to a tree", category: "Ashfall")]
 	protected bool m_bCutsWood;
