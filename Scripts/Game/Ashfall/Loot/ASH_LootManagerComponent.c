@@ -3,7 +3,9 @@ enum ASH_ELootTable
 	NONE,
 	RESIDENTIAL,
 	INDUSTRIAL,
-	MILITARY
+	MILITARY,
+	COMMERCIAL,
+	MEDICAL
 }
 
 class ASH_LootTable
@@ -125,6 +127,8 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		m_mTables.Insert(ASH_ELootTable.RESIDENTIAL, new ASH_LootTable(ASH_LootTables.RESIDENTIAL));
 		m_mTables.Insert(ASH_ELootTable.INDUSTRIAL, new ASH_LootTable(ASH_LootTables.INDUSTRIAL));
 		m_mTables.Insert(ASH_ELootTable.MILITARY, new ASH_LootTable(ASH_LootTables.MILITARY));
+		m_mTables.Insert(ASH_ELootTable.COMMERCIAL, new ASH_LootTable(ASH_LootTables.COMMERCIAL));
+		m_mTables.Insert(ASH_ELootTable.MEDICAL, new ASH_LootTable(ASH_LootTables.MEDICAL));
 	}
 
 	override void OnGameModeStart()
@@ -407,16 +411,24 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 
 	protected ASH_ELootTable Classify(string prefab)
 	{
-		if (prefab.Contains("Ruin") || prefab.Contains("_base") || prefab.Contains("_Base"))
+		string lower = prefab;
+		lower.ToLower();
+		if (lower.Contains("ruin") || lower.Contains("_base") || lower.Contains("furniture") || lower.Contains("addons/") || lower.Contains("/dst/") || lower.Contains("probe_"))
 			return ASH_ELootTable.NONE;
 
-		if (prefab.Contains("Structures/Military/Houses/") || prefab.Contains("Structures/Military/Bunkers/") || prefab.Contains("Structures/Military/Camps/"))
+		if (lower.Contains("drugstore") || lower.Contains("hospital") || lower.Contains("clinic"))
+			return ASH_ELootTable.MEDICAL;
+
+		if (lower.Contains("structures/military/houses/") || lower.Contains("structures/military/bunkers/") || lower.Contains("structures/military/camps/"))
 			return ASH_ELootTable.MILITARY;
 
-		if (prefab.Contains("Structures/Industrial/Houses/") || prefab.Contains("Structures/Houses/Garage/") || prefab.Contains("Structures/Houses/Farm/"))
+		if (lower.Contains("structures/commercial/shops/") || lower.Contains("structures/commercial/pubs/"))
+			return ASH_ELootTable.COMMERCIAL;
+
+		if (lower.Contains("structures/industrial/houses/") || lower.Contains("structures/industrial/sheds/") || lower.Contains("structures/houses/garage/") || lower.Contains("structures/houses/farm/") || lower.Contains("structures/agriculture/") || lower.Contains("structures/commercial/fuelstations/"))
 			return ASH_ELootTable.INDUSTRIAL;
 
-		if (prefab.Contains("Structures/Houses/") || prefab.Contains("Structures/Recreation/Houses/"))
+		if (lower.Contains("structures/houses/") || lower.Contains("structures/recreation/houses/") || lower.Contains("structures/cultural/churches/"))
 			return ASH_ELootTable.RESIDENTIAL;
 
 		return ASH_ELootTable.NONE;

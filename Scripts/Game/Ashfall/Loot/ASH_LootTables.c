@@ -57,6 +57,43 @@ class ASH_LootTables
 		"1|{243948B23D90BECB}Prefabs/Items/Equipment/Binoculars/Binoculars_B8/Binoculars_B8.et"
 	};
 
+	static const ref array<string> COMMERCIAL = {
+		"10|{A04CA91AD9B6DEBA}Prefabs/Items/Food/BakedBeans/ASH_BakedBeans.et",
+		"10|{A3777AC56EA2E59B}Prefabs/Items/Food/CannedPasta/ASH_CannedPasta.et",
+		"10|{DC043B491F666521}Prefabs/Items/Food/Sardines/ASH_Sardines.et",
+		"14|{3BDB7C4383BF6570}Prefabs/Items/Drinks/Soda/ASH_Soda.et",
+		"4|{34BD9216227FD959}Prefabs/Items/Food/ArmyCrackers/ASH_ArmyCrackers.et",
+		"4|{4B6C7A6EBF6BD515}Prefabs/Items/Food/DriedMeat/ASH_DriedMeat.et",
+		"3|{8CA2515A4BD34EE4}Prefabs/Items/Medicine/HeatPack/ASH_HeatPack.et",
+		"2|{74B8AA54313F8DEF}Prefabs/Items/Misc/Firewood/ASH_Firewood.et",
+		"2|{630FB4AD4A735264}Prefabs/Items/Equipment/Canteens/Canteen_US_01.et",
+		"2|{DD565E2C7E00A5BB}Prefabs/Characters/HeadGear/Hat_FlatCap_01/Hat_FlatCap_01_blue.et",
+		"2|{D8D9EE7F3966589E}Prefabs/Characters/HeadGear/Hat_Knitted_01/Hat_Knitted_01_red.et",
+		"2|{6D08415FD18F2775}Prefabs/Characters/HeadGear/Hat_TruckerCap_01/Hat_TruckerCap_01_everon.et",
+		"2|{27162F1F6EE6581A}Prefabs/Characters/Uniforms/Jacket_Denim_01/Jacket_Denim_01_brownShirt.et",
+		"2|{690819A92A3A8D14}Prefabs/Characters/Uniforms/Jacket_Raincoat_01/Jacket_Raincoat_01_orange.et",
+		"2|{6925E6C63EBCF623}Prefabs/Characters/Uniforms/Pants_Trousers_01/Pants_Trousers_01_DarkBrown.et",
+		"2|{D0C27D8DB0CC73D9}Prefabs/Characters/Uniforms/Shirt_CottonShirt_01/Shirt_CottonShirt_01_V1.et",
+		"2|{41A9C55B61F375F0}Prefabs/Items/Equipment/Backpacks/Backpack_Kolobok.et",
+		"2|{575EA58E67448C2A}Prefabs/Items/Equipment/Flashlights/Flashlight_Soviet_01/Flashlight_Soviet_01.et",
+		"2|{6FD6C96121905202}Prefabs/Items/Equipment/Watches/Watch_Vostok.et"
+	};
+
+	static const ref array<string> MEDICAL = {
+		"10|{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et",
+		"8|{C3F1FA1E2EC2B345}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_USSR_01.et",
+		"8|{CDCC313B2FB76FE7}Prefabs/Items/Medicine/FieldDressing_01/Gauze_01.et",
+		"8|{C98FCC6CA6C56069}Prefabs/Items/Medicine/AspirinBottle.et",
+		"6|{C8A2FB078F9C46A9}Prefabs/Items/Medicine/Antibiotics/ASH_Antibiotics.et",
+		"4|{0D9A5DCF89AE7AA9}Prefabs/Items/Medicine/MorphineInjection_01/MorphineInjection_01.et",
+		"3|{00E36F41CA310E2A}Prefabs/Items/Medicine/SalineBag_01/SalineBag_US_01.et",
+		"3|{527D7C5D2E476BDC}Prefabs/Items/Medicine/SalineBag_01/SalineBag_USSR_01.et",
+		"3|{D70216B1B2889129}Prefabs/Items/Medicine/Tourniquet_01/Tourniquet_US_01.et",
+		"3|{80E75A71C29190DB}Prefabs/Items/Medicine/Tourniquet_01/Tourniquet_USSR_01.et",
+		"3|{8CA2515A4BD34EE4}Prefabs/Items/Medicine/HeatPack/ASH_HeatPack.et",
+		"1|{4805E67E2AE30F8D}Prefabs/Items/Equipment/Backpacks/Backpack_Medical_M5.et"
+	};
+
 	static const ref array<string> MILITARY = {
 		"6|{11C398696DE64673}Prefabs/Items/Food/FieldRation/ASH_FieldRation.et",
 		"6|{34BD9216227FD959}Prefabs/Items/Food/ArmyCrackers/ASH_ArmyCrackers.et",
