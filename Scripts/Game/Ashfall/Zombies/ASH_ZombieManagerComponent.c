@@ -50,6 +50,7 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 	protected float m_fDropChance;
 
 	protected ref ASH_LootTable m_DropTable;
+	protected ref ASH_LootTable m_MilitaryDropTable;
 
 	protected static ASH_ZombieManagerComponent s_Instance;
 
@@ -66,6 +67,7 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		super.OnPostInit(owner);
 		s_Instance = this;
 		m_DropTable = new ASH_LootTable(ASH_LootTables.RESIDENTIAL);
+		m_MilitaryDropTable = new ASH_LootTable(ASH_LootTables.MILITARY);
 	}
 
 	override void OnGameModeStart()
@@ -252,7 +254,12 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		if (Math.RandomFloat01() > m_fDropChance || !m_DropTable)
 			return;
 
-		Resource resource = Resource.Load(m_DropTable.Pick());
+		ASH_LootTable table = m_DropTable;
+		EntityPrefabData prefabData = zombie.GetPrefabData();
+		if (prefabData && MILITARY_ZOMBIE_PREFABS.Contains(prefabData.GetPrefabName()))
+			table = m_MilitaryDropTable;
+
+		Resource resource = Resource.Load(table.Pick());
 		if (!resource || !resource.IsValid())
 			return;
 
