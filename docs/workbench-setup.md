@@ -31,6 +31,12 @@ The `My Games\ArmaReforgerWorkbench` folder appears after the Workbench is start
 2. Press **F7** (Build > Compile and Reload Scripts).
 3. If the output shows errors, copy the whole **Output** panel text and send it over.
 
+## Build loop with Claude
+
+Once the mod and the game are installed, double-click `tools\Start Dev Loop.cmd` and leave the window open. It waits for a build request, pulls the latest commits, compiles and packs the mod with the Workbench command line, and writes the result to `work\last-build.txt` and the full log to `work\last-build.log`. Connect the `ashfall` folder to the Claude chat, and Claude can request builds and read the errors on its own.
+
+For a single build, double-click `tools\Build Once.cmd`.
+
 ## 5. Quick test on Arland
 
 The survival component and HUD are attached to every character and player controller through prefab overrides, so they work in any scenario that loads the mod.

@@ -1,0 +1,111 @@
+param(
+    [switch]$Pull
+)
+
+$ErrorActionPreference = 'Stop'
+$repo = Split-Path -Parent $PSScriptRoot
+$work = Join-Path $repo 'work'
+$out = Join-Path $work 'build'
+$logs = Join-Path $work 'logs'
+$resultFile = Join-Path $work 'last-build.txt'
+$logCopy = Join-Path $work 'last-build.log'
+
+function Get-SteamLibraries {
+    $steam = (Get-ItemProperty -Path 'HKCU:\Software\Valve\Steam' -Name SteamPath -ErrorAction SilentlyContinue).SteamPath
+    $libraries = @()
+    if ($steam) {
+        $libraries += $steam
+        $vdf = Join-Path $steam 'steamapps\libraryfolders.vdf'
+        if (Test-Path $vdf) {
+            foreach ($line in Get-Content $vdf) {
+                if ($line -match '"path"\s+"(.+)"') {
+                    $libraries += $Matches[1] -replace '\\\\', '\'
+                }
+            }
+        }
+    }
+    $libraries | Select-Object -Unique
+}
+
+function Find-SteamApp([string]$relative) {
+    foreach ($library in Get-SteamLibraries) {
+        $candidate = Join-Path $library $relative
+        if (Test-Path $candidate) {
+            return $candidate
+        }
+    }
+    return $null
+}
+
+function Write-Result([string]$status, [string[]]$details) {
+    $commit = ''
+    if (Get-Command git -ErrorAction SilentlyContinue) {
+        $commit = (git -C $repo rev-parse --short HEAD 2>$null)
+    }
+    $lines = @("status: $status", "time: $(Get-Date -Format s)", "commit: $commit") + $details
+    Set-Content -Path $resultFile -Value $lines -Encoding UTF8
+    Write-Host ($lines -join [Environment]::NewLine)
+}
+
+New-Item -ItemType Directory -Force -Path $work | Out-Null
+
+if ($Pull) {
+    if (Get-Command git -ErrorAction SilentlyContinue) {
+        git -C $repo pull --ff-only
+    } else {
+        Write-Host 'git not found, building the files as they are'
+    }
+}
+
+$workbench = Find-SteamApp 'steamapps\common\Arma Reforger Tools\Workbench\ArmaReforgerWorkbenchSteamDiag.exe'
+$gameAddons = Find-SteamApp 'steamapps\common\Arma Reforger\addons'
+
+if (-not $workbench) {
+    Write-Result 'FAIL' @('Arma Reforger Tools is not installed in any Steam library')
+    exit 1
+}
+if (-not $gameAddons) {
+    Write-Result 'FAIL' @('Arma Reforger is not installed in any Steam library')
+    exit 1
+}
+
+if (Test-Path $out) {
+    Remove-Item -Recurse -Force $out
+}
+New-Item -ItemType Directory -Force -Path $out, $logs | Out-Null
+
+$arguments = @(
+    '-wbModule=ResourceManager',
+    "-addonsDir `"$gameAddons`"",
+    "-gproj `"$(Join-Path $repo 'addon.gproj')`"",
+    '-packAddon',
+    "-packAddonDir `"$out`"",
+    "-logsDir `"$logs`"",
+    '-wbSilent',
+    '-noThrow'
+) -join ' '
+
+Write-Host "Building with $workbench"
+Start-Process -FilePath $workbench -ArgumentList $arguments -Wait -NoNewWindow
+
+$latest = Get-ChildItem -Path $logs -Recurse -Filter 'console.log' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+$errors = @()
+if ($latest) {
+    Copy-Item $latest.FullName $logCopy -Force
+    $errors = @(Select-String -Path $latest.FullName -Pattern '\(E\)|Can''t compile' | ForEach-Object { $_.Line.Trim() })
+}
+
+$pak = Join-Path $out 'data.pak'
+if ((Test-Path $pak) -and $errors.Count -eq 0) {
+    Write-Result 'OK' @("pak: $((Get-Item $pak).Length) bytes")
+    exit 0
+}
+
+if (-not $latest) {
+    $errors += 'no console.log was written'
+}
+if (-not (Test-Path $pak)) {
+    $errors += 'no data.pak was produced'
+}
+Write-Result 'FAIL' $errors
+exit 1
