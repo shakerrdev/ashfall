@@ -28,6 +28,17 @@ Early development. The first milestone is the core survival layer and admin tool
 - **Temperature** sits between 27 °C and 42 °C. Rain, swimming, wet clothes and nights outdoors cool you down. Moving, shelter and vehicles warm you up. Staying cold can make you sick, and hypothermia drains blood.
 - **Infection** slowly drains blood until it is cured with antibiotics.
 
+## Dev menu
+
+Admins can press **F6** (rebindable under Ashfall in the keybindings) or use the **Ashfall Dev Menu** button in the pause menu. Q and E switch tabs.
+
+| Tab | What it does |
+| --- | --- |
+| Player | Live stats of the selected player, heal, reset, god mode, kill, infect, cure, bleed, sliders for blood, food, water, temperature and wetness |
+| Teleport | Pick a spot on the map, enter coordinates, go to or bring other players |
+| Items | Search Ashfall and vanilla items and spawn them into the inventory or on the ground |
+| World | Time, weather, survival drain rate and pause, free camera, Game Master, photo mode |
+
 ## Admin commands
 
 Type in chat. Admin only on servers; open to everyone when playing from Workbench.
