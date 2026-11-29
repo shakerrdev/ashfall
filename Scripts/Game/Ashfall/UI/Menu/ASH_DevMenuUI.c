@@ -457,7 +457,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		AddButton(row, "Dawn 06:00", ASH_DevButton.Remote(ASH_EAdminAction.TIME, 6));
 		AddButton(row, "Noon 12:00", ASH_DevButton.Remote(ASH_EAdminAction.TIME, 12));
 		AddButton(row, "Dusk 18:00", ASH_DevButton.Remote(ASH_EAdminAction.TIME, 18));
-		AddButton(row, "Midnight 21:00", ASH_DevButton.Remote(ASH_EAdminAction.TIME, 21));
+		AddButton(row, "Evening 21:00", ASH_DevButton.Remote(ASH_EAdminAction.TIME, 21));
 		AddSlider("Hour", ASH_EAdminAction.TIME, 0, 23.75, 0.25, GetCurrentHour(), "%1 h");
 
 		AddHeading("Weather");
@@ -869,11 +869,18 @@ class ASH_DevMenuUI : ChimeraMenuBase
 
 	protected SCR_EditBoxComponent AddEditBox(Widget parent, string label)
 	{
-		AddText(parent, label);
 		Widget root = GetGame().GetWorkspace().CreateWidgets(EDIT_LAYOUT, parent);
 		LayoutSlot.SetSizeMode(root, LayoutSizeMode.Fill);
 		LayoutSlot.SetPadding(root, 0, 0, 12, 0);
-		return SCR_EditBoxComponent.Cast(root.FindHandler(SCR_EditBoxComponent));
+
+		SCR_EditBoxComponent editBox = SCR_EditBoxComponent.Cast(root.FindHandler(SCR_EditBoxComponent));
+		if (editBox)
+		{
+			editBox.SetLabel(label);
+			editBox.SetPlaceholderText("0");
+		}
+
+		return editBox;
 	}
 
 	protected void AddSlider(string label, ASH_EAdminAction action, float min, float max, float step, float value, string format)
