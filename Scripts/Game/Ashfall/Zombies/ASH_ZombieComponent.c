@@ -35,6 +35,7 @@ class ASH_ZombieComponent : ScriptComponent
 	protected static const int THINK_MS = 500;
 	protected static const float CHASE_REPATH_SECONDS = 1.5;
 	protected static const float WANDER_RADIUS = 15;
+	protected static const float HEARING_RANGE = 12;
 
 	protected SCR_AIGroup m_Group;
 	protected AIWaypoint m_Waypoint;
@@ -175,6 +176,9 @@ class ASH_ZombieComponent : ScriptComponent
 				continue;
 
 			float distance = vector.Distance(position, character.GetOrigin());
+			if (distance > HEARING_RANGE && !CanSee(character))
+				continue;
+
 			if (distance < bestDistance || (distance < GetAggroRange(character) && !best))
 			{
 				best = character;
@@ -183,6 +187,23 @@ class ASH_ZombieComponent : ScriptComponent
 		}
 
 		return best;
+	}
+
+	protected bool CanSee(IEntity character)
+	{
+		TraceParam trace = new TraceParam();
+		trace.Start = GetOwner().GetOrigin() + Vector(0, 1.6, 0);
+		trace.End = character.GetOrigin() + Vector(0, 1.2, 0);
+		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
+		trace.LayerMask = EPhysicsLayerPresets.Projectile;
+		trace.Exclude = GetOwner();
+
+		float fraction = GetOwner().GetWorld().TraceMove(trace, null);
+		if (fraction >= 1)
+			return true;
+
+		IEntity hit = trace.TraceEnt;
+		return hit && hit.GetRootParent() == character;
 	}
 
 	protected float GetAggroRange(IEntity character)
