@@ -63,6 +63,9 @@ class ASH_SurvivalComponent : ScriptComponent
 	protected bool m_bFireFound;
 
 	protected static const float FIRE_RADIUS = 4;
+	protected static const float HERO_REGEN_MULTIPLIER = 1.5;
+
+	protected float m_fAppliedRegenScale = -1;
 	protected static const float INFECTION_SPREAD_RANGE = 3;
 	protected static const float INFECTION_SPREAD_CHANCE = 0.05;
 
@@ -627,15 +630,27 @@ class ASH_SurvivalComponent : ScriptComponent
 			m_fDefaultRegenScale = damageManager.GetRegenScale();
 
 		bool healthy = m_fFood > m_fWellFedThreshold && m_fWater > m_fWellFedThreshold && !IsInfected() && m_fTemperature >= m_fColdThreshold;
-		bool blocked = !healthy;
-		if (blocked == m_bRegenBlocked)
+
+		float scale = 0;
+		if (healthy)
+			scale = m_fDefaultRegenScale * GetStandingRegenMultiplier();
+
+		if (scale == m_fAppliedRegenScale)
 			return;
 
-		m_bRegenBlocked = blocked;
-		if (blocked)
-			damageManager.SetRegenScale(0, true);
-		else
-			damageManager.SetRegenScale(m_fDefaultRegenScale, false);
+		m_fAppliedRegenScale = scale;
+		m_bRegenBlocked = !healthy;
+		damageManager.SetRegenScale(scale, scale != m_fDefaultRegenScale);
+	}
+
+	protected float GetStandingRegenMultiplier()
+	{
+		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(GetOwner());
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if (stats && stats.IsHero())
+			return HERO_REGEN_MULTIPLIER;
+
+		return 1;
 	}
 
 	protected bool IsSheltered(IEntity owner)
