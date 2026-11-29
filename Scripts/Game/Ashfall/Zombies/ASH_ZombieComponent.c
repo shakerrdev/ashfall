@@ -65,6 +65,7 @@ class ASH_ZombieComponent : ScriptComponent
 	{
 		GetGame().GetCallqueue().Remove(Think);
 		GetGame().GetCallqueue().Remove(StartZombie);
+		GetGame().GetCallqueue().Remove(StopMelee);
 		ClearWaypoint();
 
 		if (m_Group)
@@ -256,7 +257,10 @@ class ASH_ZombieComponent : ScriptComponent
 
 		ChimeraCharacter self = ChimeraCharacter.Cast(GetOwner());
 		if (self && self.GetCharacterController())
+		{
 			self.GetCharacterController().SetMeleeAttack(true);
+			GetGame().GetCallqueue().CallLater(StopMelee, 300, false);
+		}
 
 		ChimeraCharacter targetCharacter = ChimeraCharacter.Cast(m_Target);
 		if (targetCharacter && targetCharacter.IsInVehicle())
@@ -278,6 +282,13 @@ class ASH_ZombieComponent : ScriptComponent
 
 		if (Math.RandomFloat01() < m_fInfectChance)
 			survival.SetInfected(true);
+	}
+
+	protected void StopMelee()
+	{
+		ChimeraCharacter self = ChimeraCharacter.Cast(GetOwner());
+		if (self && self.GetCharacterController())
+			self.GetCharacterController().SetMeleeAttack(false);
 	}
 
 	protected void Wander(float now)
