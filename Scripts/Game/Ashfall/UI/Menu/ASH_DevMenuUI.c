@@ -77,6 +77,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 	protected SCR_EditBoxComponent m_Search;
 	protected SCR_EditBoxComponent m_CoordX;
 	protected SCR_EditBoxComponent m_CoordZ;
+	protected SCR_EditBoxComponent m_Broadcast;
 
 	protected ref array<SCR_ButtonTextComponent> m_aTabButtons = {};
 	protected ref map<SCR_SliderComponent, int> m_mSliders = new map<SCR_SliderComponent, int>();
@@ -254,6 +255,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		m_Search = null;
 		m_CoordX = null;
 		m_CoordZ = null;
+		m_Broadcast = null;
 		m_mSliders.Clear();
 
 		Widget child = m_wContent.GetChildren();
@@ -577,6 +579,11 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		AddButton(row, "Refill abandoned vehicles", ASH_DevButton.Remote(ASH_EAdminAction.VEHICLES_REFILL));
 		AddButton(row, "Crash site near target", ASH_DevButton.Remote(ASH_EAdminAction.CRASH_SITE));
 
+		AddHeading("Message all players");
+		row = AddRow();
+		m_Broadcast = AddEditBox(row, "Text");
+		AddButton(row, "Send", ASH_DevButton.Local("say"), false);
+
 		AddHeading("Camera and editor");
 		row = AddRow();
 		AddButton(row, "Free camera (F6 to leave)", ASH_DevButton.Local("freecam"));
@@ -636,6 +643,10 @@ class ASH_DevMenuUI : ChimeraMenuBase
 				return;
 			case "coords":
 				TeleportToCoordinates();
+				return;
+			case "say":
+				if (m_Broadcast && !m_Broadcast.GetValue().IsEmpty())
+					Send(ASH_EAdminAction.BROADCAST, 0, 0, 0, m_Broadcast.GetValue());
 				return;
 			case "freecam":
 				ToggleFreeCamera();
