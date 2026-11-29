@@ -65,6 +65,8 @@ class ASH_DevMenuUI : ChimeraMenuBase
 	protected static int s_iSpawnCount = 1;
 	protected static bool s_bSpawnOnGround;
 	protected static string s_sSearch;
+	protected static string s_sCategory;
+	protected static const ref array<string> CATEGORY_FILTERS = {"All", "Ashfall", "Weapons", "Ammo", "Medical", "Food", "Gear", "Clothing", "Vehicles"};
 
 	protected Widget m_wTabs;
 	protected Widget m_wContent;
@@ -469,6 +471,14 @@ class ASH_DevMenuUI : ChimeraMenuBase
 
 		AddButton(row, "Place: " + mode, ASH_DevButton.Local("place"));
 
+		row = AddRow();
+		foreach (string category : CATEGORY_FILTERS)
+		{
+			SCR_ButtonTextComponent filter = AddButton(row, category, ASH_DevButton.Local("category", 0, category));
+			filter.SetToggleable(true);
+			filter.SetToggled(category == s_sCategory || (category == "All" && s_sCategory.IsEmpty()), false, false);
+		}
+
 		m_wItemList = GetGame().GetWorkspace().CreateWidget(WidgetType.VerticalLayoutWidgetTypeID, WidgetFlags.VISIBLE, new Color(1, 1, 1, 1), 0, m_wContent);
 		RefreshItemList();
 	}
@@ -515,6 +525,9 @@ class ASH_DevMenuUI : ChimeraMenuBase
 			if (!matched)
 				continue;
 
+			if (!MatchesCategory(entry))
+				continue;
+
 			matches++;
 			if (shown >= MAX_ITEM_RESULTS)
 				continue;
@@ -534,6 +547,36 @@ class ASH_DevMenuUI : ChimeraMenuBase
 			AddText(m_wItemList, string.Format("%1 more, type to narrow it down", matches - shown));
 		else if (matches == 0)
 			AddText(m_wItemList, "Nothing found");
+	}
+
+	protected bool MatchesCategory(string entry)
+	{
+		if (s_sCategory.IsEmpty() || s_sCategory == "All")
+			return true;
+
+		int separator = entry.IndexOf("|");
+		string group = entry.Substring(0, separator);
+		switch (s_sCategory)
+		{
+			case "Ashfall":
+				return group == "Ashfall";
+			case "Weapons":
+				return group == "Rifles" || group == "Machine guns" || group == "Handguns" || group == "Launchers" || group == "Grenades" || group == "Explosives" || group == "Attachments";
+			case "Ammo":
+				return group == "Magazines";
+			case "Medical":
+				return group == "Medicine";
+			case "Food":
+				return group == "Food";
+			case "Gear":
+				return group == "Equipment" || group == "Misc" || group == "Tools";
+			case "Clothing":
+				return group == "Backpacks" || group == "Vests" || group == "Headgear" || group == "Uniforms" || group == "Footwear";
+			case "Vehicles":
+				return group == "Vehicles";
+		}
+
+		return true;
 	}
 
 	protected void BuildWorldTab()
@@ -631,6 +674,10 @@ class ASH_DevMenuUI : ChimeraMenuBase
 				return;
 			case "count":
 				s_iSpawnCount = data.m_fA;
+				ShowTab(s_eTab);
+				return;
+			case "category":
+				s_sCategory = data.m_sText;
 				ShowTab(s_eTab);
 				return;
 			case "place":
