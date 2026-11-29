@@ -33,6 +33,11 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 	[Attribute("300", desc: "Seconds a dead zombie stays", category: "Zombies")]
 	protected float m_fBodySeconds;
 
+	[Attribute("0.35", desc: "Chance a killed zombie drops an item", category: "Zombies")]
+	protected float m_fDropChance;
+
+	protected ref ASH_LootTable m_DropTable;
+
 	protected static ASH_ZombieManagerComponent s_Instance;
 
 	protected ref array<IEntity> m_aZombies = {};
@@ -47,6 +52,7 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 	{
 		super.OnPostInit(owner);
 		s_Instance = this;
+		m_DropTable = new ASH_LootTable(ASH_LootTables.RESIDENTIAL);
 	}
 
 	override void OnGameModeStart()
@@ -73,6 +79,7 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 			return;
 
 		m_mDeaths.Set(victim, GetGame().GetWorld().GetWorldTime());
+		DropLoot(victim);
 
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(instigatorContextData.GetKillerPlayerID());
 		if (stats)
@@ -152,6 +159,22 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 				SpawnZombie(position);
 			}
 		}
+	}
+
+	protected void DropLoot(IEntity zombie)
+	{
+		if (Math.RandomFloat01() > m_fDropChance || !m_DropTable)
+			return;
+
+		Resource resource = Resource.Load(m_DropTable.Pick());
+		if (!resource || !resource.IsValid())
+			return;
+
+		vector position = zombie.GetOrigin() + Vector(Math.RandomFloat(-0.6, 0.6), 0.3, Math.RandomFloat(-0.6, 0.6));
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform[3] = position;
+		GetGame().SpawnEntityPrefab(resource, GetGame().GetWorld(), params);
 	}
 
 	protected IEntity SpawnZombie(vector position)
