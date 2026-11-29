@@ -370,7 +370,9 @@ class ASH_SurvivalComponent : ScriptComponent
 		bool inRain = !inVehicle && !sheltered && GetRainIntensity(character.GetOrigin()) > 0.05;
 
 		SCR_CharacterDamageManagerComponent damageManager = GetDamageManager();
-		bool bleeding = damageManager && damageManager.IsBleeding();
+		bool bleeding = false;
+		if (damageManager)
+			bleeding = damageManager.IsBleeding();
 
 		SetFlag(ASH_ESurvivalFlags.IN_VEHICLE, inVehicle);
 		SetFlag(ASH_ESurvivalFlags.SHELTERED, sheltered);
@@ -491,7 +493,7 @@ class ASH_SurvivalComponent : ScriptComponent
 		TraceParam trace = new TraceParam();
 		trace.Start = owner.GetOrigin() + Vector(0, 1.8, 0);
 		trace.End = trace.Start + Vector(0, 30, 0);
-		trace.Flags = TraceFlags.ENTS;
+		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
 		trace.TargetLayers = EPhysicsLayerPresets.Building;
 		trace.Exclude = owner;
 
