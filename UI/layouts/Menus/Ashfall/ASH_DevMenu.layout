@@ -60,7 +60,7 @@ FrameWidgetClass {
          Name "Hint"
           Slot LayoutSlot "{6F4BF3ED3C3E8927}" {
           }
-         Text "F6 or Esc to close"
+         Text "Q / E switch tabs   F6 or Esc closes"
          "Font Size" 18
          "Min Font Size" 12
          "Horizontal Alignment" Right

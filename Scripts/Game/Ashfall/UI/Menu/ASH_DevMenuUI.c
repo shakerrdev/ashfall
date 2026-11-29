@@ -146,6 +146,8 @@ class ASH_DevMenuUI : ChimeraMenuBase
 	{
 		super.OnMenuFocusGained();
 		GetGame().GetInputManager().AddActionListener(UIConstants.MENU_ACTION_BACK, EActionTrigger.DOWN, Close);
+		GetGame().GetInputManager().AddActionListener("MenuTabLeft", EActionTrigger.DOWN, PreviousTab);
+		GetGame().GetInputManager().AddActionListener("MenuTabRight", EActionTrigger.DOWN, NextTab);
 #ifdef WORKBENCH
 		GetGame().GetInputManager().AddActionListener(UIConstants.MENU_ACTION_BACK_WB, EActionTrigger.DOWN, Close);
 #endif
@@ -155,6 +157,8 @@ class ASH_DevMenuUI : ChimeraMenuBase
 	{
 		super.OnMenuFocusLost();
 		GetGame().GetInputManager().RemoveActionListener(UIConstants.MENU_ACTION_BACK, EActionTrigger.DOWN, Close);
+		GetGame().GetInputManager().RemoveActionListener("MenuTabLeft", EActionTrigger.DOWN, PreviousTab);
+		GetGame().GetInputManager().RemoveActionListener("MenuTabRight", EActionTrigger.DOWN, NextTab);
 #ifdef WORKBENCH
 		GetGame().GetInputManager().RemoveActionListener(UIConstants.MENU_ACTION_BACK_WB, EActionTrigger.DOWN, Close);
 #endif
@@ -189,6 +193,16 @@ class ASH_DevMenuUI : ChimeraMenuBase
 			button.SetToggleable(true);
 			m_aTabButtons.Insert(button);
 		}
+	}
+
+	protected void PreviousTab()
+	{
+		ShowTab((s_eTab + TAB_NAMES.Count() - 1) % TAB_NAMES.Count());
+	}
+
+	protected void NextTab()
+	{
+		ShowTab((s_eTab + 1) % TAB_NAMES.Count());
 	}
 
 	protected void ShowTab(ASH_EDevTab tab)
