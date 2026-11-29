@@ -54,8 +54,9 @@ When you play from the Workbench, `#ash` commands work for everyone. On a real s
 1. In the World Editor, load `worlds/Arland/Arland.ent`.
 2. **File** > **New World** > **Sub-Scene**. Save it as `ashfall/Worlds/Ashfall_Arland.ent`.
 3. Select the `default` layer and run **Plugins** > **Game Mode Setup**. Choose a free-for-all setup, place a few spawn points along the coast, and let it **Create header**. Save the header as `ashfall/Missions/Ashfall_Arland.conf`.
-4. Save the world, press Play and test as in section 5.
-5. Commit the new `Worlds` and `Missions` files (including their `.meta` files).
+4. Select the game mode entity and **Add Component** > `ASH_FreshSpawnComponent`. Players then spawn with only their clothes, a bandage, painkillers and a flashlight. Change the items in the component's **Starting Items** list.
+5. Save the world, press Play and test as in section 5.
+6. Commit the new `Worlds` and `Missions` files (including their `.meta` files).
 
 ## Troubleshooting
 

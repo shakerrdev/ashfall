@@ -17,7 +17,7 @@ Early development. The first milestone is the core survival layer and admin tool
 | Survival HUD | in progress |
 | Admin and debug commands (`#ash`) | in progress |
 | Food, drink and heat pack items | planned (needs vanilla model references) |
-| Fresh-spawn loadout | planned |
+| Fresh-spawn loadout (clothes, bandage, painkillers, flashlight) | in progress |
 | Infected (zombies), loot, persistence | later milestones |
 
 ## How it plays
