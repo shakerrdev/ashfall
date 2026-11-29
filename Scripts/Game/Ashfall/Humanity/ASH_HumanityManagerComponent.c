@@ -18,6 +18,10 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 	override void OnGameModeStart()
 	{
 		super.OnGameModeStart();
+
+		m_iMurderPenalty = ASH_ServerSettings.GetInt("humanityMurderPenalty", m_iMurderPenalty);
+		m_iBanditKillReward = ASH_ServerSettings.GetInt("humanityBanditKillReward", m_iBanditKillReward);
+		ASH_SurvivalGlobals.s_fRateMultiplier = ASH_ServerSettings.GetFloat("survivalDrainRate", ASH_SurvivalGlobals.s_fRateMultiplier);
 		if (Replication.IsServer())
 			GetGame().GetCallqueue().CallLater(Recover, 60000, true);
 	}

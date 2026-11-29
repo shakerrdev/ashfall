@@ -64,6 +64,12 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 	override void OnGameModeStart()
 	{
 		super.OnGameModeStart();
+
+		m_bEnabled = ASH_ServerSettings.GetBool("zombiesEnabled", m_bEnabled);
+		m_iPerPlayer = ASH_ServerSettings.GetInt("zombiesPerPlayer", m_iPerPlayer);
+		m_iMaxZombies = ASH_ServerSettings.GetInt("zombiesMax", m_iMaxZombies);
+		m_fGunshotRange = ASH_ServerSettings.GetFloat("zombiesGunshotRange", m_fGunshotRange);
+		m_fDropChance = ASH_ServerSettings.GetFloat("zombiesDropChance", m_fDropChance);
 		if (Replication.IsServer())
 			GetGame().GetCallqueue().CallLater(Update, m_fInterval * 1000, true);
 	}

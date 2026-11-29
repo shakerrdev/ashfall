@@ -46,7 +46,33 @@ Players in `admins` (or logged in with `#login <passwordAdmin>`) can use the F6 
 
 The scenario uses the game's own persistence system (`Configs/Systems/AshfallSystems.conf`). Survival stats and humanity are saved with the player and come back after a reconnect or a server restart, together with the character and its inventory.
 
-## Tuning
+## Settings file
+
+On first start the server writes `profile/Ashfall/settings.json` with every tunable value and its default. Edit it and restart the server:
+
+```json
+{
+ "lootEnabled": 1,
+ "lootSpawnRadius": 120,
+ "lootMaxPerBuilding": 4,
+ "lootRespawnMinutes": 20,
+ "lootCleanupMinutes": 25,
+ "lootMaxItems": 1500,
+ "zombiesEnabled": 1,
+ "zombiesPerPlayer": 8,
+ "zombiesMax": 60,
+ "zombiesGunshotRange": 120,
+ "zombiesDropChance": 0.35,
+ "vehiclesEnabled": 1,
+ "vehiclesCount": 10,
+ "vehiclesMaxFuel": 0.25,
+ "humanityMurderPenalty": -2000,
+ "humanityBanditKillReward": 500,
+ "survivalDrainRate": 1
+}
+```
+
+## Tuning in Workbench
 
 Everything below lives as attributes on the game mode entity in `Worlds/Ashfall_Arland_Layers/default.layer` and can be changed in Workbench:
 

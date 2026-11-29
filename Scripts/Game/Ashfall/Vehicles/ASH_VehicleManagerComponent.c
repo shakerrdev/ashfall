@@ -58,6 +58,10 @@ class ASH_VehicleManagerComponent : SCR_BaseGameModeComponent
 	override void OnGameModeStart()
 	{
 		super.OnGameModeStart();
+
+		m_bEnabled = ASH_ServerSettings.GetBool("vehiclesEnabled", m_bEnabled);
+		m_iTargetCount = ASH_ServerSettings.GetInt("vehiclesCount", m_iTargetCount);
+		m_fMaxFuel = ASH_ServerSettings.GetFloat("vehiclesMaxFuel", m_fMaxFuel);
 		if (!Replication.IsServer() || !m_bEnabled)
 			return;
 

@@ -128,6 +128,13 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 	{
 		super.OnGameModeStart();
 
+		m_bEnabled = ASH_ServerSettings.GetBool("lootEnabled", m_bEnabled);
+		m_fSpawnRadius = ASH_ServerSettings.GetFloat("lootSpawnRadius", m_fSpawnRadius);
+		m_iMaxPerBuilding = ASH_ServerSettings.GetInt("lootMaxPerBuilding", m_iMaxPerBuilding);
+		m_fRespawnMinutes = ASH_ServerSettings.GetFloat("lootRespawnMinutes", m_fRespawnMinutes);
+		m_fCleanupMinutes = ASH_ServerSettings.GetFloat("lootCleanupMinutes", m_fCleanupMinutes);
+		m_iMaxLoot = ASH_ServerSettings.GetInt("lootMaxItems", m_iMaxLoot);
+
 		if (!Replication.IsServer())
 			return;
 
