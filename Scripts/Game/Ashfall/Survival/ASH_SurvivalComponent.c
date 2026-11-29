@@ -63,6 +63,11 @@ class ASH_SurvivalComponent : ScriptComponent
 	protected bool m_bFireFound;
 
 	protected static const float FIRE_RADIUS = 4;
+	protected static const float INSULATION_PER_CLOTH = 0.08;
+	protected static const float MIN_INSULATION_FACTOR = 0.45;
+
+	protected float m_fInsulationFactor = 1;
+	protected float m_fNextInsulationCheck;
 
 	protected vector m_vLastPosition;
 	protected bool m_bHasLastPosition;
@@ -397,6 +402,37 @@ class ASH_SurvivalComponent : ScriptComponent
 		SetFlag(ASH_ESurvivalFlags.NEAR_FIRE, IsNearFire(character));
 	}
 
+	protected float GetInsulationFactor()
+	{
+		float now = GetGame().GetWorld().GetWorldTime();
+		if (now < m_fNextInsulationCheck)
+			return m_fInsulationFactor;
+
+		m_fNextInsulationCheck = now + 10000;
+
+		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(GetOwner().FindComponent(SCR_InventoryStorageManagerComponent));
+		if (!storage)
+			return m_fInsulationFactor;
+
+		array<IEntity> items = {};
+		storage.GetItems(items);
+
+		int worn;
+		foreach (IEntity item : items)
+		{
+			if (item && item.FindComponent(BaseLoadoutClothComponent) && item.GetParent() == GetOwner())
+				worn++;
+		}
+
+		m_fInsulationFactor = Math.Clamp(1 - worn * INSULATION_PER_CLOTH, MIN_INSULATION_FACTOR, 1);
+		return m_fInsulationFactor;
+	}
+
+	float GetInsulation()
+	{
+		return 1 - m_fInsulationFactor;
+	}
+
 	protected bool IsNearFire(IEntity character)
 	{
 		m_bFireFound = false;
@@ -453,11 +489,13 @@ class ASH_SurvivalComponent : ScriptComponent
 		else if (sheltered)
 			perMinute += 0.25;
 
+		float cooling = 0;
 		if (!covered && IsNight())
-			perMinute -= 0.2;
+			cooling += 0.2;
 
-		perMinute -= rain * 0.5;
-		perMinute -= m_fWetness * 0.5;
+		cooling += rain * 0.5;
+		cooling += m_fWetness * 0.5;
+		perMinute -= cooling * GetInsulationFactor();
 
 		if (HasFlag(ASH_ESurvivalFlags.SWIMMING))
 			perMinute -= 1.5;
