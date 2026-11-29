@@ -188,7 +188,7 @@ class ASH_ZombieComponent : ScriptComponent
 				continue;
 
 			float distance = vector.Distance(position, character.GetOrigin());
-			if (distance > HEARING_RANGE && !CanSee(character))
+			if (distance > HEARING_RANGE && !HasRunningEngine(character) && !CanSee(character))
 				continue;
 
 			if (distance < bestDistance || (distance < GetAggroRange(character) && !best))
@@ -199,6 +199,20 @@ class ASH_ZombieComponent : ScriptComponent
 		}
 
 		return best;
+	}
+
+	protected bool HasRunningEngine(IEntity character)
+	{
+		ChimeraCharacter chimera = ChimeraCharacter.Cast(character);
+		if (!chimera || !chimera.IsInVehicle())
+			return false;
+
+		IEntity vehicle = chimera.GetRootParent();
+		if (!vehicle)
+			return false;
+
+		BaseVehicleControllerComponent controller = BaseVehicleControllerComponent.Cast(vehicle.FindComponent(BaseVehicleControllerComponent));
+		return controller && controller.IsEngineOn();
 	}
 
 	protected bool CanSee(IEntity character)
@@ -244,12 +258,7 @@ class ASH_ZombieComponent : ScriptComponent
 
 		if (chimera.IsInVehicle())
 		{
-			IEntity vehicle = chimera.GetRootParent();
-			BaseVehicleControllerComponent vehicleController;
-			if (vehicle)
-				vehicleController = BaseVehicleControllerComponent.Cast(vehicle.FindComponent(BaseVehicleControllerComponent));
-
-			if (vehicleController && vehicleController.IsEngineOn())
+			if (HasRunningEngine(chimera))
 				return m_fAggroRange * 2;
 
 			return m_fAggroRange * 0.5;
