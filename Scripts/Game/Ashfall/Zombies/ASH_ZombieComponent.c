@@ -106,6 +106,11 @@ class ASH_ZombieComponent : ScriptComponent
 			m_Group.AddAIEntityToGroup(owner);
 
 		StripWeapons();
+
+		ASH_ZombieManagerComponent manager = ASH_ZombieManagerComponent.GetInstance();
+		if (manager)
+			manager.Register(owner);
+
 		GetGame().GetCallqueue().CallLater(Think, THINK_MS, true);
 	}
 

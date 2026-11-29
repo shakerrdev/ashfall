@@ -108,6 +108,9 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 	protected ref array<IEntity> m_aFoundBuildings = {};
 	protected ref array<IEntity> m_aDiagEntities = {};
 	protected bool m_bDiagTrace;
+	protected ref set<ResourceName> m_aLootPrefabs = new set<ResourceName>();
+
+	protected static const int ADOPT_DELAY_MS = 20000;
 
 	static ASH_LootManagerComponent GetInstance()
 	{
@@ -139,6 +142,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 			return;
 
 		GetGame().GetCallqueue().CallLater(OnScanTimer, m_fScanInterval * 1000, true);
+		GetGame().GetCallqueue().CallLater(AdoptExistingLoot, ADOPT_DELAY_MS, false);
 	}
 
 	override void OnDelete(IEntity owner)
@@ -281,6 +285,50 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 	protected bool OnDiagEntity(IEntity entity)
 	{
 		m_aDiagEntities.Insert(entity);
+		return true;
+	}
+
+	protected void AdoptExistingLoot()
+	{
+		m_aLootPrefabs.Clear();
+		foreach (ASH_ELootTable type, ASH_LootTable table : m_mTables)
+		{
+			foreach (ResourceName prefab : table.m_aPrefabs)
+			{
+				m_aLootPrefabs.Insert(prefab);
+			}
+
+			foreach (ResourceName companion : table.m_aCompanions)
+			{
+				if (!companion.IsEmpty())
+					m_aLootPrefabs.Insert(companion);
+			}
+		}
+
+		BaseWorld world = GetGame().GetWorld();
+		vector mins, maxs;
+		world.GetBoundBox(mins, maxs);
+		vector center = (mins + maxs) * 0.5;
+		float radius = Math.Max(maxs[0] - mins[0], maxs[2] - mins[2]) * 0.75;
+		world.QueryEntitiesBySphere(center, radius, OnExistingLoot, null, EQueryEntitiesFlags.DYNAMIC);
+	}
+
+	protected bool OnExistingLoot(IEntity entity)
+	{
+		if (entity.GetParent())
+			return true;
+
+		EntityPrefabData prefabData = entity.GetPrefabData();
+		if (!prefabData || !m_aLootPrefabs.Contains(prefabData.GetPrefabName()))
+			return true;
+
+		foreach (ASH_LootRecord record : m_aLoot)
+		{
+			if (record.m_Item == entity)
+				return true;
+		}
+
+		TrackItem(entity);
 		return true;
 	}
 

@@ -84,7 +84,10 @@ class ASH_VehicleManagerComponent : SCR_BaseGameModeComponent
 		}
 
 		if (m_aBuildings.IsEmpty())
+		{
 			CollectBuildings();
+			AdoptExistingVehicles();
+		}
 
 		int spawned;
 		int attempts;
@@ -125,6 +128,35 @@ class ASH_VehicleManagerComponent : SCR_BaseGameModeComponent
 		float radius = Math.Max(maxs[0] - mins[0], maxs[2] - mins[2]) * 0.75;
 
 		world.QueryEntitiesBySphere(center, radius, OnBuilding, null, EQueryEntitiesFlags.STATIC);
+	}
+
+	protected void AdoptExistingVehicles()
+	{
+		BaseWorld world = GetGame().GetWorld();
+		vector mins, maxs;
+		world.GetBoundBox(mins, maxs);
+		vector center = (mins + maxs) * 0.5;
+		float radius = Math.Max(maxs[0] - mins[0], maxs[2] - mins[2]) * 0.75;
+		world.QueryEntitiesBySphere(center, radius, OnVehicleFound, null, EQueryEntitiesFlags.DYNAMIC);
+	}
+
+	protected bool OnVehicleFound(IEntity entity)
+	{
+		if (!Vehicle.Cast(entity) || m_aVehicles.Contains(entity))
+			return true;
+
+		EntityPrefabData prefabData = entity.GetPrefabData();
+		if (!prefabData)
+			return true;
+
+		array<ResourceName> prefabs = m_aPrefabs;
+		if (!prefabs || prefabs.IsEmpty())
+			prefabs = m_aDefaultPrefabs;
+
+		if (prefabs.Contains(prefabData.GetPrefabName()) && IsUsable(entity))
+			m_aVehicles.Insert(entity);
+
+		return true;
 	}
 
 	protected bool OnBuilding(IEntity entity)

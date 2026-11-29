@@ -144,6 +144,12 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		return m_aZombies.Count();
 	}
 
+	void Register(IEntity zombie)
+	{
+		if (zombie && !m_aZombies.Contains(zombie))
+			m_aZombies.Insert(zombie);
+	}
+
 	int SpawnAround(vector center, int count)
 	{
 		int spawned;
