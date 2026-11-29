@@ -6,6 +6,7 @@ class ASH_AdminComponent : ScriptComponent
 {
 	static const string TOGGLE_ACTION = "ASH_ToggleDevMenu";
 	static const string INPUT_CONTEXT = "ASH_DevContext";
+	static const string MONITOR_ACTION = "ASH_ToggleMonitor";
 
 	protected static ref ScriptInvoker<bool, string> s_OnResult = new ScriptInvoker<bool, string>();
 
@@ -58,6 +59,7 @@ class ASH_AdminComponent : ScriptComponent
 			return;
 
 		input.AddActionListener(TOGGLE_ACTION, EActionTrigger.DOWN, OnToggleAction);
+		input.AddActionListener(MONITOR_ACTION, EActionTrigger.DOWN, OnMonitorAction);
 		m_bListening = true;
 	}
 
@@ -67,6 +69,12 @@ class ASH_AdminComponent : ScriptComponent
 			return;
 
 		GetGame().GetInputManager().RemoveActionListener(TOGGLE_ACTION, EActionTrigger.DOWN, OnToggleAction);
+		GetGame().GetInputManager().RemoveActionListener(MONITOR_ACTION, EActionTrigger.DOWN, OnMonitorAction);
+	}
+
+	protected void OnMonitorAction()
+	{
+		ASH_SurvivalHUD.s_bShowMonitor = !ASH_SurvivalHUD.s_bShowMonitor;
 	}
 
 	protected void OnToggleAction()

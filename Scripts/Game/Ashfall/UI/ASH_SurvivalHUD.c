@@ -1,5 +1,11 @@
 class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 {
+	static bool s_bShowMonitor;
+
+	protected static const float PANEL_WIDTH = 220;
+	protected static const float PANEL_HEIGHT = 170;
+	protected static const float MONITOR_HEIGHT = 100;
+
 	protected ref Color m_ColorGood = Color.FromSRGBA(230, 230, 230, 255);
 	protected ref Color m_ColorWarn = Color.FromSRGBA(242, 193, 78, 255);
 	protected ref Color m_ColorBad = Color.FromSRGBA(224, 83, 61, 255);
@@ -11,6 +17,10 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 	protected RichTextWidget m_wWater;
 	protected RichTextWidget m_wTemperature;
 	protected RichTextWidget m_wStatus;
+	protected RichTextWidget m_wMonitor;
+	protected Widget m_wMonitorRow;
+	protected Widget m_wPanel;
+	protected bool m_bMonitorShown;
 	protected float m_fBlinkTimer;
 
 	override void DisplayStartDraw(IEntity owner)
@@ -20,6 +30,9 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 		m_wWater = RichTextWidget.Cast(m_wRoot.FindAnyWidget("Water"));
 		m_wTemperature = RichTextWidget.Cast(m_wRoot.FindAnyWidget("Temperature"));
 		m_wStatus = RichTextWidget.Cast(m_wRoot.FindAnyWidget("Status"));
+		m_wMonitor = RichTextWidget.Cast(m_wRoot.FindAnyWidget("Monitor"));
+		m_wMonitorRow = m_wRoot.FindAnyWidget("MonitorRow");
+		m_wPanel = m_wRoot.FindAnyWidget("Panel");
 	}
 
 	override void DisplayControlledEntityChanged(IEntity from, IEntity to)
@@ -56,6 +69,8 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 			m_wStatus.SetText(BuildStatusText());
 			m_wStatus.SetColor(m_ColorBad);
 		}
+
+		UpdateMonitor();
 
 		if (ASH_Debug.IsEnabled())
 			DrawDebug();
@@ -106,6 +121,38 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 			return m_ColorCold;
 
 		return m_ColorGood;
+	}
+
+	protected void UpdateMonitor()
+	{
+		if (!m_wMonitorRow || !m_wPanel)
+			return;
+
+		if (m_bMonitorShown != s_bShowMonitor)
+		{
+			m_bMonitorShown = s_bShowMonitor;
+			m_wMonitorRow.SetVisible(m_bMonitorShown);
+
+			float height = PANEL_HEIGHT;
+			if (m_bMonitorShown)
+				height += MONITOR_HEIGHT;
+
+			FrameSlot.SetSize(m_wPanel, PANEL_WIDTH, height);
+		}
+
+		if (!m_bMonitorShown || !m_wMonitor)
+			return;
+
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.GetLocal();
+		if (!stats)
+		{
+			m_wMonitor.SetText(string.Empty);
+			return;
+		}
+
+		string text = string.Format("HUMANITY %1 (%2)\nZOMBIES KILLED %3\nMURDERS %4  BANDITS %5\nALIVE %6 MIN", stats.GetHumanity(), stats.GetStanding(), stats.GetZombieKills(), stats.GetMurders(), stats.GetBanditKills(), WholeNumber(stats.GetMinutesAlive()));
+		m_wMonitor.SetText(text);
+		m_wMonitor.SetColor(m_ColorGood);
 	}
 
 	protected string BuildStatusText()

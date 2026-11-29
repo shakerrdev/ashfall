@@ -170,6 +170,34 @@ FrameWidgetClass {
         }
        }
       }
+      SizeLayoutWidgetClass "{C34DFCA7A99E7230}" {
+       Name "MonitorRow"
+       "Is Visible" 0
+       Slot LayoutSlot "{7B112E1EE61B3082}" {
+       }
+       AllowHeightOverride 1
+       HeightOverride 100
+       {
+        RichTextWidgetClass "{5701A0364555F12F}" {
+         Name "Monitor"
+         Slot AlignableSlot "{6A009630188A83A7}" {
+          HorizontalAlign 3
+          VerticalAlign 1
+         }
+         Clipping Ancestor
+         Text ""
+         "Font Size" 16
+         "Min Font Size" 12
+         "Horizontal Alignment" Left
+         "Vertical Alignment" Top
+         FontProperties FontProperties "{D0A80C4FDCD73E07}" {
+          Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+          ShadowSize 4
+          ShadowOffset 1 1
+         }
+        }
+       }
+      }
      }
     }
    }
