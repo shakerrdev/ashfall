@@ -10,23 +10,28 @@ Early development. The first milestone is the core survival layer and admin tool
 
 | System | State |
 | --- | --- |
-| Hunger and thirst | in progress |
-| Blood (12 000 scale, on top of vanilla blood and bleeding) | in progress |
-| Body temperature, wetness, getting sick | in progress |
-| Infection and antibiotics | in progress |
-| Survival HUD | in progress |
-| Admin and debug commands (`#ash`) | in progress |
-| Food, drinks and heat pack (canned food, rations, crackers, dried meat, soda; vanilla canteens restore water) | in progress |
-| Fresh spawns on a random beach with civilian clothes, a bandage, painkillers and a flashlight | in progress |
-| Ashfall Arland scenario | in progress |
-| Infected (zombies), loot, persistence | later milestones |
+| Hunger, thirst, 12 000 blood, temperature, wetness, infection | playable |
+| Survival HUD, F7 survivor monitor | playable |
+| Food, drinks, heat pack, firewood campfires, wells | playable |
+| Random beach spawns with civilian clothes and a few basics | playable |
+| Loot in houses, sheds and military buildings | playable |
+| Zombies that chase, hit, cause bleeding and infection | first version |
+| Humanity, murders, bandit and hero standing | first version |
+| Abandoned low-fuel vehicles in towns | first version |
+| Saving survival stats and humanity (native persistence) | first version |
+| Dev menu and `#ash` admin commands | playable |
 
 ## How it plays
 
 - **Blood** is the vanilla Reforger blood pool shown on a 12 000 scale. Vanilla bleeding, bandages, tourniquets and saline still work. Ashfall adds more ways to lose blood and stops it from regenerating unless you are fed, watered, warm and healthy.
 - **Food and water** drain over time, faster when you run or sprint. An empty stomach or empty canteen drains blood.
 - **Temperature** sits between 27 °C and 42 °C. Rain, swimming, wet clothes and nights outdoors cool you down. Moving, shelter and vehicles warm you up. Staying cold can make you sick, and hypothermia drains blood.
-- **Infection** slowly drains blood until it is cured with antibiotics.
+- **Infection** slowly drains blood until it is cured with antibiotics. Zombie hits can infect you.
+- **Clothing** slows cooling. Lit campfires (light one with firewood) warm you and dry you off.
+- **Water** comes from drinks, canteens and wells or water pumps (look at one and use "Drink water").
+- **Loot** spawns on the floors of houses, sheds and military buildings near players and refills after a while.
+- **Zombies** roam near players. Crouching or going prone makes them notice you later, sprinting earlier.
+- **Humanity** starts at 2 500. Killing survivors costs 2 000, killing bandits gives 500. At -2 000 you are a bandit, at 5 000 a hero. Press F7 for the survivor monitor.
 
 ## Dev menu
 
@@ -37,7 +42,7 @@ Admins can press **F6** (rebindable under Ashfall in the keybindings) or use the
 | Player | Live stats of the selected player, heal, reset, god mode, kill, infect, cure, bleed, sliders for blood, food, water, temperature and wetness |
 | Teleport | Pick a spot on the map, enter coordinates, go to or bring other players |
 | Items | Search Ashfall and vanilla items and spawn them into the inventory or on the ground |
-| World | Time, weather, survival drain rate and pause, free camera, Game Master, photo mode |
+| World | Time, weather, survival drain rate and pause, loot, zombies, vehicles, free camera, Game Master, photo mode |
 
 ## Admin commands
 
@@ -59,6 +64,12 @@ Type in chat. Admin only on servers; open to everyone when playing from Workbenc
 | `#ash goto <player>` / `#ash bring <player>` | teleport to a player, or a player to you |
 | `#ash time <hour>` | set the time of day |
 | `#ash spawn <prefab> [count]` | spawn a prefab at your feet |
+| `#ash weather <clear\|cloudy\|overcast\|rainy\|dynamic>` | set the weather |
+| `#ash reset [player]` | reset survival stats |
+| `#ash loot [clear\|debug]` | spawn loot nearby now, remove all loot, or report loot spots |
+| `#ash zombies [count\|clear\|toggle]` | spawn zombies near you, remove them, or switch spawning |
+| `#ash vehicles` | refill abandoned vehicles |
+| `#ash humanity <amount> [player]` | change humanity |
 | `#ash debug` | toggle the local debug overlay |
 
 Players can be given by name (partial match) or player ID.
