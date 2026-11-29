@@ -107,6 +107,10 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 			fireplace.ToggleLight(true);
 
 		GetGame().GetCallqueue().CallLater(PutOutFire, FIRE_MINUTES * 60000, false, fire);
+
+		ASH_LootManagerComponent loot = ASH_LootManagerComponent.GetInstance();
+		if (loot)
+			loot.TrackItem(fire);
 	}
 
 	protected static IEntity SpawnInFront(IEntity user, ResourceName prefab, float distance)
