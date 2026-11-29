@@ -1,0 +1,399 @@
+enum ASH_ELootTable
+{
+	NONE,
+	RESIDENTIAL,
+	INDUSTRIAL,
+	MILITARY
+}
+
+class ASH_LootTable
+{
+	ref array<ResourceName> m_aPrefabs = {};
+	ref array<float> m_aWeights = {};
+	float m_fTotalWeight;
+
+	void ASH_LootTable(array<string> entries)
+	{
+		foreach (string entry : entries)
+		{
+			array<string> parts = {};
+			entry.Split("|", parts, false);
+			if (parts.Count() < 2)
+				continue;
+
+			float weight = parts[0].ToFloat();
+			m_aPrefabs.Insert(parts[1]);
+			m_aWeights.Insert(weight);
+			m_fTotalWeight += weight;
+		}
+	}
+
+	ResourceName Pick()
+	{
+		float roll = Math.RandomFloat(0, m_fTotalWeight);
+		foreach (int i, float weight : m_aWeights)
+		{
+			roll -= weight;
+			if (roll <= 0)
+				return m_aPrefabs[i];
+		}
+
+		return m_aPrefabs[m_aPrefabs.Count() - 1];
+	}
+}
+
+class ASH_LootRecord
+{
+	IEntity m_Item;
+	IEntity m_Building;
+	float m_fSpawnedAt;
+}
+
+class ASH_LootManagerComponentClass : SCR_BaseGameModeComponentClass
+{
+}
+
+class ASH_LootManagerComponent : SCR_BaseGameModeComponent
+{
+	[Attribute("1", desc: "Spawn loot in buildings near players", category: "Loot")]
+	protected bool m_bEnabled;
+
+	[Attribute("10", desc: "Seconds between loot scans", category: "Loot")]
+	protected float m_fScanInterval;
+
+	[Attribute("120", desc: "Buildings within this distance of a player get loot", category: "Loot")]
+	protected float m_fSpawnRadius;
+
+	[Attribute("20", desc: "No loot spawns in buildings closer than this to any player", category: "Loot")]
+	protected float m_fMinPlayerDistance;
+
+	[Attribute("4", desc: "Most loot piles one building gets per spawn", category: "Loot")]
+	protected int m_iMaxPerBuilding;
+
+	[Attribute("20", desc: "Minutes before a building can spawn loot again", category: "Loot")]
+	protected float m_fRespawnMinutes;
+
+	[Attribute("25", desc: "Minutes before untouched loot is removed when nobody is near", category: "Loot")]
+	protected float m_fCleanupMinutes;
+
+	[Attribute("1500", desc: "Most loot items in the world at once", category: "Loot")]
+	protected int m_iMaxLoot;
+
+	[Attribute("12", desc: "Most buildings filled per scan", category: "Loot")]
+	protected int m_iBuildingsPerScan;
+
+	protected static const float CLEANUP_PLAYER_DISTANCE = 60;
+	protected static const float MIN_HEADROOM = 1.8;
+	protected static const int MAX_SURFACES = 6;
+
+	protected static ASH_LootManagerComponent s_Instance;
+
+	protected ref map<ASH_ELootTable, ref ASH_LootTable> m_mTables = new map<ASH_ELootTable, ref ASH_LootTable>();
+	protected ref map<ResourceName, ASH_ELootTable> m_mPrefabTables = new map<ResourceName, ASH_ELootTable>();
+	protected ref map<IEntity, float> m_mNextSpawn = new map<IEntity, float>();
+	protected ref array<ref ASH_LootRecord> m_aLoot = {};
+	protected ref array<IEntity> m_aFoundBuildings = {};
+
+	static ASH_LootManagerComponent GetInstance()
+	{
+		return s_Instance;
+	}
+
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		s_Instance = this;
+
+		m_mTables.Insert(ASH_ELootTable.RESIDENTIAL, new ASH_LootTable(ASH_LootTables.RESIDENTIAL));
+		m_mTables.Insert(ASH_ELootTable.INDUSTRIAL, new ASH_LootTable(ASH_LootTables.INDUSTRIAL));
+		m_mTables.Insert(ASH_ELootTable.MILITARY, new ASH_LootTable(ASH_LootTables.MILITARY));
+	}
+
+	override void OnGameModeStart()
+	{
+		super.OnGameModeStart();
+
+		if (!Replication.IsServer())
+			return;
+
+		GetGame().GetCallqueue().CallLater(OnScanTimer, m_fScanInterval * 1000, true);
+	}
+
+	override void OnDelete(IEntity owner)
+	{
+		GetGame().GetCallqueue().Remove(OnScanTimer);
+		super.OnDelete(owner);
+	}
+
+	int GetLootCount()
+	{
+		return m_aLoot.Count();
+	}
+
+	void ResetCooldowns()
+	{
+		m_mNextSpawn.Clear();
+	}
+
+	int ClearLoot()
+	{
+		int removed;
+		foreach (ASH_LootRecord record : m_aLoot)
+		{
+			if (record.m_Item && !record.m_Item.GetParent())
+			{
+				SCR_EntityHelper.DeleteEntityAndChildren(record.m_Item);
+				removed++;
+			}
+		}
+
+		m_aLoot.Clear();
+		m_mNextSpawn.Clear();
+		return removed;
+	}
+
+	int SpawnNow()
+	{
+		ResetCooldowns();
+		return Scan(true);
+	}
+
+	protected void OnScanTimer()
+	{
+		Scan(false);
+	}
+
+	protected int Scan(bool force)
+	{
+		if (!m_bEnabled && !force)
+			return 0;
+
+		float now = GetGame().GetWorld().GetWorldTime();
+		Cleanup(now);
+
+		array<vector> players = GetPlayerPositions();
+		if (players.IsEmpty())
+			return 0;
+
+		m_aFoundBuildings.Clear();
+		BaseWorld world = GetGame().GetWorld();
+		foreach (vector position : players)
+		{
+			world.QueryEntitiesBySphere(position, m_fSpawnRadius, OnEntityFound, null, EQueryEntitiesFlags.STATIC);
+		}
+
+		int filled;
+		int spawned;
+		foreach (IEntity building : m_aFoundBuildings)
+		{
+			if (filled >= m_iBuildingsPerScan || m_aLoot.Count() >= m_iMaxLoot)
+				break;
+
+			float next;
+			if (m_mNextSpawn.Find(building, next) && now < next)
+				continue;
+
+			if (IsNearAnyPlayer(building.GetOrigin(), players, m_fMinPlayerDistance))
+				continue;
+
+			m_mNextSpawn.Set(building, now + m_fRespawnMinutes * 60000);
+			spawned += FillBuilding(building, GetTable(building), now);
+			filled++;
+		}
+
+		return spawned;
+	}
+
+	protected bool OnEntityFound(IEntity entity)
+	{
+		if (GetTable(entity) != ASH_ELootTable.NONE && !m_aFoundBuildings.Contains(entity))
+			m_aFoundBuildings.Insert(entity);
+
+		return true;
+	}
+
+	protected ASH_ELootTable GetTable(IEntity entity)
+	{
+		EntityPrefabData prefabData = entity.GetPrefabData();
+		if (!prefabData)
+			return ASH_ELootTable.NONE;
+
+		ResourceName prefab = prefabData.GetPrefabName();
+		if (prefab.IsEmpty())
+			return ASH_ELootTable.NONE;
+
+		ASH_ELootTable table;
+		if (m_mPrefabTables.Find(prefab, table))
+			return table;
+
+		table = Classify(prefab);
+		m_mPrefabTables.Insert(prefab, table);
+		return table;
+	}
+
+	protected ASH_ELootTable Classify(string prefab)
+	{
+		if (prefab.Contains("Ruin") || prefab.Contains("_base") || prefab.Contains("_Base"))
+			return ASH_ELootTable.NONE;
+
+		if (prefab.Contains("Structures/Military/Houses/") || prefab.Contains("Structures/Military/Bunkers/") || prefab.Contains("Structures/Military/Camps/"))
+			return ASH_ELootTable.MILITARY;
+
+		if (prefab.Contains("Structures/Industrial/Houses/") || prefab.Contains("Structures/Houses/Garage/") || prefab.Contains("Structures/Houses/Farm/"))
+			return ASH_ELootTable.INDUSTRIAL;
+
+		if (prefab.Contains("Structures/Houses/") || prefab.Contains("Structures/Recreation/Houses/"))
+			return ASH_ELootTable.RESIDENTIAL;
+
+		return ASH_ELootTable.NONE;
+	}
+
+	protected int FillBuilding(IEntity building, ASH_ELootTable tableType, float now)
+	{
+		ASH_LootTable table = m_mTables.Get(tableType);
+		if (!table || table.m_aPrefabs.IsEmpty())
+			return 0;
+
+		array<vector> spots = FindSpots(building);
+		if (spots.IsEmpty())
+			return 0;
+
+		int count = Math.RandomIntInclusive(1, m_iMaxPerBuilding);
+		int spawned;
+		for (int i = 0; i < count; i++)
+		{
+			vector spot = spots.GetRandomElement();
+			spot = spot + Vector(Math.RandomFloat(-0.4, 0.4), 0, Math.RandomFloat(-0.4, 0.4));
+
+			IEntity item = SpawnItem(table.Pick(), spot);
+			if (!item)
+				continue;
+
+			ASH_LootRecord record = new ASH_LootRecord();
+			record.m_Item = item;
+			record.m_Building = building;
+			record.m_fSpawnedAt = now;
+			m_aLoot.Insert(record);
+			spawned++;
+		}
+
+		return spawned;
+	}
+
+	protected array<vector> FindSpots(IEntity building)
+	{
+		array<vector> spots = {};
+		vector mins, maxs;
+		building.GetBounds(mins, maxs);
+
+		for (int attempt = 0; attempt < 6; attempt++)
+		{
+			float x = Math.RandomFloat(Math.Lerp(mins[0], maxs[0], 0.15), Math.Lerp(mins[0], maxs[0], 0.85));
+			float z = Math.RandomFloat(Math.Lerp(mins[2], maxs[2], 0.15), Math.Lerp(mins[2], maxs[2], 0.85));
+			CollectFloors(building, x, z, mins[1], maxs[1], spots);
+		}
+
+		return spots;
+	}
+
+	protected void CollectFloors(IEntity building, float x, float z, float bottom, float top, array<vector> spots)
+	{
+		BaseWorld world = building.GetWorld();
+		vector start = building.CoordToParent(Vector(x, top - 0.1, z));
+		vector bottomPoint = building.CoordToParent(Vector(x, bottom - 0.5, z));
+		float ceiling = -1;
+
+		for (int i = 0; i < MAX_SURFACES; i++)
+		{
+			TraceParam trace = new TraceParam();
+			trace.Start = start;
+			trace.End = bottomPoint;
+			trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
+			trace.TargetLayers = EPhysicsLayerPresets.Building;
+
+			float fraction = world.TraceMove(trace, null);
+			if (fraction >= 1)
+				return;
+
+			vector hit = start + (bottomPoint - start) * fraction;
+			IEntity hitEntity = trace.TraceEnt;
+			bool onBuilding = hitEntity && (hitEntity == building || hitEntity.GetRootParent() == building);
+
+			if (onBuilding && ceiling >= 0 && ceiling - hit[1] >= MIN_HEADROOM)
+				spots.Insert(hit + Vector(0, 0.05, 0));
+
+			if (!onBuilding)
+				return;
+
+			ceiling = hit[1];
+			start = hit - Vector(0, 0.25, 0);
+		}
+	}
+
+	protected IEntity SpawnItem(ResourceName prefab, vector position)
+	{
+		Resource resource = Resource.Load(prefab);
+		if (!resource || !resource.IsValid())
+			return null;
+
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		vector transform[4];
+		Math3D.AnglesToMatrix(Vector(Math.RandomFloat(0, 360), 0, 0), transform);
+		transform[3] = position;
+		params.Transform = transform;
+
+		return GetGame().SpawnEntityPrefab(resource, GetGame().GetWorld(), params);
+	}
+
+	protected void Cleanup(float now)
+	{
+		array<vector> players = GetPlayerPositions();
+		float maxAge = m_fCleanupMinutes * 60000;
+
+		for (int i = m_aLoot.Count() - 1; i >= 0; i--)
+		{
+			ASH_LootRecord record = m_aLoot[i];
+			if (!record.m_Item || record.m_Item.GetParent())
+			{
+				m_aLoot.Remove(i);
+				continue;
+			}
+
+			if (now - record.m_fSpawnedAt < maxAge || IsNearAnyPlayer(record.m_Item.GetOrigin(), players, CLEANUP_PLAYER_DISTANCE))
+				continue;
+
+			SCR_EntityHelper.DeleteEntityAndChildren(record.m_Item);
+			m_aLoot.Remove(i);
+		}
+	}
+
+	protected array<vector> GetPlayerPositions()
+	{
+		array<vector> positions = {};
+		array<int> playerIds = {};
+		PlayerManager playerManager = GetGame().GetPlayerManager();
+		playerManager.GetPlayers(playerIds);
+
+		foreach (int playerId : playerIds)
+		{
+			IEntity character = playerManager.GetPlayerControlledEntity(playerId);
+			if (character)
+				positions.Insert(character.GetOrigin());
+		}
+
+		return positions;
+	}
+
+	protected bool IsNearAnyPlayer(vector position, array<vector> players, float distance)
+	{
+		float distanceSq = distance * distance;
+		foreach (vector player : players)
+		{
+			if (vector.DistanceSqXZ(position, player) < distanceSq)
+				return true;
+		}
+
+		return false;
+	}
+}

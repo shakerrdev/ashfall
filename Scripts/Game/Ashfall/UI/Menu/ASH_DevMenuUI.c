@@ -481,6 +481,11 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		AddButton(row, "Pause / resume drain", ASH_DevButton.Remote(ASH_EAdminAction.PAUSE));
 		AddButton(row, "Toggle debug overlay", ASH_DevButton.Local("debug"));
 
+		AddHeading("Loot");
+		row = AddRow();
+		AddButton(row, "Spawn loot nearby now", ASH_DevButton.Remote(ASH_EAdminAction.LOOT_SPAWN));
+		AddButton(row, "Remove all loot", ASH_DevButton.Remote(ASH_EAdminAction.LOOT_CLEAR));
+
 		AddHeading("Camera and editor");
 		row = AddRow();
 		AddButton(row, "Free camera (F6 to leave)", ASH_DevButton.Local("freecam"));

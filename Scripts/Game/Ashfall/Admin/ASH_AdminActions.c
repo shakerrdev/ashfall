@@ -72,6 +72,10 @@ class ASH_AdminActions
 				return Spawn(targetId, text, a, true);
 			case ASH_EAdminAction.SPAWN_GROUND:
 				return Spawn(targetId, text, a, false);
+			case ASH_EAdminAction.LOOT_SPAWN:
+				return SpawnLoot();
+			case ASH_EAdminAction.LOOT_CLEAR:
+				return ClearLoot();
 		}
 
 		return Fail("Unknown action");
@@ -338,6 +342,25 @@ class ASH_AdminActions
 			return Ok(string.Format("Added %1x %2 to the inventory, dropped %3 on the ground", stored, name, count - stored));
 
 		return Ok(string.Format("Dropped %1x %2 next to %3", count, name, GetPlayerName(targetId)));
+	}
+
+	static ASH_AdminResult SpawnLoot()
+	{
+		ASH_LootManagerComponent loot = ASH_LootManagerComponent.GetInstance();
+		if (!loot)
+			return Fail("No loot manager in this scenario");
+
+		int spawned = loot.SpawnNow();
+		return Ok(string.Format("Spawned %1 loot items nearby, %2 in the world", spawned, loot.GetLootCount()));
+	}
+
+	static ASH_AdminResult ClearLoot()
+	{
+		ASH_LootManagerComponent loot = ASH_LootManagerComponent.GetInstance();
+		if (!loot)
+			return Fail("No loot manager in this scenario");
+
+		return Ok(string.Format("Removed %1 loot items", loot.ClearLoot()));
 	}
 
 	static int FindPlayer(string token)

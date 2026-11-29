@@ -101,6 +101,11 @@ class ASH_AdminCommand : ScrServerCommand
 				return SetWeather(args);
 			case "spawn":
 				return Spawn(args, issuerId);
+			case "loot":
+				if (args.Count() > 1 && args[1] == "clear")
+					return Run(0, ASH_EAdminAction.LOOT_CLEAR, 0);
+
+				return Run(0, ASH_EAdminAction.LOOT_SPAWN, 0);
 		}
 
 		return Err("Unknown command '" + sub + "'. Try #ash help");
@@ -112,7 +117,7 @@ class ASH_AdminCommand : ScrServerCommand
 		text += "#ash set <food|water|blood|temp|wet> <value> [player]\n";
 		text += "#ash rate <x> | pause | time <hour> | weather <clear|cloudy|overcast|rainy|dynamic>\n";
 		text += "#ash tp <x> <z> [player] | goto <player> | bring <player>\n";
-		text += "#ash spawn <prefab> [count] | debug";
+		text += "#ash spawn <prefab> [count] | loot [clear] | debug";
 		return Ok(text);
 	}
 
