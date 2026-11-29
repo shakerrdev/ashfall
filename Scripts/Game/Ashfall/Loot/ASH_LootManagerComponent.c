@@ -84,6 +84,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 
 	protected static const float CLEANUP_PLAYER_DISTANCE = 60;
 	protected static const float MIN_HEADROOM = 1.8;
+	protected static const float WALL_CLEARANCE = 0.6;
 	protected static const int MAX_SURFACES = 6;
 
 	protected static ASH_LootManagerComponent s_Instance;
@@ -349,7 +350,6 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		for (int i = 0; i < count; i++)
 		{
 			vector spot = spots.GetRandomElement();
-			spot = spot + Vector(Math.RandomFloat(-0.4, 0.4), 0, Math.RandomFloat(-0.4, 0.4));
 
 			IEntity item = SpawnItem(table.Pick(), spot);
 			if (!item)
@@ -408,7 +408,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 			IEntity hitEntity = trace.TraceEnt;
 			bool onBuilding = hitEntity && (hitEntity == building || hitEntity.GetRootParent() == building);
 
-			if (ceiling >= 0 && ceiling - hit[1] >= MIN_HEADROOM)
+			if (ceiling >= 0 && ceiling - hit[1] >= MIN_HEADROOM && HasElbowRoom(world, hit + Vector(0, 0.3, 0)))
 				spots.Insert(hit + Vector(0, 0.05, 0));
 
 			if (!onBuilding)
@@ -433,6 +433,23 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		}
 
 		Print(string.Format("[Ashfall] loot trace %1 -> %2 fraction %3 hit %4", start, end, fraction, hitName), LogLevel.NORMAL);
+	}
+
+	protected bool HasElbowRoom(BaseWorld world, vector center)
+	{
+		for (int i = 0; i < 4; i++)
+		{
+			float angle = i * Math.PI_HALF;
+			TraceParam trace = new TraceParam();
+			trace.Start = center;
+			trace.End = center + Vector(Math.Cos(angle), 0, Math.Sin(angle)) * WALL_CLEARANCE;
+			trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
+			trace.LayerMask = EPhysicsLayerPresets.Projectile;
+			if (world.TraceMove(trace, null) < 1)
+				return false;
+		}
+
+		return true;
 	}
 
 	protected IEntity SpawnItem(ResourceName prefab, vector position)
