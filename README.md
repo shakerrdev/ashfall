@@ -33,7 +33,7 @@ Early development. The first milestone is the core survival layer and admin tool
 - **Clothing** slows cooling. Lit campfires (light one with firewood) warm you and dry you off.
 - **Water** comes from drinks, canteens and wells or water pumps. Use a well to drink and refill every canteen you carry, or crouch in a pond or river.
 - **Firewood** lights a campfire for 20 minutes. A camp shovel cuts more firewood when you use it next to a tree.
-- **Loot** spawns on the floors of houses, shops, pubs, drugstores, farms, sheds, fuel stations and military buildings near players and refills after a while. Weapons come with a magazine or two.
+- **Loot** spawns on the floors of houses, shops, pubs, drugstores, farms, sheds, fuel stations and military buildings near players and refills after a while. Weapons come with a magazine or two. Civilian buildings near the coast rarely have guns; head inland or to military sites.
 - **Vehicles** sit abandoned in towns with little fuel and damaged parts. Repair kits and jerrycans turn up in sheds, farms, fuel stations and military buildings.
 - **Crash sites**: every 45 minutes or so a helicopter wreck with military loot appears somewhere on the map. Look for the smoke.
 - **Stash crates** set up a wooden storage box wherever you use them.

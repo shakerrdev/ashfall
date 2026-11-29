@@ -439,10 +439,10 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		return ASH_ELootTable.NONE;
 	}
 
-	protected int PickForBuilding(ASH_LootTable table, IEntity building)
+	protected int PickForBuilding(ASH_LootTable table, ASH_ELootTable tableType, IEntity building)
 	{
 		int index = table.PickIndex();
-		if (!IsCoastal(building))
+		if (tableType == ASH_ELootTable.MILITARY || !IsCoastal(building))
 			return index;
 
 		for (int attempt = 0; attempt < 3; attempt++)
@@ -512,7 +512,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		{
 			vector spot = spots.GetRandomElement();
 
-			int index = PickForBuilding(table, building);
+			int index = PickForBuilding(table, tableType, building);
 			if (!SpawnRecorded(table.m_aPrefabs[index], spot, building, now))
 				continue;
 
