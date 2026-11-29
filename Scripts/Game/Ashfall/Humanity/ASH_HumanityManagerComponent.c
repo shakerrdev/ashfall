@@ -1,0 +1,136 @@
+class ASH_HumanityManagerComponentClass : SCR_BaseGameModeComponentClass
+{
+}
+
+class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
+{
+	[Attribute("-2000", desc: "Humanity change for killing a survivor or hero", category: "Humanity")]
+	protected int m_iMurderPenalty;
+
+	[Attribute("500", desc: "Humanity change for killing a bandit", category: "Humanity")]
+	protected int m_iBanditKillReward;
+
+	[Attribute("100", desc: "Humanity gained per minute alive while not a bandit, up to the start value", category: "Humanity")]
+	protected int m_iRecoveryPerMinute;
+
+	protected ref map<string, ref ASH_PlayerRecord> m_mRecords = new map<string, ref ASH_PlayerRecord>();
+
+	override void OnGameModeStart()
+	{
+		super.OnGameModeStart();
+		if (Replication.IsServer())
+			GetGame().GetCallqueue().CallLater(Recover, 60000, true);
+	}
+
+	override void OnDelete(IEntity owner)
+	{
+		GetGame().GetCallqueue().Remove(Recover);
+		super.OnDelete(owner);
+	}
+
+	override void OnPlayerConnected(int playerId)
+	{
+		super.OnPlayerConnected(playerId);
+		if (!Replication.IsServer())
+			return;
+
+		GetGame().GetCallqueue().CallLater(RestoreRecord, 500, false, playerId);
+	}
+
+	override void OnPlayerDisconnected(int playerId, KickCauseCode cause, int timeout)
+	{
+		StoreRecord(playerId);
+		super.OnPlayerDisconnected(playerId, cause, timeout);
+	}
+
+	override void OnPlayerSpawnFinalize_S(SCR_SpawnRequestComponent requestComponent, SCR_SpawnHandlerComponent handlerComponent, SCR_SpawnData data, IEntity entity)
+	{
+		super.OnPlayerSpawnFinalize_S(requestComponent, handlerComponent, data, entity);
+
+		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(entity);
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if (stats)
+			stats.StartLife();
+	}
+
+	override void OnPlayerKilled(notnull SCR_InstigatorContextData instigatorContextData)
+	{
+		super.OnPlayerKilled(instigatorContextData);
+		if (!Replication.IsServer())
+			return;
+
+		int victimId = instigatorContextData.GetVictimPlayerID();
+		int killerId = instigatorContextData.GetKillerPlayerID();
+		if (victimId <= 0 || killerId <= 0 || victimId == killerId)
+			return;
+
+		ASH_PlayerStatsComponent victim = ASH_PlayerStatsComponent.Find(victimId);
+		ASH_PlayerStatsComponent killer = ASH_PlayerStatsComponent.Find(killerId);
+		if (!victim || !killer)
+			return;
+
+		if (victim.IsBandit())
+		{
+			killer.AddBanditKill();
+			killer.AddHumanity(m_iBanditKillReward);
+		}
+		else
+		{
+			killer.AddMurder();
+			killer.AddHumanity(m_iMurderPenalty);
+		}
+
+		StoreRecord(killerId);
+	}
+
+	protected void Recover()
+	{
+		array<int> playerIds = {};
+		GetGame().GetPlayerManager().GetPlayers(playerIds);
+
+		foreach (int playerId : playerIds)
+		{
+			ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+			if (!stats || stats.IsBandit() || !GetGame().GetPlayerManager().GetPlayerControlledEntity(playerId))
+				continue;
+
+			if (stats.GetHumanity() < ASH_PlayerStatsComponent.HUMANITY_START)
+				stats.AddHumanity(Math.Min(m_iRecoveryPerMinute, ASH_PlayerStatsComponent.HUMANITY_START - stats.GetHumanity()));
+		}
+	}
+
+	protected void RestoreRecord(int playerId)
+	{
+		ASH_PlayerRecord record = m_mRecords.Get(GetRecordKey(playerId));
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if (record && stats)
+			stats.Restore(record);
+	}
+
+	protected void StoreRecord(int playerId)
+	{
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if (!stats)
+			return;
+
+		string key = GetRecordKey(playerId);
+		ASH_PlayerRecord record = m_mRecords.Get(key);
+		if (!record)
+		{
+			record = new ASH_PlayerRecord();
+			m_mRecords.Insert(key, record);
+		}
+
+		record.m_iHumanity = stats.GetHumanity();
+		record.m_iLives = stats.GetLives();
+	}
+
+	protected string GetRecordKey(int playerId)
+	{
+		string identity = SCR_PlayerIdentityUtils.GetPlayerIdentityId(playerId);
+		if (!identity.IsEmpty())
+			return identity;
+
+		return GetGame().GetPlayerManager().GetPlayerName(playerId);
+	}
+}

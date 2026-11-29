@@ -4,6 +4,8 @@ SCR_BaseGameMode GameMode_Ashfall : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/Ga
   }
   ASH_LootManagerComponent "{5C2A8E4F17B93D60}" {
   }
+  ASH_HumanityManagerComponent "{5C2A8E4F17B93D61}" {
+  }
  }
  coords 1385 9.6 1855
 }

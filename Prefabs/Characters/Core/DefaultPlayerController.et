@@ -3,6 +3,8 @@ SCR_PlayerController {
  components {
   ASH_AdminComponent "{4B7D2E91C05A38F6}" {
   }
+  ASH_PlayerStatsComponent "{4B7D2E91C05A38F7}" {
+  }
   SCR_HUDManagerComponent "{2FDC275D9EBCDB8B}" {
    InfoDisplays {
     ASH_SurvivalHUD "{781501D685CA642D}" {
