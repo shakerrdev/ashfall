@@ -1,0 +1,113 @@
+FrameWidgetClass {
+ Name "rootFrame"
+ Slot FrameWidgetSlot "{653D9333BB463B53}" {
+  OffsetLeft 0
+  OffsetTop 0
+  SizeX 1920
+  OffsetRight -1920
+  SizeY 1080
+  OffsetBottom -1080
+ }
+ {
+  VerticalLayoutWidgetClass "{9205BB648841E3BB}" {
+   Name "Stats"
+   Slot FrameWidgetSlot "{C93D77E39F996DE3}" {
+    Anchor 1 0.5 1 0.5
+    OffsetLeft -32
+    OffsetTop 0
+    SizeX 260
+    OffsetRight -228
+    SizeY 160
+    OffsetBottom -160
+    Alignment 1 0.5
+   }
+   {
+   RichTextWidgetClass "{6DCE065176893842}" {
+    Name "Blood"
+    Slot LayoutSlot "{79F861DBBAD6B7D5}" {
+     HorizontalAlign 2
+     Padding 0 2 0 2
+    }
+    Text "BLOOD 12000"
+    "Font Size" 20
+    "Min Font Size" 20
+    "Horizontal Alignment" Right
+    "Vertical Alignment" Center
+    FontProperties FontProperties "{5632A987973064D5}" {
+     Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+     ShadowSize 10
+     ShadowColor 0 0 0 0.8
+    }
+   }
+   RichTextWidgetClass "{1B8402B6C7CECE39}" {
+    Name "Food"
+    Slot LayoutSlot "{A25932F62256DEA9}" {
+     HorizontalAlign 2
+     Padding 0 2 0 2
+    }
+    Text "FOOD 100%"
+    "Font Size" 20
+    "Min Font Size" 20
+    "Horizontal Alignment" Right
+    "Vertical Alignment" Center
+    FontProperties FontProperties "{C70061971A4DDDC0}" {
+     Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+     ShadowSize 10
+     ShadowColor 0 0 0 0.8
+    }
+   }
+   RichTextWidgetClass "{6A8336E41B0A82CB}" {
+    Name "Water"
+    Slot LayoutSlot "{1283C77CD536B2C3}" {
+     HorizontalAlign 2
+     Padding 0 2 0 2
+    }
+    Text "WATER 100%"
+    "Font Size" 20
+    "Min Font Size" 20
+    "Horizontal Alignment" Right
+    "Vertical Alignment" Center
+    FontProperties FontProperties "{21DCBA10FB33211B}" {
+     Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+     ShadowSize 10
+     ShadowColor 0 0 0 0.8
+    }
+   }
+   RichTextWidgetClass "{79D9021EDF8E0F57}" {
+    Name "Temperature"
+    Slot LayoutSlot "{446ED0970445D4FA}" {
+     HorizontalAlign 2
+     Padding 0 2 0 2
+    }
+    Text "TEMP 37.0 C"
+    "Font Size" 20
+    "Min Font Size" 20
+    "Horizontal Alignment" Right
+    "Vertical Alignment" Center
+    FontProperties FontProperties "{98DA7E4F309FF506}" {
+     Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+     ShadowSize 10
+     ShadowColor 0 0 0 0.8
+    }
+   }
+   RichTextWidgetClass "{DCB7D32C59DCFF71}" {
+    Name "Status"
+    Slot LayoutSlot "{73A65A56639B92E0}" {
+     HorizontalAlign 2
+     Padding 0 2 0 2
+    }
+    Text ""
+    "Font Size" 16
+    "Min Font Size" 16
+    "Horizontal Alignment" Right
+    "Vertical Alignment" Center
+    FontProperties FontProperties "{76D5C6C6C96D653A}" {
+     Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+     ShadowSize 10
+     ShadowColor 0 0 0 0.8
+    }
+   }
+   }
+  }
+ }
+}

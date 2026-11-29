@@ -1,0 +1,14 @@
+SCR_PlayerController {
+ ID "1A9BA6BEFA06E3B1"
+ components {
+  SCR_HUDManagerComponent "{2FDC275D9EBCDB8B}" {
+   InfoDisplays {
+    ASH_SurvivalHUD "{781501D685CA642D}" {
+     m_LayoutPath "{C1A2F02716C90E2D}UI/layouts/HUD/Ashfall/ASH_SurvivalHUD.layout"
+     m_bShowWhenCreated 1
+     m_eShow 7
+    }
+   }
+  }
+ }
+}
