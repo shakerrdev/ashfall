@@ -111,6 +111,9 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 	protected ref array<IEntity> m_aDiagEntities = {};
 	protected bool m_bDiagTrace;
 	protected ref set<ResourceName> m_aLootPrefabs = new set<ResourceName>();
+	protected ref map<IEntity, bool> m_mCoastal = new map<IEntity, bool>();
+
+	protected static const float COAST_DISTANCE = 250;
 
 	protected static const int ADOPT_DELAY_MS = 20000;
 
@@ -436,6 +439,51 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		return ASH_ELootTable.NONE;
 	}
 
+	protected int PickForBuilding(ASH_LootTable table, IEntity building)
+	{
+		int index = table.PickIndex();
+		if (!IsCoastal(building))
+			return index;
+
+		for (int attempt = 0; attempt < 3; attempt++)
+		{
+			string prefab = table.m_aPrefabs[index];
+			if (!prefab.Contains("Prefabs/Weapons/"))
+				return index;
+
+			index = table.PickIndex();
+		}
+
+		return index;
+	}
+
+	protected bool IsCoastal(IEntity building)
+	{
+		bool coastal;
+		if (m_mCoastal.Find(building, coastal))
+			return coastal;
+
+		BaseWorld world = GetGame().GetWorld();
+		coastal = false;
+		if (world.IsOcean())
+		{
+			float sea = world.GetOceanBaseHeight();
+			vector origin = building.GetOrigin();
+			for (int i = 0; i < 8; i++)
+			{
+				float angle = i * Math.PI2 / 8;
+				if (world.GetSurfaceY(origin[0] + Math.Cos(angle) * COAST_DISTANCE, origin[2] + Math.Sin(angle) * COAST_DISTANCE) < sea)
+				{
+					coastal = true;
+					break;
+				}
+			}
+		}
+
+		m_mCoastal.Insert(building, coastal);
+		return coastal;
+	}
+
 	protected int CountLootIn(IEntity building)
 	{
 		int count;
@@ -464,7 +512,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		{
 			vector spot = spots.GetRandomElement();
 
-			int index = table.PickIndex();
+			int index = PickForBuilding(table, building);
 			if (!SpawnRecorded(table.m_aPrefabs[index], spot, building, now))
 				continue;
 
