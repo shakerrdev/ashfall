@@ -98,6 +98,11 @@ if ($latest) {
 $pak = Join-Path $out 'data.pak'
 if ((Test-Path $pak) -and $errors.Count -eq 0) {
     Write-Result 'OK' @("pak: $((Get-Item $pak).Length) bytes")
+    $playRequest = Join-Path $work 'play-request'
+    if (Test-Path $playRequest) {
+        Remove-Item $playRequest -Force
+        & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'play.ps1')
+    }
     exit 0
 }
 
