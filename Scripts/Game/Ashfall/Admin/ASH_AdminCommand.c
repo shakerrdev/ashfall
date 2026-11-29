@@ -123,6 +123,8 @@ class ASH_AdminCommand : ScrServerCommand
 				return Run(0, ASH_EAdminAction.HEAL_ALL, 0);
 			case "say":
 				return Say(args);
+			case "who":
+				return Who();
 			case "crash":
 				return OnTarget(ASH_EAdminAction.CRASH_SITE, args, 1, issuerId);
 			case "vehicles":
@@ -151,7 +153,7 @@ class ASH_AdminCommand : ScrServerCommand
 		text += "#ash set <food|water|blood|temp|wet> <value> [player]\n";
 		text += "#ash rate <x> | pause | time <hour> | weather <clear|cloudy|overcast|rainy|dynamic>\n";
 		text += "#ash tp <x> <z> [player] | goto <player> | bring <player>\n";
-		text += "#ash spawn <prefab> [count] | loot [clear|debug] | humanity <amount> [player] | zombies [count|clear|toggle] | vehicles | crash [player] | say <message> | healall | beach [player] | kit [player] | strip [player] | debug";
+		text += "#ash spawn <prefab> [count] | loot [clear|debug] | humanity <amount> [player] | zombies [count|clear|toggle] | vehicles | crash [player] | say <message> | who | healall | beach [player] | kit [player] | strip [player] | debug";
 		return Ok(text);
 	}
 
@@ -225,6 +227,26 @@ class ASH_AdminCommand : ScrServerCommand
 			count = args[2].ToInt();
 
 		return Run(issuerId, ASH_EAdminAction.SPAWN_GROUND, issuerId, count, 0, args[1]);
+	}
+
+	protected ScrServerCmdResult Who()
+	{
+		PlayerManager players = GetGame().GetPlayerManager();
+		array<int> ids = {};
+		players.GetPlayers(ids);
+		string text = string.Format("%1 online", ids.Count());
+		foreach (int id : ids)
+		{
+			text += string.Format("\n#%1 %2", id, players.GetPlayerName(id));
+			ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(id);
+			if (stats)
+				text += string.Format(" | humanity %1 | zombies %2 | murders %3 | alive %4 min", stats.GetHumanity(), stats.GetZombieKills(), stats.GetMurders(), Math.Round(stats.GetMinutesAlive()));
+
+			if (!players.GetPlayerControlledEntity(id))
+				text += " | dead";
+		}
+
+		return Ok(text);
 	}
 
 	protected ScrServerCmdResult Say(array<string> args)

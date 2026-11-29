@@ -77,7 +77,7 @@ Type in chat. Admin only on servers; open to everyone when playing from Workbenc
 | `#ash zombies [count\|clear\|toggle]` | spawn zombies near you, remove them, or switch spawning |
 | `#ash vehicles` | refill abandoned vehicles |
 | `#ash crash [player]` | spawn a crash site near a player |
-| `#ash say <message>` | show a message to every player |
+| `#ash say <message>`, `#ash who` | show a message to every player |
 | `#ash healall` | heal every player |
 | `#ash beach [player]` | send a player to a random beach |
 | `#ash kit [player]` / `#ash strip [player]` | give a test kit or empty the inventory |
