@@ -82,8 +82,10 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 		if (!victim || !killer)
 			return;
 
+		string kind = "murder";
 		if (victim.IsBandit())
 		{
+			kind = "bandit kill";
 			killer.AddBanditKill();
 			killer.AddHumanity(m_iBanditKillReward);
 		}
@@ -92,6 +94,9 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 			killer.AddMurder();
 			killer.AddHumanity(m_iMurderPenalty);
 		}
+
+		PlayerManager playerManager = GetGame().GetPlayerManager();
+		Print(string.Format("[Ashfall] %1 killed %2 (%3), humanity now %4", playerManager.GetPlayerName(killerId), playerManager.GetPlayerName(victimId), kind, killer.GetHumanity()), LogLevel.NORMAL);
 
 		StoreRecord(killerId);
 	}
