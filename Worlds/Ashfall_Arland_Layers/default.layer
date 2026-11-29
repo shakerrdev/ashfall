@@ -1,0 +1,35 @@
+SCR_BaseGameMode GameMode_Ashfall : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ components {
+  ASH_FreshSpawnComponent "{071B2B3DFEF91823}" {
+  }
+ }
+ coords 1385 9.6 1855
+}
+SCR_FactionManager FactionManager : "{A1C54BBE72C5C696}Prefabs/MP/Managers/Factions/FactionManager_FFA.et" {
+ coords 1386 9.6 1855
+}
+SCR_LoadoutManager LoadoutManager : "{AA4E7419A1FF65B0}Prefabs/MP/Managers/Loadouts/LoadoutManager_Base.et" {
+ coords 1387 9.6 1855
+ m_aPlayerLoadouts {
+  SCR_FactionPlayerLoadout "{C5F3ED10E7BDDF44}" {
+   m_sLoadoutName "Survivor"
+   m_sLoadoutResource "{22E43956740A6794}Prefabs/Characters/Factions/CIV/GenericCivilians/Character_CIV_Randomized.et"
+   m_sAffiliatedFaction "FFA"
+  }
+ }
+}
+SCR_SpawnPoint SpawnPoint_Arrival : "{5392C4D80E4B18F8}Prefabs/MP/Spawning/SpawnPoint_FFA.et" {
+ coords 1389.915 9.591 1860.291
+}
+SCR_AIWorld AIWorld : "{01DC74137CFDDB6A}Prefabs/AI/SCR_AIWorld_Arland.et" {
+ coords 1388 9.6 1855
+}
+RadioManagerEntity RadioManager : "{B8E09FAB91C4ECCD}Prefabs/Systems/Radio/RadioManager.et" {
+ coords 1389 9.6 1855
+}
+PerceptionManager PerceptionManager : "{028DAEAD63E056BE}Prefabs/World/Game/PerceptionManager.et" {
+ coords 1390 9.6 1855
+}
+ScriptedChatEntity ChatEntity : "{F69BC912AC8236F9}Prefabs/MP/ScriptedChatEntity.et" {
+ coords 1391 9.6 1855
+}
