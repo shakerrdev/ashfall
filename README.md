@@ -36,7 +36,7 @@ Early development. The first milestone is the core survival layer and admin tool
 - **Loot** spawns on the floors of houses, shops, pubs, drugstores, farms, sheds, fuel stations and military buildings near players and refills after a while. Weapons come with a magazine or two. Civilian buildings near the coast rarely have guns; head inland or to military sites.
 - **Vehicles** sit abandoned in towns with little fuel and damaged parts. Repair kits and jerrycans turn up in sheds, farms, fuel stations and military buildings.
 - **Crash sites**: every 45 minutes or so a helicopter wreck with military loot appears somewhere on the map. Look for the smoke.
-- **Stash crates** set up a wooden storage box wherever you use them.
+- **Stash crates** set up a wooden storage box wherever you use them. Empty boxes can be packed up again.
 - **Zombies** roam around buildings near players, soldiers around military sites. They need to see you unless you are close, and see less far at night. Crouching or going prone makes them notice you later, sprinting earlier, and gunshots draw every zombie within 120 m. You are safe from their hits inside a vehicle, but a running engine draws them from twice as far.
 - **Humanity** starts at 2 500. Killing survivors costs 2 000, killing bandits gives 500. At -2 000 you are a bandit, at 5 000 a hero. Heroes regenerate blood faster and respawn with a ration, a canteen and a bandage, bandits with two spare pistol magazines. Press F7 for the survivor monitor.
 

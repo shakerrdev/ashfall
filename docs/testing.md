@@ -14,6 +14,7 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 - [ ] Crouch still in a pond or river: status shows DRINKING
 - [ ] Stand next to an infected player for a few minutes: you may get infected too
 - [ ] Use a stash crate: a wooden box appears and you can store items in it
+- [ ] Empty the box and use "Pack up crate": you get the stash crate item back
 
 ## Loot
 
