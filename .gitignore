@@ -1,0 +1,4 @@
+*.rdb
+UserMaps.desc
+Thumbs.db
+.vscode/
