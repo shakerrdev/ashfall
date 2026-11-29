@@ -9,8 +9,8 @@ FrameWidgetClass {
     OffsetLeft -24
     PositionY 0
     OffsetTop 0
-    SizeX 220
-    OffsetRight -196
+    SizeX 250
+    OffsetRight -226
     SizeY 168
     OffsetBottom -168
     Alignment 1 0.5
@@ -22,7 +22,7 @@ FrameWidgetClass {
       HorizontalAlign 3
       VerticalAlign 3
      }
-     Opacity 0.75
+     Opacity 1
      Color 0 0 0 1
      Texture "{6B1061B6BBB6F27C}UI/Textures/Common/GradientShadow-Diamond_UI.edds"
      Size 0 0
@@ -32,7 +32,7 @@ FrameWidgetClass {
      Slot OverlayWidgetSlot "{53298290ABEFBC9F}" {
       HorizontalAlign 3
       VerticalAlign 0
-      Padding 14 8 14 8
+      Padding 40 10 14 10
      }
      {
       SizeLayoutWidgetClass "{E2ECA9A2A6B5FF66}" {
@@ -56,8 +56,8 @@ FrameWidgetClass {
          "Vertical Alignment" Center
          FontProperties FontProperties "{7A8290F1C83AAF8B}" {
           Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-          ShadowSize 4
-          ShadowOffset 2 2
+          ShadowSize 8
+          ShadowOffset 1 1
          }
         }
        }
@@ -83,8 +83,8 @@ FrameWidgetClass {
          "Vertical Alignment" Center
          FontProperties FontProperties "{840032B7EB3D1371}" {
           Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-          ShadowSize 4
-          ShadowOffset 2 2
+          ShadowSize 8
+          ShadowOffset 1 1
          }
         }
        }
@@ -110,8 +110,8 @@ FrameWidgetClass {
          "Vertical Alignment" Center
          FontProperties FontProperties "{A38A02C76FA1D1F9}" {
           Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-          ShadowSize 4
-          ShadowOffset 2 2
+          ShadowSize 8
+          ShadowOffset 1 1
          }
         }
        }
@@ -137,8 +137,8 @@ FrameWidgetClass {
          "Vertical Alignment" Center
          FontProperties FontProperties "{57BB2030267148A4}" {
           Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-          ShadowSize 4
-          ShadowOffset 2 2
+          ShadowSize 8
+          ShadowOffset 1 1
          }
         }
        }
@@ -164,8 +164,8 @@ FrameWidgetClass {
          "Vertical Alignment" Center
          FontProperties FontProperties "{D0A80C4FDCD73E06}" {
           Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
-          ShadowSize 4
-          ShadowOffset 2 2
+          ShadowSize 8
+          ShadowOffset 1 1
          }
         }
        }
