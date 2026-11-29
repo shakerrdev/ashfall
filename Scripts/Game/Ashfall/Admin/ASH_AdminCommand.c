@@ -20,7 +20,7 @@ class ASH_AdminCommand : ScrServerCommand
 	override int RequiredChatPermission()
 	{
 #ifdef WORKBENCH
-		return EPlayerRole.NONE;
+		return 0;
 #else
 		return EPlayerRole.ADMINISTRATOR;
 #endif

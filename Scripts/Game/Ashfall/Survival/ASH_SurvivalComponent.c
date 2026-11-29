@@ -531,6 +531,6 @@ class ASH_SurvivalComponent : ScriptComponent
 		if (!time)
 			return false;
 
-		return weather.IsNightHour(time.m_iHours + time.m_iMinutes / 60.0);
+		return weather.IsNightHour(time.ToTimeOfTheDay());
 	}
 }

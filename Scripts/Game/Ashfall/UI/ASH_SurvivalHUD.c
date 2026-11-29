@@ -1,9 +1,9 @@
 class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 {
-	protected ref Color m_ColorGood = Color.FromRGBA(230, 230, 230, 255);
-	protected ref Color m_ColorWarn = Color.FromRGBA(242, 193, 78, 255);
-	protected ref Color m_ColorBad = Color.FromRGBA(224, 83, 61, 255);
-	protected ref Color m_ColorCold = Color.FromRGBA(127, 184, 240, 255);
+	protected ref Color m_ColorGood = Color.FromSRGBA(230, 230, 230, 255);
+	protected ref Color m_ColorWarn = Color.FromSRGBA(242, 193, 78, 255);
+	protected ref Color m_ColorBad = Color.FromSRGBA(224, 83, 61, 255);
+	protected ref Color m_ColorCold = Color.FromSRGBA(127, 184, 240, 255);
 
 	protected ASH_SurvivalComponent m_Survival;
 	protected RichTextWidget m_wBlood;
