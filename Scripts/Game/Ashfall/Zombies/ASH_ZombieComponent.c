@@ -258,6 +258,10 @@ class ASH_ZombieComponent : ScriptComponent
 		if (self && self.GetCharacterController())
 			self.GetCharacterController().SetMeleeAttack(true);
 
+		ChimeraCharacter targetCharacter = ChimeraCharacter.Cast(m_Target);
+		if (targetCharacter && targetCharacter.IsInVehicle())
+			return;
+
 		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(m_Target);
 		if (!survival || survival.IsGodMode())
 			return;
