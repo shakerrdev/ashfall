@@ -124,6 +124,10 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 		if (m_Survival.IsGodMode())
 			parts.Insert("GOD");
 
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.GetLocal();
+		if (stats && (stats.IsBandit() || stats.IsHero()))
+			parts.Insert(stats.GetStanding().ToUpper());
+
 		string text;
 		foreach (int i, string part : parts)
 		{

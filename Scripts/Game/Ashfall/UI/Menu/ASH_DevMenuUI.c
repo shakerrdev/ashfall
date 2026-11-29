@@ -291,6 +291,10 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		AddButton(row, "Cure", ASH_DevButton.Remote(ASH_EAdminAction.CURE));
 		AddButton(row, "Start bleeding", ASH_DevButton.Remote(ASH_EAdminAction.BLEED));
 
+		row = AddRow();
+		AddButton(row, "Humanity -2500", ASH_DevButton.Remote(ASH_EAdminAction.ADD_HUMANITY, -2500));
+		AddButton(row, "Humanity +2500", ASH_DevButton.Remote(ASH_EAdminAction.ADD_HUMANITY, 2500));
+
 		AddHeading("Set stats");
 		ASH_SurvivalComponent survival = GetTargetSurvival();
 
@@ -730,7 +734,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		}
 
 		if (m_wStats)
-			m_wStats.SetText(FormatStats(ASH_SurvivalComponent.Find(target)));
+			m_wStats.SetText(FormatStats(ASH_SurvivalComponent.Find(target)) + FormatHumanity(targetId));
 
 		if (m_wClock)
 		{
@@ -790,6 +794,15 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		}
 
 		return text + "\n" + joined;
+	}
+
+	protected string FormatHumanity(int playerId)
+	{
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if (!stats)
+			return string.Empty;
+
+		return string.Format("\nHumanity %1 (%2)   murders %3   bandit kills %4   zombie kills %5   alive %6 min   life #%7", stats.GetHumanity(), stats.GetStanding(), stats.GetMurders(), stats.GetBanditKills(), stats.GetZombieKills(), ASH_AdminActions.WholeNumber(stats.GetMinutesAlive()), stats.GetLives());
 	}
 
 	protected ASH_SurvivalComponent GetTargetSurvival()

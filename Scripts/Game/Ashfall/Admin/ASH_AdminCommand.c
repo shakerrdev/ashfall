@@ -101,6 +101,11 @@ class ASH_AdminCommand : ScrServerCommand
 				return SetWeather(args);
 			case "spawn":
 				return Spawn(args, issuerId);
+			case "humanity":
+				if (args.Count() < 2)
+					return Err("Usage: #ash humanity <amount> [player]");
+
+				return Run(issuerId, ASH_EAdminAction.ADD_HUMANITY, ResolveTarget(args, 2, issuerId), args[1].ToFloat());
 			case "loot":
 				if (args.Count() > 1 && args[1] == "clear")
 					return Run(0, ASH_EAdminAction.LOOT_CLEAR, 0);
@@ -120,7 +125,7 @@ class ASH_AdminCommand : ScrServerCommand
 		text += "#ash set <food|water|blood|temp|wet> <value> [player]\n";
 		text += "#ash rate <x> | pause | time <hour> | weather <clear|cloudy|overcast|rainy|dynamic>\n";
 		text += "#ash tp <x> <z> [player] | goto <player> | bring <player>\n";
-		text += "#ash spawn <prefab> [count] | loot [clear] | debug";
+		text += "#ash spawn <prefab> [count] | loot [clear|debug] | humanity <amount> [player] | debug";
 		return Ok(text);
 	}
 

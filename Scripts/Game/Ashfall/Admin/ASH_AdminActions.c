@@ -76,6 +76,8 @@ class ASH_AdminActions
 				return SpawnLoot();
 			case ASH_EAdminAction.LOOT_CLEAR:
 				return ClearLoot();
+			case ASH_EAdminAction.ADD_HUMANITY:
+				return AddHumanity(targetId, a);
 		}
 
 		return Fail("Unknown action");
@@ -103,6 +105,10 @@ class ASH_AdminActions
 
 		if (survival.IsGodMode())
 			text += ", god mode";
+
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(targetId);
+		if (stats)
+			text += string.Format(", humanity %1 (%2), murders %3, bandit kills %4, zombie kills %5, alive %6 min", stats.GetHumanity(), stats.GetStanding(), stats.GetMurders(), stats.GetBanditKills(), stats.GetZombieKills(), WholeNumber(stats.GetMinutesAlive()));
 
 		return Ok(text);
 	}
@@ -342,6 +348,16 @@ class ASH_AdminActions
 			return Ok(string.Format("Added %1x %2 to the inventory, dropped %3 on the ground", stored, name, count - stored));
 
 		return Ok(string.Format("Dropped %1x %2 next to %3", count, name, GetPlayerName(targetId)));
+	}
+
+	static ASH_AdminResult AddHumanity(int targetId, float amount)
+	{
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(targetId);
+		if (!stats)
+			return NoTarget();
+
+		stats.AddHumanity(amount);
+		return Ok(string.Format("%1 now has %2 humanity (%3)", GetPlayerName(targetId), stats.GetHumanity(), stats.GetStanding()));
 	}
 
 	static ASH_AdminResult SpawnLoot()
