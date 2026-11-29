@@ -30,7 +30,7 @@ Early development. The first milestone is the core survival layer and admin tool
 - **Temperature** sits between 27 °C and 42 °C. Rain, swimming, wet clothes and nights outdoors cool you down. Moving, shelter and vehicles warm you up. Staying cold can make you sick, and hypothermia drains blood.
 - **Infection** slowly drains blood until it is cured with antibiotics. Zombie hits can infect you.
 - **Clothing** slows cooling. Lit campfires (light one with firewood) warm you and dry you off.
-- **Water** comes from drinks, canteens and wells or water pumps. Use a well to drink and refill every canteen you carry.
+- **Water** comes from drinks, canteens and wells or water pumps. Use a well to drink and refill every canteen you carry, or crouch in a pond or river.
 - **Firewood** lights a campfire for 20 minutes. A camp shovel cuts more firewood when you use it next to a tree.
 - **Loot** spawns on the floors of houses, sheds and military buildings near players and refills after a while.
 - **Zombies** roam near players. Crouching or going prone makes them notice you later, sprinting earlier.
