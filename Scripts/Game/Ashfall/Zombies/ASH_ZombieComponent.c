@@ -237,7 +237,12 @@ class ASH_ZombieComponent : ScriptComponent
 
 	protected float GetAggroRange(IEntity character)
 	{
-		return GetStanceAggroRange(character) * GetLightFactor();
+		float range = GetStanceAggroRange(character) * GetLightFactor();
+		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(character);
+		if (survival && survival.IsInfected())
+			range *= 1.3;
+
+		return range;
 	}
 
 	protected float GetLightFactor()

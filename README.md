@@ -29,7 +29,7 @@ Early development. The first milestone is the core survival layer and admin tool
 - **Blood** is the vanilla Reforger blood pool shown on a 12 000 scale. Vanilla bleeding, bandages, tourniquets and saline still work. Ashfall adds more ways to lose blood and stops it from regenerating unless you are fed, watered, warm and healthy.
 - **Food and water** drain over time, faster when you run or sprint. An empty stomach or empty canteen drains blood, and being hungry, thirsty or cold makes you tire faster.
 - **Temperature** sits between 27 °C and 42 °C. Rain, swimming, wet clothes and nights outdoors cool you down. Moving, shelter and vehicles warm you up. Staying cold can make you sick, and hypothermia drains blood.
-- **Infection** slowly drains blood until it is cured with antibiotics. Zombie hits can infect you, and infected players can pass it on to anyone standing close.
+- **Infection** slowly drains blood until it is cured with antibiotics. Zombie hits can infect you, and infected players can pass it on to anyone standing close. Coughing makes infected players easier for zombies to notice.
 - **Clothing** slows cooling. Lit campfires (light one with firewood) warm you and dry you off.
 - **Hordes** of zombies sometimes head for a random player (every 30 minutes by default).
 - **Water** comes from drinks, canteens and wells or water pumps. Use a well to drink and refill every canteen you carry, or crouch in a pond or river. Pond and river water can make you sick, so wells are safer. Purification tablets make it safe for 30 minutes.
