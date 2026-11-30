@@ -38,6 +38,8 @@ class ASH_ZombieComponent : ScriptComponent
 	protected static const float HEARING_RANGE = 12;
 	protected static const float NIGHT_SIGHT_FACTOR = 0.6;
 
+	protected static const float PACK_RADIUS = 20;
+
 	static bool s_bRunners;
 	static float s_fDamageScale = 1;
 	static float s_fSenseScale = 1;
@@ -83,6 +85,25 @@ class ASH_ZombieComponent : ScriptComponent
 	{
 		if (!m_Target && IsValidTarget(target, GetOwner().GetOrigin(), m_fLoseRange))
 			m_Target = target;
+	}
+
+	protected void AlertPack(vector position)
+	{
+		ASH_ZombieManagerComponent manager = ASH_ZombieManagerComponent.GetInstance();
+		if (!manager)
+			return;
+
+		array<IEntity> zombies = {};
+		manager.GetZombies(zombies);
+		foreach (IEntity zombie : zombies)
+		{
+			if (zombie == GetOwner() || !zombie || vector.DistanceSq(zombie.GetOrigin(), position) > PACK_RADIUS * PACK_RADIUS)
+				continue;
+
+			ASH_ZombieComponent other = Find(zombie);
+			if (other)
+				other.Alert(m_Target);
+		}
 	}
 
 	IEntity GetTarget()
@@ -153,7 +174,11 @@ class ASH_ZombieComponent : ScriptComponent
 			m_Target = null;
 
 		if (!m_Target)
+		{
 			m_Target = FindTarget(position);
+			if (m_Target)
+				AlertPack(position);
+		}
 
 		if (!m_Target)
 		{
