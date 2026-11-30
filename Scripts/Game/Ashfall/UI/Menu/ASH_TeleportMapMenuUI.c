@@ -116,13 +116,29 @@ class ASH_TeleportMapMenuUI : SCR_MapMenuUI
 
 	protected void OnMapOpened(MapConfiguration config)
 	{
-		AddPlayerMarkers();
+		OnPoints();
 
-		IEntity target = GetGame().GetPlayerManager().GetPlayerControlledEntity(s_iTargetId);
-		if (!target || !m_MapEntity)
+		if (!m_MapEntity)
 			return;
 
-		vector position = target.GetOrigin();
+		vector position;
+		IEntity target = GetGame().GetPlayerManager().GetPlayerControlledEntity(s_iTargetId);
+		if (target)
+		{
+			position = target.GetOrigin();
+		}
+		else
+		{
+			array<string> names = {};
+			array<vector> positions = {};
+			ASH_AdminComponent.GetPoints("player", names, positions);
+			int index = names.Find(GetGame().GetPlayerManager().GetPlayerName(s_iTargetId));
+			if (index < 0)
+				return;
+
+			position = positions[index];
+		}
+
 		m_MapEntity.ZoomPanSmooth(START_ZOOM, position[0], position[2]);
 	}
 
