@@ -197,6 +197,48 @@ class ASH_PlayerStatsComponent : ScriptComponent
 		"Abandoned cars sit in towns with almost no fuel left."
 	};
 
+	protected ref array<ref SCR_MapMarkerBase> m_aStashMarkers = {};
+
+	void SetStashMarker(vector position, bool visible)
+	{
+		if (GetOwner() == GetGame().GetPlayerController())
+		{
+			RpcDo_SetStashMarker(position, visible);
+			return;
+		}
+
+		Rpc(RpcDo_SetStashMarker, position, visible);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
+	protected void RpcDo_SetStashMarker(vector position, bool visible)
+	{
+		SCR_MapMarkerManagerComponent markers = SCR_MapMarkerManagerComponent.GetInstance();
+		if (!markers)
+			return;
+
+		for (int i = m_aStashMarkers.Count() - 1; i >= 0; i--)
+		{
+			int pos[2];
+			m_aStashMarkers[i].GetWorldPos(pos);
+			if (Math.AbsFloat(pos[0] - position[0]) < 3 && Math.AbsFloat(pos[1] - position[2]) < 3)
+			{
+				markers.RemoveStaticMarker(m_aStashMarkers[i]);
+				m_aStashMarkers.Remove(i);
+			}
+		}
+
+		if (!visible)
+			return;
+
+		SCR_MapMarkerBase marker = new SCR_MapMarkerBase();
+		marker.SetType(SCR_EMapMarkerType.PLACED_CUSTOM);
+		marker.SetWorldPos(position[0], position[2]);
+		marker.SetCustomText("Stash");
+		markers.InsertStaticMarker(marker, true);
+		m_aStashMarkers.Insert(marker);
+	}
+
 	void ShowMessage(string title, string text)
 	{
 		if (GetOwner() == GetGame().GetPlayerController())

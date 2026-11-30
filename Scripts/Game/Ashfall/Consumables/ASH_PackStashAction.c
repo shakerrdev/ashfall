@@ -22,6 +22,10 @@ class ASH_PackStashAction : ScriptedUserAction
 		if (!storage || !storage.TrySpawnPrefabToStorage(CRATE_ITEM))
 			ASH_WorldUtils.SpawnPrefab(CRATE_ITEM, pOwnerEntity.GetOrigin() + Vector(0, 0.3, 0));
 
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(pUserEntity));
+		if (stats)
+			stats.SetStashMarker(pOwnerEntity.GetOrigin(), false);
+
 		SCR_EntityHelper.DeleteEntityAndChildren(pOwnerEntity);
 	}
 

@@ -82,7 +82,12 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 			CutWood(user);
 
 		if (m_bPlacesStash)
-			SpawnInFront(user, STASH_PREFAB, 1.2);
+		{
+			IEntity stash = SpawnInFront(user, STASH_PREFAB, 1.2);
+			ASH_PlayerStatsComponent owner = ASH_PlayerStatsComponent.Find(GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user));
+			if (stash && owner)
+				owner.SetStashMarker(stash.GetOrigin(), true);
+		}
 
 		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(target);
 		if (survival)
