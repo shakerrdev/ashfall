@@ -610,6 +610,9 @@ class ASH_SurvivalComponent : ScriptComponent
 		if (perMinute == 0 && m_fTemperature < TEMPERATURE_START && m_fWetness == 0)
 			perMinute = 0.1;
 
+		if (m_fTemperature > TEMPERATURE_START)
+			perMinute -= (m_fTemperature - TEMPERATURE_START) * 0.5;
+
 		float temperature = m_fTemperature + perMinute * m_fTemperatureRate * dt / 60;
 		m_fTemperature = Math.Clamp(temperature, TEMPERATURE_MIN, TEMPERATURE_MAX);
 	}
