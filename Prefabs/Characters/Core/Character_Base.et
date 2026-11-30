@@ -3,5 +3,31 @@ SCR_ChimeraCharacter {
  components {
   ASH_SurvivalComponent "{D3C3A63D79F04DA1}" {
   }
+  ActionsManagerComponent "{520EA1D2F659CE02}" {
+   additionalActions {
+    ASH_GiveItemAction "{6B1E4D2A9C3F5071}" {
+     ParentContextList {
+      "Chest"
+     }
+     UIInfo UIInfo "{6B1E4D2A9C3F5072}" {
+      Name "Give blood bag"
+     }
+     Duration 6
+     m_sItem "{14DB24A78188495E}Prefabs/Items/Medicine/BloodBag/ASH_BloodBag.et"
+     m_fBlood 4000
+    }
+    ASH_GiveItemAction "{6B1E4D2A9C3F5073}" {
+     ParentContextList {
+      "Chest"
+     }
+     UIInfo UIInfo "{6B1E4D2A9C3F5074}" {
+      Name "Give antibiotics"
+     }
+     Duration 3
+     m_sItem "{C8A2FB078F9C46A9}Prefabs/Items/Medicine/Antibiotics/ASH_Antibiotics.et"
+     m_bCuresInfection 1
+    }
+   }
+  }
  }
 }
