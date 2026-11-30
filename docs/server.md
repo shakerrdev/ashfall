@@ -75,6 +75,7 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "survivalInfectedBloodLossPerSecond": 3,
  "spawnWithPistol": 1,
  "welcomeMessage": "",
+ "announceJoins": 1,
  "restartEveryHours": 0,
  "crashSitesEnabled": 1,
  "crashSitesIntervalMinutes": 45,

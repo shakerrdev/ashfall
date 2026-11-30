@@ -39,11 +39,43 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 			return;
 
 		GetGame().GetCallqueue().CallLater(RestoreRecord, 500, false, playerId);
+		GetGame().GetCallqueue().CallLater(AnnounceJoin, 3000, false, playerId);
+	}
+
+	protected void AnnounceJoin(int playerId)
+	{
+		Announce(playerId, "joined");
+	}
+
+	protected void Announce(int playerId, string verb)
+	{
+		if (!ASH_ServerSettings.GetBool("announceJoins", true))
+			return;
+
+		PlayerManager players = GetGame().GetPlayerManager();
+		string name = players.GetPlayerName(playerId);
+		if (name.IsEmpty())
+			return;
+
+		array<int> ids = {};
+		players.GetPlayers(ids);
+		foreach (int id : ids)
+		{
+			if (id == playerId)
+				continue;
+
+			ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(id);
+			if (stats)
+				stats.ShowMessage("Survivors", string.Format("%1 %2", name, verb));
+		}
 	}
 
 	override void OnPlayerDisconnected(int playerId, KickCauseCode cause, int timeout)
 	{
 		StoreRecord(playerId);
+		if (Replication.IsServer())
+			Announce(playerId, "left");
+
 		super.OnPlayerDisconnected(playerId, cause, timeout);
 	}
 
