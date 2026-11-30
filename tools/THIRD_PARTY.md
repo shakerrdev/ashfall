@@ -25,3 +25,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## ARMA-RY weapon packs
+
+Ashfall depends on the ARMA-RY CORE, M1911A1 PISTOL, SINGLE-SHOT SHOTGUN, AK47 ASSAULT RIFLE and M14 BATTLE RIFLE mods by the ARMA-RY TEAM (custom Arma Public License with content restrictions). Ashfall only references their prefabs as a dependency and ships none of their files.
+

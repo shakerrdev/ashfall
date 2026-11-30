@@ -50,8 +50,9 @@ if ($gproj -notmatch 'GUID "([0-9A-F]{16})"') {
 }
 $addonGuid = $Matches[1]
 
+$workshopAddons = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\ArmaReforger\addons'
 $arguments = @(
-    "-addonsDir `"$work`"",
+    "-addonsDir `"$work,$workshopAddons`"",
     "-addons $addonGuid",
     '-world Worlds/Ashfall_Arland.ent',
     "-logsDir `"$(Join-Path $work 'game-logs')`"",

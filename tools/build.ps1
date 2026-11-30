@@ -83,9 +83,10 @@ if (Test-Path $out) {
 }
 New-Item -ItemType Directory -Force -Path $out, $logs | Out-Null
 
+$workshopAddons = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\ArmaReforger\addons'
 $arguments = @(
     '-wbModule=ResourceManager',
-    "-addonsDir `"$gameAddons`"",
+    "-addonsDir `"$gameAddons,$workshopAddons`"",
     "-gproj `"$(Join-Path $repo 'addon.gproj')`"",
     '-packAddon',
     "-packAddonDir `"$out`"",

@@ -1,0 +1,15 @@
+{A21FB863A8066E58}Prefabs/Weapons/Handguns/ARY_1911/ARY_Handgun_1911.et
+{DC4B73FD0B1E8816}Prefabs/Weapons/Handguns/ARY_1911/ARY_Handgun_1911_Worn.et
+{81563D558B5BCF69}Prefabs/Weapons/Magazines/ARY_Magazine_45acp_1911_7rnd.et
+{7121DDCD2E542E88}Prefabs/Weapons/Rifles/ARY_HarrySingleShotgun/ARY_Shotgun_HarrySingleShot.et
+{06C4FDE801964BA1}Prefabs/Items/Equipment/ARY_AmmoBox_ShotgunShells/ARY_AmmoBox_ShotgunShells_Buckshot.et
+{7ABD14E71A8AC824}Prefabs/Items/Equipment/ARY_AmmoBox_ShotgunShells/ARY_AmmoBox_ShotgunShells_Slug.et
+{1D766111E1521F32}Prefabs/Items/Equipment/ARY_AmmoBox_ShotgunShells/ARY_AmmoBox_ShotgunShells_Birdshot.et
+{78AB14214ED62F38}Prefabs/Weapons/Rifles/ARY_AKM/ARY_Rifle_AK_47.et
+{A82756201C83C245}Prefabs/Weapons/Rifles/ARY_AKM/ARY_Rifle_AKM.et
+{CE7A75DD6AEC156D}Prefabs/Weapons/Rifles/ARY_AKM/ARY_Rifle_AKMS.et
+{6A7FF4C51334EA4D}Prefabs/Weapons/Rifles/ARY_AKM/ARY_Rifle_RPK.et
+{2612E1A7DD2F4DFE}Prefabs/Weapons/Magazines/ARY_AKM/ARY_Magazine_762x39_AKM_30rnd_Ball.et
+{9EFBCD4E87A7A29B}Prefabs/Weapons/Rifles/ARY_M14/ARY_Rifle_M14.et
+{0B5C5BBBC46C26A6}Prefabs/Weapons/Rifles/ARY_M14/ARY_Rifle_M14_OpticMount.et
+{06C9CA619196C9CC}Prefabs/Weapons/Magazines/ARY_Magazine_762x51_M14_20rnd_Surplus_Ball.et

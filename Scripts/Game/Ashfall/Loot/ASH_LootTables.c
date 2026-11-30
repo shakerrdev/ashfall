@@ -16,7 +16,11 @@ class ASH_LootTables
 		"2|{6FD6C96121905202}Prefabs/Items/Equipment/Watches/Watch_Vostok.et",
 		"1|{41A9C55B61F375F0}Prefabs/Items/Equipment/Backpacks/Backpack_Kolobok.et",
 		"2|{C0F7DD85A86B2900}Prefabs/Weapons/Handguns/PM/Handgun_PM.et|{8B853CDD11BA916E}Prefabs/Weapons/Magazines/Magazine_9x18_PM_8rnd_Ball.et",
-		"3|{8B853CDD11BA916E}Prefabs/Weapons/Magazines/Magazine_9x18_PM_8rnd_Ball.et"
+		"3|{8B853CDD11BA916E}Prefabs/Weapons/Magazines/Magazine_9x18_PM_8rnd_Ball.et",
+		"1|{DC4B73FD0B1E8816}Prefabs/Weapons/Handguns/ARY_1911/ARY_Handgun_1911_Worn.et|{81563D558B5BCF69}Prefabs/Weapons/Magazines/ARY_Magazine_45acp_1911_7rnd.et",
+		"2|{81563D558B5BCF69}Prefabs/Weapons/Magazines/ARY_Magazine_45acp_1911_7rnd.et",
+		"1|{7121DDCD2E542E88}Prefabs/Weapons/Rifles/ARY_HarrySingleShotgun/ARY_Shotgun_HarrySingleShot.et|{1D766111E1521F32}Prefabs/Items/Equipment/ARY_AmmoBox_ShotgunShells/ARY_AmmoBox_ShotgunShells_Birdshot.et",
+		"2|{1D766111E1521F32}Prefabs/Items/Equipment/ARY_AmmoBox_ShotgunShells/ARY_AmmoBox_ShotgunShells_Birdshot.et"
 	};
 
 	static const ref array<string> INDUSTRIAL = {
@@ -35,7 +39,10 @@ class ASH_LootTables
 		"1|{94E1D862A0658230}Prefabs/Items/Building/HouseKitLarge/ASH_HouseKitLarge.et",
 		"3|{575EA58E67448C2A}Prefabs/Items/Equipment/Flashlights/Flashlight_Soviet_01/Flashlight_Soviet_01.et",
 		"1|{243948B23D90BECB}Prefabs/Items/Equipment/Binoculars/Binoculars_B8/Binoculars_B8.et",
-		"1|{3DE0155EC9767B98}Prefabs/Items/Equipment/Backpacks/Backpack_Veshmeshok.et"
+		"1|{3DE0155EC9767B98}Prefabs/Items/Equipment/Backpacks/Backpack_Veshmeshok.et",
+		"3|{7121DDCD2E542E88}Prefabs/Weapons/Rifles/ARY_HarrySingleShotgun/ARY_Shotgun_HarrySingleShot.et|{06C4FDE801964BA1}Prefabs/Items/Equipment/ARY_AmmoBox_ShotgunShells/ARY_AmmoBox_ShotgunShells_Buckshot.et",
+		"3|{06C4FDE801964BA1}Prefabs/Items/Equipment/ARY_AmmoBox_ShotgunShells/ARY_AmmoBox_ShotgunShells_Buckshot.et",
+		"2|{7ABD14E71A8AC824}Prefabs/Items/Equipment/ARY_AmmoBox_ShotgunShells/ARY_AmmoBox_ShotgunShells_Slug.et"
 	};
 
 	static const ref array<string> COMMERCIAL = {
@@ -74,7 +81,8 @@ class ASH_LootTables
 		"2|{14DB24A78188495E}Prefabs/Items/Medicine/BloodBag/ASH_BloodBag.et",
 		"2|{C8A2FB078F9C46A9}Prefabs/Items/Medicine/Antibiotics/ASH_Antibiotics.et",
 		"1|{E8F00BF730225B00}Prefabs/Weapons/Grenades/Grenade_M67.et",
-		"1|{645C73791ECA1698}Prefabs/Weapons/Grenades/Grenade_RGD5.et"
+		"1|{645C73791ECA1698}Prefabs/Weapons/Grenades/Grenade_RGD5.et",
+		"2|{0B5C5BBBC46C26A6}Prefabs/Weapons/Rifles/ARY_M14/ARY_Rifle_M14_OpticMount.et|{06C9CA619196C9CC}Prefabs/Weapons/Magazines/ARY_Magazine_762x51_M14_20rnd_Surplus_Ball.et"
 	};
 
 	static const ref array<string> MILITARY = {
@@ -88,6 +96,12 @@ class ASH_LootTables
 		"1|{B31929F65F0D0279}Prefabs/Weapons/Rifles/M14/Rifle_M21.et|{BCB5E5C608ECFF50}Prefabs/Weapons/Magazines/Magazine_762x51_M14_20rnd_M80.et",
 		"1|{3EB02CDAD5F23C82}Prefabs/Weapons/Rifles/SVD/Rifle_SVD.et|{9CCB46C6EE632C1A}Prefabs/Weapons/Magazines/Magazine_762x54_SVD_10rnd_Sniper.et",
 		"1|{D2B48DEBEF38D7D7}Prefabs/Weapons/MachineGuns/M249/MG_M249.et|{4FCBBDF274FD2157}Prefabs/Weapons/Magazines/Box_556x45_M249_200rnd_Ball.et",
+		"3|{A82756201C83C245}Prefabs/Weapons/Rifles/ARY_AKM/ARY_Rifle_AKM.et|{2612E1A7DD2F4DFE}Prefabs/Weapons/Magazines/ARY_AKM/ARY_Magazine_762x39_AKM_30rnd_Ball.et",
+		"4|{2612E1A7DD2F4DFE}Prefabs/Weapons/Magazines/ARY_AKM/ARY_Magazine_762x39_AKM_30rnd_Ball.et",
+		"1|{9EFBCD4E87A7A29B}Prefabs/Weapons/Rifles/ARY_M14/ARY_Rifle_M14.et|{06C9CA619196C9CC}Prefabs/Weapons/Magazines/ARY_Magazine_762x51_M14_20rnd_Surplus_Ball.et",
+		"2|{06C9CA619196C9CC}Prefabs/Weapons/Magazines/ARY_Magazine_762x51_M14_20rnd_Surplus_Ball.et",
+		"2|{A21FB863A8066E58}Prefabs/Weapons/Handguns/ARY_1911/ARY_Handgun_1911.et|{81563D558B5BCF69}Prefabs/Weapons/Magazines/ARY_Magazine_45acp_1911_7rnd.et",
+		"3|{81563D558B5BCF69}Prefabs/Weapons/Magazines/ARY_Magazine_45acp_1911_7rnd.et",
 		"2|{1353C6EAD1DCFE43}Prefabs/Weapons/Handguns/M9/Handgun_M9.et|{9C05543A503DB80E}Prefabs/Weapons/Magazines/Magazine_9x19_M9_15rnd_Ball.et",
 		"2|{C0F7DD85A86B2900}Prefabs/Weapons/Handguns/PM/Handgun_PM.et|{8B853CDD11BA916E}Prefabs/Weapons/Magazines/Magazine_9x18_PM_8rnd_Ball.et",
 		"6|{BBB50A815A2F916B}Prefabs/Weapons/Magazines/Magazine_545x39_AK_30rnd_Ball.et",

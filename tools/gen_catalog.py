@@ -16,6 +16,7 @@ VANILLA_GROUPS = [
     ("Attachments", r"Prefabs/Weapons/Attachments/"),
     ("Medicine", r"Prefabs/Items/Medicine/"),
     ("Food", r"Prefabs/Items/Food/"),
+    ("Ammo", r"Prefabs/Items/Equipment/ARY_AmmoBox"),
     ("Equipment", r"Prefabs/Items/Equipment/(?!Tents|Mortars|Tripods|Test|BallisticTable)"),
     ("Misc", r"Prefabs/Items/Misc/"),
     ("Tools", r"Prefabs/Items/(Fuel|Equipment/Kits/RepairKit)"),
@@ -66,9 +67,23 @@ def vanilla_items(index_path):
     return entries
 
 
+def mod_items():
+    entries = []
+    index = ROOT / "tools/mods-index.txt"
+    lines = [line.strip() for line in index.read_text().splitlines() if line.strip()]
+    seen = set()
+    for label, pattern in VANILLA_GROUPS:
+        regex = re.compile(r"^\{[0-9A-F]{16}\}" + pattern)
+        for line in lines:
+            if regex.match(line) and line not in seen:
+                seen.add(line)
+                entries.append((label, pretty(line).replace("ARY ", "") + " (mod)", line))
+    return entries
+
+
 def main():
     index_path = sys.argv[1] if len(sys.argv) > 1 else str(ROOT.parent / "ashfall-vanilla/rdb-index.txt")
-    entries = ashfall_items() + vanilla_items(index_path)
+    entries = ashfall_items() + mod_items() + vanilla_items(index_path)
     rows = ",\n".join(f'\t\t"{label}|{name}|{resource}"' for label, name, resource in entries)
     OUTPUT.write_text(
         "class ASH_ItemCatalog\n{\n"

@@ -579,7 +579,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 			case "Weapons":
 				return group == "Rifles" || group == "Machine guns" || group == "Handguns" || group == "Launchers" || group == "Grenades" || group == "Explosives" || group == "Attachments";
 			case "Ammo":
-				return group == "Magazines";
+				return group == "Magazines" || group == "Ammo";
 			case "Medical":
 				return group == "Medicine";
 			case "Food":

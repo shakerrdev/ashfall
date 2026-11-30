@@ -25,6 +25,18 @@ Early development. The first milestone is the core survival layer and admin tool
 | Server settings file (`profile/Ashfall/settings.json`) | first version |
 | Faster days, short nights, changing weather | first version |
 
+## Required mods
+
+Ashfall uses these Workshop mods for its Origins-era guns. They are dependencies, so the game downloads them with Ashfall. For local builds, subscribe to them in the game first.
+
+| Mod | ID | Adds |
+| --- | --- | --- |
+| ARMA-RY CORE | 6614B4EBC1A63458 | shared parts the other ARMA-RY mods need |
+| ARMA-RY M1911A1 PISTOL | 665B1AF5996EB7AA | M1911A1 |
+| ARMA-RY SINGLE-SHOT SHOTGUN | 667338D2FBBCE7AB | single-shot 12 gauge and shell boxes |
+| ARMA-RY AK47 ASSAULT RIFLE | 669EFCE1C4C6C864 | AK-47, AKM, AKMS, RPK |
+| ARMA-RY M14 BATTLE RIFLE | 663525C5DFA68E7A | M14 |
+
 ## How it plays
 
 - **Blood** is the vanilla Reforger blood pool shown on a 12 000 scale. Vanilla bleeding, bandages, tourniquets and saline still work. Ashfall adds more ways to lose blood and stops it from regenerating unless you are fed, watered, warm and healthy.
