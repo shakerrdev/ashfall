@@ -4,6 +4,7 @@ class ASH_CrashSiteRecord
 	IEntity m_Smoke;
 	ref array<IEntity> m_aLoot = {};
 	float m_fSpawnedAt;
+	bool m_bGuarded;
 }
 
 class ASH_CrashSiteManagerComponentClass : SCR_BaseGameModeComponentClass
@@ -105,6 +106,7 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 	{
 		float now = GetGame().GetWorld().GetWorldTime();
 		RemoveExpired(now);
+		SpawnGuards();
 
 		if (!m_bEnabled || m_aSites.Count() >= m_iMaxSites)
 			return;
@@ -201,6 +203,27 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 		m_aSites.Insert(site);
 		Print(string.Format("[Ashfall] crash site at %1", position), LogLevel.NORMAL);
 		return true;
+	}
+
+	protected void SpawnGuards()
+	{
+		ASH_ZombieManagerComponent zombies = ASH_ZombieManagerComponent.GetInstance();
+		if (!zombies)
+			return;
+
+		int guards = ASH_ServerSettings.GetInt("crashSitesGuards", 4);
+		array<vector> players = ASH_WorldUtils.GetPlayerPositions();
+		foreach (ASH_CrashSiteRecord site : m_aSites)
+		{
+			if (site.m_bGuarded || !site.m_Wreck)
+				continue;
+
+			if (!ASH_WorldUtils.IsNearAnyPlayer(site.m_Wreck.GetOrigin(), players, 180))
+				continue;
+
+			site.m_bGuarded = true;
+			zombies.SpawnSoldiersAround(site.m_Wreck.GetOrigin(), guards);
+		}
 	}
 
 	protected void RemoveExpired(float now)

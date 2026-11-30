@@ -264,6 +264,19 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		return spawned;
 	}
 
+	int SpawnSoldiersAround(vector center, int count)
+	{
+		int spawned;
+		for (int i = 0; i < count; i++)
+		{
+			vector position;
+			if (FindSpawnPosition(center, 6, 18, position) && SpawnZombie(position, MILITARY_ZOMBIE_PREFABS.GetRandomElement()))
+				spawned++;
+		}
+
+		return spawned;
+	}
+
 	int RemoveAll()
 	{
 		Prune();
