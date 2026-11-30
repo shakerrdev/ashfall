@@ -298,7 +298,7 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 	protected void SpawnGuards()
 	{
 		ASH_ZombieManagerComponent zombies = ASH_ZombieManagerComponent.GetInstance();
-		if (!zombies)
+		if (!zombies || !zombies.IsEnabled())
 			return;
 
 		int guards = ASH_ServerSettings.GetInt("crashSitesGuards", 4);

@@ -58,7 +58,7 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "lootRespawnMinutes": 20,
  "lootCleanupMinutes": 25,
  "lootMaxItems": 1500,
- "zombiesEnabled": 1,
+ "zombiesEnabled": 0,
  "zombiesPerPlayer": 8,
  "zombiesMax": 60,
  "zombiesGunshotRange": 120,

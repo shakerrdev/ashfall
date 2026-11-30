@@ -10,7 +10,7 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		"{8F2D4B6A1C3E5082}Prefabs/Characters/Zombies/ASH_Zombie_US.et"
 	};
 
-	[Attribute("1", desc: "Spawn zombies around players", category: "Zombies")]
+	[Attribute("0", desc: "Spawn zombies around players", category: "Zombies")]
 	protected bool m_bEnabled;
 
 	[Attribute("10", desc: "Seconds between zombie spawn checks", category: "Zombies")]
