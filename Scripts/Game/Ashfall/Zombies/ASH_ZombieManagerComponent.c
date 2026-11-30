@@ -83,6 +83,7 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		ASH_ZombieComponent.s_fDamageScale = ASH_ServerSettings.GetFloat("zombiesDamageScale", 1);
 		ASH_ZombieComponent.s_fSenseScale = ASH_ServerSettings.GetFloat("zombiesSenseScale", 1);
 		ASH_ZombieComponent.s_fInfectScale = ASH_ServerSettings.GetFloat("zombiesInfectScale", 1);
+		ASH_ZombieComponent.s_fSpawnGraceSeconds = ASH_ServerSettings.GetFloat("zombiesSpawnGraceSeconds", 60);
 		if (!Replication.IsServer())
 			return;
 

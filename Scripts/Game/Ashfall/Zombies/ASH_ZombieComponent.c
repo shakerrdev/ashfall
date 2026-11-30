@@ -42,6 +42,7 @@ class ASH_ZombieComponent : ScriptComponent
 	static float s_fDamageScale = 1;
 	static float s_fSenseScale = 1;
 	static float s_fInfectScale = 1;
+	static float s_fSpawnGraceSeconds = 60;
 
 	protected SCR_AIGroup m_Group;
 	protected AIWaypoint m_Waypoint;
@@ -301,6 +302,13 @@ class ASH_ZombieComponent : ScriptComponent
 		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(chimera);
 		if (survival && survival.IsGodMode())
 			return false;
+
+		if (s_fSpawnGraceSeconds > 0)
+		{
+			ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(chimera));
+			if (stats && stats.GetMinutesAlive() * 60 < s_fSpawnGraceSeconds)
+				return false;
+		}
 
 		return vector.Distance(position, chimera.GetOrigin()) <= range;
 	}

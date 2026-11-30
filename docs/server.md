@@ -69,6 +69,7 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "zombiesDamageScale": 1,
  "zombiesSenseScale": 1,
  "zombiesInfectScale": 1,
+ "zombiesSpawnGraceSeconds": 60,
  "vehiclesEnabled": 1,
  "vehiclesCount": 10,
  "vehiclesMaxFuel": 0.25,

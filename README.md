@@ -13,7 +13,7 @@ Early development. The first milestone is the core survival layer and admin tool
 | Hunger, thirst, 12 000 blood, temperature, wetness, infection | playable |
 | Survival HUD, F7 survivor monitor | playable |
 | Food, drinks, heat pack, firewood campfires, wells | playable |
-| Random beach spawns with civilian clothes, a bandage, morphine, a flashlight and a Makarov with one spare magazine | playable |
+| Random beach spawns with civilian clothes, a bandage, morphine, a flashlight and a Makarov with one spare magazine; zombies ignore you for the first minute | playable |
 | Loot in houses, sheds and military buildings | playable |
 | Zombies that chase, hit, cause bleeding and infection | first version |
 | Humanity, murders, bandit and hero standing | first version |
