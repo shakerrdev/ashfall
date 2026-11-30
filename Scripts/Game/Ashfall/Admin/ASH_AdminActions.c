@@ -107,6 +107,8 @@ class ASH_AdminActions
 				return SpawnCrashSite(targetId);
 			case ASH_EAdminAction.HORDE:
 				return SendHorde(targetId);
+			case ASH_EAdminAction.HOUSE_REMOVE:
+				return RemoveHouse(targetId);
 			case ASH_EAdminAction.BROADCAST:
 				return Broadcast(text);
 			case ASH_EAdminAction.HEAL_ALL:
@@ -537,6 +539,24 @@ class ASH_AdminActions
 		}
 
 		return Ok(string.Format("Message sent to %1 players", sent));
+	}
+
+	static ASH_AdminResult RemoveHouse(int targetId)
+	{
+		ASH_HouseManagerComponent houses = ASH_HouseManagerComponent.GetInstance();
+		if (!houses)
+			return Fail("No house manager in this scenario");
+
+		IEntity character = GetCharacter(targetId);
+		if (!character)
+			return NoTarget();
+
+		ASH_HouseLockComponent house = houses.FindNearest(character.GetOrigin(), 30);
+		if (!house)
+			return Fail("No player house within 30 m");
+
+		houses.RemoveHouse(house);
+		return Ok("Removed the nearest player house");
 	}
 
 	static ASH_AdminResult SendHorde(int targetId)

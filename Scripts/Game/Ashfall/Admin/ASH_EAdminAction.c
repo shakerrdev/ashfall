@@ -34,5 +34,6 @@ enum ASH_EAdminAction
 	BROADCAST,
 	HEAL_ALL,
 	BEACH,
-	HORDE
+	HORDE,
+	HOUSE_REMOVE
 }

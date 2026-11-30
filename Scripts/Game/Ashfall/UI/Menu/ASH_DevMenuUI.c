@@ -634,6 +634,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		AddButton(row, "Remove all zombies", ASH_DevButton.Remote(ASH_EAdminAction.ZOMBIES_CLEAR));
 		AddButton(row, "Spawning on / off", ASH_DevButton.Remote(ASH_EAdminAction.ZOMBIES_TOGGLE));
 		AddButton(row, "Horde at target", ASH_DevButton.Remote(ASH_EAdminAction.HORDE));
+		AddButton(row, "Remove house near target", ASH_DevButton.Remote(ASH_EAdminAction.HOUSE_REMOVE));
 
 		AddHeading("Vehicles");
 		row = AddRow();

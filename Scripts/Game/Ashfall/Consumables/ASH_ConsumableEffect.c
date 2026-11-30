@@ -115,7 +115,7 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 				survival.PurifyWater(m_fSafeWaterMinutes);
 
 			if (target != user && (m_fBlood > 0 || m_bCuresInfection))
-				RewardHelper(user);
+				ASH_HelpReward.Give(user, target);
 		}
 	}
 
@@ -150,14 +150,6 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(user.FindComponent(SCR_InventoryStorageManagerComponent));
 		if (!storage || !storage.TrySpawnPrefabToStorage(kit))
 			ASH_WorldUtils.SpawnPrefab(kit, user.GetOrigin() + Vector(0, 0.3, 0));
-	}
-
-	protected void RewardHelper(IEntity user)
-	{
-		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user);
-		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
-		if (stats)
-			stats.AddHumanity(ASH_ServerSettings.GetInt("humanityHelpReward", 250));
 	}
 
 	protected void LightFire(IEntity user)

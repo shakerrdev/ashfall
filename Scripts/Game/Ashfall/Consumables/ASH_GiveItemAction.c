@@ -53,9 +53,7 @@ class ASH_GiveItemAction : ScriptedUserAction
 
 		survival.ApplyConsumable(0, 0, m_fBlood, 0, m_bCuresInfection);
 
-		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(pUserEntity));
-		if (stats)
-			stats.AddHumanity(ASH_ServerSettings.GetInt("humanityHelpReward", 250));
+		ASH_HelpReward.Give(pUserEntity, pOwnerEntity);
 	}
 
 	protected IEntity FindItem(IEntity user)

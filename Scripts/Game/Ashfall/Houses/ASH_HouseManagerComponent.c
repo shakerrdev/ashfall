@@ -9,6 +9,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 	protected static ASH_HouseManagerComponent s_Instance;
 
 	protected ref array<ASH_HouseLockComponent> m_aHouses = {};
+	protected ref array<ASH_HouseLockComponent> m_aRemoving = {};
 	protected bool m_bLoaded;
 	protected ResourceName m_sAdoptPrefab;
 	protected IEntity m_Adopted;
@@ -21,10 +22,10 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 	static string GetIdentity(int playerId)
 	{
 		string identity = SCR_PlayerIdentityUtils.GetPlayerIdentityId(playerId);
-		if (!identity.IsEmpty())
+		if (!identity.IsEmpty() || System.IsConsoleApp())
 			return identity;
 
-		return GetGame().GetPlayerManager().GetPlayerName(playerId);
+		return "name:" + GetGame().GetPlayerManager().GetPlayerName(playerId);
 	}
 
 	override void OnPostInit(IEntity owner)
@@ -47,6 +48,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 	{
 		GetGame().GetCallqueue().Remove(Load);
 		GetGame().GetCallqueue().Remove(Save);
+		GetGame().GetCallqueue().Remove(Rebuild);
 		if (s_Instance == this)
 			s_Instance = null;
 
@@ -76,6 +78,75 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 	void Unregister(ASH_HouseLockComponent house)
 	{
 		m_aHouses.RemoveItem(house);
+		if (!house || !house.HasOwner() || m_aRemoving.Contains(house) || !Replication.IsServer() || !GetGame().InPlayMode())
+		{
+			m_aRemoving.RemoveItem(house);
+			return;
+		}
+
+		ASH_HouseSnapshot snapshot = ASH_HouseSnapshot.Take(house);
+		if (snapshot)
+			GetGame().GetCallqueue().CallLater(Rebuild, 60000, false, snapshot);
+	}
+
+	protected void Rebuild(ASH_HouseSnapshot snapshot)
+	{
+		IEntity building = FindExisting(snapshot.m_sPrefab, snapshot.m_vPosition);
+		if (!building)
+			building = ASH_WorldUtils.SpawnPrefab(snapshot.m_sPrefab, snapshot.m_vPosition, snapshot.m_fYaw);
+
+		ASH_HouseLockComponent house = ASH_HouseLockComponent.FindFor(building);
+		if (!house)
+			return;
+
+		house.Setup(snapshot.m_sOwner, snapshot.m_sCode, snapshot.m_aAllowed, snapshot.m_bLocked);
+		Register(house);
+		Save();
+	}
+
+	bool OwnsHouse(string identity, ResourceName prefab)
+	{
+		foreach (ASH_HouseLockComponent house : m_aHouses)
+		{
+			if (!house || house.GetOwnerIdentity() != identity)
+				continue;
+
+			EntityPrefabData data = house.GetOwner().GetPrefabData();
+			if (data && data.GetPrefabName() == prefab)
+				return true;
+		}
+
+		return false;
+	}
+
+	ASH_HouseLockComponent FindNearest(vector position, float range)
+	{
+		ASH_HouseLockComponent nearest;
+		float best = range * range;
+		foreach (ASH_HouseLockComponent house : m_aHouses)
+		{
+			if (!house)
+				continue;
+
+			float distance = vector.DistanceSq(house.GetOwner().GetOrigin(), position);
+			if (distance <= best)
+			{
+				best = distance;
+				nearest = house;
+			}
+		}
+
+		return nearest;
+	}
+
+	void RemoveHouse(ASH_HouseLockComponent house)
+	{
+		if (!house)
+			return;
+
+		m_aRemoving.Insert(house);
+		SCR_EntityHelper.DeleteEntityAndChildren(house.GetOwner());
+		GetGame().GetCallqueue().CallLater(Save, 100, false);
 	}
 
 	array<ASH_HouseLockComponent> GetHouses()
@@ -107,6 +178,18 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user);
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
 
+		string identity = GetIdentity(playerId);
+		if (identity.IsEmpty())
+			return false;
+
+		if (OwnsHouse(identity, prefab))
+		{
+			if (stats)
+				stats.ShowMessage("Can't build here", "You already have a house of this size. Each survivor can own one of each.");
+
+			return false;
+		}
+
 		BaseWorld world = user.GetWorld();
 		position[1] = world.GetSurfaceY(position[0], position[2]);
 
@@ -131,7 +214,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		}
 
 		string code = RandomCode();
-		house.Setup(GetIdentity(playerId), code, null, true);
+		house.Setup(identity, code, null, true);
 		Register(house);
 		Save();
 
@@ -371,5 +454,33 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		}
 
 		return joined;
+	}
+}
+
+class ASH_HouseSnapshot
+{
+	ResourceName m_sPrefab;
+	vector m_vPosition;
+	float m_fYaw;
+	string m_sOwner;
+	string m_sCode;
+	ref array<string> m_aAllowed = {};
+	bool m_bLocked;
+
+	static ASH_HouseSnapshot Take(ASH_HouseLockComponent house)
+	{
+		IEntity owner = house.GetOwner();
+		if (!owner || !owner.GetPrefabData())
+			return null;
+
+		ASH_HouseSnapshot snapshot = new ASH_HouseSnapshot();
+		snapshot.m_sPrefab = owner.GetPrefabData().GetPrefabName();
+		snapshot.m_vPosition = owner.GetOrigin();
+		snapshot.m_fYaw = owner.GetYawPitchRoll()[0];
+		snapshot.m_sOwner = house.GetOwnerIdentity();
+		snapshot.m_sCode = house.GetCode();
+		snapshot.m_aAllowed.InsertAll(house.GetAllowedIdentities());
+		snapshot.m_bLocked = house.IsLocked();
+		return snapshot;
 	}
 }
