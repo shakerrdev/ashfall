@@ -33,5 +33,6 @@ enum ASH_EAdminAction
 	CRASH_SITE,
 	BROADCAST,
 	HEAL_ALL,
-	BEACH
+	BEACH,
+	HORDE
 }

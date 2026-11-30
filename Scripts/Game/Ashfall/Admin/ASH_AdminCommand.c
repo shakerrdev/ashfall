@@ -125,6 +125,8 @@ class ASH_AdminCommand : ScrServerCommand
 				return Say(args);
 			case "who":
 				return Who();
+			case "horde":
+				return OnTarget(ASH_EAdminAction.HORDE, args, 1, issuerId);
 			case "crash":
 				return OnTarget(ASH_EAdminAction.CRASH_SITE, args, 1, issuerId);
 			case "vehicles":
@@ -153,7 +155,7 @@ class ASH_AdminCommand : ScrServerCommand
 		text += "#ash set <food|water|blood|temp|wet> <value> [player]\n";
 		text += "#ash rate <x> | pause | time <hour> | weather <clear|cloudy|overcast|rainy|dynamic>\n";
 		text += "#ash tp <x> <z> [player] | goto <player> | bring <player>\n";
-		text += "#ash spawn <prefab> [count] | loot [clear|debug] | humanity <amount> [player] | zombies [count|clear|toggle] | vehicles | crash [player] | say <message> | who | healall | beach [player] | kit [player] | strip [player] | debug";
+		text += "#ash spawn <prefab> [count] | loot [clear|debug] | humanity <amount> [player] | zombies [count|clear|toggle] | vehicles | crash [player] | horde [player] | say <message> | who | healall | beach [player] | kit [player] | strip [player] | debug";
 		return Ok(text);
 	}
 

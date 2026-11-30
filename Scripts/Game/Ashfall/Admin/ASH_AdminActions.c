@@ -105,6 +105,8 @@ class ASH_AdminActions
 				return GiveKit(targetId);
 			case ASH_EAdminAction.CRASH_SITE:
 				return SpawnCrashSite(targetId);
+			case ASH_EAdminAction.HORDE:
+				return SendHorde(targetId);
 			case ASH_EAdminAction.BROADCAST:
 				return Broadcast(text);
 			case ASH_EAdminAction.HEAL_ALL:
@@ -535,6 +537,23 @@ class ASH_AdminActions
 		}
 
 		return Ok(string.Format("Message sent to %1 players", sent));
+	}
+
+	static ASH_AdminResult SendHorde(int targetId)
+	{
+		ASH_ZombieManagerComponent zombies = ASH_ZombieManagerComponent.GetInstance();
+		if (!zombies)
+			return Fail("No zombie manager in this scenario");
+
+		IEntity character = GetCharacter(targetId);
+		if (!character)
+			return NoTarget();
+
+		int count = zombies.SendHordeAt(character);
+		if (count == 0)
+			return Fail("No room for a horde nearby");
+
+		return Ok(string.Format("Sent a horde of %1", count));
 	}
 
 	static ASH_AdminResult SpawnCrashSite(int targetId)
