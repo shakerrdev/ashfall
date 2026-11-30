@@ -8,7 +8,7 @@ OUTPUT = ROOT / "Scripts/Game/Ashfall/Loot/ASH_LootTables.c"
 TABLES = {
     "RESIDENTIAL": [
         ("Baked Beans", 10), ("Canned Pasta", 10), ("Sardines", 8), ("Soda", 12), ("Army Crackers", 4),
-        ("Dried Meat", 3), ("Heat Pack", 5), ("Firewood", 4), ("Canteen US 01", 3), ("Canteen Soviet 01", 3),
+        ("Dried Meat", 3), ("Heat Pack", 5), ("Towel", 3), ("Firewood", 4), ("Canteen US 01", 3), ("Canteen Soviet 01", 3),
         ("FieldDressing US 01", 6), ("Gauze 01", 4), ("AspirinBottle", 3), ("Antibiotics", 1),
         ("Flashlight Soviet 01", 4), ("Flashlight MX991", 2), ("Compass Adrianov", 2), ("Watch Vostok", 2),
         ("PaperMap 01 folded", 2), ("Binoculars B8", 1),
@@ -18,7 +18,7 @@ TABLES = {
         ("Handgun PM", 1, "Magazine 9x18 PM 8rnd Ball"), ("Magazine 9x18 PM 8rnd Ball", 2),
     ],
     "INDUSTRIAL": [
-        ("Soda", 6), ("Canned Pasta", 4), ("Heat Pack", 4), ("Firewood", 6), ("Canteen US 01", 3),
+        ("Soda", 6), ("Towel", 2), ("Canned Pasta", 4), ("Heat Pack", 4), ("Firewood", 6), ("Canteen US 01", 3),
         ("ETool ALICE", 4), ("ETool MPL50", 4), ("Hat Hard 01 yellow", 3), ("Hat Hard 01 green", 3),
         ("Flashlight Soviet 01", 5), ("Flashlight MX991", 3), ("Radio RF10", 1), ("Jacket Raincoat 01 orange", 3),
         ("Pants Fisherman 01 orange", 3), ("Wood Saw", 2), ("Stash Crate", 1), ("Jerrycan 01 item", 4), ("RepairKit 01 wrench", 3), ("Barbed Tape", 2), ("Backpack Veshmeshok", 2), ("Backpack ALICE Medium", 1),

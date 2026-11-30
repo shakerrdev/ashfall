@@ -8,6 +8,7 @@ class ASH_LootTables
 		"4|{34BD9216227FD959}Prefabs/Items/Food/ArmyCrackers/ASH_ArmyCrackers.et",
 		"3|{4B6C7A6EBF6BD515}Prefabs/Items/Food/DriedMeat/ASH_DriedMeat.et",
 		"5|{8CA2515A4BD34EE4}Prefabs/Items/Medicine/HeatPack/ASH_HeatPack.et",
+		"3|{812F204B27F03DF5}Prefabs/Items/Misc/Towel/ASH_Towel.et",
 		"4|{74B8AA54313F8DEF}Prefabs/Items/Misc/Firewood/ASH_Firewood.et",
 		"3|{630FB4AD4A735264}Prefabs/Items/Equipment/Canteens/Canteen_US_01.et",
 		"3|{70BC751317551D9B}Prefabs/Items/Equipment/Canteens/Canteen_Soviet_01.et",
@@ -36,6 +37,7 @@ class ASH_LootTables
 
 	static const ref array<string> INDUSTRIAL = {
 		"6|{3BDB7C4383BF6570}Prefabs/Items/Drinks/Soda/ASH_Soda.et",
+		"2|{812F204B27F03DF5}Prefabs/Items/Misc/Towel/ASH_Towel.et",
 		"4|{A3777AC56EA2E59B}Prefabs/Items/Food/CannedPasta/ASH_CannedPasta.et",
 		"4|{8CA2515A4BD34EE4}Prefabs/Items/Medicine/HeatPack/ASH_HeatPack.et",
 		"6|{74B8AA54313F8DEF}Prefabs/Items/Misc/Firewood/ASH_Firewood.et",

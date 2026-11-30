@@ -30,6 +30,9 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 	[Attribute("0", desc: "Cuts firewood when used next to a tree", category: "Ashfall")]
 	protected bool m_bCutsWood;
 
+	[Attribute("0", desc: "Dries the user off")]
+	protected bool m_bDries;
+
 	protected static const ResourceName FIREWOOD_PREFAB = "{74B8AA54313F8DEF}Prefabs/Items/Misc/Firewood/ASH_Firewood.et";
 	protected static const float TREE_REACH = 4;
 	protected static bool s_bTreeFound;
@@ -80,7 +83,11 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 
 		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(target);
 		if (survival)
+		{
 			survival.ApplyConsumable(m_fFood, m_fWater, m_fBlood, m_fWarmth, m_bCuresInfection);
+			if (m_bDries)
+				survival.SetWetness(0);
+		}
 	}
 
 	protected void LightFire(IEntity user)
@@ -187,6 +194,9 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 			return true;
 
 		if (m_fWarmth > 0 && survival.GetTemperature() < ASH_SurvivalComponent.TEMPERATURE_START)
+			return true;
+
+		if (m_bDries && survival.GetWetness() > 0.05)
 			return true;
 
 		return false;

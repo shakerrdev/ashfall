@@ -11,6 +11,7 @@ Built without playtesting. See `docs/testing.md`.
 - Abandoned civilian vehicles with little fuel and damaged parts. Jerrycans and repair kits in loot.
 - Water from wells, water pumps, ponds and rivers; canteens refill there.
 - Firewood campfires, camp shovel for cutting firewood, stash crates, barbed tape.
+- Towels that dry you off.
 - Clothing slows cooling, fires warm and dry you, infection spreads between players standing close.
 - Fresh spawns carry a Makarov with one spare magazine.
 - Faster days, short nights, random weather.

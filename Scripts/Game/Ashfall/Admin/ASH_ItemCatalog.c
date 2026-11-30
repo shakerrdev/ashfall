@@ -12,6 +12,7 @@ class ASH_ItemCatalog
 		"Ashfall|Heat Pack|{8CA2515A4BD34EE4}Prefabs/Items/Medicine/HeatPack/ASH_HeatPack.et",
 		"Ashfall|Firewood|{74B8AA54313F8DEF}Prefabs/Items/Misc/Firewood/ASH_Firewood.et",
 		"Ashfall|Stash Crate|{5C44D8777DE0AB0B}Prefabs/Items/Misc/StashCrate/ASH_StashCrate.et",
+		"Ashfall|Towel|{812F204B27F03DF5}Prefabs/Items/Misc/Towel/ASH_Towel.et",
 		"Ashfall|Wood Saw|{4B000BC3E2F9DD85}Prefabs/Items/Misc/WoodSaw/ASH_WoodSaw.et",
 		"Rifles|Rifle AK74|{FA5C25BF66A53DCF}Prefabs/Weapons/Rifles/AK74/Rifle_AK74.et",
 		"Rifles|Rifle AK74 GP25|{63E8322E2ADD4AA7}Prefabs/Weapons/Rifles/AK74/Rifle_AK74_GP25.et",
