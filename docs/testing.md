@@ -60,3 +60,15 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 
 - [ ] `profile/Ashfall/settings.json` is written on first start and changes apply after a restart
 - [ ] With persistence on (dedicated server with the mission header), stats and humanity come back after a reconnect
+
+## Sixth batch
+
+- [ ] `#ash who` lists players with humanity, kills and time alive
+- [ ] Other players see "X joined" and "X left"; leaving within 30 s of shooting says "left during combat"
+- [ ] A towel dries you off when wet and stays in the inventory
+- [ ] Drinking from a pond sometimes infects you; purification tablets prevent it for 30 minutes
+- [ ] A blood bag restores blood; using it or antibiotics on someone else gives 250 humanity
+- [ ] `#ash horde` and the dev menu button send a horde that runs at the target
+- [ ] Death hint shows the longest life; F7 shows BEST
+- [ ] Soldier zombies appear at a crash site when you get within about 180 m
+- [ ] Infected players are noticed from further away
