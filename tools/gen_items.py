@@ -55,6 +55,15 @@ def actions_block(item, item_id):
         return ""
     return f"""  ActionsManagerComponent "{{508AB5952B584B2E}}" {{
    additionalActions {{
+    SCR_PickUpItemAction "{{51EC842E3A187379}}" {{
+     ParentContextList {{
+      "default"
+     }}
+     UIInfo SCR_ActionUIInfo "{{51EC842E413D3E1D}}" {{
+      Name "#AR-Inventory_PickUp"
+      m_sIconName "pick-up"
+     }}
+    }}
     ASH_BuildHouseAction "{{{guid(item_id, "build")}}}" {{
      ParentContextList {{
       "default"
