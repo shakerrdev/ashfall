@@ -9,6 +9,7 @@ class ASH_ItemCatalog
 		"Ashfall|Field Ration|{11C398696DE64673}Prefabs/Items/Food/FieldRation/ASH_FieldRation.et",
 		"Ashfall|Sardines|{DC043B491F666521}Prefabs/Items/Food/Sardines/ASH_Sardines.et",
 		"Ashfall|Antibiotics|{C8A2FB078F9C46A9}Prefabs/Items/Medicine/Antibiotics/ASH_Antibiotics.et",
+		"Ashfall|Blood Bag|{14DB24A78188495E}Prefabs/Items/Medicine/BloodBag/ASH_BloodBag.et",
 		"Ashfall|Heat Pack|{8CA2515A4BD34EE4}Prefabs/Items/Medicine/HeatPack/ASH_HeatPack.et",
 		"Ashfall|Purification Tablets|{FEB02F3DFDE88F80}Prefabs/Items/Medicine/PurificationTablets/ASH_PurificationTablets.et",
 		"Ashfall|Firewood|{74B8AA54313F8DEF}Prefabs/Items/Misc/Firewood/ASH_Firewood.et",

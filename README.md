@@ -34,6 +34,7 @@ Early development. The first milestone is the core survival layer and admin tool
 - **Hordes** of zombies sometimes head for a random player (every 30 minutes by default).
 - **Water** comes from drinks, canteens and wells or water pumps. Use a well to drink and refill every canteen you carry, or crouch in a pond or river. Pond and river water can make you sick, so wells are safer. Purification tablets make it safe for 30 minutes.
 - **Firewood** lights a campfire for 20 minutes. A camp shovel cuts more firewood when you use it next to a tree.
+- **Blood bags** restore 4000 blood. Find them in hospitals, military bases and crash sites.
 - **Towels** dry you off when you are wet. They can be reused.
 - **Loot** spawns on the floors of houses, shops, pubs, drugstores, farms, sheds, fuel stations and military buildings near players and refills after a while. Weapons come with a magazine or two. Civilian buildings near the coast rarely have guns; head inland or to military sites.
 - **Vehicles** sit abandoned in towns with little fuel and damaged parts. Repair kits and jerrycans turn up in sheds, farms, fuel stations and military buildings.

@@ -96,6 +96,7 @@ class ASH_LootTables
 		"3|{527D7C5D2E476BDC}Prefabs/Items/Medicine/SalineBag_01/SalineBag_USSR_01.et",
 		"3|{D70216B1B2889129}Prefabs/Items/Medicine/Tourniquet_01/Tourniquet_US_01.et",
 		"4|{FEB02F3DFDE88F80}Prefabs/Items/Medicine/PurificationTablets/ASH_PurificationTablets.et",
+		"2|{14DB24A78188495E}Prefabs/Items/Medicine/BloodBag/ASH_BloodBag.et",
 		"3|{80E75A71C29190DB}Prefabs/Items/Medicine/Tourniquet_01/Tourniquet_USSR_01.et",
 		"3|{8CA2515A4BD34EE4}Prefabs/Items/Medicine/HeatPack/ASH_HeatPack.et",
 		"1|{4805E67E2AE30F8D}Prefabs/Items/Equipment/Backpacks/Backpack_Medical_M5.et"
@@ -118,6 +119,7 @@ class ASH_LootTables
 		"4|{11C398696DE64673}Prefabs/Items/Food/FieldRation/ASH_FieldRation.et",
 		"3|{0D9A5DCF89AE7AA9}Prefabs/Items/Medicine/MorphineInjection_01/MorphineInjection_01.et",
 		"2|{00E36F41CA310E2A}Prefabs/Items/Medicine/SalineBag_01/SalineBag_US_01.et",
+		"2|{14DB24A78188495E}Prefabs/Items/Medicine/BloodBag/ASH_BloodBag.et",
 		"3|{C8A2FB078F9C46A9}Prefabs/Items/Medicine/Antibiotics/ASH_Antibiotics.et",
 		"2|{E8F00BF730225B00}Prefabs/Weapons/Grenades/Grenade_M67.et",
 		"2|{645C73791ECA1698}Prefabs/Weapons/Grenades/Grenade_RGD5.et"
@@ -134,6 +136,7 @@ class ASH_LootTables
 		"3|{0D9A5DCF89AE7AA9}Prefabs/Items/Medicine/MorphineInjection_01/MorphineInjection_01.et",
 		"2|{D70216B1B2889129}Prefabs/Items/Medicine/Tourniquet_01/Tourniquet_US_01.et",
 		"1|{00E36F41CA310E2A}Prefabs/Items/Medicine/SalineBag_01/SalineBag_US_01.et",
+		"1|{14DB24A78188495E}Prefabs/Items/Medicine/BloodBag/ASH_BloodBag.et",
 		"2|{C8A2FB078F9C46A9}Prefabs/Items/Medicine/Antibiotics/ASH_Antibiotics.et",
 		"2|{FA5C25BF66A53DCF}Prefabs/Weapons/Rifles/AK74/Rifle_AK74.et|{BBB50A815A2F916B}Prefabs/Weapons/Magazines/Magazine_545x39_AK_30rnd_Ball.et",
 		"2|{BFEA719491610A45}Prefabs/Weapons/Rifles/AKS74U/Rifle_AKS74U.et|{BBB50A815A2F916B}Prefabs/Weapons/Magazines/Magazine_545x39_AK_30rnd_Ball.et",

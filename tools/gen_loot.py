@@ -34,7 +34,7 @@ TABLES = {
     "MEDICAL": [
         ("FieldDressing US 01", 10), ("FieldDressing USSR 01", 8), ("Gauze 01", 8), ("AspirinBottle", 8),
         ("Antibiotics", 6), ("MorphineInjection 01", 4), ("SalineBag US 01", 3), ("SalineBag USSR 01", 3),
-        ("Tourniquet US 01", 3), ("Purification Tablets", 4), ("Tourniquet USSR 01", 3), ("Heat Pack", 3), ("Backpack Medical M5", 1),
+        ("Tourniquet US 01", 3), ("Purification Tablets", 4), ("Blood Bag", 2), ("Tourniquet USSR 01", 3), ("Heat Pack", 3), ("Backpack Medical M5", 1),
     ],
     "CRASH": [
         ("Rifle SVD", 3, "Magazine 762x54 SVD 10rnd Sniper"), ("Rifle M21", 3, "Magazine 762x51 M14 20rnd M80"),
@@ -42,12 +42,12 @@ TABLES = {
         ("Rifle VZ58P", 3, "Magazine 762x39 Vz58 30rnd Ball"), ("Handgun M9", 3, "Magazine 9x19 M9 15rnd Ball"),
         ("Vest ALICE AR", 2), ("Vest 6B2", 2), ("Helmet PASGT 01", 2), ("Helmet SSh68 01 cover", 2),
         ("Backpack ALICE Medium", 3), ("Binoculars M22", 2), ("Radio ANPRC68", 2), ("Field Ration", 4),
-        ("MorphineInjection 01", 3), ("SalineBag US 01", 2), ("Antibiotics", 3), ("Grenade M67", 2), ("Grenade RGD5", 2),
+        ("MorphineInjection 01", 3), ("SalineBag US 01", 2), ("Blood Bag", 2), ("Antibiotics", 3), ("Grenade M67", 2), ("Grenade RGD5", 2),
     ],
     "MILITARY": [
         ("Field Ration", 6), ("Army Crackers", 6), ("ArmyCrackers Soviet 01", 4), ("Canteen US 01", 4), ("Canteen Soviet 01", 4),
         ("FieldDressing US 01", 6), ("FieldDressing USSR 01", 6), ("MorphineInjection 01", 3), ("Tourniquet US 01", 2),
-        ("SalineBag US 01", 1), ("Antibiotics", 2),
+        ("SalineBag US 01", 1), ("Blood Bag", 1), ("Antibiotics", 2),
         ("Rifle AK74", 2, "Magazine 545x39 AK 30rnd Ball"), ("Rifle AKS74U", 2, "Magazine 545x39 AK 30rnd Ball"), ("Rifle M16A2", 2, "Magazine 556x45 STANAG 30rnd M855 Ball"), ("Rifle M16A2 carbine", 2, "Magazine 556x45 STANAG 30rnd M855 Ball"), ("Rifle VZ58P", 2, "Magazine 762x39 Vz58 30rnd Ball"),
         ("Rifle M21", 1, "Magazine 762x51 M14 20rnd M80"), ("Rifle SVD", 1, "Magazine 762x54 SVD 10rnd Sniper"), ("Handgun M9", 2, "Magazine 9x19 M9 15rnd Ball"), ("Handgun PM", 2, "Magazine 9x18 PM 8rnd Ball"),
         ("Magazine 545x39 AK 30rnd Ball", 6), ("Magazine 556x45 STANAG 30rnd M855 Ball", 6),

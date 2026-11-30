@@ -100,6 +100,18 @@ ITEMS = [
         "mass": 0.1,
     },
     {
+        "id": "BloodBag",
+        "folder": "Medicine",
+        "name": "Blood Bag",
+        "description": "A bag of donor blood. Restores a lot of blood.",
+        "blood": 4000,
+        "only_when_needed": True,
+        "mesh": "{0DD3F35E0FB3E4C5}Assets/Props/Garbage/Military/Food/GarbageFoodMilitary_01/GarbageFoodMilitaryUS_01.xob",
+        "dimensions": [10, 3, 16],
+        "volume": 400,
+        "mass": 0.5,
+    },
+    {
         "id": "PurificationTablets",
         "folder": "Medicine",
         "name": "Purification Tablets",
