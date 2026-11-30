@@ -15,7 +15,8 @@ Early development. The first milestone is the core survival layer and admin tool
 | Food, drinks, heat pack, firewood campfires, wells | playable |
 | Random beach spawns with civilian clothes, a bandage, morphine, a flashlight and a Makarov with one spare magazine; zombies ignore you for the first minute | playable |
 | Loot in houses, sheds and military buildings | playable |
-| Zombies that chase, hit, cause bleeding and infection | first version |
+| Zombies that chase, hit, cause bleeding and infection | rough, off by default (`zombiesEnabled`) |
+| House kits with code locks, saved across restarts | first version |
 | Humanity, murders, bandit and hero standing | first version |
 | Abandoned low-fuel vehicles in towns | first version |
 | Helicopter crash sites with military loot | first version |
@@ -37,6 +38,7 @@ Early development. The first milestone is the core survival layer and admin tool
 - **Water** comes from drinks, canteens and wells or water pumps. Use a well to drink and refill every canteen you carry, or crouch in a pond or river. Pond and river water can make you sick, so wells are safer. Purification tablets make it safe for 30 minutes.
 - **Firewood** lights a campfire for 20 minutes. A camp shovel cuts more firewood when you use it next to a tree.
 - **Blood bags** restore 4000 blood. Find them in hospitals, military bases and crash sites.
+- **Houses**: small, medium and large house kits (sheds, farms and military sites) build a house in front of you on open, flat ground. You get a four-digit door code; anyone who enters it can open the doors. Look at the house to enter the code, lock or unlock the doors, or (owner only) show or change the code. Changing the code locks everyone else out again. Houses are kept in `profile/Ashfall/houses.json`.
 - **Stash crates** you place show up on your map until you pack them up (markers are kept until you leave the server).
 - **Towels** dry you off when you are wet. They can be reused.
 - **Loot** spawns on the floors of houses, shops, pubs, drugstores, farms, sheds, fuel stations and military buildings near players and refills after a while. Weapons come with a magazine or two. Civilian buildings near the coast rarely have guns; head inland or to military sites.
@@ -45,7 +47,7 @@ Early development. The first milestone is the core survival layer and admin tool
 - **Helicopters**: one flyable helicopter (UH-1H or Mi-8) sits somewhere in the open with little fuel and damaged parts. A new one appears when it is destroyed.
 - **Stash crates** set up a wooden storage box wherever you use them. Empty boxes can be packed up again.
 - **Zombies** roam around buildings near players, soldiers around military sites. They need to see you unless you are close, and see less far at night. Crouching or going prone makes them notice you later, sprinting earlier, and gunshots draw every zombie within 120 m. You are safe from their hits inside a vehicle, but a running engine draws them from twice as far.
-- **Humanity** starts at 2 500. Killing survivors costs 2 000, killing bandits gives 500, and giving someone else blood or antibiotics gives 250. At -2 000 you are a bandit, at 5 000 a hero. Heroes regenerate blood faster and respawn with a ration, a canteen and a bandage, bandits with two spare pistol magazines. Press F7 for the survivor monitor: humanity, kills, time alive and how easily zombies can see and hear you.
+- **Humanity** starts at 2 500. Killing survivors costs 2 000, killing bandits gives 500, and giving someone else a blood bag or antibiotics (look at their chest) gives 250. At -2 000 you are a bandit, at 5 000 a hero. Heroes regenerate blood faster and respawn with a ration, a canteen and a bandage, bandits with two spare pistol magazines. Press F7 for the survivor monitor: humanity, kills, time alive and how easily zombies can see and hear you.
 
 ## Dev menu
 

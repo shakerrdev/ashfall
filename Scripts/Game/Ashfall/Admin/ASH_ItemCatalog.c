@@ -1,6 +1,9 @@
 class ASH_ItemCatalog
 {
 	static const ref array<string> ENTRIES = {
+		"Ashfall|House Kit Large|{94E1D862A0658230}Prefabs/Items/Building/HouseKitLarge/ASH_HouseKitLarge.et",
+		"Ashfall|House Kit Medium|{8C11943517AE182A}Prefabs/Items/Building/HouseKitMedium/ASH_HouseKitMedium.et",
+		"Ashfall|House Kit Small|{4DA974FE53ACB081}Prefabs/Items/Building/HouseKitSmall/ASH_HouseKitSmall.et",
 		"Ashfall|Soda|{3BDB7C4383BF6570}Prefabs/Items/Drinks/Soda/ASH_Soda.et",
 		"Ashfall|Army Crackers|{34BD9216227FD959}Prefabs/Items/Food/ArmyCrackers/ASH_ArmyCrackers.et",
 		"Ashfall|Baked Beans|{A04CA91AD9B6DEBA}Prefabs/Items/Food/BakedBeans/ASH_BakedBeans.et",

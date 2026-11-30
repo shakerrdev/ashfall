@@ -1,0 +1,48 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "508AB2013EEE1E00"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Small House Kit"
+     Description "Everything needed to build a small wooden cabin with a code lock. Use it facing an open, flat spot."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 40 20 60
+     ItemVolume 12000
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{D55F25EF0652766F}" {
+     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
+     HandAdditiveRotation 180 -90 0
+     HandAdditiveTranslation 0 0.005 0
+    }
+    CustomAttributes {
+     ItemActionAnimAttributes "{E7683A1CB67491F7}" {
+      AnimationGraphTemplate "{DFFC0A34A77ADCB4}anims/workspaces/player/player_main.agr"
+      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimDuration 10
+      AllowMovementDuringAction 1
+     }
+    }
+   }
+  }
+  MeshObject "{7A1EABE154DC250A}" {
+   Object "{54810F2BBFD74A81}Assets/Props/Construction/PlankPile_01/Dst/PlankPile_01_Large_dst/PlankPile_01_Large_dst_01.xob"
+  }
+  RigidBody "{284CB017425A0AF3}" {
+   Mass 15
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+  SCR_ConsumableItemComponent "{E7C60BA9E8296EE8}" {
+   m_ConsumableEffect ASH_ConsumableEffect "{1CB9273251997908}" {
+    m_sHousePrefab "{A63C143C2727ADEC}Prefabs/Structures/Ashfall/ASH_House_Small.et"
+    m_fBuildDistance 9
+    m_fClearRadius 6
+   }
+  }
+ }
+}

@@ -1,0 +1,56 @@
+SCR_DestructibleBuildingEntity : "{C212C8AC6001F002}Prefabs/Structures/Houses/Wooden/House_Wooden_E_1I01/House_Wooden_E_1I01.et" {
+ ID "6EA074648C5B0EAA"
+ components {
+  ASH_HouseLockComponent "{1DB3BFFAE2590930}" {
+  }
+  ActionsManagerComponent "{82D5EE7DA885FBB4}" {
+   ActionContexts {
+    UserActionContext "{C35C8462F9F70AB0}" {
+     ContextName "ash_house"
+     Position PointInfo "{D01C0A4CE1183AB0}" {
+      Offset 0 1.5 0
+     }
+     Radius 6
+    }
+   }
+   additionalActions {
+    ASH_EnterCodeAction "{4D35B98C60DFDAED}" {
+     ParentContextList {
+      "ash_house"
+     }
+     UIInfo UIInfo "{F2BA735D363EDB89}" {
+      Name "Enter door code"
+     }
+     VisibilityRange 10
+    }
+    ASH_ToggleLockAction "{00DFE42F91D0121D}" {
+     ParentContextList {
+      "ash_house"
+     }
+     UIInfo UIInfo "{9277ADB8861B30C8}" {
+      Name "Lock doors"
+     }
+     VisibilityRange 10
+    }
+    ASH_ShowCodeAction "{6A5C609957A8A58F}" {
+     ParentContextList {
+      "ash_house"
+     }
+     UIInfo UIInfo "{FAC47181BFB519CA}" {
+      Name "Show door code"
+     }
+     VisibilityRange 10
+    }
+    ASH_ChangeCodeAction "{BC02972CB37CA6C3}" {
+     ParentContextList {
+      "ash_house"
+     }
+     UIInfo UIInfo "{AE9D2B0977F83DA9}" {
+      Name "Change door code"
+     }
+     VisibilityRange 10
+    }
+   }
+  }
+ }
+}

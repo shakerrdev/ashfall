@@ -29,6 +29,79 @@ class ASH_PlayerRequestsComponent : ScriptComponent
 		Rpc(RpcAsk_DrinkFromWell);
 	}
 
+	void RequestHouseCode(RplId houseId, string code, bool change)
+	{
+		if (Replication.IsServer())
+		{
+			RpcAsk_HouseCode(houseId, code, change);
+			return;
+		}
+
+		Rpc(RpcAsk_HouseCode, houseId, code, change);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RpcAsk_HouseCode(RplId houseId, string code, bool change)
+	{
+		PlayerController controller = PlayerController.Cast(GetOwner());
+		IEntity character = controller.GetControlledEntity();
+		RplComponent rpl = RplComponent.Cast(Replication.FindItem(houseId));
+		if (!character || !rpl)
+			return;
+
+		IEntity building = rpl.GetEntity();
+		ASH_HouseLockComponent lock = ASH_HouseLockComponent.FindFor(building);
+		if (!lock || vector.Distance(building.GetOrigin(), character.GetOrigin()) > 30)
+			return;
+
+		int playerId = controller.GetPlayerId();
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if (change)
+		{
+			if (!lock.IsOwner(playerId) || !IsFourDigits(code))
+			{
+				if (stats)
+					stats.ShowMessage("Door code", "Use four digits.");
+
+				return;
+			}
+
+			lock.SetCode(code);
+			if (stats)
+				stats.ShowMessage("Door code", string.Format("The new code is %1.", code));
+		}
+		else if (lock.TryCode(playerId, code))
+		{
+			if (stats)
+				stats.ShowMessage("Door code", "Code accepted. You can open the doors now.");
+		}
+		else
+		{
+			if (stats)
+				stats.ShowMessage("Door code", "Wrong code.");
+
+			return;
+		}
+
+		ASH_HouseManagerComponent manager = ASH_HouseManagerComponent.GetInstance();
+		if (manager)
+			manager.Save();
+	}
+
+	protected static bool IsFourDigits(string code)
+	{
+		if (code.Length() != 4)
+			return false;
+
+		for (int i = 0; i < 4; i++)
+		{
+			if (!"0123456789".Contains(code.Get(i)))
+				return false;
+		}
+
+		return true;
+	}
+
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
 	protected void RpcAsk_DrinkFromWell()
 	{

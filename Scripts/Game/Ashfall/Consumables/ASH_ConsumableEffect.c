@@ -33,6 +33,15 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 	[Attribute("0", desc: "Minutes pond and river water stays safe to drink")]
 	protected float m_fSafeWaterMinutes;
 
+	[Attribute(desc: "House this kit builds", params: "et")]
+	protected ResourceName m_sHousePrefab;
+
+	[Attribute("10", desc: "How far in front of the user the house is built")]
+	protected float m_fBuildDistance;
+
+	[Attribute("6", desc: "Open ground needed around the house")]
+	protected float m_fClearRadius;
+
 	[Attribute("0", desc: "Dries the user off")]
 	protected bool m_bDries;
 
@@ -58,7 +67,7 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 			return false;
 		}
 
-		if (m_bLightsFire || m_bPlacesStash || !m_bOnlyWhenNeeded || WouldHelp(survival))
+		if (!m_sHousePrefab.IsEmpty() || m_bLightsFire || m_bPlacesStash || !m_bOnlyWhenNeeded || WouldHelp(survival))
 			return true;
 
 		failReason = SCR_EConsumableFailReason.UNDAMAGED;
@@ -74,6 +83,12 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 	{
 		if (!Replication.IsServer())
 			return;
+
+		if (!m_sHousePrefab.IsEmpty())
+		{
+			BuildHouse(user, item);
+			return;
+		}
 
 		if (m_bLightsFire)
 			LightFire(user);
@@ -102,6 +117,29 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 			if (target != user && (m_fBlood > 0 || m_bCuresInfection))
 				RewardHelper(user);
 		}
+	}
+
+	protected void BuildHouse(IEntity user, IEntity item)
+	{
+		ASH_HouseManagerComponent houses = ASH_HouseManagerComponent.GetInstance();
+		if (houses && houses.PlaceHouse(user, m_sHousePrefab, m_fBuildDistance, m_fClearRadius))
+			return;
+
+		if (!item || !item.GetPrefabData())
+			return;
+
+		ResourceName kit = item.GetPrefabData().GetPrefabName();
+		GetGame().GetCallqueue().CallLater(ReturnKit, 500, false, user, kit);
+	}
+
+	protected static void ReturnKit(IEntity user, ResourceName kit)
+	{
+		if (!user)
+			return;
+
+		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(user.FindComponent(SCR_InventoryStorageManagerComponent));
+		if (!storage || !storage.TrySpawnPrefabToStorage(kit))
+			ASH_WorldUtils.SpawnPrefab(kit, user.GetOrigin() + Vector(0, 0.3, 0));
 	}
 
 	protected void RewardHelper(IEntity user)

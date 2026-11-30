@@ -1,0 +1,357 @@
+class ASH_HouseManagerComponentClass : SCR_BaseGameModeComponentClass
+{
+}
+
+class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
+{
+	static const string HOUSES_FILE = "$profile:Ashfall/houses.json";
+
+	protected static ASH_HouseManagerComponent s_Instance;
+
+	protected ref array<ASH_HouseLockComponent> m_aHouses = {};
+	protected bool m_bBlocked;
+	protected bool m_bLoaded;
+	protected ResourceName m_sAdoptPrefab;
+	protected IEntity m_Adopted;
+
+	static ASH_HouseManagerComponent GetInstance()
+	{
+		return s_Instance;
+	}
+
+	static string GetIdentity(int playerId)
+	{
+		string identity = SCR_PlayerIdentityUtils.GetPlayerIdentityId(playerId);
+		if (!identity.IsEmpty())
+			return identity;
+
+		return GetGame().GetPlayerManager().GetPlayerName(playerId);
+	}
+
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		s_Instance = this;
+	}
+
+	override void OnGameModeStart()
+	{
+		super.OnGameModeStart();
+		if (!Replication.IsServer())
+			return;
+
+		GetGame().GetCallqueue().CallLater(Load, 2000, false);
+		GetGame().GetCallqueue().CallLater(Save, 300000, true);
+	}
+
+	override void OnDelete(IEntity owner)
+	{
+		GetGame().GetCallqueue().Remove(Load);
+		GetGame().GetCallqueue().Remove(Save);
+		if (s_Instance == this)
+			s_Instance = null;
+
+		super.OnDelete(owner);
+	}
+
+	override void OnPlayerConnected(int playerId)
+	{
+		super.OnPlayerConnected(playerId);
+		if (Replication.IsServer())
+			GetGame().GetCallqueue().CallLater(RefreshAll, 1500, false);
+	}
+
+	override void OnPlayerDisconnected(int playerId, KickCauseCode cause, int timeout)
+	{
+		super.OnPlayerDisconnected(playerId, cause, timeout);
+		if (Replication.IsServer())
+			GetGame().GetCallqueue().CallLater(RefreshAll, 500, false);
+	}
+
+	void Register(ASH_HouseLockComponent house)
+	{
+		if (house && !m_aHouses.Contains(house))
+			m_aHouses.Insert(house);
+	}
+
+	void Unregister(ASH_HouseLockComponent house)
+	{
+		m_aHouses.RemoveItem(house);
+	}
+
+	array<ASH_HouseLockComponent> GetHouses()
+	{
+		return m_aHouses;
+	}
+
+	protected void RefreshAll()
+	{
+		foreach (ASH_HouseLockComponent house : m_aHouses)
+		{
+			if (house)
+				house.RefreshPlayers();
+		}
+	}
+
+	bool PlaceHouse(IEntity user, ResourceName prefab, float distance, float clearRadius)
+	{
+		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user);
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+
+		vector transform[4];
+		user.GetWorldTransform(transform);
+		vector forward = transform[2];
+		forward[1] = 0;
+		forward.Normalize();
+
+		BaseWorld world = user.GetWorld();
+		vector position = user.GetOrigin() + forward * distance;
+		position[1] = world.GetSurfaceY(position[0], position[2]);
+
+		string problem = CheckSite(world, position, clearRadius);
+		if (!problem.IsEmpty())
+		{
+			if (stats)
+				stats.ShowMessage("Can't build here", problem);
+
+			return false;
+		}
+
+		float yaw = forward.ToYaw() + 180;
+		IEntity building = ASH_WorldUtils.SpawnPrefab(prefab, position, yaw);
+		ASH_HouseLockComponent house = ASH_HouseLockComponent.FindFor(building);
+		if (!house)
+		{
+			if (building)
+				SCR_EntityHelper.DeleteEntityAndChildren(building);
+
+			return false;
+		}
+
+		string code = RandomCode();
+		house.Setup(GetIdentity(playerId), code, null, true);
+		Register(house);
+		Save();
+
+		if (stats)
+			stats.ShowMessage("House built", string.Format("Your door code is %1. Anyone who enters it can open the doors. Look at the house to lock, unlock, show or change the code.", code));
+
+		return true;
+	}
+
+	protected string CheckSite(BaseWorld world, vector position, float radius)
+	{
+		float sea = 0;
+		if (world.IsOcean())
+			sea = world.GetOceanBaseHeight();
+
+		if (position[1] < sea + 1)
+			return "Too close to the water.";
+
+		float x = position[0];
+		float z = position[2];
+		float highest = position[1];
+		float lowest = position[1];
+		for (int i = 0; i < 8; i++)
+		{
+			float angle = Math.PI2 * i / 8;
+			float y = world.GetSurfaceY(x + Math.Cos(angle) * radius, z + Math.Sin(angle) * radius);
+			highest = Math.Max(highest, y);
+			lowest = Math.Min(lowest, y);
+		}
+
+		if (highest - lowest > radius * 0.35)
+			return "The ground is too steep.";
+
+		m_bBlocked = false;
+		world.QueryEntitiesBySphere(position, radius, OnObstacle, null, EQueryEntitiesFlags.ALL);
+		if (m_bBlocked)
+			return "Something is in the way. Find an open spot.";
+
+		return string.Empty;
+	}
+
+	protected bool OnObstacle(IEntity entity)
+	{
+		if (GenericTerrainEntity.Cast(entity) || ChimeraCharacter.Cast(entity))
+			return true;
+
+		if (Tree.Cast(entity) || Vehicle.Cast(entity) || ASH_HouseLockComponent.FindFor(entity))
+		{
+			m_bBlocked = true;
+			return false;
+		}
+
+		Physics physics = entity.GetPhysics();
+		if (physics && !physics.IsDynamic() && entity.GetParent() == null && !InventoryItemComponent.Cast(entity.FindComponent(InventoryItemComponent)))
+		{
+			vector mins, maxs;
+			entity.GetWorldBounds(mins, maxs);
+			if (maxs[1] - mins[1] > 0.6)
+			{
+				m_bBlocked = true;
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	protected static string RandomCode()
+	{
+		string code = Math.RandomInt(0, 10000).ToString();
+		while (code.Length() < 4)
+		{
+			code = "0" + code;
+		}
+
+		return code;
+	}
+
+	void Save()
+	{
+		if (!Replication.IsServer() || !m_bLoaded)
+			return;
+
+		array<string> prefabs = {};
+		array<float> xs = {};
+		array<float> ys = {};
+		array<float> zs = {};
+		array<float> yaws = {};
+		array<string> codes = {};
+		array<string> owners = {};
+		array<string> allowed = {};
+		array<bool> locked = {};
+
+		foreach (ASH_HouseLockComponent house : m_aHouses)
+		{
+			if (!house || !house.HasOwner())
+				continue;
+
+			IEntity owner = house.GetOwner();
+			EntityPrefabData data = owner.GetPrefabData();
+			if (!data)
+				continue;
+
+			vector origin = owner.GetOrigin();
+			vector angles = owner.GetYawPitchRoll();
+			prefabs.Insert(data.GetPrefabName());
+			xs.Insert(origin[0]);
+			ys.Insert(origin[1]);
+			zs.Insert(origin[2]);
+			yaws.Insert(angles[0]);
+			codes.Insert(house.GetCode());
+			owners.Insert(house.GetOwnerIdentity());
+			allowed.Insert(JoinIdentities(house.GetAllowedIdentities()));
+			locked.Insert(house.IsLocked());
+		}
+
+		if (!FileIO.FileExists(ASH_ServerSettings.DIRECTORY))
+			FileIO.MakeDirectory(ASH_ServerSettings.DIRECTORY);
+
+		PrettyJsonSaveContext context = new PrettyJsonSaveContext();
+		context.WriteValue("prefabs", prefabs);
+		context.WriteValue("x", xs);
+		context.WriteValue("y", ys);
+		context.WriteValue("z", zs);
+		context.WriteValue("yaw", yaws);
+		context.WriteValue("codes", codes);
+		context.WriteValue("owners", owners);
+		context.WriteValue("allowed", allowed);
+		context.WriteValue("locked", locked);
+		if (!context.SaveToFile(HOUSES_FILE))
+			Print("[Ashfall] could not write " + HOUSES_FILE, LogLevel.WARNING);
+	}
+
+	protected void Load()
+	{
+		m_bLoaded = true;
+		if (!FileIO.FileExists(HOUSES_FILE))
+			return;
+
+		JsonLoadContext context = new JsonLoadContext(false);
+		if (!context.LoadFromFile(HOUSES_FILE))
+			return;
+
+		array<string> prefabs = {};
+		array<float> xs = {};
+		array<float> ys = {};
+		array<float> zs = {};
+		array<float> yaws = {};
+		array<string> codes = {};
+		array<string> owners = {};
+		array<string> allowed = {};
+		array<bool> locked = {};
+		context.ReadValue("prefabs", prefabs);
+		context.ReadValue("x", xs);
+		context.ReadValue("y", ys);
+		context.ReadValue("z", zs);
+		context.ReadValue("yaw", yaws);
+		context.ReadValue("codes", codes);
+		context.ReadValue("owners", owners);
+		context.ReadValue("allowed", allowed);
+		context.ReadValue("locked", locked);
+
+		int restored;
+		for (int i = 0; i < prefabs.Count(); i++)
+		{
+			if (i >= xs.Count() || i >= ys.Count() || i >= zs.Count() || i >= yaws.Count() || i >= codes.Count() || i >= owners.Count())
+				break;
+
+			vector position = Vector(xs[i], ys[i], zs[i]);
+			IEntity building = FindExisting(prefabs[i], position);
+			if (!building)
+				building = ASH_WorldUtils.SpawnPrefab(prefabs[i], position, yaws[i]);
+
+			ASH_HouseLockComponent house = ASH_HouseLockComponent.FindFor(building);
+			if (!house)
+				continue;
+
+			array<string> identities = {};
+			if (i < allowed.Count())
+				allowed[i].Split(";", identities, true);
+
+			bool isLocked = true;
+			if (i < locked.Count())
+				isLocked = locked[i];
+
+			house.Setup(owners[i], codes[i], identities, isLocked);
+			Register(house);
+			restored++;
+		}
+
+		Print(string.Format("[Ashfall] restored %1 player houses", restored), LogLevel.NORMAL);
+	}
+
+	protected IEntity FindExisting(ResourceName prefab, vector position)
+	{
+		m_sAdoptPrefab = prefab;
+		m_Adopted = null;
+		GetGame().GetWorld().QueryEntitiesBySphere(position, 1, OnAdoptCandidate, null, EQueryEntitiesFlags.ALL);
+		return m_Adopted;
+	}
+
+	protected bool OnAdoptCandidate(IEntity entity)
+	{
+		EntityPrefabData data = entity.GetPrefabData();
+		if (!data || data.GetPrefabName() != m_sAdoptPrefab)
+			return true;
+
+		m_Adopted = entity;
+		return false;
+	}
+
+	protected static string JoinIdentities(array<string> identities)
+	{
+		string joined;
+		foreach (int i, string identity : identities)
+		{
+			if (i > 0)
+				joined += ";";
+
+			joined += identity;
+		}
+
+		return joined;
+	}
+}

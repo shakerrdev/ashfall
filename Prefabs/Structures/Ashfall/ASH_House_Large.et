@@ -1,0 +1,56 @@
+SCR_DestructibleBuildingEntity : "{6841057AF0A8B904}Prefabs/Structures/Houses/Village/House_Village_E_1L01/House_Village_E_1L01.et" {
+ ID "EF9480D9DD1026AF"
+ components {
+  ASH_HouseLockComponent "{65BF33AA56D67F9B}" {
+  }
+  ActionsManagerComponent "{17BFA81EC5AF8EF3}" {
+   ActionContexts {
+    UserActionContext "{6D4BC7C35C9DF948}" {
+     ContextName "ash_house"
+     Position PointInfo "{59F053B59D8EE99E}" {
+      Offset 0 1.5 0
+     }
+     Radius 10
+    }
+   }
+   additionalActions {
+    ASH_EnterCodeAction "{451830C78FFF1DB8}" {
+     ParentContextList {
+      "ash_house"
+     }
+     UIInfo UIInfo "{1DDCC016DECD239D}" {
+      Name "Enter door code"
+     }
+     VisibilityRange 14
+    }
+    ASH_ToggleLockAction "{034CEEF4FD0F5A85}" {
+     ParentContextList {
+      "ash_house"
+     }
+     UIInfo UIInfo "{E8BB8739EB09153F}" {
+      Name "Lock doors"
+     }
+     VisibilityRange 14
+    }
+    ASH_ShowCodeAction "{2797230D7ED3C51A}" {
+     ParentContextList {
+      "ash_house"
+     }
+     UIInfo UIInfo "{7B6168C8BBD1C873}" {
+      Name "Show door code"
+     }
+     VisibilityRange 14
+    }
+    ASH_ChangeCodeAction "{2C0053C4EC338A10}" {
+     ParentContextList {
+      "ash_house"
+     }
+     UIInfo UIInfo "{CB0C7F592B7A315F}" {
+      Name "Change door code"
+     }
+     VisibilityRange 14
+    }
+   }
+  }
+ }
+}

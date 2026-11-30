@@ -1,7 +1,8 @@
 modded enum ChimeraMenuPreset
 {
 	ASH_DevMenu,
-	ASH_TeleportMapMenu
+	ASH_TeleportMapMenu,
+	ASH_CodeLockMenu
 }
 
 class ASH_DevButton : Managed

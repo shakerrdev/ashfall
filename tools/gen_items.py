@@ -36,6 +36,10 @@ def effect_block(item, item_id):
         lines.append("    m_bPlacesStash 1")
     if item.get("safe_water_minutes"):
         lines.append(f"    m_fSafeWaterMinutes {num(item['safe_water_minutes'])}")
+    if item.get("house_prefab"):
+        lines.append(f'    m_sHousePrefab "{item["house_prefab"]}"')
+        lines.append(f"    m_fBuildDistance {num(item['build_distance'])}")
+        lines.append(f"    m_fClearRadius {num(item['clear_radius'])}")
     if item.get("dries"):
         lines.append("    m_bDries 1")
     if item.get("cuts_wood"):

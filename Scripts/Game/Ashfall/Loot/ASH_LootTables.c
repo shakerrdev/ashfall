@@ -37,6 +37,8 @@ class ASH_LootTables
 
 	static const ref array<string> INDUSTRIAL = {
 		"6|{3BDB7C4383BF6570}Prefabs/Items/Drinks/Soda/ASH_Soda.et",
+		"1|{4DA974FE53ACB081}Prefabs/Items/Building/HouseKitSmall/ASH_HouseKitSmall.et",
+		"1|{8C11943517AE182A}Prefabs/Items/Building/HouseKitMedium/ASH_HouseKitMedium.et",
 		"2|{812F204B27F03DF5}Prefabs/Items/Misc/Towel/ASH_Towel.et",
 		"4|{A3777AC56EA2E59B}Prefabs/Items/Food/CannedPasta/ASH_CannedPasta.et",
 		"4|{8CA2515A4BD34EE4}Prefabs/Items/Medicine/HeatPack/ASH_HeatPack.et",
@@ -126,6 +128,7 @@ class ASH_LootTables
 	};
 
 	static const ref array<string> MILITARY = {
+		"1|{94E1D862A0658230}Prefabs/Items/Building/HouseKitLarge/ASH_HouseKitLarge.et",
 		"6|{11C398696DE64673}Prefabs/Items/Food/FieldRation/ASH_FieldRation.et",
 		"6|{34BD9216227FD959}Prefabs/Items/Food/ArmyCrackers/ASH_ArmyCrackers.et",
 		"4|{50A68300B537EDFA}Prefabs/Items/Food/ArmyCrackers_Soviet_01.et",

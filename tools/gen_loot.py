@@ -18,7 +18,7 @@ TABLES = {
         ("Handgun PM", 1, "Magazine 9x18 PM 8rnd Ball"), ("Magazine 9x18 PM 8rnd Ball", 2),
     ],
     "INDUSTRIAL": [
-        ("Soda", 6), ("Towel", 2), ("Canned Pasta", 4), ("Heat Pack", 4), ("Firewood", 6), ("Canteen US 01", 3),
+        ("Soda", 6), ("House Kit Small", 1), ("House Kit Medium", 1), ("Towel", 2), ("Canned Pasta", 4), ("Heat Pack", 4), ("Firewood", 6), ("Canteen US 01", 3),
         ("ETool ALICE", 4), ("ETool MPL50", 4), ("Hat Hard 01 yellow", 3), ("Hat Hard 01 green", 3),
         ("Flashlight Soviet 01", 5), ("Flashlight MX991", 3), ("Radio RF10", 1), ("Jacket Raincoat 01 orange", 3),
         ("Pants Fisherman 01 orange", 3), ("Wood Saw", 2), ("Stash Crate", 1), ("Jerrycan 01 item", 4), ("RepairKit 01 wrench", 3), ("Barbed Tape", 2), ("Backpack Veshmeshok", 2), ("Backpack ALICE Medium", 1),
@@ -45,7 +45,7 @@ TABLES = {
         ("MorphineInjection 01", 3), ("SalineBag US 01", 2), ("Blood Bag", 2), ("Antibiotics", 3), ("Grenade M67", 2), ("Grenade RGD5", 2),
     ],
     "MILITARY": [
-        ("Field Ration", 6), ("Army Crackers", 6), ("ArmyCrackers Soviet 01", 4), ("Canteen US 01", 4), ("Canteen Soviet 01", 4),
+        ("House Kit Large", 1), ("Field Ration", 6), ("Army Crackers", 6), ("ArmyCrackers Soviet 01", 4), ("Canteen US 01", 4), ("Canteen Soviet 01", 4),
         ("FieldDressing US 01", 6), ("FieldDressing USSR 01", 6), ("MorphineInjection 01", 3), ("Tourniquet US 01", 2),
         ("SalineBag US 01", 1), ("Blood Bag", 1), ("Antibiotics", 2),
         ("Rifle AK74", 2, "Magazine 545x39 AK 30rnd Ball"), ("Rifle AKS74U", 2, "Magazine 545x39 AK 30rnd Ball"), ("Rifle M16A2", 2, "Magazine 556x45 STANAG 30rnd M855 Ball"), ("Rifle M16A2 carbine", 2, "Magazine 556x45 STANAG 30rnd M855 Ball"), ("Rifle VZ58P", 2, "Magazine 762x39 Vz58 30rnd Ball"),
