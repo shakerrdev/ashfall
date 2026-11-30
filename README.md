@@ -32,7 +32,7 @@ Early development. The first milestone is the core survival layer and admin tool
 - **Zombies** that spot you alert the others within 20 m.
 - **Zombie hits** take blood, can start bleeding and sometimes hurt a leg so you limp until you treat it.
 - **Infection** slowly drains blood until it is cured with antibiotics. Zombie hits can infect you, and infected players can pass it on to anyone standing close. Coughing makes infected players easier for zombies to notice.
-- **Clothing** slows cooling. Lit campfires (light one with firewood) warm you and dry you off.
+- **Clothing** slows cooling. Lit campfires (light one with firewood) warm you and dry you off, and food eaten by a fire warms you and restores more blood.
 - **Hordes** of zombies sometimes head for a random player (every 30 minutes by default).
 - **Water** comes from drinks, canteens and wells or water pumps. Use a well to drink and refill every canteen you carry, or crouch in a pond or river. Pond and river water can make you sick, so wells are safer. Purification tablets make it safe for 30 minutes.
 - **Firewood** lights a campfire for 20 minutes. A camp shovel cuts more firewood when you use it next to a tree.

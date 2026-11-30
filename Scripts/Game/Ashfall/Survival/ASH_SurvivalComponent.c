@@ -271,6 +271,12 @@ class ASH_SurvivalComponent : ScriptComponent
 
 	void ApplyConsumable(float food, float water, float blood, float warmth, bool curesInfection)
 	{
+		if (food > 0 && HasFlag(ASH_ESurvivalFlags.NEAR_FIRE))
+		{
+			warmth += 1.5;
+			blood *= 1.25;
+		}
+
 		m_fFood = Math.Clamp(m_fFood + food, 0, 1);
 		m_fWater = Math.Clamp(m_fWater + water, 0, 1);
 		m_fTemperature = Math.Clamp(m_fTemperature + warmth, TEMPERATURE_MIN, TEMPERATURE_MAX);
