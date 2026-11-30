@@ -47,7 +47,7 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 
 	protected ref array<ResourceName> m_aDefaultItems = {
 		"{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et",
-		"{0D9A5DCF89AE7AA9}Prefabs/Items/Medicine/MorphineInjection_01/MorphineInjection_01.et",
+		"{C98FCC6CA6C56069}Prefabs/Items/Medicine/AspirinBottle.et",
 		"{575EA58E67448C2A}Prefabs/Items/Equipment/Flashlights/Flashlight_Soviet_01/Flashlight_Soviet_01.et"
 	};
 
