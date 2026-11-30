@@ -100,6 +100,18 @@ ITEMS = [
         "mass": 0.1,
     },
     {
+        "id": "PurificationTablets",
+        "folder": "Medicine",
+        "name": "Purification Tablets",
+        "description": "Water purification tablets. Pond and river water is safe to drink for 30 minutes.",
+        "safe_water_minutes": 30,
+        "only_when_needed": True,
+        "mesh": "{0DD3F35E0FB3E4C5}Assets/Props/Garbage/Military/Food/GarbageFoodMilitary_01/GarbageFoodMilitaryUS_01.xob",
+        "dimensions": [6, 2, 8],
+        "volume": 50,
+        "mass": 0.05,
+    },
+    {
         "id": "Towel",
         "folder": "Misc",
         "name": "Towel",

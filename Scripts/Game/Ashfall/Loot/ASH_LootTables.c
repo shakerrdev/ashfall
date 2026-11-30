@@ -69,6 +69,7 @@ class ASH_LootTables
 		"14|{3BDB7C4383BF6570}Prefabs/Items/Drinks/Soda/ASH_Soda.et",
 		"4|{34BD9216227FD959}Prefabs/Items/Food/ArmyCrackers/ASH_ArmyCrackers.et",
 		"4|{4B6C7A6EBF6BD515}Prefabs/Items/Food/DriedMeat/ASH_DriedMeat.et",
+		"2|{FEB02F3DFDE88F80}Prefabs/Items/Medicine/PurificationTablets/ASH_PurificationTablets.et",
 		"3|{8CA2515A4BD34EE4}Prefabs/Items/Medicine/HeatPack/ASH_HeatPack.et",
 		"2|{74B8AA54313F8DEF}Prefabs/Items/Misc/Firewood/ASH_Firewood.et",
 		"2|{630FB4AD4A735264}Prefabs/Items/Equipment/Canteens/Canteen_US_01.et",
@@ -94,6 +95,7 @@ class ASH_LootTables
 		"3|{00E36F41CA310E2A}Prefabs/Items/Medicine/SalineBag_01/SalineBag_US_01.et",
 		"3|{527D7C5D2E476BDC}Prefabs/Items/Medicine/SalineBag_01/SalineBag_USSR_01.et",
 		"3|{D70216B1B2889129}Prefabs/Items/Medicine/Tourniquet_01/Tourniquet_US_01.et",
+		"4|{FEB02F3DFDE88F80}Prefabs/Items/Medicine/PurificationTablets/ASH_PurificationTablets.et",
 		"3|{80E75A71C29190DB}Prefabs/Items/Medicine/Tourniquet_01/Tourniquet_USSR_01.et",
 		"3|{8CA2515A4BD34EE4}Prefabs/Items/Medicine/HeatPack/ASH_HeatPack.et",
 		"1|{4805E67E2AE30F8D}Prefabs/Items/Equipment/Backpacks/Backpack_Medical_M5.et"

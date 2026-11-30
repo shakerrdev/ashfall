@@ -26,7 +26,7 @@ TABLES = {
     ],
     "COMMERCIAL": [
         ("Baked Beans", 10), ("Canned Pasta", 10), ("Sardines", 10), ("Soda", 14), ("Army Crackers", 4),
-        ("Dried Meat", 4), ("Heat Pack", 3), ("Firewood", 2), ("Canteen US 01", 2),
+        ("Dried Meat", 4), ("Purification Tablets", 2), ("Heat Pack", 3), ("Firewood", 2), ("Canteen US 01", 2),
         ("Hat FlatCap 01 blue", 2), ("Hat Knitted 01 red", 2), ("Hat TruckerCap 01 everon", 2),
         ("Jacket Denim 01 brownShirt", 2), ("Jacket Raincoat 01 orange", 2), ("Pants Trousers 01 DarkBrown", 2),
         ("Shirt CottonShirt 01 V1", 2), ("Backpack Kolobok", 2), ("Flashlight Soviet 01", 2), ("Watch Vostok", 2),
@@ -34,7 +34,7 @@ TABLES = {
     "MEDICAL": [
         ("FieldDressing US 01", 10), ("FieldDressing USSR 01", 8), ("Gauze 01", 8), ("AspirinBottle", 8),
         ("Antibiotics", 6), ("MorphineInjection 01", 4), ("SalineBag US 01", 3), ("SalineBag USSR 01", 3),
-        ("Tourniquet US 01", 3), ("Tourniquet USSR 01", 3), ("Heat Pack", 3), ("Backpack Medical M5", 1),
+        ("Tourniquet US 01", 3), ("Purification Tablets", 4), ("Tourniquet USSR 01", 3), ("Heat Pack", 3), ("Backpack Medical M5", 1),
     ],
     "CRASH": [
         ("Rifle SVD", 3, "Magazine 762x54 SVD 10rnd Sniper"), ("Rifle M21", 3, "Magazine 762x51 M14 20rnd M80"),

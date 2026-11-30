@@ -30,6 +30,9 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 	[Attribute("0", desc: "Cuts firewood when used next to a tree", category: "Ashfall")]
 	protected bool m_bCutsWood;
 
+	[Attribute("0", desc: "Minutes pond and river water stays safe to drink")]
+	protected float m_fSafeWaterMinutes;
+
 	[Attribute("0", desc: "Dries the user off")]
 	protected bool m_bDries;
 
@@ -87,6 +90,9 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 			survival.ApplyConsumable(m_fFood, m_fWater, m_fBlood, m_fWarmth, m_bCuresInfection);
 			if (m_bDries)
 				survival.SetWetness(0);
+
+			if (m_fSafeWaterMinutes > 0)
+				survival.PurifyWater(m_fSafeWaterMinutes);
 		}
 	}
 
@@ -197,6 +203,9 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 			return true;
 
 		if (m_bDries && survival.GetWetness() > 0.05)
+			return true;
+
+		if (m_fSafeWaterMinutes > 0 && !survival.HasSafeWater())
 			return true;
 
 		return false;

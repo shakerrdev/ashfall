@@ -1,0 +1,47 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "508AB2013EEE1E00"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Purification Tablets"
+     Description "Water purification tablets. Pond and river water is safe to drink for 30 minutes."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 6 2 8
+     ItemVolume 50
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{E6AE63306E769D30}" {
+     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
+     HandAdditiveRotation 180 -90 0
+     HandAdditiveTranslation 0 0.005 0
+    }
+    CustomAttributes {
+     ItemActionAnimAttributes "{868126C69E451D74}" {
+      AnimationGraphTemplate "{DFFC0A34A77ADCB4}anims/workspaces/player/player_main.agr"
+      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimDuration 4
+      AllowMovementDuringAction 1
+     }
+    }
+   }
+  }
+  MeshObject "{682B8C78634FC6B5}" {
+   Object "{0DD3F35E0FB3E4C5}Assets/Props/Garbage/Military/Food/GarbageFoodMilitary_01/GarbageFoodMilitaryUS_01.xob"
+  }
+  RigidBody "{F4C01861F644CF41}" {
+   Mass 0.05
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+  SCR_ConsumableItemComponent "{FF688AEFDC200D9D}" {
+   m_ConsumableEffect ASH_ConsumableEffect "{6B24A76F5E05940D}" {
+    m_bOnlyWhenNeeded 1
+    m_fSafeWaterMinutes 30
+   }
+  }
+ }
+}
