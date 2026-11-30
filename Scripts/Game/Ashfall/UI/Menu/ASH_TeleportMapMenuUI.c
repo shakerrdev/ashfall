@@ -101,6 +101,33 @@ class ASH_TeleportMapMenuUI : SCR_MapMenuUI
 			markers.InsertStaticMarker(zombieMarker, true);
 			m_aPlayerMarkers.Insert(zombieMarker);
 		}
+
+		ASH_CrashSiteManagerComponent crashes = ASH_CrashSiteManagerComponent.GetInstance();
+		if (!crashes)
+			return;
+
+		foreach (IEntity heli : crashes.GetHelicopters())
+		{
+			if (heli)
+				AddLabel(markers, heli.GetOrigin(), "Helicopter");
+		}
+
+		array<vector> sites = {};
+		crashes.GetSitePositions(sites);
+		foreach (vector site : sites)
+		{
+			AddLabel(markers, site, "Crash site");
+		}
+	}
+
+	protected void AddLabel(SCR_MapMarkerManagerComponent markers, vector position, string text)
+	{
+		SCR_MapMarkerBase marker = new SCR_MapMarkerBase();
+		marker.SetType(SCR_EMapMarkerType.PLACED_CUSTOM);
+		marker.SetWorldPos(position[0], position[2]);
+		marker.SetCustomText(text);
+		markers.InsertStaticMarker(marker, true);
+		m_aPlayerMarkers.Insert(marker);
 	}
 
 	protected void RemovePlayerMarkers()
