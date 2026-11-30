@@ -29,6 +29,9 @@ class ASH_PlayerRequestsComponent : ScriptComponent
 		Rpc(RpcAsk_DrinkFromWell);
 	}
 
+	protected static const float CODE_TRY_COOLDOWN_MS = 3000;
+	protected float m_fNextCodeTry;
+
 	void RequestHouseCode(RplId houseId, string code, bool change)
 	{
 		if (Replication.IsServer())
@@ -43,6 +46,11 @@ class ASH_PlayerRequestsComponent : ScriptComponent
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
 	protected void RpcAsk_HouseCode(RplId houseId, string code, bool change)
 	{
+		float now = GetGame().GetWorld().GetWorldTime();
+		if (now < m_fNextCodeTry)
+			return;
+
+		m_fNextCodeTry = now + CODE_TRY_COOLDOWN_MS;
 		PlayerController controller = PlayerController.Cast(GetOwner());
 		IEntity character = controller.GetControlledEntity();
 		RplComponent rpl = RplComponent.Cast(Replication.FindItem(houseId));
