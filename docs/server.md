@@ -64,6 +64,8 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "zombiesGunshotRange": 120,
  "zombiesDropChance": 0.35,
  "zombiesSprintExperimental": 0,
+ "zombiesHordeIntervalMinutes": 30,
+ "zombiesHordeSize": 8,
  "vehiclesEnabled": 1,
  "vehiclesCount": 10,
  "vehiclesMaxFuel": 0.25,

@@ -80,13 +80,87 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		m_fGunshotRange = ASH_ServerSettings.GetFloat("zombiesGunshotRange", m_fGunshotRange);
 		m_fDropChance = ASH_ServerSettings.GetFloat("zombiesDropChance", m_fDropChance);
 		ASH_ZombieComponent.s_bRunners = ASH_ServerSettings.GetBool("zombiesSprintExperimental", false);
-		if (Replication.IsServer())
-			GetGame().GetCallqueue().CallLater(Update, m_fInterval * 1000, true);
+		if (!Replication.IsServer())
+			return;
+
+		GetGame().GetCallqueue().CallLater(Update, m_fInterval * 1000, true);
+		float hordeMinutes = ASH_ServerSettings.GetFloat("zombiesHordeIntervalMinutes", 30);
+		m_iHordeSize = ASH_ServerSettings.GetInt("zombiesHordeSize", m_iHordeSize);
+		if (hordeMinutes > 0)
+			GetGame().GetCallqueue().CallLater(SendHorde, hordeMinutes * 60000, true);
+	}
+
+	protected int m_iHordeSize = 8;
+
+	protected void SendHorde()
+	{
+		if (!m_bEnabled || m_aZombies.Count() + m_iHordeSize > m_iMaxZombies)
+			return;
+
+		array<int> ids = {};
+		GetGame().GetPlayerManager().GetPlayers(ids);
+		array<IEntity> targets = {};
+		foreach (int id : ids)
+		{
+			IEntity entity = GetGame().GetPlayerManager().GetPlayerControlledEntity(id);
+			if (entity)
+				targets.Insert(entity);
+		}
+
+		if (targets.IsEmpty())
+			return;
+
+		IEntity target = targets.GetRandomElement();
+		SendHordeAt(target);
+	}
+
+	int SendHordeAt(IEntity target)
+	{
+		vector center;
+		if (!target || !FindSpawnPosition(target.GetOrigin(), 50, 80, center))
+			return 0;
+
+		array<IEntity> horde = {};
+		for (int i = 0; i < m_iHordeSize; i++)
+		{
+			vector position;
+			if (!FindSpawnPosition(center, 0, 10, position))
+				continue;
+
+			IEntity zombie = SpawnZombie(position);
+			if (zombie)
+				horde.Insert(zombie);
+		}
+
+		if (horde.IsEmpty())
+			return 0;
+
+		GetGame().GetCallqueue().CallLater(AlertHorde, 2000, false, horde, target);
+		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(target);
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if (stats)
+			stats.ShowMessage("Horde", "You hear a lot of them coming your way.");
+
+		return horde.Count();
+	}
+
+	protected void AlertHorde(array<IEntity> horde, IEntity target)
+	{
+		if (!target)
+			return;
+
+		foreach (IEntity zombie : horde)
+		{
+			ASH_ZombieComponent component = ASH_ZombieComponent.Find(zombie);
+			if (component)
+				component.Alert(target);
+		}
 	}
 
 	override void OnDelete(IEntity owner)
 	{
 		GetGame().GetCallqueue().Remove(Update);
+		GetGame().GetCallqueue().Remove(SendHorde);
 		super.OnDelete(owner);
 	}
 
