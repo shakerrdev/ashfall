@@ -93,7 +93,18 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 
 			if (m_fSafeWaterMinutes > 0)
 				survival.PurifyWater(m_fSafeWaterMinutes);
+
+			if (target != user && (m_fBlood > 0 || m_bCuresInfection))
+				RewardHelper(user);
 		}
+	}
+
+	protected void RewardHelper(IEntity user)
+	{
+		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user);
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if (stats)
+			stats.AddHumanity(ASH_ServerSettings.GetInt("humanityHelpReward", 250));
 	}
 
 	protected void LightFire(IEntity user)
