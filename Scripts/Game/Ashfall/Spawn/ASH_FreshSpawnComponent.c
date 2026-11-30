@@ -98,6 +98,19 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 			}
 		}
 
+		string extra = ASH_ServerSettings.GetString("spawnExtraItems", "");
+		if (!extra.IsEmpty())
+		{
+			array<string> extraItems = {};
+			extra.Split(",", extraItems, true);
+			foreach (string extraItem : extraItems)
+			{
+				extraItem.TrimInPlace();
+				if (!extraItem.IsEmpty())
+					storageManager.TrySpawnPrefabToStorage(extraItem);
+			}
+		}
+
 		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(character);
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
 		if (!stats)

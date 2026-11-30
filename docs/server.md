@@ -82,6 +82,7 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "survivalInfectedBloodLossPerSecond": 3,
  "survivalPondSickChancePerMinute": 0.05,
  "spawnWithPistol": 1,
+ "spawnExtraItems": "",
  "welcomeMessage": "",
  "tipsIntervalMinutes": 20,
  "announceJoins": 1,
@@ -96,6 +97,8 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "helicoptersCount": 1
 }
 ```
+
+`spawnExtraItems` is a comma-separated list of prefabs every fresh spawn also gets, for example `{13772C903CB5E4F7}Prefabs/Items/Equipment/Maps/Map_Paper_01/PaperMap_01_folded.et`.
 
 Humanity, lives and longest life are also kept in `profile/Ashfall/players.json` (every 5 minutes and when a player leaves), so they survive restarts even without native persistence. Set `saveHumanityFile` to 0 to turn this off.
 
