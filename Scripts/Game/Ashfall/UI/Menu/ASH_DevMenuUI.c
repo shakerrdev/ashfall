@@ -380,14 +380,28 @@ class ASH_DevMenuUI : ChimeraMenuBase
 			return;
 
 		array<vector> positions = {};
-		if (crashes.GetSitePositions(positions) == 0)
+		foreach (IEntity heli : crashes.GetHelicopters())
+		{
+			if (heli)
+				positions.Insert(heli.GetOrigin());
+		}
+
+		int helicopters = positions.Count();
+		array<vector> sites = {};
+		crashes.GetSitePositions(sites);
+		positions.InsertAll(sites);
+		if (positions.IsEmpty())
 			return;
 
-		AddHeading("Crash sites");
+		AddHeading("Crash sites and helicopters");
 		Widget row = AddRow();
 		foreach (int i, vector position : positions)
 		{
-			string label = string.Format("Crash site %1 (X %2 Z %3)", i + 1, ASH_AdminActions.WholeNumber(position[0]), ASH_AdminActions.WholeNumber(position[2]));
+			string name = string.Format("Crash site %1", i - helicopters + 1);
+			if (i < helicopters)
+				name = string.Format("Helicopter %1", i + 1);
+
+			string label = string.Format("%1 (X %2 Z %3)", name, ASH_AdminActions.WholeNumber(position[0]), ASH_AdminActions.WholeNumber(position[2]));
 			AddButton(row, label, ASH_DevButton.Remote(ASH_EAdminAction.TELEPORT, position[0] + 12, position[2]));
 		}
 	}
