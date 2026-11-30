@@ -346,8 +346,29 @@ class ASH_ZombieComponent : ScriptComponent
 				damageManager.AddRandomBleeding();
 		}
 
+		if (Math.RandomFloat01() < 0.08)
+			HurtLeg(ChimeraCharacter.Cast(m_Target));
+
 		if (Math.RandomFloat01() < m_fInfectChance * s_fInfectScale)
 			survival.SetInfected(true);
+	}
+
+	protected void HurtLeg(ChimeraCharacter target)
+	{
+		if (!target)
+			return;
+
+		SCR_CharacterDamageManagerComponent damageManager = SCR_CharacterDamageManagerComponent.Cast(target.GetDamageManager());
+		if (!damageManager)
+			return;
+
+		string zoneName = "LThigh";
+		if (Math.RandomFloat01() < 0.5)
+			zoneName = "RThigh";
+
+		HitZone leg = damageManager.GetHitZoneByName(zoneName);
+		if (leg && leg.GetHealthScaled() > 0.35)
+			leg.SetHealthScaled(0.35);
 	}
 
 	protected void StopMelee()
