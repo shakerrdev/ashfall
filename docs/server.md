@@ -84,6 +84,7 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "welcomeMessage": "",
  "announceJoins": 1,
  "combatLogSeconds": 30,
+ "saveHumanityFile": 1,
  "restartEveryHours": 0,
  "crashSitesEnabled": 1,
  "crashSitesIntervalMinutes": 45,
@@ -92,6 +93,8 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "crashSitesGuards": 4
 }
 ```
+
+Humanity, lives and longest life are also kept in `profile/Ashfall/players.json` (every 5 minutes and when a player leaves), so they survive restarts even without native persistence. Set `saveHumanityFile` to 0 to turn this off.
 
 `restartEveryHours` (dedicated servers only, 0 = off) warns players 30, 15, 5 and 1 minutes ahead and then shuts the server down. Run the server under a tool that starts it again (a service, a scheduled task or your host's panel).
 

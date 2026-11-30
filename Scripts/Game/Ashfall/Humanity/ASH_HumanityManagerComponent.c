@@ -22,13 +22,91 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 		m_iMurderPenalty = ASH_ServerSettings.GetInt("humanityMurderPenalty", m_iMurderPenalty);
 		m_iBanditKillReward = ASH_ServerSettings.GetInt("humanityBanditKillReward", m_iBanditKillReward);
 		ASH_SurvivalGlobals.s_fRateMultiplier = ASH_ServerSettings.GetFloat("survivalDrainRate", ASH_SurvivalGlobals.s_fRateMultiplier);
-		if (Replication.IsServer())
-			GetGame().GetCallqueue().CallLater(Recover, 60000, true);
+		if (!Replication.IsServer())
+			return;
+
+		GetGame().GetCallqueue().CallLater(Recover, 60000, true);
+		if (ASH_ServerSettings.GetBool("saveHumanityFile", true))
+		{
+			LoadRecords();
+			GetGame().GetCallqueue().CallLater(SaveRecords, 300000, true);
+		}
+	}
+
+	static const string RECORDS_FILE = "$profile:Ashfall/players.json";
+
+	protected void LoadRecords()
+	{
+		if (!FileIO.FileExists(RECORDS_FILE))
+			return;
+
+		JsonLoadContext context = new JsonLoadContext(false);
+		if (!context.LoadFromFile(RECORDS_FILE))
+			return;
+
+		array<string> keys = {};
+		array<int> humanity = {};
+		array<int> lives = {};
+		array<int> best = {};
+		context.ReadValue("keys", keys);
+		context.ReadValue("humanity", humanity);
+		context.ReadValue("lives", lives);
+		context.ReadValue("best", best);
+		for (int i = 0; i < keys.Count(); i++)
+		{
+			ASH_PlayerRecord record = new ASH_PlayerRecord();
+			if (i < humanity.Count())
+				record.m_iHumanity = humanity[i];
+
+			if (i < lives.Count())
+				record.m_iLives = lives[i];
+
+			if (i < best.Count())
+				record.m_iBestMinutes = best[i];
+
+			m_mRecords.Set(keys[i], record);
+		}
+
+		Print(string.Format("[Ashfall] loaded %1 player records", keys.Count()), LogLevel.NORMAL);
+	}
+
+	protected void SaveRecords()
+	{
+		array<int> ids = {};
+		GetGame().GetPlayerManager().GetPlayers(ids);
+		foreach (int id : ids)
+		{
+			StoreRecord(id);
+		}
+
+		array<string> keys = {};
+		array<int> humanity = {};
+		array<int> lives = {};
+		array<int> best = {};
+		foreach (string key, ASH_PlayerRecord record : m_mRecords)
+		{
+			keys.Insert(key);
+			humanity.Insert(record.m_iHumanity);
+			lives.Insert(record.m_iLives);
+			best.Insert(record.m_iBestMinutes);
+		}
+
+		if (!FileIO.FileExists(ASH_ServerSettings.DIRECTORY))
+			FileIO.MakeDirectory(ASH_ServerSettings.DIRECTORY);
+
+		PrettyJsonSaveContext context = new PrettyJsonSaveContext();
+		context.WriteValue("keys", keys);
+		context.WriteValue("humanity", humanity);
+		context.WriteValue("lives", lives);
+		context.WriteValue("best", best);
+		if (!context.SaveToFile(RECORDS_FILE))
+			Print("[Ashfall] could not write " + RECORDS_FILE, LogLevel.WARNING);
 	}
 
 	override void OnDelete(IEntity owner)
 	{
 		GetGame().GetCallqueue().Remove(Recover);
+		GetGame().GetCallqueue().Remove(SaveRecords);
 		super.OnDelete(owner);
 	}
 
@@ -75,6 +153,9 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 		StoreRecord(playerId);
 		if (Replication.IsServer())
 		{
+			if (ASH_ServerSettings.GetBool("saveHumanityFile", true))
+				GetGame().GetCallqueue().CallLater(SaveRecords, 100, false);
+
 			ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
 			if (stats && stats.WasInCombatWithin(ASH_ServerSettings.GetFloat("combatLogSeconds", 30)))
 			{
