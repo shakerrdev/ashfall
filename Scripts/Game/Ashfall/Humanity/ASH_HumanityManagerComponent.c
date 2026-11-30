@@ -125,6 +125,7 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 		GetGame().GetCallqueue().Remove(Recover);
 		GetGame().GetCallqueue().Remove(SaveRecords);
 		GetGame().GetCallqueue().Remove(BroadcastTip);
+		GetGame().GetCallqueue().Remove(RestoreRecord);
 		super.OnDelete(owner);
 	}
 
@@ -169,6 +170,7 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 	override void OnPlayerDisconnected(int playerId, KickCauseCode cause, int timeout)
 	{
 		StoreRecord(playerId);
+		m_aPendingRestore.RemoveItem(playerId);
 		if (Replication.IsServer())
 		{
 			if (ASH_ServerSettings.GetBool("saveHumanityFile", true))
@@ -259,10 +261,23 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 		}
 	}
 
-	protected void RestoreRecord(int playerId)
+	protected ref array<int> m_aPendingRestore = {};
+
+	protected void RestoreRecord(int playerId, int attempt = 0)
 	{
-		ASH_PlayerRecord record = m_mRecords.Get(GetRecordKey(playerId));
+		if (!m_aPendingRestore.Contains(playerId))
+			m_aPendingRestore.Insert(playerId);
+
+		string key = GetRecordKey(playerId);
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if ((key.IsEmpty() || !stats) && attempt < 20 && GetGame().GetPlayerManager().IsPlayerConnected(playerId))
+		{
+			GetGame().GetCallqueue().CallLater(RestoreRecord, 500, false, playerId, attempt + 1);
+			return;
+		}
+
+		m_aPendingRestore.RemoveItem(playerId);
+		ASH_PlayerRecord record = m_mRecords.Get(key);
 		if (record && stats)
 			stats.Restore(record);
 	}
@@ -270,10 +285,13 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 	protected void StoreRecord(int playerId)
 	{
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
-		if (!stats)
+		if (!stats || m_aPendingRestore.Contains(playerId))
 			return;
 
 		string key = GetRecordKey(playerId);
+		if (key.IsEmpty())
+			return;
+
 		ASH_PlayerRecord record = m_mRecords.Get(key);
 		if (!record)
 		{
@@ -288,10 +306,6 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 
 	protected string GetRecordKey(int playerId)
 	{
-		string identity = SCR_PlayerIdentityUtils.GetPlayerIdentityId(playerId);
-		if (!identity.IsEmpty())
-			return identity;
-
-		return GetGame().GetPlayerManager().GetPlayerName(playerId);
+		return ASH_HouseManagerComponent.GetIdentity(playerId);
 	}
 }
