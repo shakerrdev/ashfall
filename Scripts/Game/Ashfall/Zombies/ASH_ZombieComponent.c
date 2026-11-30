@@ -39,6 +39,9 @@ class ASH_ZombieComponent : ScriptComponent
 	protected static const float NIGHT_SIGHT_FACTOR = 0.6;
 
 	static bool s_bRunners;
+	static float s_fDamageScale = 1;
+	static float s_fSenseScale = 1;
+	static float s_fInfectScale = 1;
 
 	protected SCR_AIGroup m_Group;
 	protected AIWaypoint m_Waypoint;
@@ -180,7 +183,7 @@ class ASH_ZombieComponent : ScriptComponent
 		GetGame().GetPlayerManager().GetPlayers(playerIds);
 
 		IEntity best;
-		float bestDistance = m_fAggroRange;
+		float bestDistance = m_fAggroRange * s_fSenseScale;
 		foreach (int playerId : playerIds)
 		{
 			IEntity character = GetGame().GetPlayerManager().GetPlayerControlledEntity(playerId);
@@ -254,30 +257,30 @@ class ASH_ZombieComponent : ScriptComponent
 	{
 		ChimeraCharacter chimera = ChimeraCharacter.Cast(character);
 		if (!chimera)
-			return m_fAggroRange;
+			return m_fAggroRange * s_fSenseScale;
 
 		if (chimera.IsInVehicle())
 		{
 			if (HasRunningEngine(chimera))
-				return m_fAggroRange * 2;
+				return m_fAggroRange * 2 * s_fSenseScale;
 
-			return m_fAggroRange * 0.5;
+			return m_fAggroRange * 0.5 * s_fSenseScale;
 		}
 
 		CharacterControllerComponent controller = chimera.GetCharacterController();
 		if (!controller)
-			return m_fAggroRange;
+			return m_fAggroRange * s_fSenseScale;
 
 		if (controller.GetStance() == ECharacterStance.PRONE)
-			return m_fAggroRange * 0.35;
+			return m_fAggroRange * 0.35 * s_fSenseScale;
 
 		if (controller.GetStance() == ECharacterStance.CROUCH)
-			return m_fAggroRange * 0.6;
+			return m_fAggroRange * 0.6 * s_fSenseScale;
 
 		if (controller.IsSprinting())
-			return m_fAggroRange * 1.5;
+			return m_fAggroRange * 1.5 * s_fSenseScale;
 
-		return m_fAggroRange;
+		return m_fAggroRange * s_fSenseScale;
 	}
 
 	protected bool IsValidTarget(IEntity character, vector position, float range)
@@ -320,7 +323,7 @@ class ASH_ZombieComponent : ScriptComponent
 		if (!survival || survival.IsGodMode())
 			return;
 
-		survival.SetBlood(survival.GetBlood() - Math.RandomFloat(m_fMinBloodDamage, m_fMaxBloodDamage));
+		survival.SetBlood(survival.GetBlood() - Math.RandomFloat(m_fMinBloodDamage, m_fMaxBloodDamage) * s_fDamageScale);
 
 		if (Math.RandomFloat01() < m_fBleedChance)
 		{
@@ -330,7 +333,7 @@ class ASH_ZombieComponent : ScriptComponent
 				damageManager.AddRandomBleeding();
 		}
 
-		if (Math.RandomFloat01() < m_fInfectChance)
+		if (Math.RandomFloat01() < m_fInfectChance * s_fInfectScale)
 			survival.SetInfected(true);
 	}
 

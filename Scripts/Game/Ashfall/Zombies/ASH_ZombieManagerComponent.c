@@ -80,6 +80,9 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		m_fGunshotRange = ASH_ServerSettings.GetFloat("zombiesGunshotRange", m_fGunshotRange);
 		m_fDropChance = ASH_ServerSettings.GetFloat("zombiesDropChance", m_fDropChance);
 		ASH_ZombieComponent.s_bRunners = ASH_ServerSettings.GetBool("zombiesSprintExperimental", false);
+		ASH_ZombieComponent.s_fDamageScale = ASH_ServerSettings.GetFloat("zombiesDamageScale", 1);
+		ASH_ZombieComponent.s_fSenseScale = ASH_ServerSettings.GetFloat("zombiesSenseScale", 1);
+		ASH_ZombieComponent.s_fInfectScale = ASH_ServerSettings.GetFloat("zombiesInfectScale", 1);
 		if (!Replication.IsServer())
 			return;
 
