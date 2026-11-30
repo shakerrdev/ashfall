@@ -24,7 +24,7 @@ class ASH_PlayerStatsComponent : ScriptComponent
 	protected int m_iLives;
 
 	[RplProp()]
-	protected float m_fLifeStart;
+	protected int m_iLifeStart;
 
 	[RplProp()]
 	protected int m_iBestMinutes;
@@ -122,10 +122,15 @@ class ASH_PlayerStatsComponent : ScriptComponent
 
 	float GetMinutesAlive()
 	{
-		if (m_fLifeStart <= 0)
+		if (m_iLifeStart <= 0)
 			return 0;
 
-		return (GetGame().GetWorld().GetWorldTime() - m_fLifeStart) / 60000;
+		return Math.Max(0, System.GetUnixTime() - m_iLifeStart) / 60.0;
+	}
+
+	bool IsInSpawnGrace(float seconds)
+	{
+		return m_iLifeStart > 0 && System.GetUnixTime() - m_iLifeStart < seconds;
 	}
 
 	void StartLife()
@@ -134,7 +139,7 @@ class ASH_PlayerStatsComponent : ScriptComponent
 		m_iMurders = 0;
 		m_iBanditKills = 0;
 		m_iLives++;
-		m_fLifeStart = GetGame().GetWorld().GetWorldTime();
+		m_iLifeStart = System.GetUnixTime();
 		Replication.BumpMe();
 	}
 
@@ -287,7 +292,10 @@ class ASH_PlayerStatsComponent : ScriptComponent
 		int minutes = GetMinutesAlive();
 		bool newBest = minutes > m_iBestMinutes && m_iLives > 1;
 		if (minutes > m_iBestMinutes)
-			SetBestMinutes(minutes);
+			m_iBestMinutes = minutes;
+
+		m_iLifeStart = 0;
+		Replication.BumpMe();
 		if (GetOwner() == GetGame().GetPlayerController())
 		{
 			RpcDo_ShowDeath(minutes, m_iZombieKills, m_iMurders, m_iBanditKills, m_iBestMinutes, newBest);
@@ -319,7 +327,9 @@ class ASH_PlayerStatsComponent : ScriptComponent
 		m_iZombieKills = zombieKills;
 		m_iMurders = murders;
 		m_iBanditKills = banditKills;
-		m_fLifeStart = GetGame().GetWorld().GetWorldTime() - minutesAlive * 60000;
+		m_iLifeStart = 0;
+		if (minutesAlive > 0)
+			m_iLifeStart = System.GetUnixTime() - minutesAlive * 60;
 		Replication.BumpMe();
 	}
 

@@ -331,7 +331,7 @@ class ASH_ZombieComponent : ScriptComponent
 		if (s_fSpawnGraceSeconds > 0)
 		{
 			ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(chimera));
-			if (stats && stats.GetMinutesAlive() * 60 < s_fSpawnGraceSeconds)
+			if (stats && stats.IsInSpawnGrace(s_fSpawnGraceSeconds))
 				return false;
 		}
 
