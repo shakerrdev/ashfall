@@ -122,6 +122,9 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 
 	override void OnDelete(IEntity owner)
 	{
+		if (Replication.IsServer() && GetGame().InPlayMode() && ASH_ServerSettings.GetBool("saveHumanityFile", true))
+			SaveRecords();
+
 		GetGame().GetCallqueue().Remove(Recover);
 		GetGame().GetCallqueue().Remove(SaveRecords);
 		GetGame().GetCallqueue().Remove(BroadcastTip);
