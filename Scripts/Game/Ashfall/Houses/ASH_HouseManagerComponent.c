@@ -9,7 +9,6 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 	protected static ASH_HouseManagerComponent s_Instance;
 
 	protected ref array<ASH_HouseLockComponent> m_aHouses = {};
-	protected bool m_bBlocked;
 	protected bool m_bLoaded;
 	protected ResourceName m_sAdoptPrefab;
 	protected IEntity m_Adopted;
@@ -166,38 +165,54 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		if (highest - lowest > radius * 0.35)
 			return "The ground is too steep.";
 
-		m_bBlocked = false;
-		world.QueryEntitiesBySphere(position, radius, OnObstacle, null, EQueryEntitiesFlags.ALL);
-		if (m_bBlocked)
-			return "Something is in the way. Find an open spot.";
+		string blocker = FindBlocker(world, position, radius);
+		if (!blocker.IsEmpty())
+			return string.Format("Something is in the way (%1). Find an open spot.", blocker);
 
 		return string.Empty;
 	}
 
-	protected bool OnObstacle(IEntity entity)
+	protected string FindBlocker(BaseWorld world, vector position, float radius)
 	{
-		if (GenericTerrainEntity.Cast(entity) || ChimeraCharacter.Cast(entity))
-			return true;
-
-		if (Tree.Cast(entity) || Vehicle.Cast(entity) || ASH_HouseLockComponent.FindFor(entity))
+		float half = radius * 0.8;
+		for (float dx = -half; dx <= half; dx += 1.5)
 		{
-			m_bBlocked = true;
-			return false;
-		}
-
-		Physics physics = entity.GetPhysics();
-		if (physics && !physics.IsDynamic() && entity.GetParent() == null && !InventoryItemComponent.Cast(entity.FindComponent(InventoryItemComponent)))
-		{
-			vector mins, maxs;
-			entity.GetWorldBounds(mins, maxs);
-			if (maxs[1] - mins[1] > 0.6)
+			for (float dz = -half; dz <= half; dz += 1.5)
 			{
-				m_bBlocked = true;
-				return false;
+				float x = position[0] + dx;
+				float z = position[2] + dz;
+				float ground = world.GetSurfaceY(x, z);
+
+				TraceParam trace = new TraceParam();
+				trace.Start = Vector(x, ground + 8, z);
+				trace.End = Vector(x, ground + 0.4, z);
+				trace.Flags = TraceFlags.ENTS;
+				trace.LayerMask = EPhysicsLayerPresets.Projectile;
+				if (world.TraceMove(trace, null) >= 1 || !trace.TraceEnt)
+					continue;
+
+				IEntity hit = trace.TraceEnt;
+				if (ChimeraCharacter.Cast(hit.GetRootParent()) || hit.FindComponent(InventoryItemComponent))
+					continue;
+
+				return DescribeEntity(hit);
 			}
 		}
 
-		return true;
+		return string.Empty;
+	}
+
+	protected static string DescribeEntity(IEntity entity)
+	{
+		EntityPrefabData data = entity.GetRootParent().GetPrefabData();
+		if (!data)
+			return entity.ClassName();
+
+		string name = FilePath.StripExtension(FilePath.StripPath(data.GetPrefabName()));
+		if (name.IsEmpty())
+			return entity.ClassName();
+
+		return name;
 	}
 
 	protected static string RandomCode()
