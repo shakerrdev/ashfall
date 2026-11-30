@@ -126,7 +126,12 @@ class ASH_AdminCommand : ScrServerCommand
 			case "who":
 				return Who();
 			case "house":
-				if (args.Count() < 2 || args[1] != "remove")
+				string houseAction;
+				if (args.Count() > 1)
+					houseAction = args[1];
+
+				houseAction.ToLower();
+				if (houseAction != "remove")
 					return Err("Usage: #ash house remove [player]");
 
 				return OnTarget(ASH_EAdminAction.HOUSE_REMOVE, args, 2, issuerId);
