@@ -61,6 +61,12 @@ class ASH_LootRecord
 	IEntity m_Item;
 	IEntity m_Building;
 	float m_fSpawnedAt;
+	vector m_vSpawnedAt;
+
+	bool WasMoved()
+	{
+		return !m_Item || m_Item.GetParent() || vector.DistanceSq(m_Item.GetOrigin(), m_vSpawnedAt) > 1;
+	}
 }
 
 class ASH_LootManagerComponentClass : SCR_BaseGameModeComponentClass
@@ -180,6 +186,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		ASH_LootRecord record = new ASH_LootRecord();
 		record.m_Item = item;
 		record.m_fSpawnedAt = GetGame().GetWorld().GetWorldTime();
+		record.m_vSpawnedAt = item.GetOrigin();
 		m_aLoot.Insert(record);
 	}
 
@@ -193,7 +200,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		int removed;
 		foreach (ASH_LootRecord record : m_aLoot)
 		{
-			if (record.m_Item && !record.m_Item.GetParent())
+			if (!record.WasMoved())
 			{
 				SCR_EntityHelper.DeleteEntityAndChildren(record.m_Item);
 				removed++;
@@ -489,7 +496,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		int count;
 		foreach (ASH_LootRecord record : m_aLoot)
 		{
-			if (record.m_Building == building && record.m_Item && !record.m_Item.GetParent())
+			if (record.m_Building == building && !record.WasMoved())
 				count++;
 		}
 
@@ -542,6 +549,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		record.m_Item = item;
 		record.m_Building = building;
 		record.m_fSpawnedAt = now;
+		record.m_vSpawnedAt = spot;
 		m_aLoot.Insert(record);
 		return true;
 	}
@@ -656,7 +664,7 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		for (int i = m_aLoot.Count() - 1; i >= 0; i--)
 		{
 			ASH_LootRecord record = m_aLoot[i];
-			if (!record.m_Item || record.m_Item.GetParent())
+			if (record.WasMoved())
 			{
 				m_aLoot.Remove(i);
 				continue;
