@@ -13,6 +13,10 @@ Built without playtesting. See `docs/testing.md`.
 - Firewood campfires, camp shovel for cutting firewood, stash crates, barbed tape.
 - Towels that dry you off.
 - Purification tablets, sickness from pond water, join/leave and combat-leave notices, `#ash who`.
+- Blood bags; humanity for giving blood or antibiotics to others; longest life tracked; player records in `players.json`.
+- Zombie hordes (`#ash horde`), pack alerts, leg injuries, a one-minute grace period for fresh spawns, infected players noticed sooner, difficulty scale settings.
+- Soldier zombies guard crash sites; one damaged flyable helicopter on the map.
+- Stash crates on your map, periodic tips, food by a fire warms you, extra starting items setting.
 - Clothing slows cooling, fires warm and dry you, infection spreads between players standing close.
 - Fresh spawns carry a Makarov with one spare magazine.
 - Faster days, short nights, random weather.

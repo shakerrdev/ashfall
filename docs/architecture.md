@@ -6,15 +6,15 @@
 | --- | --- | --- |
 | Every character (`Character_Base.et` override) | `ASH_SurvivalComponent` | food, water, blood, temperature, wetness, infection, fire, drinking, regeneration (server tick, replicated) |
 | Player controller (`DefaultPlayerController.et` override) | `ASH_AdminComponent` | admin RPCs, F6 / F7 input |
-| | `ASH_PlayerStatsComponent` | humanity, kills, lives, hints to the owner |
+| | `ASH_PlayerStatsComponent` | humanity, kills, lives, longest life, stash markers, hints to the owner |
 | | `ASH_PlayerRequestsComponent` | player requests that need the server (drinking at wells) |
 | | `ASH_SurvivalHUD` | HUD and survivor monitor |
 | Game mode (`Worlds/Ashfall_Arland_Layers/default.layer`) | `ASH_FreshSpawnComponent` | beach spawn, starting gear |
 | | `ASH_LootManagerComponent` | building loot, cleanup |
-| | `ASH_ZombieManagerComponent` | zombie spawning, noise, drops |
-| | `ASH_HumanityManagerComponent` | kill bookkeeping |
+| | `ASH_ZombieManagerComponent` | zombie spawning, noise, drops, hordes |
+| | `ASH_HumanityManagerComponent` | kill bookkeeping, `players.json` records, join/leave notices, tips |
 | | `ASH_VehicleManagerComponent` | abandoned vehicles |
-| | `ASH_CrashSiteManagerComponent` | crash sites |
+| | `ASH_CrashSiteManagerComponent` | crash sites, their guards, the flyable helicopter |
 | | `ASH_RestartComponent` | scheduled restarts |
 | Zombie prefabs | `ASH_ZombieComponent` | per-zombie AI: target, chase, attack, wander |
 
