@@ -1,5 +1,47 @@
 class ASH_WorldUtils
 {
+	static string FindBlocker(BaseWorld world, vector position, float half, float step)
+	{
+		for (float dx = -half; dx <= half; dx += step)
+		{
+			for (float dz = -half; dz <= half; dz += step)
+			{
+				float x = position[0] + dx;
+				float z = position[2] + dz;
+				float ground = world.GetSurfaceY(x, z);
+
+				TraceParam trace = new TraceParam();
+				trace.Start = Vector(x, ground + 8, z);
+				trace.End = Vector(x, ground + 0.4, z);
+				trace.Flags = TraceFlags.ENTS;
+				trace.LayerMask = EPhysicsLayerPresets.Projectile;
+				if (world.TraceMove(trace, null) >= 1 || !trace.TraceEnt)
+					continue;
+
+				IEntity hit = trace.TraceEnt;
+				if (ChimeraCharacter.Cast(hit.GetRootParent()) || hit.FindComponent(InventoryItemComponent))
+					continue;
+
+				return DescribeEntity(hit);
+			}
+		}
+
+		return string.Empty;
+	}
+
+	static string DescribeEntity(IEntity entity)
+	{
+		EntityPrefabData data = entity.GetRootParent().GetPrefabData();
+		if (!data)
+			return entity.ClassName();
+
+		string name = FilePath.StripExtension(FilePath.StripPath(data.GetPrefabName()));
+		if (name.IsEmpty())
+			return entity.ClassName();
+
+		return name;
+	}
+
 	static array<vector> GetPlayerPositions()
 	{
 		array<vector> positions = {};

@@ -49,6 +49,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		GetGame().GetCallqueue().Remove(Load);
 		GetGame().GetCallqueue().Remove(Save);
 		GetGame().GetCallqueue().Remove(Rebuild);
+		GetGame().GetCallqueue().Remove(RefreshAll);
 		if (s_Instance == this)
 			s_Instance = null;
 
@@ -248,54 +249,11 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		if (highest - lowest > radius * 0.35)
 			return "The ground is too steep.";
 
-		string blocker = FindBlocker(world, position, radius);
+		string blocker = ASH_WorldUtils.FindBlocker(world, position, radius * 0.8, 1.5);
 		if (!blocker.IsEmpty())
 			return string.Format("Something is in the way (%1). Find an open spot.", blocker);
 
 		return string.Empty;
-	}
-
-	protected string FindBlocker(BaseWorld world, vector position, float radius)
-	{
-		float half = radius * 0.8;
-		for (float dx = -half; dx <= half; dx += 1.5)
-		{
-			for (float dz = -half; dz <= half; dz += 1.5)
-			{
-				float x = position[0] + dx;
-				float z = position[2] + dz;
-				float ground = world.GetSurfaceY(x, z);
-
-				TraceParam trace = new TraceParam();
-				trace.Start = Vector(x, ground + 8, z);
-				trace.End = Vector(x, ground + 0.4, z);
-				trace.Flags = TraceFlags.ENTS;
-				trace.LayerMask = EPhysicsLayerPresets.Projectile;
-				if (world.TraceMove(trace, null) >= 1 || !trace.TraceEnt)
-					continue;
-
-				IEntity hit = trace.TraceEnt;
-				if (ChimeraCharacter.Cast(hit.GetRootParent()) || hit.FindComponent(InventoryItemComponent))
-					continue;
-
-				return DescribeEntity(hit);
-			}
-		}
-
-		return string.Empty;
-	}
-
-	protected static string DescribeEntity(IEntity entity)
-	{
-		EntityPrefabData data = entity.GetRootParent().GetPrefabData();
-		if (!data)
-			return entity.ClassName();
-
-		string name = FilePath.StripExtension(FilePath.StripPath(data.GetPrefabName()));
-		if (name.IsEmpty())
-			return entity.ClassName();
-
-		return name;
 	}
 
 	protected static string RandomCode()

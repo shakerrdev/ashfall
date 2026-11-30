@@ -40,7 +40,6 @@ class ASH_VehicleManagerComponent : SCR_BaseGameModeComponent
 
 	protected ref array<IEntity> m_aVehicles = {};
 	protected ref array<IEntity> m_aBuildings = {};
-	protected bool m_bBlocked;
 
 	static ASH_VehicleManagerComponent GetInstance()
 	{
@@ -75,6 +74,9 @@ class ASH_VehicleManagerComponent : SCR_BaseGameModeComponent
 	override void OnDelete(IEntity owner)
 	{
 		GetGame().GetCallqueue().Remove(Refill);
+		if (s_Instance == this)
+			s_Instance = null;
+
 		super.OnDelete(owner);
 	}
 
@@ -207,18 +209,7 @@ class ASH_VehicleManagerComponent : SCR_BaseGameModeComponent
 
 	protected bool IsClear(BaseWorld world, vector position)
 	{
-		m_bBlocked = false;
-		world.QueryEntitiesBySphere(position + Vector(0, 1, 0), CLEARANCE, OnObstacle, null, EQueryEntitiesFlags.ALL);
-		return !m_bBlocked;
-	}
-
-	protected bool OnObstacle(IEntity entity)
-	{
-		if (!entity.GetVObject() || GenericTerrainEntity.Cast(entity))
-			return true;
-
-		m_bBlocked = true;
-		return false;
+		return ASH_WorldUtils.FindBlocker(world, position, CLEARANCE, 1).IsEmpty();
 	}
 
 	protected IEntity SpawnVehicle(vector position)

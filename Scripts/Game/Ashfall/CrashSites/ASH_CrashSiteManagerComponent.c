@@ -74,6 +74,9 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 	override void OnDelete(IEntity owner)
 	{
 		GetGame().GetCallqueue().Remove(Update);
+		if (s_Instance == this)
+			s_Instance = null;
+
 		super.OnDelete(owner);
 	}
 
@@ -141,7 +144,6 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 	};
 
 	protected ref array<IEntity> m_aHelicopters = {};
-	protected bool m_bBlocked;
 
 	protected void KeepHelicopters()
 	{
@@ -200,23 +202,7 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 
 	protected bool IsOpen(vector position)
 	{
-		m_bBlocked = false;
-		GetGame().GetWorld().QueryEntitiesBySphere(position, 11, OnObstacle, null, EQueryEntitiesFlags.STATIC);
-		return !m_bBlocked;
-	}
-
-	protected bool OnObstacle(IEntity entity)
-	{
-		if (GenericTerrainEntity.Cast(entity))
-			return true;
-
-		if (Tree.Cast(entity) || entity.GetPhysics())
-		{
-			m_bBlocked = true;
-			return false;
-		}
-
-		return true;
+		return ASH_WorldUtils.FindBlocker(GetGame().GetWorld(), position, 9, 1.5).IsEmpty();
 	}
 
 	array<IEntity> GetHelicopters()
