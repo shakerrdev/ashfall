@@ -107,6 +107,7 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 		float now = GetGame().GetWorld().GetWorldTime();
 		RemoveExpired(now);
 		SpawnGuards();
+		KeepHelicopters();
 
 		if (!m_bEnabled || m_aSites.Count() >= m_iMaxSites)
 			return;
@@ -132,6 +133,95 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 		vector position;
 		if (FindSite(center, 0, radius, m_fMinPlayerDistance, position))
 			SpawnSite(position);
+	}
+
+	protected static const ref array<ResourceName> HELICOPTERS = {
+		"{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et",
+		"{DF5CCB7C0FF049F4}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_unarmed_transport.et"
+	};
+
+	protected ref array<IEntity> m_aHelicopters = {};
+	protected bool m_bBlocked;
+
+	protected void KeepHelicopters()
+	{
+		for (int i = m_aHelicopters.Count() - 1; i >= 0; i--)
+		{
+			IEntity heli = m_aHelicopters[i];
+			DamageManagerComponent damage;
+			if (heli)
+				damage = DamageManagerComponent.Cast(heli.FindComponent(DamageManagerComponent));
+
+			if (!heli || (damage && damage.GetState() == EDamageState.DESTROYED))
+				m_aHelicopters.Remove(i);
+		}
+
+		int wanted = ASH_ServerSettings.GetInt("helicoptersCount", 1);
+		if (m_aHelicopters.Count() >= wanted)
+			return;
+
+		BaseWorld world = GetGame().GetWorld();
+		vector mins, maxs;
+		world.GetBoundBox(mins, maxs);
+		vector center = (mins + maxs) * 0.5;
+		float radius = Math.Min(maxs[0] - mins[0], maxs[2] - mins[2]) * 0.45;
+
+		for (int attempt = 0; attempt < 5; attempt++)
+		{
+			vector position;
+			if (!FindSite(center, 0, radius, m_fMinPlayerDistance, position) || !IsOpen(position))
+				continue;
+
+			IEntity spawned = ASH_WorldUtils.SpawnPrefab(HELICOPTERS.GetRandomElement(), position + Vector(0, 0.3, 0), Math.RandomFloat(0, 360));
+			if (!spawned)
+				return;
+
+			SCR_FuelManagerComponent fuel = SCR_FuelManagerComponent.Cast(spawned.FindComponent(SCR_FuelManagerComponent));
+			if (fuel)
+				fuel.SetTotalFuelPercentage(Math.RandomFloat(0.05, 0.2));
+
+			DamageManagerComponent hull = DamageManagerComponent.Cast(spawned.FindComponent(DamageManagerComponent));
+			if (hull)
+			{
+				array<HitZone> hitZones = {};
+				hull.GetAllHitZonesInHierarchy(hitZones);
+				foreach (HitZone hitZone : hitZones)
+				{
+					if (hitZone != hull.GetDefaultHitZone() && Math.RandomFloat01() < 0.5)
+						hitZone.SetHealthScaled(Math.RandomFloat(0.2, 0.5));
+				}
+			}
+
+			m_aHelicopters.Insert(spawned);
+			Print(string.Format("[Ashfall] helicopter at %1", position), LogLevel.NORMAL);
+			return;
+		}
+	}
+
+	protected bool IsOpen(vector position)
+	{
+		m_bBlocked = false;
+		GetGame().GetWorld().QueryEntitiesBySphere(position, 11, OnObstacle, null, EQueryEntitiesFlags.STATIC);
+		return !m_bBlocked;
+	}
+
+	protected bool OnObstacle(IEntity entity)
+	{
+		if (GenericTerrainEntity.Cast(entity))
+			return true;
+
+		if (Tree.Cast(entity) || entity.GetPhysics())
+		{
+			m_bBlocked = true;
+			return false;
+		}
+
+		return true;
+	}
+
+	array<IEntity> GetHelicopters()
+	{
+		return m_aHelicopters;
 	}
 
 	protected bool FindSite(vector center, float minDistance, float maxDistance, float playerDistance, out vector position)

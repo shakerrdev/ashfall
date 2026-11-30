@@ -92,7 +92,8 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "crashSitesIntervalMinutes": 45,
  "crashSitesLifetimeMinutes": 60,
  "crashSitesMax": 2,
- "crashSitesGuards": 4
+ "crashSitesGuards": 4,
+ "helicoptersCount": 1
 }
 ```
 
