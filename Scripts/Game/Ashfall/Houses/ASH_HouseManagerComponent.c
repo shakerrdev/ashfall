@@ -95,17 +95,20 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 
 	bool PlaceHouse(IEntity user, ResourceName prefab, float distance, float clearRadius)
 	{
-		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user);
-		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
-
 		vector transform[4];
 		user.GetWorldTransform(transform);
 		vector forward = transform[2];
 		forward[1] = 0;
 		forward.Normalize();
+		return PlaceHouseAt(user, prefab, user.GetOrigin() + forward * distance, forward, clearRadius);
+	}
+
+	bool PlaceHouseAt(IEntity user, ResourceName prefab, vector position, vector forward, float clearRadius)
+	{
+		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user);
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
 
 		BaseWorld world = user.GetWorld();
-		vector position = user.GetOrigin() + forward * distance;
 		position[1] = world.GetSurfaceY(position[0], position[2]);
 
 		string problem = CheckSite(world, position, clearRadius);

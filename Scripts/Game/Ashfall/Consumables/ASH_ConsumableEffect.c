@@ -119,6 +119,16 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		}
 	}
 
+	ResourceName GetHousePrefab()
+	{
+		return m_sHousePrefab;
+	}
+
+	float GetClearRadius()
+	{
+		return m_fClearRadius;
+	}
+
 	protected void BuildHouse(IEntity user, IEntity item)
 	{
 		ASH_HouseManagerComponent houses = ASH_HouseManagerComponent.GetInstance();

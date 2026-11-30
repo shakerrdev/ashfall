@@ -37,6 +37,19 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
    AngularDamping 0.5
    ModelGeometry 1
   }
+  ActionsManagerComponent "{508AB5952B584B2E}" {
+   additionalActions {
+    ASH_BuildHouseAction "{C476577E87D52B22}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{A29A6F7451342EEA}" {
+      Name "Build house here"
+     }
+     Duration 5
+    }
+   }
+  }
   SCR_ConsumableItemComponent "{B29964946EE3E3D7}" {
    m_ConsumableEffect ASH_ConsumableEffect "{DFC4E5AE77430B2F}" {
     m_sHousePrefab "{2342AC38728FA3FC}Prefabs/Structures/Ashfall/ASH_House_Medium.et"

@@ -50,6 +50,25 @@ def effect_block(item, item_id):
     return "\n".join(lines)
 
 
+def actions_block(item, item_id):
+    if not item.get("house_prefab"):
+        return ""
+    return f"""  ActionsManagerComponent "{{508AB5952B584B2E}}" {{
+   additionalActions {{
+    ASH_BuildHouseAction "{{{guid(item_id, "build")}}}" {{
+     ParentContextList {{
+      "default"
+     }}
+     UIInfo UIInfo "{{{guid(item_id, "buildui")}}}" {{
+      Name "Build house here"
+     }}
+     Duration 5
+    }}
+   }}
+  }}
+"""
+
+
 def prefab(item):
     item_id = item["id"]
     dims = " ".join(str(d) for d in item.get("dimensions", [5, 5, 5]))
@@ -96,7 +115,7 @@ def prefab(item):
    AngularDamping 0.5
    ModelGeometry 1
   }}
-  SCR_ConsumableItemComponent "{{{guid(item_id, "consumable")}}}" {{
+{actions_block(item, item_id)}  SCR_ConsumableItemComponent "{{{guid(item_id, "consumable")}}}" {{
 {effect_block(item, item_id)}
   }}
  }}
