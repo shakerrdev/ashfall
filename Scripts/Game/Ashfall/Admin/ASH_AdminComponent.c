@@ -12,6 +12,135 @@ class ASH_AdminComponent : ScriptComponent
 
 	protected bool m_bListening;
 
+	protected static ref array<string> s_aPointKinds = {};
+	protected static ref array<string> s_aPointNames = {};
+	protected static ref array<vector> s_aPointPositions = {};
+	protected static ref ScriptInvoker s_OnPoints = new ScriptInvoker();
+
+	static ScriptInvoker GetOnPoints()
+	{
+		return s_OnPoints;
+	}
+
+	static int GetPoints(string kind, notnull array<string> names, notnull array<vector> positions)
+	{
+		foreach (int i, string pointKind : s_aPointKinds)
+		{
+			if (pointKind != kind)
+				continue;
+
+			names.Insert(s_aPointNames[i]);
+			positions.Insert(s_aPointPositions[i]);
+		}
+
+		return positions.Count();
+	}
+
+	void RequestPoints()
+	{
+		if (Replication.IsServer())
+		{
+			RpcAsk_Points();
+			return;
+		}
+
+		Rpc(RpcAsk_Points);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RpcAsk_Points()
+	{
+		PlayerController controller = PlayerController.Cast(GetOwner());
+		if (!ASH_AdminActions.IsAdmin(controller.GetPlayerId()))
+			return;
+
+		array<string> kinds = {};
+		array<string> names = {};
+		array<float> xs = {};
+		array<float> zs = {};
+
+		PlayerManager players = GetGame().GetPlayerManager();
+		array<int> ids = {};
+		players.GetPlayers(ids);
+		foreach (int id : ids)
+		{
+			IEntity character = players.GetPlayerControlledEntity(id);
+			if (character)
+				AddPoint(kinds, names, xs, zs, "player", players.GetPlayerName(id), character.GetOrigin());
+		}
+
+		ASH_ZombieManagerComponent zombieManager = ASH_ZombieManagerComponent.GetInstance();
+		if (zombieManager)
+		{
+			array<IEntity> zombies = {};
+			zombieManager.GetZombies(zombies);
+			foreach (IEntity zombie : zombies)
+			{
+				if (zombie)
+					AddPoint(kinds, names, xs, zs, "zombie", "Z", zombie.GetOrigin());
+			}
+		}
+
+		ASH_CrashSiteManagerComponent crashes = ASH_CrashSiteManagerComponent.GetInstance();
+		if (crashes)
+		{
+			foreach (int heliIndex, IEntity heli : crashes.GetHelicopters())
+			{
+				if (heli)
+					AddPoint(kinds, names, xs, zs, "helicopter", string.Format("Helicopter %1", heliIndex + 1), heli.GetOrigin());
+			}
+
+			array<vector> sites = {};
+			crashes.GetSitePositions(sites);
+			foreach (int siteIndex, vector site : sites)
+			{
+				AddPoint(kinds, names, xs, zs, "crash", string.Format("Crash site %1", siteIndex + 1), site);
+			}
+		}
+
+		ASH_HouseManagerComponent houses = ASH_HouseManagerComponent.GetInstance();
+		if (houses)
+		{
+			foreach (ASH_HouseLockComponent house : houses.GetHouses())
+			{
+				if (house)
+					AddPoint(kinds, names, xs, zs, "house", "House", house.GetOwner().GetOrigin());
+			}
+		}
+
+		if (GetOwner() == GetGame().GetPlayerController())
+		{
+			RpcDo_Points(kinds, names, xs, zs);
+			return;
+		}
+
+		Rpc(RpcDo_Points, kinds, names, xs, zs);
+	}
+
+	protected static void AddPoint(array<string> kinds, array<string> names, array<float> xs, array<float> zs, string kind, string name, vector position)
+	{
+		kinds.Insert(kind);
+		names.Insert(name);
+		xs.Insert(position[0]);
+		zs.Insert(position[2]);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
+	protected void RpcDo_Points(array<string> kinds, array<string> names, array<float> xs, array<float> zs)
+	{
+		s_aPointKinds.Clear();
+		s_aPointNames.Clear();
+		s_aPointPositions.Clear();
+		foreach (int i, string kind : kinds)
+		{
+			s_aPointKinds.Insert(kind);
+			s_aPointNames.Insert(names[i]);
+			s_aPointPositions.Insert(Vector(xs[i], 0, zs[i]));
+		}
+
+		s_OnPoints.Invoke();
+	}
+
 	static ASH_AdminComponent GetLocal()
 	{
 		PlayerController controller = GetGame().GetPlayerController();

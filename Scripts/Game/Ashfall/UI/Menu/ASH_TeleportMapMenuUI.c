@@ -35,6 +35,10 @@ class ASH_TeleportMapMenuUI : SCR_MapMenuUI
 
 		SCR_MapEntity.GetOnSelection().Insert(OnMapSelection);
 		SCR_MapEntity.GetOnMapOpen().Insert(OnMapOpened);
+		ASH_AdminComponent.GetOnPoints().Insert(OnPoints);
+		ASH_AdminComponent admin = ASH_AdminComponent.GetLocal();
+		if (admin)
+			admin.RequestPoints();
 
 		InputManager input = GetGame().GetInputManager();
 		input.AddActionListener("MapEscape", EActionTrigger.DOWN, OnBack);
@@ -46,6 +50,7 @@ class ASH_TeleportMapMenuUI : SCR_MapMenuUI
 		RemovePlayerMarkers();
 		SCR_MapEntity.GetOnSelection().Remove(OnMapSelection);
 		SCR_MapEntity.GetOnMapOpen().Remove(OnMapOpened);
+		ASH_AdminComponent.GetOnPoints().Remove(OnPoints);
 
 		InputManager input = GetGame().GetInputManager();
 		input.RemoveActionListener("MapEscape", EActionTrigger.DOWN, OnBack);
@@ -66,58 +71,23 @@ class ASH_TeleportMapMenuUI : SCR_MapMenuUI
 		if (!markers)
 			return;
 
-		PlayerManager playerManager = GetGame().GetPlayerManager();
-		array<int> playerIds = {};
-		playerManager.GetPlayers(playerIds);
-
-		foreach (int playerId : playerIds)
+		array<string> names = {};
+		array<vector> positions = {};
+		ASH_AdminComponent.GetPoints("player", names, positions);
+		ASH_AdminComponent.GetPoints("zombie", names, positions);
+		ASH_AdminComponent.GetPoints("helicopter", names, positions);
+		ASH_AdminComponent.GetPoints("crash", names, positions);
+		ASH_AdminComponent.GetPoints("house", names, positions);
+		foreach (int i, vector position : positions)
 		{
-			IEntity character = playerManager.GetPlayerControlledEntity(playerId);
-			if (!character)
-				continue;
-
-			vector position = character.GetOrigin();
-			SCR_MapMarkerBase marker = new SCR_MapMarkerBase();
-			marker.SetType(SCR_EMapMarkerType.PLACED_CUSTOM);
-			marker.SetWorldPos(position[0], position[2]);
-			marker.SetCustomText(playerManager.GetPlayerName(playerId));
-			markers.InsertStaticMarker(marker, true);
-			m_aPlayerMarkers.Insert(marker);
+			AddLabel(markers, position, names[i]);
 		}
+	}
 
-		ASH_ZombieManagerComponent zombieManager = ASH_ZombieManagerComponent.GetInstance();
-		if (!zombieManager || !Replication.IsServer())
-			return;
-
-		array<IEntity> zombies = {};
-		zombieManager.GetZombies(zombies);
-		foreach (IEntity zombie : zombies)
-		{
-			vector zombiePosition = zombie.GetOrigin();
-			SCR_MapMarkerBase zombieMarker = new SCR_MapMarkerBase();
-			zombieMarker.SetType(SCR_EMapMarkerType.PLACED_CUSTOM);
-			zombieMarker.SetWorldPos(zombiePosition[0], zombiePosition[2]);
-			zombieMarker.SetCustomText("Z");
-			markers.InsertStaticMarker(zombieMarker, true);
-			m_aPlayerMarkers.Insert(zombieMarker);
-		}
-
-		ASH_CrashSiteManagerComponent crashes = ASH_CrashSiteManagerComponent.GetInstance();
-		if (!crashes)
-			return;
-
-		foreach (IEntity heli : crashes.GetHelicopters())
-		{
-			if (heli)
-				AddLabel(markers, heli.GetOrigin(), "Helicopter");
-		}
-
-		array<vector> sites = {};
-		crashes.GetSitePositions(sites);
-		foreach (vector site : sites)
-		{
-			AddLabel(markers, site, "Crash site");
-		}
+	protected void OnPoints()
+	{
+		RemovePlayerMarkers();
+		AddPlayerMarkers();
 	}
 
 	protected void AddLabel(SCR_MapMarkerManagerComponent markers, vector position, string text)

@@ -143,6 +143,16 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		ShowTab(s_eTab);
 
 		ASH_AdminComponent.GetOnResult().Insert(OnResult);
+		ASH_AdminComponent.GetOnPoints().Insert(OnPoints);
+		ASH_AdminComponent admin = ASH_AdminComponent.GetLocal();
+		if (admin)
+			admin.RequestPoints();
+	}
+
+	protected void OnPoints()
+	{
+		if (s_eTab == ASH_EDevTab.TELEPORT)
+			ShowTab(s_eTab);
 	}
 
 	override void OnMenuClose()
@@ -150,6 +160,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		super.OnMenuClose();
 		FlushPendingSlider();
 		ASH_AdminComponent.GetOnResult().Remove(OnResult);
+		ASH_AdminComponent.GetOnPoints().Remove(OnPoints);
 	}
 
 	override void OnMenuFocusGained()
@@ -376,33 +387,19 @@ class ASH_DevMenuUI : ChimeraMenuBase
 
 	protected void AddCrashSites()
 	{
-		ASH_CrashSiteManagerComponent crashes = ASH_CrashSiteManagerComponent.GetInstance();
-		if (!crashes || !Replication.IsServer())
-			return;
-
+		array<string> names = {};
 		array<vector> positions = {};
-		foreach (IEntity heli : crashes.GetHelicopters())
-		{
-			if (heli)
-				positions.Insert(heli.GetOrigin());
-		}
-
-		int helicopters = positions.Count();
-		array<vector> sites = {};
-		crashes.GetSitePositions(sites);
-		positions.InsertAll(sites);
+		ASH_AdminComponent.GetPoints("helicopter", names, positions);
+		ASH_AdminComponent.GetPoints("crash", names, positions);
+		ASH_AdminComponent.GetPoints("house", names, positions);
 		if (positions.IsEmpty())
 			return;
 
-		AddHeading("Crash sites and helicopters");
+		AddHeading("Crash sites, helicopters and player houses");
 		Widget row = AddRow();
 		foreach (int i, vector position : positions)
 		{
-			string name = string.Format("Crash site %1", i - helicopters + 1);
-			if (i < helicopters)
-				name = string.Format("Helicopter %1", i + 1);
-
-			string label = string.Format("%1 (X %2 Z %3)", name, ASH_AdminActions.WholeNumber(position[0]), ASH_AdminActions.WholeNumber(position[2]));
+			string label = string.Format("%1 (X %2 Z %3)", names[i], ASH_AdminActions.WholeNumber(position[0]), ASH_AdminActions.WholeNumber(position[2]));
 			AddButton(row, label, ASH_DevButton.Remote(ASH_EAdminAction.TELEPORT, position[0] + 12, position[2]));
 		}
 	}
