@@ -26,6 +26,8 @@ class ASH_SurvivalComponent : ScriptComponent
 	[Attribute("3", desc: "Blood lost per second while infected", category: "Infection")]
 	protected float m_fInfectedBloodLoss;
 
+	protected float m_fPondSickChancePerMinute = 0.05;
+
 	[Attribute("0.5", desc: "Overall speed of body temperature changes", category: "Temperature")]
 	protected float m_fTemperatureRate;
 
@@ -114,6 +116,7 @@ class ASH_SurvivalComponent : ScriptComponent
 		m_fFoodMinutes = ASH_ServerSettings.GetFloat("survivalFoodMinutes", m_fFoodMinutes);
 		m_fWaterMinutes = ASH_ServerSettings.GetFloat("survivalWaterMinutes", m_fWaterMinutes);
 		m_fInfectedBloodLoss = ASH_ServerSettings.GetFloat("survivalInfectedBloodLossPerSecond", m_fInfectedBloodLoss);
+		m_fPondSickChancePerMinute = ASH_ServerSettings.GetFloat("survivalPondSickChancePerMinute", m_fPondSickChancePerMinute);
 		GetGame().GetCallqueue().CallLater(Tick, TICK_MS, true);
 	}
 
@@ -468,6 +471,8 @@ class ASH_SurvivalComponent : ScriptComponent
 	protected void DrinkFreshWater(IEntity character, float dt)
 	{
 		m_fWater = Math.Min(1, m_fWater + FRESH_WATER_PER_SECOND * dt);
+		if (!IsInfected() && !HasFlag(ASH_ESurvivalFlags.GOD_MODE) && Math.RandomFloat01() < m_fPondSickChancePerMinute * dt / 60)
+			SetInfected(true);
 
 		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(character.FindComponent(SCR_InventoryStorageManagerComponent));
 		if (!storage)

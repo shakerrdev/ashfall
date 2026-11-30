@@ -73,6 +73,7 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "survivalFoodMinutes": 90,
  "survivalWaterMinutes": 60,
  "survivalInfectedBloodLossPerSecond": 3,
+ "survivalPondSickChancePerMinute": 0.05,
  "spawnWithPistol": 1,
  "welcomeMessage": "",
  "announceJoins": 1,
