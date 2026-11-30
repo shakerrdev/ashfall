@@ -29,7 +29,7 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
    }
   }
   MeshObject "{344309B41FA7F539}" {
-   Object "{54810F2BBFD74A81}Assets/Props/Construction/PlankPile_01/Dst/PlankPile_01_Large_dst/PlankPile_01_Large_dst_01.xob"
+   Object "{DBEAA3CD4B3B08DF}Assets/Props/Industrial/ToolBox_01/ToolBox_01.xob"
   }
   RigidBody "{9696E9EF4766B5C7}" {
    Mass 6
