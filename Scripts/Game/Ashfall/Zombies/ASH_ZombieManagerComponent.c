@@ -165,6 +165,10 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 	{
 		GetGame().GetCallqueue().Remove(Update);
 		GetGame().GetCallqueue().Remove(SendHorde);
+		GetGame().GetCallqueue().Remove(AlertHorde);
+		if (s_Instance == this)
+			s_Instance = null;
+
 		super.OnDelete(owner);
 	}
 

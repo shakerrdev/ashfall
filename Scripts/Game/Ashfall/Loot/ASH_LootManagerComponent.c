@@ -161,6 +161,10 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 	override void OnDelete(IEntity owner)
 	{
 		GetGame().GetCallqueue().Remove(OnScanTimer);
+		GetGame().GetCallqueue().Remove(AdoptExistingLoot);
+		if (s_Instance == this)
+			s_Instance = null;
+
 		super.OnDelete(owner);
 	}
 

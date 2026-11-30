@@ -153,6 +153,15 @@ class ASH_FreshSpawnComponent : SCR_BaseGameModeComponent
 		s_Instance = this;
 	}
 
+	override void OnDelete(IEntity owner)
+	{
+		GetGame().GetCallqueue().Remove(ApplyLoadout);
+		if (s_Instance == this)
+			s_Instance = null;
+
+		super.OnDelete(owner);
+	}
+
 	bool FindRandomBeach(out vector position)
 	{
 		return FindBeachPosition(GetGame().GetWorld(), position);

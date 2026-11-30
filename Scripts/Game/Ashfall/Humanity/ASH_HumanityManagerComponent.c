@@ -129,6 +129,7 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 		GetGame().GetCallqueue().Remove(SaveRecords);
 		GetGame().GetCallqueue().Remove(BroadcastTip);
 		GetGame().GetCallqueue().Remove(RestoreRecord);
+		GetGame().GetCallqueue().Remove(AnnounceJoin);
 		super.OnDelete(owner);
 	}
 
