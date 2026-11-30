@@ -47,7 +47,10 @@ class ASH_GiveItemAction : ScriptedUserAction
 		if (!item || !survival)
 			return;
 
-		SCR_EntityHelper.DeleteEntityAndChildren(item);
+		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(pUserEntity.FindComponent(SCR_InventoryStorageManagerComponent));
+		if (!storage || !storage.TryDeleteItem(item))
+			return;
+
 		survival.ApplyConsumable(0, 0, m_fBlood, 0, m_bCuresInfection);
 
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(pUserEntity));
