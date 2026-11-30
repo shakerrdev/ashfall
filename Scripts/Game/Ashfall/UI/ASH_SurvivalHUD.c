@@ -212,7 +212,7 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 			return;
 		}
 
-		string text = string.Format("HUMANITY %1 (%2)\nZOMBIES KILLED %3\nMURDERS %4  BANDITS %5\nALIVE %6 MIN", stats.GetHumanity(), stats.GetStanding(), stats.GetZombieKills(), stats.GetMurders(), stats.GetBanditKills(), WholeNumber(stats.GetMinutesAlive()));
+		string text = string.Format("HUMANITY %1 (%2)\nZOMBIES KILLED %3\nMURDERS %4  BANDITS %5\nALIVE %6 MIN  BEST %7", stats.GetHumanity(), stats.GetStanding(), stats.GetZombieKills(), stats.GetMurders(), stats.GetBanditKills(), WholeNumber(stats.GetMinutesAlive()), stats.GetBestMinutes());
 		text += "\nSEEN " + Bar(GetVisibility()) + "  HEARD " + Bar(GetNoise());
 		m_wMonitor.SetText(text);
 		m_wMonitor.SetColor(m_ColorGood);
