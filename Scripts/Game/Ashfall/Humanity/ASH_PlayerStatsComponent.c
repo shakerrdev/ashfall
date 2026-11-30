@@ -26,6 +26,9 @@ class ASH_PlayerStatsComponent : ScriptComponent
 	[RplProp()]
 	protected float m_fLifeStart;
 
+	[RplProp()]
+	protected int m_iBestMinutes;
+
 	protected float m_fLastCombat = -1000;
 
 	void MarkCombat()
@@ -79,6 +82,21 @@ class ASH_PlayerStatsComponent : ScriptComponent
 	int GetLives()
 	{
 		return m_iLives;
+	}
+
+	int GetBestMinutes()
+	{
+		int alive = GetMinutesAlive();
+		if (alive > m_iBestMinutes)
+			return alive;
+
+		return m_iBestMinutes;
+	}
+
+	void SetBestMinutes(int minutes)
+	{
+		m_iBestMinutes = minutes;
+		Replication.BumpMe();
 	}
 
 	bool IsBandit()
@@ -220,23 +238,30 @@ class ASH_PlayerStatsComponent : ScriptComponent
 	void NotifyDeath()
 	{
 		int minutes = GetMinutesAlive();
+		bool newBest = minutes > m_iBestMinutes && m_iLives > 1;
+		if (minutes > m_iBestMinutes)
+			SetBestMinutes(minutes);
 		if (GetOwner() == GetGame().GetPlayerController())
 		{
-			RpcDo_ShowDeath(minutes, m_iZombieKills, m_iMurders, m_iBanditKills);
+			RpcDo_ShowDeath(minutes, m_iZombieKills, m_iMurders, m_iBanditKills, m_iBestMinutes, newBest);
 			return;
 		}
 
-		Rpc(RpcDo_ShowDeath, minutes, m_iZombieKills, m_iMurders, m_iBanditKills);
+		Rpc(RpcDo_ShowDeath, minutes, m_iZombieKills, m_iMurders, m_iBanditKills, m_iBestMinutes, newBest);
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
-	protected void RpcDo_ShowDeath(int minutes, int zombieKills, int murders, int banditKills)
+	protected void RpcDo_ShowDeath(int minutes, int zombieKills, int murders, int banditKills, int bestMinutes, bool newBest)
 	{
 		string survived = string.Format("You survived %1 minutes", minutes);
 		if (minutes >= 120)
 			survived = string.Format("You survived %1 hours %2 minutes", minutes / 60, minutes % 60);
 
 		string text = string.Format("%1.\nZombies killed: %2\nMurders: %3\nBandits killed: %4", survived, zombieKills, murders, banditKills);
+		if (newBest)
+			text += "\nThat is your longest life yet.";
+		else
+			text += string.Format("\nLongest life: %1 minutes", bestMinutes);
 		SCR_HintManagerComponent.ShowCustomHint(text, "You are dead", 15);
 	}
 
@@ -255,6 +280,7 @@ class ASH_PlayerStatsComponent : ScriptComponent
 	{
 		m_iHumanity = record.m_iHumanity;
 		m_iLives = record.m_iLives;
+		m_iBestMinutes = record.m_iBestMinutes;
 		Replication.BumpMe();
 	}
 }

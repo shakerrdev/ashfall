@@ -15,6 +15,7 @@ class ASH_PlayerStatsComponentSerializer : ScriptedComponentSerializer
 		context.WriteValue("murders", stats.GetMurders());
 		context.WriteValue("banditKills", stats.GetBanditKills());
 		context.WriteValue("minutesAlive", stats.GetMinutesAlive());
+		context.WriteValue("bestMinutes", stats.GetBestMinutes());
 		return ESerializeResult.OK;
 	}
 
@@ -39,6 +40,10 @@ class ASH_PlayerStatsComponentSerializer : ScriptedComponentSerializer
 		context.ReadValue("minutesAlive", minutesAlive);
 
 		stats.RestoreAll(humanity, lives, zombieKills, murders, banditKills, minutesAlive);
+
+		int bestMinutes;
+		if (context.ReadValue("bestMinutes", bestMinutes))
+			stats.SetBestMinutes(bestMinutes);
 		return true;
 	}
 }

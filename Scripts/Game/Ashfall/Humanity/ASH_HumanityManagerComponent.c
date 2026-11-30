@@ -184,6 +184,7 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 
 		record.m_iHumanity = stats.GetHumanity();
 		record.m_iLives = stats.GetLives();
+		record.m_iBestMinutes = stats.GetBestMinutes();
 	}
 
 	protected string GetRecordKey(int playerId)
