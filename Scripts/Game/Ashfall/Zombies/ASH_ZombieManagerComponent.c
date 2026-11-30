@@ -110,6 +110,10 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		if (!shooter)
 			return;
 
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if (stats)
+			stats.MarkCombat();
+
 		vector origin = shooter.GetOrigin();
 		float rangeSq = m_fGunshotRange * m_fGunshotRange;
 		foreach (IEntity zombie : m_aZombies)

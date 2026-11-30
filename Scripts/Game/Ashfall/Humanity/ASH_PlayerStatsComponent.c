@@ -26,6 +26,18 @@ class ASH_PlayerStatsComponent : ScriptComponent
 	[RplProp()]
 	protected float m_fLifeStart;
 
+	protected float m_fLastCombat = -1000;
+
+	void MarkCombat()
+	{
+		m_fLastCombat = GetGame().GetWorld().GetWorldTime() / 1000;
+	}
+
+	bool WasInCombatWithin(float seconds)
+	{
+		return GetGame().GetWorld().GetWorldTime() / 1000 - m_fLastCombat < seconds;
+	}
+
 	static ASH_PlayerStatsComponent Find(int playerId)
 	{
 		PlayerController controller = GetGame().GetPlayerManager().GetPlayerController(playerId);

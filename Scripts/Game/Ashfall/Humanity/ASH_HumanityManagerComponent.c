@@ -74,7 +74,18 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 	{
 		StoreRecord(playerId);
 		if (Replication.IsServer())
-			Announce(playerId, "left");
+		{
+			ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+			if (stats && stats.WasInCombatWithin(ASH_ServerSettings.GetFloat("combatLogSeconds", 30)))
+			{
+				Print(string.Format("[Ashfall] %1 left during combat", GetGame().GetPlayerManager().GetPlayerName(playerId)), LogLevel.WARNING);
+				Announce(playerId, "left during combat");
+			}
+			else
+			{
+				Announce(playerId, "left");
+			}
+		}
 
 		super.OnPlayerDisconnected(playerId, cause, timeout);
 	}
