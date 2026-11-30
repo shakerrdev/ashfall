@@ -9,7 +9,7 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
     }
     ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
      SizeSetupStrategy Manual
-     ItemDimensions 25 10 30
+     ItemDimensions 18 8 18
      ItemVolume 2500
     }
     ItemAnimationAttributes ItemAnimationAttributes "{82860B63296E08FB}" {
