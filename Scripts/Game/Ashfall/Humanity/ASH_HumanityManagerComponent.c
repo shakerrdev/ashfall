@@ -26,10 +26,27 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 			return;
 
 		GetGame().GetCallqueue().CallLater(Recover, 60000, true);
+		float tipMinutes = ASH_ServerSettings.GetFloat("tipsIntervalMinutes", 20);
+		if (tipMinutes > 0)
+			GetGame().GetCallqueue().CallLater(BroadcastTip, tipMinutes * 60000, true);
+
 		if (ASH_ServerSettings.GetBool("saveHumanityFile", true))
 		{
 			LoadRecords();
 			GetGame().GetCallqueue().CallLater(SaveRecords, 300000, true);
+		}
+	}
+
+	protected void BroadcastTip()
+	{
+		string tip = ASH_PlayerStatsComponent.TIPS.GetRandomElement();
+		array<int> ids = {};
+		GetGame().GetPlayerManager().GetPlayers(ids);
+		foreach (int id : ids)
+		{
+			ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(id);
+			if (stats)
+				stats.ShowMessage("Tip", tip);
 		}
 	}
 
@@ -107,6 +124,7 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 	{
 		GetGame().GetCallqueue().Remove(Recover);
 		GetGame().GetCallqueue().Remove(SaveRecords);
+		GetGame().GetCallqueue().Remove(BroadcastTip);
 		super.OnDelete(owner);
 	}
 

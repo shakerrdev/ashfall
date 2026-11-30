@@ -187,14 +187,19 @@ class ASH_PlayerStatsComponent : ScriptComponent
 		Replication.BumpMe();
 	}
 
-	protected static const ref array<string> TIPS = {
+	static const ref array<string> TIPS = {
 		"Houses, sheds and military buildings hold loot. Search them.",
 		"Wells and water pumps give clean water. Look at one and drink.",
 		"Crouch or go prone to sneak past zombies. Sprinting and gunshots draw them in.",
 		"Wet clothes and nights outside make you cold. Light a fire with firewood to warm up.",
 		"Zombie hits can infect you. Only antibiotics cure an infection.",
 		"Press F7 to see your humanity, kills and time alive.",
-		"Abandoned cars sit in towns with almost no fuel left."
+		"Abandoned cars sit in towns with almost no fuel left.",
+		"Pond and river water can make you sick. Purification tablets make it safe.",
+		"Giving someone a blood bag or antibiotics raises your humanity.",
+		"Stash crates you place show up on your map.",
+		"Helicopter crash sites hold military loot, but soldier zombies guard them.",
+		"A towel dries you off when you are wet."
 	};
 
 	protected ref array<ref SCR_MapMarkerBase> m_aStashMarkers = {};
