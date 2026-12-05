@@ -14,7 +14,7 @@ class ASH_InvisibleWall : GenericEntity
 
 	override void EOnInit(IEntity owner)
 	{
-		autoptr PhysicsGeomDef geoms[] = {PhysicsGeomDef("", PhysicsGeom.CreateBox(m_vSize), "material/default", EPhysicsLayerDefs.Static | EPhysicsLayerDefs.Character | EPhysicsLayerDefs.Vehicle)};
+		autoptr PhysicsGeomDef geoms[] = {PhysicsGeomDef("", PhysicsGeom.CreateBox(m_vSize), "material/default", EPhysicsLayerDefs.Vehicle | EPhysicsLayerDefs.Character)};
 		Physics.CreateStaticEx(this, geoms);
 	}
 }
