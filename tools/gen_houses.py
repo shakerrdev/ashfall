@@ -212,6 +212,12 @@ def child(owner, index, part):
         f'   ID "{hex_id(owner, "child", index)}"',
         "   components {",
     ]
+    if part["kind"] == "slab":
+        lines += [
+            '    MeshObject "{5872F0EB7FA40561}" {',
+            "     ClutterOccluder 1",
+            "    }",
+        ]
     if part["kind"] in WALLS:
         lines += [
             f'    ClimbingDataComponent "{{{hex_id(owner, "climb", index)}}}" {{',
@@ -261,6 +267,7 @@ def root(owner, house, stage, stages, fenced):
         " components {",
         f'  MeshObject "{{{hex_id(owner, "mesh")}}}" {{',
         f'   Object "{SLAB_XOB}"',
+        "   ClutterOccluder 1",
         "  }",
         f'  RigidBody "{{{hex_id(owner, "body")}}}" {{',
         '   ResponseIndex "Normal"',

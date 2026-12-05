@@ -3,6 +3,7 @@ GenericEntity {
  components {
   MeshObject "{CE437BFA7FA3CA32}" {
    Object "{C7E179853641985E}Assets/Props/Industrial/ConcretePanel_01/ConcretePanel_01_V1.xob"
+   ClutterOccluder 1
   }
   RigidBody "{CE27CBE6427D265B}" {
    ResponseIndex "Normal"
@@ -96,6 +97,9 @@ GenericEntity {
   GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
    ID "5B00D20BD7E6D1D0"
    components {
+    MeshObject "{5872F0EB7FA40561}" {
+     ClutterOccluder 1
+    }
     Hierarchy "{10BDAEB4C8B5BE92}" {
      Enabled 1
     }
@@ -107,6 +111,9 @@ GenericEntity {
   GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
    ID "CF18F26B6FEFE01B"
    components {
+    MeshObject "{5872F0EB7FA40561}" {
+     ClutterOccluder 1
+    }
     Hierarchy "{6FF4C51E96C63150}" {
      Enabled 1
     }
@@ -118,6 +125,9 @@ GenericEntity {
   GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
    ID "99F28D9EFB1A6D87"
    components {
+    MeshObject "{5872F0EB7FA40561}" {
+     ClutterOccluder 1
+    }
     Hierarchy "{2AAB9CB8E5BEF299}" {
      Enabled 1
     }
