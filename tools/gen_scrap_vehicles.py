@@ -27,8 +27,14 @@ def hex_id(*parts):
     return hashlib.sha1("/".join(str(p) for p in parts).encode()).hexdigest()[:16].upper()
 
 
-def prop(kind, x, y, z, yaw=0, pitch=0, roll=0, scale=1):
-    return {"kind": kind, "pos": (x, y, z), "angles": (pitch, yaw, roll), "scale": scale}
+RUST_BARREL = {
+    "BarrelMetal_01": "{4A8694FF26DA3078}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_rust.emat",
+    "Color_palette_01_AZURE_11_S2_R1": "{4A8694FF26DA3078}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_rust.emat",
+}
+
+
+def prop(kind, x, y, z, yaw=0, pitch=0, roll=0, scale=1, materials=None):
+    return {"kind": kind, "pos": (x, y, z), "angles": (pitch, yaw, roll), "scale": scale, "materials": materials or {}}
 
 
 PRAGA = {
@@ -49,13 +55,13 @@ PRAGA = {
         "Seat_Gunners",
     ],
     "props": [
-        *[prop("barrel", x, 0.3, z, 0, 90) for x in (-0.95, 0.95) for z in (-1.3, 0.3, 1.9)],
+        *[prop("barrel", x, 0.38, z, 0, 90, materials=RUST_BARREL) for x in (-0.95, 0.95) for z in (-1.0, 0.45, 1.9)],
         prop("pallet", 0, 0.62, -1.1, 90),
         prop("pallet", 0, 0.62, 0.1, 90),
         prop("pallet", 0, 0.62, 1.3, 90),
-        prop("crane_cabin", 0, 0.05, 1.45, 0, 0, 0, 0.45),
-        prop("crane_arm_a", 0, 1.55, -4.6, 0, -4, 0, 0.42),
-        prop("crane_arm_b", 0, 1.85, -7.9, 0, -4, 0, 0.3),
+        prop("crane_cabin", 0, 0.05, 2.23, 0, 0, 0, 0.45),
+        prop("crane_arm_a", 0, 1.9, -2.1, 0, -7.7, 0, 0.45),
+        prop("crane_arm_a", 0, 2.5, -6.6, 0, -7.7, 0, 0.45),
     ],
 }
 
@@ -63,7 +69,7 @@ BUGGY = {
     "name": "ASH_ScrapBuggy",
     "parent": "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et",
     "hide": [
-        "M151A2_Body", "M151A2_Body_int_EB6777DEDBC38FB3", "M151A2_Dashboard_40AFF3BF0853A645",
+        "M151A2_Body", "M151A2_Body_int_EB6777DEDBC38FB3",
         "M151A2_Decals_5574C43D5C02F1C4", "M151A2_Details", "M151A2_Details_int_A1A2EA76447618A2",
         "M151A2_Glass_1EAC46CC5F26A753", "Mirror_generic_A47C5D03ADB1464C",
     ],
@@ -72,8 +78,9 @@ BUGGY = {
         prop("sheets", 0, 0.38, 0, 0, 0, 0, 0.55),
         prop("bench", 0, -0.1, 0.55),
         prop("roof_frame", 0, -0.2, 0.25),
-        prop("brushguard", 0, -0.2, -0.3),
+        prop("brushguard", 0, -0.2, -0.55),
         prop("rollbar", 0, -0.15, -0.6),
+        *[prop("rollbar", x, -1.18, z, 90) for x in (-0.72, 0.72) for z in (-0.9, 0.95)],
     ],
 }
 
@@ -107,6 +114,18 @@ def prefab(vehicle):
             "   components {",
             f'    MeshObject "{{{hex_id(name, "prop_mesh", index)}}}" {{',
             f'     Object "{XOB[part["kind"]]}"',
+        ]
+        if part["materials"]:
+            lines.append("     Materials {")
+            for source, target in part["materials"].items():
+                lines += [
+                    f'      MaterialAssignClass "{{{hex_id(name, "prop_mat", index, source)}}}" {{',
+                    f'       SourceMaterial "{source}"',
+                    f'       AssignedMaterial "{target}"',
+                    "      }",
+                ]
+            lines.append("     }")
+        lines += [
             "    }",
             f'    Hierarchy "{{{hex_id(name, "prop_hierarchy", index)}}}" {{',
             "    }",

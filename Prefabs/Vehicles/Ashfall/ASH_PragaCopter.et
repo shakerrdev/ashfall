@@ -131,11 +131,21 @@ Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
    components {
     MeshObject "{2246525C1BBDDB8A}" {
      Object "{D73D5FE0EEFBCD9B}Assets/Props/Industrial/BarrelMetal_01/BarrelMetal_01.xob"
+     Materials {
+      MaterialAssignClass "{273270E350DF7405}" {
+       SourceMaterial "BarrelMetal_01"
+       AssignedMaterial "{4A8694FF26DA3078}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_rust.emat"
+      }
+      MaterialAssignClass "{E1345F9887303D77}" {
+       SourceMaterial "Color_palette_01_AZURE_11_S2_R1"
+       AssignedMaterial "{4A8694FF26DA3078}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_rust.emat"
+      }
+     }
     }
     Hierarchy "{6234159744892501}" {
     }
    }
-   coords -0.95 0.3 -1.3
+   coords -0.95 0.38 -1
    angleX 90
   }
   GenericEntity {
@@ -143,11 +153,21 @@ Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
    components {
     MeshObject "{95CE7FD4A16EF1E9}" {
      Object "{D73D5FE0EEFBCD9B}Assets/Props/Industrial/BarrelMetal_01/BarrelMetal_01.xob"
+     Materials {
+      MaterialAssignClass "{7E350218F1A929A9}" {
+       SourceMaterial "BarrelMetal_01"
+       AssignedMaterial "{4A8694FF26DA3078}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_rust.emat"
+      }
+      MaterialAssignClass "{F21CE17B0C5986F6}" {
+       SourceMaterial "Color_palette_01_AZURE_11_S2_R1"
+       AssignedMaterial "{4A8694FF26DA3078}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_rust.emat"
+      }
+     }
     }
     Hierarchy "{E55865EC887CB539}" {
     }
    }
-   coords -0.95 0.3 0.3
+   coords -0.95 0.38 0.45
    angleX 90
   }
   GenericEntity {
@@ -155,11 +175,21 @@ Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
    components {
     MeshObject "{A87F00A0151BAAA0}" {
      Object "{D73D5FE0EEFBCD9B}Assets/Props/Industrial/BarrelMetal_01/BarrelMetal_01.xob"
+     Materials {
+      MaterialAssignClass "{D0D8F4DE43126376}" {
+       SourceMaterial "BarrelMetal_01"
+       AssignedMaterial "{4A8694FF26DA3078}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_rust.emat"
+      }
+      MaterialAssignClass "{6E88717EB305CF4B}" {
+       SourceMaterial "Color_palette_01_AZURE_11_S2_R1"
+       AssignedMaterial "{4A8694FF26DA3078}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_rust.emat"
+      }
+     }
     }
     Hierarchy "{AA6532579DEB3A51}" {
     }
    }
-   coords -0.95 0.3 1.9
+   coords -0.95 0.38 1.9
    angleX 90
   }
   GenericEntity {
@@ -167,11 +197,21 @@ Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
    components {
     MeshObject "{CA04C28D6FD40AA4}" {
      Object "{D73D5FE0EEFBCD9B}Assets/Props/Industrial/BarrelMetal_01/BarrelMetal_01.xob"
+     Materials {
+      MaterialAssignClass "{44BD282D334229EC}" {
+       SourceMaterial "BarrelMetal_01"
+       AssignedMaterial "{4A8694FF26DA3078}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_rust.emat"
+      }
+      MaterialAssignClass "{618ECAAD01E2F955}" {
+       SourceMaterial "Color_palette_01_AZURE_11_S2_R1"
+       AssignedMaterial "{4A8694FF26DA3078}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_rust.emat"
+      }
+     }
     }
     Hierarchy "{8383D71266ACA102}" {
     }
    }
-   coords 0.95 0.3 -1.3
+   coords 0.95 0.38 -1
    angleX 90
   }
   GenericEntity {
@@ -179,11 +219,21 @@ Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
    components {
     MeshObject "{39EA8BBF99F30D95}" {
      Object "{D73D5FE0EEFBCD9B}Assets/Props/Industrial/BarrelMetal_01/BarrelMetal_01.xob"
+     Materials {
+      MaterialAssignClass "{48010D9BE8A34E8A}" {
+       SourceMaterial "BarrelMetal_01"
+       AssignedMaterial "{4A8694FF26DA3078}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_rust.emat"
+      }
+      MaterialAssignClass "{06C0C3E95DB2BFA1}" {
+       SourceMaterial "Color_palette_01_AZURE_11_S2_R1"
+       AssignedMaterial "{4A8694FF26DA3078}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_rust.emat"
+      }
+     }
     }
     Hierarchy "{8FA516320264AA6A}" {
     }
    }
-   coords 0.95 0.3 0.3
+   coords 0.95 0.38 0.45
    angleX 90
   }
   GenericEntity {
@@ -191,11 +241,21 @@ Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
    components {
     MeshObject "{7F9E82A46DC5C5A6}" {
      Object "{D73D5FE0EEFBCD9B}Assets/Props/Industrial/BarrelMetal_01/BarrelMetal_01.xob"
+     Materials {
+      MaterialAssignClass "{9F4C551162DDC767}" {
+       SourceMaterial "BarrelMetal_01"
+       AssignedMaterial "{4A8694FF26DA3078}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_rust.emat"
+      }
+      MaterialAssignClass "{1F61BEDFF52CC631}" {
+       SourceMaterial "Color_palette_01_AZURE_11_S2_R1"
+       AssignedMaterial "{4A8694FF26DA3078}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_rust.emat"
+      }
+     }
     }
     Hierarchy "{4A21FDE79247E8FA}" {
     }
    }
-   coords 0.95 0.3 1.9
+   coords 0.95 0.38 1.9
    angleX 90
   }
   GenericEntity {
@@ -243,7 +303,7 @@ Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
     Hierarchy "{D9F89D51EBE132F4}" {
     }
    }
-   coords 0 0.05 1.45
+   coords 0 0.05 2.23
    scale 0.45
   }
   GenericEntity {
@@ -255,22 +315,22 @@ Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
     Hierarchy "{7BEF8CF07A3D4705}" {
     }
    }
-   coords 0 1.55 -4.6
-   angleX -4
-   scale 0.42
+   coords 0 1.9 -2.1
+   angleX -7.7
+   scale 0.45
   }
   GenericEntity {
    ID "C8A585A06A774814"
    components {
     MeshObject "{79897EDB81877BD3}" {
-     Object "{0CC05D71F68D19C3}Assets/Props/Industrial/CrawlerCraneWreck_01/CrawlerCraneWreck_01_arm_b.xob"
+     Object "{95DEE4E8EB6A2853}Assets/Props/Industrial/CrawlerCraneWreck_01/CrawlerCraneWreck_01_arm_a.xob"
     }
     Hierarchy "{64629F2267DF5E02}" {
     }
    }
-   coords 0 1.85 -7.9
-   angleX -4
-   scale 0.3
+   coords 0 2.5 -6.6
+   angleX -7.7
+   scale 0.45
   }
  }
 }
