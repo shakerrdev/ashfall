@@ -218,9 +218,9 @@ def hero_l1():
     y = FLOOR_TOP
     parts = foundation()
     parts += tin_box("tin_green", "door_metal_a", 2.06, "roof_green")
-    parts += fence(("fence3_2", "fence3_2"), "fence3_gate", 2.0)
-    parts += blockers(2.0)
-    parts += hedgehogs(2.0)
+    parts += fence(("fence3_2", "fence3_2"), "fence3_gate", 1.45)
+    parts += blockers(1.45)
+    parts += hedgehogs(1.45)
     parts += [
         piece("bed", -1.9, y, -0.75, 0),
         piece("bed", -0.6, y, -0.75, 0),
@@ -239,9 +239,9 @@ def bandit_l1():
     y = FLOOR_TOP
     parts = foundation()
     parts += tin_box("rust3", "door_metal", 1.49, "roof_rust")
-    parts += fence(("fence1_2", "fence1_2"), "fence1_gate", 2.0)
-    parts += blockers(2.0)
-    parts += hedgehogs(2.0)
+    parts += fence(("fence1_2", "fence1_2"), "fence1_gate", 1.45)
+    parts += blockers(1.45)
+    parts += hedgehogs(1.45)
     parts += [
         piece("bed", -1.9, y, -0.75, 0),
         piece("stove", 1.9, y, -1.1, 180),

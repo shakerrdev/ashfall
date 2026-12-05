@@ -362,7 +362,7 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -3.01 0 4.46
+   coords -2.735 0 4.46
    placement none
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -374,7 +374,7 @@ GenericEntity {
      CanClimbOver 0
     }
    }
-   coords -1 0 4.5
+   coords -0.725 0 4.5
    placement none
   }
   SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
@@ -387,7 +387,7 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 1 0 4.5
+   coords 0.725 0 4.5
    placement none
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -649,17 +649,17 @@ GenericEntity {
   }
   ASH_InvisibleWall {
    ID "99B2CE7234A6C156"
-   coords -2.75 1.6 4.5
+   coords -2.6125 1.6 4.5
    placement none
    angleY 0
-   m_vSize 3.5 3.2 0.5
+   m_vSize 3.775 3.2 0.5
   }
   ASH_InvisibleWall {
    ID "000AE440FD0A5666"
-   coords 2.75 1.6 4.5
+   coords 2.6125 1.6 4.5
    placement none
    angleY 0
-   m_vSize 3.5 3.2 0.5
+   m_vSize 3.775 3.2 0.5
   }
   ASH_InvisibleWall {
    ID "39F6BA4A598826F2"
