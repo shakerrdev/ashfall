@@ -78,11 +78,6 @@ if (-not $gameAddons) {
     exit 1
 }
 
-if (Test-Path $out) {
-    Remove-Item -Recurse -Force $out
-}
-New-Item -ItemType Directory -Force -Path $out, $logs | Out-Null
-
 $game = Get-Process -Name 'ArmaReforgerSteam', 'ArmaReforger' -ErrorAction SilentlyContinue
 if ($game) {
     Write-Host 'Closing the running game so the pak can be rebuilt'
@@ -91,6 +86,11 @@ if ($game) {
     Get-Process -Name 'ArmaReforgerSteam', 'ArmaReforger' -ErrorAction SilentlyContinue | Stop-Process -Force
     Start-Sleep -Seconds 2
 }
+
+if (Test-Path $out) {
+    Remove-Item -Recurse -Force $out
+}
+New-Item -ItemType Directory -Force -Path $out, $logs | Out-Null
 
 $workshopAddons = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\ArmaReforger\addons'
 $arguments = @(
