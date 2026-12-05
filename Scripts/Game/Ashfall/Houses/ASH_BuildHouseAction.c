@@ -18,7 +18,7 @@ class ASH_BuildHouseAction : ScriptedUserAction
 		ASH_ConsumableEffect effect = GetEffect();
 		EntityPrefabData data = pOwnerEntity.GetPrefabData();
 		if (effect && data)
-			ASH_HousePlacement.Start(data.GetPrefabName(), effect.GetHousePrefab(), effect.GetClearRadius());
+			ASH_HousePlacement.Start(data.GetPrefabName(), effect.GetPreviewPrefab(), effect.GetClearRadius());
 	}
 
 	protected ASH_ConsumableEffect GetEffect()

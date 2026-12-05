@@ -36,6 +36,9 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 	[Attribute(desc: "House this kit builds", params: "et")]
 	protected ResourceName m_sHousePrefab;
 
+	[Attribute(desc: "Finished house shown while placing the kit", params: "et")]
+	protected ResourceName m_sPreviewPrefab;
+
 	[Attribute("6", desc: "Open ground needed around the house")]
 	protected float m_fClearRadius;
 
@@ -134,6 +137,14 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		return m_sHousePrefab;
 	}
 
+	ResourceName GetPreviewPrefab()
+	{
+		if (!m_sPreviewPrefab.IsEmpty())
+			return m_sPreviewPrefab;
+
+		return m_sHousePrefab;
+	}
+
 	float GetClearRadius()
 	{
 		return m_fClearRadius;
@@ -150,7 +161,7 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user);
 		ASH_PlayerRequestsComponent requests = ASH_PlayerRequestsComponent.Find(playerId);
 		if (requests)
-			requests.StartHousePlacement(kit, m_sHousePrefab, m_fClearRadius);
+			requests.StartHousePlacement(kit, GetPreviewPrefab(), m_fClearRadius);
 	}
 
 	protected static void ReturnKit(IEntity user, ResourceName kit)

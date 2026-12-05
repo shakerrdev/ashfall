@@ -38,6 +38,8 @@ def effect_block(item, item_id):
         lines.append(f"    m_fSafeWaterMinutes {num(item['safe_water_minutes'])}")
     if item.get("house_prefab"):
         lines.append(f'    m_sHousePrefab "{item["house_prefab"]}"')
+        if item.get("preview_prefab"):
+            lines.append(f'    m_sPreviewPrefab "{item["preview_prefab"]}"')
         lines.append(f"    m_fClearRadius {num(item['clear_radius'])}")
     if item.get("dries"):
         lines.append("    m_bDries 1")
