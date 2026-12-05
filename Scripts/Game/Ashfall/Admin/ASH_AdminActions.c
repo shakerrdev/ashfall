@@ -635,9 +635,9 @@ class ASH_AdminActions
 		}
 
 		int removed;
-		foreach (ASH_HouseLockComponent house : nearby)
+		foreach (ASH_HouseLockComponent target : nearby)
 		{
-			houses.RemoveHouse(house);
+			houses.RemoveHouse(target);
 			removed++;
 		}
 
