@@ -33,6 +33,11 @@ RUST_BARREL = {
 }
 
 
+RED_TRUSS = {
+    "CrawlerCraneWreck_01_cabin_yellow_arm": "{0DD48328B1527756}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_red.emat",
+}
+
+
 def prop(kind, x, y, z, yaw=0, pitch=0, roll=0, scale=1, materials=None):
     return {"kind": kind, "pos": (x, y, z), "angles": (pitch, yaw, roll), "scale": scale, "materials": materials or {}}
 
@@ -60,8 +65,8 @@ PRAGA = {
         prop("pallet", 0, 0.62, 0.1, 90),
         prop("pallet", 0, 0.62, 1.3, 90),
         prop("crane_cabin", 0, 0.05, 2.23, 0, 0, 0, 0.45),
-        prop("crane_arm_a", 0, 1.9, -2.1, 0, -7.7, 0, 0.45),
-        prop("crane_arm_a", 0, 2.5, -6.6, 0, -7.7, 0, 0.45),
+        prop("crane_arm_a", 0, 1.9, -2.1, 0, -7.7, 0, 0.45, materials=RED_TRUSS),
+        prop("crane_arm_a", 0, 2.5, -6.6, 0, -7.7, 0, 0.45, materials=RED_TRUSS),
     ],
 }
 

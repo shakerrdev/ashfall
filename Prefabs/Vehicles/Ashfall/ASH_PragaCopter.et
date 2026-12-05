@@ -311,6 +311,12 @@ Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
    components {
     MeshObject "{41C649068D4C6E26}" {
      Object "{95DEE4E8EB6A2853}Assets/Props/Industrial/CrawlerCraneWreck_01/CrawlerCraneWreck_01_arm_a.xob"
+     Materials {
+      MaterialAssignClass "{AFE9247A28D30DA9}" {
+       SourceMaterial "CrawlerCraneWreck_01_cabin_yellow_arm"
+       AssignedMaterial "{0DD48328B1527756}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_red.emat"
+      }
+     }
     }
     Hierarchy "{7BEF8CF07A3D4705}" {
     }
@@ -324,6 +330,12 @@ Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
    components {
     MeshObject "{79897EDB81877BD3}" {
      Object "{95DEE4E8EB6A2853}Assets/Props/Industrial/CrawlerCraneWreck_01/CrawlerCraneWreck_01_arm_a.xob"
+     Materials {
+      MaterialAssignClass "{D8B92F19DB1E2236}" {
+       SourceMaterial "CrawlerCraneWreck_01_cabin_yellow_arm"
+       AssignedMaterial "{0DD48328B1527756}Assets/Props/Industrial/BarrelMetal_01/Data/BarrelMetal_01_red.emat"
+      }
+     }
     }
     Hierarchy "{64629F2267DF5E02}" {
     }
