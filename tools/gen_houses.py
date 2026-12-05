@@ -148,11 +148,12 @@ def hero_l1():
         piece("chair", 1.3, y, -0.75, 180),
         piece("cabinet", 2.25, y, 0.9, -90),
         piece("sandbags", -2.2, 0, 3.2, 0),
-        piece("crate_green", 2.0, 0, 3.4, 10),
-        piece("crate_green", 2.0, 0.9, 3.4, -5),
+        piece("crate_wood", 2.0, 0, 3.3, 90),
+        piece("crate_green", 2.0, 0.83, 3.3, 10),
+        piece("crate_green", 3.0, 0, 3.6, -20),
         piece("barrel_blue", 3.9, 0, -3.7, 0),
         piece("barrel_blue", 3.9, 0, -2.9, 40),
-        piece("planks", -3.7, 0, -3.3, 90),
+        piece("planks", 0, 0, -3.3, 90),
         piece("pallet", 3.8, 0, 2.6, 15),
     ]
     return parts
@@ -173,7 +174,7 @@ def bandit_l1():
         piece("crate_wood", -2.1, 0, 3.4, 20),
         piece("barrel_rust", -3.9, 0, -3.7, 0),
         piece("barrel_rust", -3.1, 0, -3.8, 60),
-        piece("planks", 3.7, 0, -3.3, 90),
+        piece("planks", 0.5, 0, -3.3, 90),
         piece("pallet", -3.8, 0, 2.6, -20),
         piece("pallet", -3.8, 0.15, 2.6, 10),
     ]
@@ -223,6 +224,7 @@ def child(owner, index, part):
         "    }",
         "   }",
         f'   coords {part["x"]:g} {part["y"]:g} {part["z"]:g}',
+        "   placement none",
     ]
     if part["pitch"]:
         lines.append(f'   angleX {part["pitch"]:g}')

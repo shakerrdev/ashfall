@@ -101,6 +101,7 @@ GenericEntity {
     }
    }
    coords -1.93 0.13 0
+   placement none
    angleY 90
   }
   GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
@@ -111,6 +112,7 @@ GenericEntity {
     }
    }
    coords 0 0.13 0
+   placement none
    angleY 90
   }
   GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
@@ -121,6 +123,7 @@ GenericEntity {
     }
    }
    coords 1.93 0.13 0
+   placement none
    angleY 90
   }
   SCR_DestructibleEntity : "{E82F2EE016E77CD1}Prefabs/Structures/Walls/Wooden/WoodenWall_01/WoodenWall_01_weathered_2m.et" {
@@ -134,6 +137,7 @@ GenericEntity {
     }
    }
    coords -2.62 0.24 2.035
+   placement none
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -148,6 +152,7 @@ GenericEntity {
     }
    }
    coords 0 0.24 2.035
+   placement none
   }
   SCR_DestructibleEntity : "{E82F2EE016E77CD1}Prefabs/Structures/Walls/Wooden/WoodenWall_01/WoodenWall_01_weathered_2m.et" {
    ID "BCF4335E6F713D78"
@@ -160,6 +165,7 @@ GenericEntity {
     }
    }
    coords 0.54 0.24 2.035
+   placement none
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -174,6 +180,7 @@ GenericEntity {
     }
    }
    coords -2.6 0.24 -2.035
+   placement none
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -188,6 +195,7 @@ GenericEntity {
     }
    }
    coords 0.54 0.24 -1.995
+   placement none
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -202,6 +210,7 @@ GenericEntity {
     }
    }
    coords -2.6 0.24 2.035
+   placement none
    angleY 90
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -217,6 +226,7 @@ GenericEntity {
     }
    }
    coords 2.6 0.24 2.035
+   placement none
    angleY 90
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -232,6 +242,7 @@ GenericEntity {
     }
    }
    coords -3.06 2.3 0
+   placement none
    angleX 90
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -247,6 +258,7 @@ GenericEntity {
     }
    }
    coords -3.06 2.33 0
+   placement none
    angleX -90
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -262,6 +274,7 @@ GenericEntity {
     }
    }
    coords 0 2.3 0
+   placement none
    angleX 90
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -277,6 +290,7 @@ GenericEntity {
     }
    }
    coords 0 2.33 0
+   placement none
    angleX -90
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -292,6 +306,7 @@ GenericEntity {
     }
    }
    coords -4.745 0 4.5
+   placement none
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -306,6 +321,7 @@ GenericEntity {
     }
    }
    coords -3.805 0 4.54
+   placement none
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -320,6 +336,7 @@ GenericEntity {
     }
    }
    coords -0.745 0 4.5
+   placement none
   }
   SCR_DestructibleEntity : "{D34F3DD5D61E2F71}Prefabs/Structures/Walls/Metal/TinWall_01_rusty/TinWall_01_3m_rusty.et" {
    ID "043FBC39543F88FF"
@@ -332,6 +349,7 @@ GenericEntity {
     }
    }
    coords 0.745 0 4.5
+   placement none
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -346,6 +364,7 @@ GenericEntity {
     }
    }
    coords 1.685 0 4.54
+   placement none
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -360,6 +379,7 @@ GenericEntity {
     }
    }
    coords -4.745 0 -4.5
+   placement none
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -374,6 +394,7 @@ GenericEntity {
     }
    }
    coords -1.685 0 -4.46
+   placement none
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -388,6 +409,7 @@ GenericEntity {
     }
    }
    coords 1.375 0 -4.5
+   placement none
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -402,6 +424,7 @@ GenericEntity {
     }
    }
    coords 1.685 0 -4.46
+   placement none
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -416,6 +439,7 @@ GenericEntity {
     }
    }
    coords -4.745 0 4.5
+   placement none
    angleY 90
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -431,6 +455,7 @@ GenericEntity {
     }
    }
    coords -4.705 0 1.44
+   placement none
    angleY 90
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -446,6 +471,7 @@ GenericEntity {
     }
    }
    coords -4.745 0 -1.44
+   placement none
    angleY 90
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -461,6 +487,7 @@ GenericEntity {
     }
    }
    coords 4.745 0 4.5
+   placement none
    angleY 90
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -476,6 +503,7 @@ GenericEntity {
     }
    }
    coords 4.785 0 1.44
+   placement none
    angleY 90
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -491,6 +519,7 @@ GenericEntity {
     }
    }
    coords 4.745 0 -1.44
+   placement none
    angleY 90
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -503,6 +532,7 @@ GenericEntity {
     }
    }
    coords -6.14 0 -5.9
+   placement none
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
    ID "BC3D361833DCEC26"
@@ -512,6 +542,7 @@ GenericEntity {
     }
    }
    coords -6.14 0 5.9
+   placement none
    angleY 37
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
@@ -522,6 +553,7 @@ GenericEntity {
     }
    }
    coords -3.07 0 -5.9
+   placement none
    angleY 74
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
@@ -532,6 +564,7 @@ GenericEntity {
     }
    }
    coords -3.07 0 5.9
+   placement none
    angleY 21
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
@@ -542,6 +575,7 @@ GenericEntity {
     }
    }
    coords 0 0 -5.9
+   placement none
    angleY 58
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
@@ -552,6 +586,7 @@ GenericEntity {
     }
    }
    coords 3.07 0 -5.9
+   placement none
    angleY 5
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
@@ -562,6 +597,7 @@ GenericEntity {
     }
    }
    coords 3.07 0 5.9
+   placement none
    angleY 42
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
@@ -572,6 +608,7 @@ GenericEntity {
     }
    }
    coords 6.14 0 -5.9
+   placement none
    angleY 79
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
@@ -582,6 +619,7 @@ GenericEntity {
     }
    }
    coords 6.14 0 5.9
+   placement none
    angleY 26
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
@@ -592,6 +630,7 @@ GenericEntity {
     }
    }
    coords -6.145 0 -2.95
+   placement none
    angleY 63
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
@@ -602,6 +641,7 @@ GenericEntity {
     }
    }
    coords 6.145 0 -2.95
+   placement none
    angleY 10
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
@@ -612,6 +652,7 @@ GenericEntity {
     }
    }
    coords -6.145 0 0
+   placement none
    angleY 47
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
@@ -622,6 +663,7 @@ GenericEntity {
     }
    }
    coords 6.145 0 0
+   placement none
    angleY 84
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
@@ -632,6 +674,7 @@ GenericEntity {
     }
    }
    coords -6.145 0 2.95
+   placement none
    angleY 31
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
@@ -642,6 +685,7 @@ GenericEntity {
     }
    }
    coords 6.145 0 2.95
+   placement none
    angleY 68
   }
   GenericEntity : "{0164749D6EAA4518}Prefabs/Props/Furniture/Bed_01.et" {
@@ -652,6 +696,7 @@ GenericEntity {
     }
    }
    coords 1.9 0.24 -0.7
+   placement none
   }
   GenericEntity : "{B538C88E57AE853D}Prefabs/Props/Civilian/Stove_02.et" {
    ID "32D5C4CAF8C7B5A9"
@@ -661,6 +706,7 @@ GenericEntity {
     }
    }
    coords -1.7 0.24 -1.6
+   placement none
   }
   GenericEntity : "{2DB729170DBCE7BE}Prefabs/Props/Furniture/TableOld_01/TableOld_01.et" {
    ID "308806155D464672"
@@ -670,6 +716,7 @@ GenericEntity {
     }
    }
    coords -1.2 0.24 0.6
+   placement none
    angleY 90
   }
   GenericEntity : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
@@ -680,6 +727,7 @@ GenericEntity {
     }
    }
    coords -0.5 0.24 0.6
+   placement none
    angleY -90
   }
   GenericEntity : "{CFFEB23FBEA00322}Prefabs/Props/Military/Sandbags/Sandbag_01_short_burlap.et" {
@@ -690,6 +738,7 @@ GenericEntity {
     }
    }
    coords 2.2 0 3.2
+   placement none
   }
   GenericEntity : "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et" {
    ID "E2E24EE2B1DAA4F2"
@@ -699,6 +748,7 @@ GenericEntity {
     }
    }
    coords -2.1 0 3.4
+   placement none
    angleY 20
   }
   GenericEntity : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
@@ -709,6 +759,7 @@ GenericEntity {
     }
    }
    coords -3.9 0 -3.7
+   placement none
   }
   GenericEntity : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
    ID "B926E14DA41027C5"
@@ -718,6 +769,7 @@ GenericEntity {
     }
    }
    coords -3.1 0 -3.8
+   placement none
    angleY 60
   }
   GenericEntity : "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et" {
@@ -727,7 +779,8 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 3.7 0 -3.3
+   coords 0.5 0 -3.3
+   placement none
    angleY 90
   }
   GenericEntity : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
@@ -738,6 +791,7 @@ GenericEntity {
     }
    }
    coords -3.8 0 2.6
+   placement none
    angleY -20
   }
   GenericEntity : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
@@ -748,6 +802,7 @@ GenericEntity {
     }
    }
    coords -3.8 0.15 2.6
+   placement none
    angleY 10
   }
  }
