@@ -42,10 +42,10 @@ P = {
 }
 
 LENGTHS = {"green2": 2.04, "green4": 4.07, "plank2": 2.06, "plank4": 4.06, "tin3": 3.06, "rust3": 3.06}
-WALLS = {"green2", "green4", "plank2", "plank4", "tin3", "rust3", "gate_rust", "door_weathered", "door_plain"}
+WALLS = {"green2", "green4", "plank2", "plank4", "tin3", "rust3", "gate_rust", "gate_plank5", "gate_rust_big", "gate_green4", "door_weathered", "door_plain"}
 
 FLOOR_TOP = 0.24
-FENCE_X = 4.745
+FENCE_X = 4.45
 FENCE_Z = 4.5
 GATE_WIDTH = 1.49
 HOUSE_X = 2.6
@@ -60,33 +60,26 @@ def piece(kind, x, y, z, yaw=0, pitch=0, stage=2):
     return {"kind": kind, "x": x, "y": y, "z": z, "yaw": yaw, "pitch": pitch, "stage": stage}
 
 
-def run_x(kinds, x0, x1, y, z, stage, step=0.04):
-    out = []
+def side(kinds, a, b, fixed, where, y, stage, step=0.04):
     long, short = kinds
-    x = x0
-    flip = 0
-    while x1 - x > 0.05:
-        kind = long if x1 - x >= LENGTHS[long] - 0.1 else short
-        length = LENGTHS[kind]
-        start = min(x, x1 - length)
-        out.append(piece(kind, start, y, z + flip * step, 0, 0, stage))
-        flip = 1 - flip
-        x = start + length
-    return out
-
-
-def run_z(kinds, z0, z1, y, x, stage, step=0.04):
     out = []
-    long, short = kinds
-    z = z0
+    pos = a
     flip = 0
-    while z - z1 > 0.05:
-        kind = long if z - z1 >= LENGTHS[long] - 0.1 else short
+    while b - pos > 0.05:
+        kind = long if b - pos >= LENGTHS[long] - 0.1 else short
         length = LENGTHS[kind]
-        start = max(z, z1 + length)
-        out.append(piece(kind, x + flip * step, y, start, 90, 0, stage))
+        start = min(pos, b - length)
+        inset = flip * step
+        if where == "front":
+            out.append(piece(kind, start, y, fixed - inset, 0, 0, stage))
+        elif where == "back":
+            out.append(piece(kind, -start, y, fixed + inset, 180, 0, stage))
+        elif where == "left":
+            out.append(piece(kind, fixed + inset, y, start, -90, 0, stage))
+        else:
+            out.append(piece(kind, fixed - inset, y, -start, 90, 0, stage))
         flip = 1 - flip
-        z = start - length
+        pos = start + length
     return out
 
 
@@ -95,35 +88,34 @@ def foundation():
 
 
 def shell(wall, door, roof):
-    long, short = wall
     y = FLOOR_TOP
     parts = []
-    parts += run_x((long, short), -HOUSE_X, -0.56, y, HOUSE_Z, 2)
+    parts += side(wall, -HOUSE_X, -0.56, HOUSE_Z, "front", y, 2)
     parts.append(piece(door, 0, y, HOUSE_Z, 0, 0, 2))
-    parts += run_x((long, short), 0.56, HOUSE_X, y, HOUSE_Z, 2)
-    parts += run_x((long, short), -HOUSE_X, HOUSE_X, y, -HOUSE_Z, 2)
-    parts += run_z((long, short), HOUSE_Z, -HOUSE_Z, y, -HOUSE_X, 2)
-    parts += run_z((long, short), HOUSE_Z, -HOUSE_Z, y, HOUSE_X, 2)
-    roof_y = y + 2.06
+    parts += side(wall, 0.56, HOUSE_X, HOUSE_Z, "front", y, 2)
+    parts += side(wall, -HOUSE_X, HOUSE_X, -HOUSE_Z, "back", y, 2)
+    parts += side(wall, -HOUSE_Z, HOUSE_Z, -HOUSE_X, "left", y, 2)
+    parts += side(wall, -HOUSE_Z, HOUSE_Z, HOUSE_X, "right", y, 2)
+    roof_y = y + 2.06 + 0.07
     for rx in (-3.06, 0):
-        parts.append(piece(roof, rx, roof_y, 0, 0, 90, 2))
-        parts.append(piece(roof, rx, roof_y + 0.03, 0, 0, -90, 2))
+        parts.append(piece(roof, rx, roof_y + 0.04, 1.67, 0, 90, 2))
+        parts.append(piece(roof, rx, roof_y, -0.33, 0, 90, 2))
     return parts
 
 
-def fence(kinds, gate):
+def fence(kinds, gate, gate_width):
     parts = []
-    half = GATE_WIDTH / 2
-    parts += run_x(kinds, -FENCE_X, -half, 0, FENCE_Z, 2)
+    half = gate_width / 2
+    parts += side(kinds, -FENCE_X, -half, FENCE_Z, "front", 0, 2)
     parts.append(piece(gate, -half, 0, FENCE_Z, 0, 0, 2))
-    parts += run_x(kinds, half, FENCE_X, 0, FENCE_Z, 2)
-    parts += run_x(kinds, -FENCE_X, FENCE_X, 0, -FENCE_Z, 2)
-    parts += run_z(kinds, FENCE_Z, -FENCE_Z, 0, -FENCE_X, 2)
-    parts += run_z(kinds, FENCE_Z, -FENCE_Z, 0, FENCE_X, 2)
+    parts += side(kinds, half, FENCE_X, FENCE_Z, "front", 0, 2)
+    parts += side(kinds, -FENCE_X, FENCE_X, -FENCE_Z, "back", 0, 2)
+    parts += side(kinds, -FENCE_Z, FENCE_Z, -FENCE_X, "left", 0, 2)
+    parts += side(kinds, -FENCE_Z, FENCE_Z, FENCE_X, "right", 0, 2)
     return parts
 
 
-def hedgehogs():
+def hedgehogs(gate_width):
     out = []
     ring_x = FENCE_X + 1.4
     ring_z = FENCE_Z + 1.4
@@ -133,7 +125,7 @@ def hedgehogs():
     for x in xs:
         out.append(piece("hedgehog", round(x, 2), 0, -ring_z, (index * 37) % 90, 0, 2))
         index += 1
-        if abs(x) > 2:
+        if abs(x) > gate_width / 2 + 0.9:
             out.append(piece("hedgehog", round(x, 2), 0, ring_z, (index * 37) % 90, 0, 2))
             index += 1
     for z in zs[1:-1]:
@@ -148,8 +140,8 @@ def hero_l1():
     y = FLOOR_TOP
     parts = foundation()
     parts += shell(("green4", "green2"), "door_weathered", "tin3")
-    parts += fence(("plank4", "plank2"), "gate_rust")
-    parts += hedgehogs()
+    parts += fence(("plank4", "plank2"), "gate_plank5", 4.78)
+    parts += hedgehogs(4.78)
     parts += [
         piece("bed", -1.9, y, -0.7, 0),
         piece("table", 1.3, y, -1.5, 0),
@@ -171,8 +163,8 @@ def bandit_l1():
     y = FLOOR_TOP
     parts = foundation()
     parts += shell(("plank4", "plank2"), "door_plain", "rust3")
-    parts += fence(("rust3", "rust3"), "gate_rust")
-    parts += hedgehogs()
+    parts += fence(("rust3", "rust3"), "gate_rust", 1.49)
+    parts += hedgehogs(1.49)
     parts += [
         piece("bed", 1.9, y, -0.7, 0),
         piece("stove", -1.7, y, -1.6, 0),
@@ -226,10 +218,13 @@ def child(owner, index, part):
             "     CanClimbOver 0",
             "    }",
         ]
+    if cls != "StaticModelEntity":
+        lines += [
+            f'    Hierarchy "{{{hex_id(owner, "hierarchy", index)}}}" {{',
+            "     Enabled 1",
+            "    }",
+        ]
     lines += [
-        f'    Hierarchy "{{{hex_id(owner, "hierarchy", index)}}}" {{',
-        "     Enabled 1",
-        "    }",
         "   }",
         f'   coords {part["x"]:g} {part["y"]:g} {part["z"]:g}',
         "   placement none",

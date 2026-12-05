@@ -18,7 +18,7 @@ GenericEntity {
    m_sHouseType "BanditL1"
    m_iStage 2
    m_iStageCount 2
-   m_vYardHalfSize 5.545 0 5.3
+   m_vYardHalfSize 5.25 0 5.3
   }
   ActionsManagerComponent "{10DE00DFAB154910}" {
    ActionContexts {
@@ -179,8 +179,9 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -2.6 0.24 -2.035
+   coords 2.6 0.24 -2.035
    placement none
+   angleY 180
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -194,8 +195,9 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 0.54 0.24 -1.995
+   coords -0.54 0.24 -1.995
    placement none
+   angleY 180
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -209,9 +211,9 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -2.6 0.24 2.035
+   coords -2.6 0.24 -2.035
    placement none
-   angleY 90
+   angleY -90
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -241,7 +243,7 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -3.06 2.3 0
+   coords -3.06 2.41 1.67
    placement none
    angleX 90
    MaxHealth 1000000
@@ -257,9 +259,9 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -3.06 2.33 0
+   coords -3.06 2.37 -0.33
    placement none
-   angleX -90
+   angleX 90
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -273,7 +275,7 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 0 2.3 0
+   coords 0 2.41 1.67
    placement none
    angleX 90
    MaxHealth 1000000
@@ -289,9 +291,9 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 0 2.33 0
+   coords 0 2.37 -0.33
    placement none
-   angleX -90
+   angleX 90
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -305,7 +307,7 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -4.745 0 4.5
+   coords -4.45 0 4.5
    placement none
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -320,7 +322,7 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -3.805 0 4.54
+   coords -3.805 0 4.46
    placement none
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -330,9 +332,6 @@ GenericEntity {
    components {
     ClimbingDataComponent "{25A350B7EA0F0469}" {
      CanClimbOver 0
-    }
-    Hierarchy "{F73B85B3F2D6A81B}" {
-     Enabled 1
     }
    }
    coords -0.745 0 4.5
@@ -363,7 +362,7 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 1.685 0 4.54
+   coords 1.39 0 4.46
    placement none
    MaxHealth 1000000
    DamageThreshold 1000000
@@ -378,8 +377,9 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -4.745 0 -4.5
+   coords 4.45 0 -4.5
    placement none
+   angleY 180
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -393,8 +393,9 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -1.685 0 -4.46
+   coords 1.39 0 -4.46
    placement none
+   angleY 180
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -408,8 +409,9 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 1.375 0 -4.5
+   coords -1.39 0 -4.5
    placement none
+   angleY 180
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -423,8 +425,9 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 1.685 0 -4.46
+   coords -4.45 0 -4.5
    placement none
+   angleY -90
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -438,9 +441,9 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -4.745 0 4.5
+   coords -4.41 0 -1.44
    placement none
-   angleY 90
+   angleY -90
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -454,9 +457,9 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -4.705 0 1.44
+   coords -4.45 0 1.44
    placement none
-   angleY 90
+   angleY -90
    MaxHealth 1000000
    DamageThreshold 1000000
   }
@@ -470,7 +473,7 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -4.745 0 -1.44
+   coords 4.45 0 4.5
    placement none
    angleY 90
    MaxHealth 1000000
@@ -486,7 +489,7 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 4.745 0 4.5
+   coords 4.41 0 1.44
    placement none
    angleY 90
    MaxHealth 1000000
@@ -502,196 +505,135 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 4.785 0 1.44
+   coords 4.45 0 -1.44
    placement none
    angleY 90
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{D34F3DD5D61E2F71}Prefabs/Structures/Walls/Metal/TinWall_01_rusty/TinWall_01_3m_rusty.et" {
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
    ID "92E35F79D1DEE1C6"
    components {
-    ClimbingDataComponent "{1215DFB4795F4B32}" {
-     CanClimbOver 0
-    }
-    Hierarchy "{DDBF2DB5FCB47FCF}" {
-     Enabled 1
-    }
    }
-   coords 4.745 0 -1.44
+   coords -5.85 0 -5.9
    placement none
-   angleY 90
-   MaxHealth 1000000
-   DamageThreshold 1000000
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
    ID "898E1DB98A562E53"
    components {
-    Hierarchy "{26D5692B57CF4E2D}" {
-     Enabled 1
-    }
    }
-   coords -6.14 0 -5.9
-   placement none
-  }
-  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "BC3D361833DCEC26"
-   components {
-    Hierarchy "{6F747B5BF2051449}" {
-     Enabled 1
-    }
-   }
-   coords -6.14 0 5.9
+   coords -5.85 0 5.9
    placement none
    angleY 37
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "DF3F3B129BFD133B"
+   ID "BC3D361833DCEC26"
    components {
-    Hierarchy "{7F71E72F927CBE7E}" {
-     Enabled 1
-    }
    }
-   coords -3.07 0 -5.9
+   coords -2.92 0 -5.9
    placement none
    angleY 74
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "E7807E8AA0DFA337"
+   ID "DF3F3B129BFD133B"
    components {
-    Hierarchy "{8DBDD35DDBD9FC34}" {
-     Enabled 1
-    }
    }
-   coords -3.07 0 5.9
+   coords -2.92 0 5.9
    placement none
    angleY 21
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "2450ABD608FD2B2A"
+   ID "E7807E8AA0DFA337"
    components {
-    Hierarchy "{01A205F30FA4895D}" {
-     Enabled 1
-    }
    }
    coords 0 0 -5.9
    placement none
    angleY 58
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "5EF980E14FBF5C34"
+   ID "2450ABD608FD2B2A"
    components {
-    Hierarchy "{60E62B69D005334D}" {
-     Enabled 1
-    }
    }
-   coords 3.07 0 -5.9
+   coords 2.92 0 -5.9
    placement none
    angleY 5
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "3223B834AFE1BD1E"
+   ID "5EF980E14FBF5C34"
    components {
-    Hierarchy "{150AD7FEF4B1D828}" {
-     Enabled 1
-    }
    }
-   coords 3.07 0 5.9
+   coords 2.92 0 5.9
    placement none
    angleY 42
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "501BEF721EF9B0A6"
+   ID "3223B834AFE1BD1E"
    components {
-    Hierarchy "{D8B3DB5CCE2D87B6}" {
-     Enabled 1
-    }
    }
-   coords 6.14 0 -5.9
+   coords 5.85 0 -5.9
    placement none
    angleY 79
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "98ECE43CFD60484F"
+   ID "501BEF721EF9B0A6"
    components {
-    Hierarchy "{3607CD42D9FDDFB0}" {
-     Enabled 1
-    }
    }
-   coords 6.14 0 5.9
+   coords 5.85 0 5.9
    placement none
    angleY 26
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "9863DBB83C7CD709"
+   ID "98ECE43CFD60484F"
    components {
-    Hierarchy "{F5DB2AFB30BEB07D}" {
-     Enabled 1
-    }
    }
-   coords -6.145 0 -2.95
+   coords -5.85 0 -2.95
    placement none
    angleY 63
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "A6BB93A2A354BFFD"
+   ID "9863DBB83C7CD709"
    components {
-    Hierarchy "{359350173A175D6D}" {
-     Enabled 1
-    }
    }
-   coords 6.145 0 -2.95
+   coords 5.85 0 -2.95
    placement none
    angleY 10
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "E8A5CC1A456D8BE5"
+   ID "A6BB93A2A354BFFD"
    components {
-    Hierarchy "{300EAD4C10C15617}" {
-     Enabled 1
-    }
    }
-   coords -6.145 0 0
+   coords -5.85 0 0
    placement none
    angleY 47
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "B5395F411849E3FD"
+   ID "E8A5CC1A456D8BE5"
    components {
-    Hierarchy "{8C7F2720410AB561}" {
-     Enabled 1
-    }
    }
-   coords 6.145 0 0
+   coords 5.85 0 0
    placement none
    angleY 84
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "F339AF7A189771D8"
+   ID "B5395F411849E3FD"
    components {
-    Hierarchy "{11D92F1D49B43479}" {
-     Enabled 1
-    }
    }
-   coords -6.145 0 2.95
+   coords -5.85 0 2.95
    placement none
    angleY 31
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "10099489BCE37B97"
+   ID "F339AF7A189771D8"
    components {
-    Hierarchy "{165952CF8E6983EB}" {
-     Enabled 1
-    }
    }
-   coords 6.145 0 2.95
+   coords 5.85 0 2.95
    placement none
    angleY 68
   }
   GenericEntity : "{0164749D6EAA4518}Prefabs/Props/Furniture/Bed_01.et" {
-   ID "920082843CEC884E"
+   ID "10099489BCE37B97"
    components {
-    Hierarchy "{E4FB174870937719}" {
+    Hierarchy "{165952CF8E6983EB}" {
      Enabled 1
     }
    }
@@ -699,9 +641,9 @@ GenericEntity {
    placement none
   }
   GenericEntity : "{B538C88E57AE853D}Prefabs/Props/Civilian/Stove_02.et" {
-   ID "32D5C4CAF8C7B5A9"
+   ID "920082843CEC884E"
    components {
-    Hierarchy "{99CDD218A09C4A88}" {
+    Hierarchy "{E4FB174870937719}" {
      Enabled 1
     }
    }
@@ -709,9 +651,9 @@ GenericEntity {
    placement none
   }
   GenericEntity : "{2DB729170DBCE7BE}Prefabs/Props/Furniture/TableOld_01/TableOld_01.et" {
-   ID "308806155D464672"
+   ID "32D5C4CAF8C7B5A9"
    components {
-    Hierarchy "{FDFB7D1554A6509A}" {
+    Hierarchy "{99CDD218A09C4A88}" {
      Enabled 1
     }
    }
@@ -720,9 +662,9 @@ GenericEntity {
    angleY 90
   }
   GenericEntity : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
-   ID "B22DA147E2633674"
+   ID "308806155D464672"
    components {
-    Hierarchy "{7C9DAF7AFE43639B}" {
+    Hierarchy "{FDFB7D1554A6509A}" {
      Enabled 1
     }
    }
@@ -731,9 +673,9 @@ GenericEntity {
    angleY -90
   }
   GenericEntity : "{CFFEB23FBEA00322}Prefabs/Props/Military/Sandbags/Sandbag_01_short_burlap.et" {
-   ID "68E1BA0BADA6C23D"
+   ID "B22DA147E2633674"
    components {
-    Hierarchy "{7E073F2C323E4642}" {
+    Hierarchy "{7C9DAF7AFE43639B}" {
      Enabled 1
     }
    }
@@ -741,9 +683,9 @@ GenericEntity {
    placement none
   }
   GenericEntity : "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et" {
-   ID "E2E24EE2B1DAA4F2"
+   ID "68E1BA0BADA6C23D"
    components {
-    Hierarchy "{0BBCB7746A47DC42}" {
+    Hierarchy "{7E073F2C323E4642}" {
      Enabled 1
     }
    }
@@ -752,9 +694,9 @@ GenericEntity {
    angleY 20
   }
   GenericEntity : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
-   ID "3249DEE68AFE5EFD"
+   ID "E2E24EE2B1DAA4F2"
    components {
-    Hierarchy "{A37CAAD5B04B7950}" {
+    Hierarchy "{0BBCB7746A47DC42}" {
      Enabled 1
     }
    }
@@ -762,9 +704,9 @@ GenericEntity {
    placement none
   }
   GenericEntity : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
-   ID "B926E14DA41027C5"
+   ID "3249DEE68AFE5EFD"
    components {
-    Hierarchy "{33EB1C1B4322A159}" {
+    Hierarchy "{A37CAAD5B04B7950}" {
      Enabled 1
     }
    }
@@ -773,9 +715,9 @@ GenericEntity {
    angleY 60
   }
   GenericEntity : "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et" {
-   ID "1964872A3CDDAC29"
+   ID "B926E14DA41027C5"
    components {
-    Hierarchy "{5F2F120D4302D8CB}" {
+    Hierarchy "{33EB1C1B4322A159}" {
      Enabled 1
     }
    }
@@ -784,9 +726,9 @@ GenericEntity {
    angleY 90
   }
   GenericEntity : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
-   ID "EBD4F53FEF2C47F3"
+   ID "1964872A3CDDAC29"
    components {
-    Hierarchy "{34F3D67EF6AAA46C}" {
+    Hierarchy "{5F2F120D4302D8CB}" {
      Enabled 1
     }
    }
@@ -795,9 +737,9 @@ GenericEntity {
    angleY -20
   }
   GenericEntity : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
-   ID "820CCE040AE98973"
+   ID "EBD4F53FEF2C47F3"
    components {
-    Hierarchy "{E82899210107B190}" {
+    Hierarchy "{34F3D67EF6AAA46C}" {
      Enabled 1
     }
    }
