@@ -330,7 +330,23 @@ def build(house, stage, stages, parts):
     return "\n".join(lines) + "\n"
 
 
+def export_layout(house, parts, folder):
+    lines = []
+    for part in parts:
+        cls, prefab = P[part["kind"]]
+        lines.append(f'{prefab}|{part["x"]:g}|{part["y"]:g}|{part["z"]:g}|{part["yaw"]:g}|{part["pitch"]:g}|0')
+    (folder / f'{house["type"].lower()}.txt').write_text("\n".join(lines) + "\n", newline="\n")
+
+
 def main():
+    import sys
+    if len(sys.argv) > 1:
+        folder = Path(sys.argv[1])
+        folder.mkdir(parents=True, exist_ok=True)
+        for house in HOUSES:
+            export_layout(house, house["parts"](), folder)
+        return
+
     for house in HOUSES:
         parts = house["parts"]()
         stages = max(p["stage"] for p in parts)

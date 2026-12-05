@@ -144,6 +144,8 @@ class ASH_AdminCommand : ScrServerCommand
 				return ToCmdResult(ASH_AdminActions.PlaceHouseInFront(issuerId, housePrefab));
 			case "horde":
 				return OnTarget(ASH_EAdminAction.HORDE, args, 1, issuerId);
+			case "layout":
+				return Layout(args, issuerId);
 			case "crash":
 				return OnTarget(ASH_EAdminAction.CRASH_SITE, args, 1, issuerId);
 			case "vehicles":
@@ -164,6 +166,24 @@ class ASH_AdminCommand : ScrServerCommand
 		}
 
 		return Err("Unknown command '" + sub + "'. Try #ash help");
+	}
+
+	protected ScrServerCmdResult Layout(array<string> args, int issuerId)
+	{
+		if (args.Count() < 2)
+			return Err("Usage: #ash layout <name|clear> [here]");
+
+		if (args[1] == "clear")
+		{
+			ASH_LayoutTool.Clear();
+			return Ok("Layout cleared");
+		}
+
+		IEntity character = ASH_AdminActions.GetCharacter(issuerId);
+		if (!character)
+			return Err("No character");
+
+		return Ok(ASH_LayoutTool.Load(character, args[1], args.Count() > 2 && args[2] == "here"));
 	}
 
 	protected ScrServerCmdResult Help()
