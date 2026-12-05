@@ -331,10 +331,10 @@ def build(house, stage, stages, parts):
 
 
 def export_layout(house, parts, folder):
+    (folder / "parts.txt").write_text("\n".join(f"{k}|{v[1]}" for k, v in P.items()) + "\n", newline="\n")
     lines = []
     for part in parts:
-        cls, prefab = P[part["kind"]]
-        lines.append(f'{prefab}|{part["x"]:g}|{part["y"]:g}|{part["z"]:g}|{part["yaw"]:g}|{part["pitch"]:g}|0')
+        lines.append(f'{part["kind"]} {part["x"]:g} {part["y"]:g} {part["z"]:g} {part["yaw"]:g} {part["pitch"]:g} 0')
     (folder / f'{house["type"].lower()}.txt').write_text("\n".join(lines) + "\n", newline="\n")
 
 

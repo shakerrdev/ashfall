@@ -31,6 +31,19 @@ class ASH_LayoutTool
 		Math3D.AnglesToMatrix(Vector(s_fYaw, 0, 0), anchor);
 		anchor[3] = s_vOrigin;
 
+		map<string, string> aliases = new map<string, string>();
+		array<string> aliasLines = SCR_FileIOHelper.ReadFileContent(DIRECTORY + "parts.txt", false);
+		if (aliasLines)
+		{
+			foreach (string aliasLine : aliasLines)
+			{
+				array<string> pair = {};
+				aliasLine.Split("|", pair, false);
+				if (pair.Count() == 2)
+					aliases.Set(pair[0], pair[1]);
+			}
+		}
+
 		int spawned;
 		int failed;
 		array<string> lines = SCR_FileIOHelper.ReadFileContent(path, false);
@@ -40,11 +53,15 @@ class ASH_LayoutTool
 		foreach (string line : lines)
 		{
 			array<string> parts = {};
-			line.Split("|", parts, false);
+			line.Split(" ", parts, true);
 			if (parts.Count() < 7)
 				continue;
 
-			Resource resource = Resource.Load(parts[0]);
+			string prefab = parts[0];
+			if (aliases.Contains(prefab))
+				prefab = aliases.Get(prefab);
+
+			Resource resource = Resource.Load(prefab);
 			if (!resource || !resource.IsValid())
 			{
 				failed++;
