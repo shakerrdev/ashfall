@@ -66,6 +66,15 @@ if ($Pull) {
     }
 }
 
+$workshopRequest = Join-Path $work 'workshop-request'
+if (Test-Path $workshopRequest) {
+    Remove-Item $workshopRequest -Force
+    $plainGame = Find-SteamApp 'steamapps\common\Arma Reforger\ArmaReforgerSteam.exe'
+    Write-Host 'Starting the game without the dev addon so the Workshop can download mods'
+    Start-Process -FilePath $plainGame -ArgumentList '-window' -WorkingDirectory (Split-Path -Parent $plainGame)
+    exit 0
+}
+
 $workbench = Find-SteamApp 'steamapps\common\Arma Reforger Tools\Workbench\ArmaReforgerWorkbenchSteamDiag.exe'
 $gameAddons = Find-SteamApp 'steamapps\common\Arma Reforger\addons'
 
