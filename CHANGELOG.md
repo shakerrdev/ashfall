@@ -17,6 +17,7 @@ Built without playtesting. See `docs/testing.md`.
 - Zombie hordes (`#ash horde`), pack alerts, leg injuries, a one-minute grace period for fresh spawns, infected players noticed sooner, difficulty scale settings.
 - Soldier zombies guard crash sites; one damaged flyable helicopter on the map.
 - Stash crates on your map, periodic tips, food by a fire warms you, extra starting items setting.
+- Level 1 hero and bandit houses (shed, plank fence, hedgehogs) placed with a green/red preview you aim and rotate.
 - Clothing slows cooling, fires warm and dry you, infection spreads between players standing close.
 - Fresh spawns carry a Makarov with one spare magazine.
 - Faster days, short nights, random weather.
