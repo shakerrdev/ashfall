@@ -1,0 +1,99 @@
+Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
+ ID "61ACF6919C695902"
+ components {
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Materials {
+    MaterialAssignClass "{741608618C98651B}" {
+     SourceMaterial "M151A2_Body"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{46678A55C2F28D55}" {
+     SourceMaterial "M151A2_Body_int"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{E5D2AA9404DC7AEB}" {
+     SourceMaterial "M151A2_Dashboard"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{05D6307480B0077B}" {
+     SourceMaterial "M151A2_Decals"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{241CCB185AD1C00E}" {
+     SourceMaterial "M151A2_Details"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{B183D81A166A1742}" {
+     SourceMaterial "M151A2_Details_int"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{48066189986F3D74}" {
+     SourceMaterial "M151A2_Glass"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{B64F47F35CB05531}" {
+     SourceMaterial "Mirror_generic"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity {
+   ID "35F3BD891D516591"
+   components {
+    MeshObject "{8E5F9F0C491167CB}" {
+     Object "{3AE84FE154A6459A}Assets/Props/Military/Camps/ConstructionMaterialPacked_01/ConstructionMaterialPacked_MetalSheets_01.xob"
+    }
+    Hierarchy "{07D51A1DAD0C04A4}" {
+    }
+   }
+   coords 0 0.38 0
+   scale 0.55
+  }
+  GenericEntity {
+   ID "655E02E2A656ED82"
+   components {
+    MeshObject "{E2BED1E639B12654}" {
+     Object "{86C88944D7673B84}Assets/Vehicles/Wheeled/UAZ469/VehParts/UAZ469_seats_rear.xob"
+    }
+    Hierarchy "{444834278529D918}" {
+    }
+   }
+   coords 0 -0.1 0.55
+  }
+  GenericEntity {
+   ID "D8C20F179BA6AB3A"
+   components {
+    MeshObject "{33AE8735F7A0A101}" {
+     Object "{F373CB3A40DAC979}Assets/Vehicles/Wheeled/UAZ469/VehParts/UAZ469_roof_frame.xob"
+    }
+    Hierarchy "{B4829EC7FE6B36E3}" {
+    }
+   }
+   coords 0 -0.2 0.25
+  }
+  GenericEntity {
+   ID "F06EDC92A77E6101"
+   components {
+    MeshObject "{E3B0922856A2A88A}" {
+     Object "{349DC332EC520D66}Assets/Vehicles/Wheeled/M998/VehParts/M998_Brushguard.xob"
+    }
+    Hierarchy "{A172B71FFDFBE650}" {
+    }
+   }
+   coords 0 -0.2 -0.3
+  }
+  GenericEntity {
+   ID "62ABDD427A57B3C2"
+   components {
+    MeshObject "{9521196267489172}" {
+     Object "{E3C54966F779B3D1}Assets/Vehicles/Wheeled/M998/VehParts/M998_Rollbar.xob"
+    }
+    Hierarchy "{A3344DC096D2835D}" {
+    }
+   }
+   coords 0 -0.15 -0.6
+  }
+ }
+}

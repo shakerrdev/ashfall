@@ -1,0 +1,276 @@
+Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
+ ID "28A31A24C838A2BA"
+ components {
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Materials {
+    MaterialAssignClass "{C8AB2E3C08CDA1A3}" {
+     SourceMaterial "UH_1H_Body01"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{ADD81E62BB608307}" {
+     SourceMaterial "UH_1H_Interior01"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{20AF666133912593}" {
+     SourceMaterial "UH_1H_Interior02"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{B1E1D509E97A6EF5}" {
+     SourceMaterial "UH1H_Decals"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{02676977CF2BD4AE}" {
+     SourceMaterial "UH1H_Decals_int"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{5B6F9EAFC0C07476}" {
+     SourceMaterial "UH1H_Text_Decals_Ext"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{1851C72551E4A1F4}" {
+     SourceMaterial "UH_1H_Text_Decals"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{771184A5DF3F79C2}" {
+     SourceMaterial "Color_palette_02"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{B6943A734504EFFA}" {
+     SourceMaterial "Ural_4320_Lights_int"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{926940A27E2A1EEB}" {
+     SourceMaterial "m_PRT_Doors_half"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{F8A9E78486CD1966}" {
+     SourceMaterial "m_PRT_DoubleDoors_half_light"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{B248B2D8E10064C5}" {
+     SourceMaterial "m_PRT_NoLight_Block"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{A55BE5BB04DBD557}" {
+     SourceMaterial "m_PRT_Windows"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+   }
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    RegisteringComponentSlotInfo Glass_Windshield_Right {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_Windshield_Left {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_Skylight_Right {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_Skylight_Left {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_PostWindow_Left {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_PostWindow_Right {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_CrewSlider_Left {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_CrewSlider_Right {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_CrewForward_Left {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_CrewForward_Right {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_Crew_Left {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_Crew_Right {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_ChinBubble_Right {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_ChinBubble_Left {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_CargoDoor_FrontLeft {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_CargoDoor_FrontRight {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_CargoDoor_RearLeft {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Glass_CargoDoor_RearRight {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo USArmyDecal {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Interior_TieDownPoints {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Seat_Gunners {
+     Prefab ""
+    }
+   }
+  }
+ }
+ {
+  GenericEntity {
+   ID "249314ED9CD3C50D"
+   components {
+    MeshObject "{2246525C1BBDDB8A}" {
+     Object "{D73D5FE0EEFBCD9B}Assets/Props/Industrial/BarrelMetal_01/BarrelMetal_01.xob"
+    }
+    Hierarchy "{6234159744892501}" {
+    }
+   }
+   coords -0.95 0.3 -1.3
+   angleX 90
+  }
+  GenericEntity {
+   ID "E4F0679557D0E5B5"
+   components {
+    MeshObject "{95CE7FD4A16EF1E9}" {
+     Object "{D73D5FE0EEFBCD9B}Assets/Props/Industrial/BarrelMetal_01/BarrelMetal_01.xob"
+    }
+    Hierarchy "{E55865EC887CB539}" {
+    }
+   }
+   coords -0.95 0.3 0.3
+   angleX 90
+  }
+  GenericEntity {
+   ID "3846BB1F5F9A4CE9"
+   components {
+    MeshObject "{A87F00A0151BAAA0}" {
+     Object "{D73D5FE0EEFBCD9B}Assets/Props/Industrial/BarrelMetal_01/BarrelMetal_01.xob"
+    }
+    Hierarchy "{AA6532579DEB3A51}" {
+    }
+   }
+   coords -0.95 0.3 1.9
+   angleX 90
+  }
+  GenericEntity {
+   ID "965C94BC44A6844A"
+   components {
+    MeshObject "{CA04C28D6FD40AA4}" {
+     Object "{D73D5FE0EEFBCD9B}Assets/Props/Industrial/BarrelMetal_01/BarrelMetal_01.xob"
+    }
+    Hierarchy "{8383D71266ACA102}" {
+    }
+   }
+   coords 0.95 0.3 -1.3
+   angleX 90
+  }
+  GenericEntity {
+   ID "966AB40D57A1A3C0"
+   components {
+    MeshObject "{39EA8BBF99F30D95}" {
+     Object "{D73D5FE0EEFBCD9B}Assets/Props/Industrial/BarrelMetal_01/BarrelMetal_01.xob"
+    }
+    Hierarchy "{8FA516320264AA6A}" {
+    }
+   }
+   coords 0.95 0.3 0.3
+   angleX 90
+  }
+  GenericEntity {
+   ID "046AAB878813A425"
+   components {
+    MeshObject "{7F9E82A46DC5C5A6}" {
+     Object "{D73D5FE0EEFBCD9B}Assets/Props/Industrial/BarrelMetal_01/BarrelMetal_01.xob"
+    }
+    Hierarchy "{4A21FDE79247E8FA}" {
+    }
+   }
+   coords 0.95 0.3 1.9
+   angleX 90
+  }
+  GenericEntity {
+   ID "4F4569C9D7354BCF"
+   components {
+    MeshObject "{BE86DA7B398A8F01}" {
+     Object "{A37F3027FD5051FD}Assets/Props/Industrial/Pallets/Pallet_01.xob"
+    }
+    Hierarchy "{210CF0EA4D5A0555}" {
+    }
+   }
+   coords 0 0.62 -1.1
+   angleY 90
+  }
+  GenericEntity {
+   ID "3AFC5D05BBEEB5A0"
+   components {
+    MeshObject "{EF357627145DEA10}" {
+     Object "{A37F3027FD5051FD}Assets/Props/Industrial/Pallets/Pallet_01.xob"
+    }
+    Hierarchy "{2353FF77FA9A239A}" {
+    }
+   }
+   coords 0 0.62 0.1
+   angleY 90
+  }
+  GenericEntity {
+   ID "1803806C4DC2F052"
+   components {
+    MeshObject "{868A98AA84D23D92}" {
+     Object "{A37F3027FD5051FD}Assets/Props/Industrial/Pallets/Pallet_01.xob"
+    }
+    Hierarchy "{08A97A19E3037FAA}" {
+    }
+   }
+   coords 0 0.62 1.3
+   angleY 90
+  }
+  GenericEntity {
+   ID "3A94F49781A4BE50"
+   components {
+    MeshObject "{66E1240C99DDD933}" {
+     Object "{BD464F28742DD539}Assets/Props/Industrial/CrawlerCraneWreck_01/CrawlerCraneWreck_01_cabin.xob"
+    }
+    Hierarchy "{D9F89D51EBE132F4}" {
+    }
+   }
+   coords 0 0.05 1.45
+   scale 0.45
+  }
+  GenericEntity {
+   ID "F290D73096CA4B55"
+   components {
+    MeshObject "{41C649068D4C6E26}" {
+     Object "{95DEE4E8EB6A2853}Assets/Props/Industrial/CrawlerCraneWreck_01/CrawlerCraneWreck_01_arm_a.xob"
+    }
+    Hierarchy "{7BEF8CF07A3D4705}" {
+    }
+   }
+   coords 0 1.55 -4.6
+   angleX -4
+   scale 0.42
+  }
+  GenericEntity {
+   ID "C8A585A06A774814"
+   components {
+    MeshObject "{79897EDB81877BD3}" {
+     Object "{0CC05D71F68D19C3}Assets/Props/Industrial/CrawlerCraneWreck_01/CrawlerCraneWreck_01_arm_b.xob"
+    }
+    Hierarchy "{64629F2267DF5E02}" {
+    }
+   }
+   coords 0 1.85 -7.9
+   angleX -4
+   scale 0.3
+  }
+ }
+}
