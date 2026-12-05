@@ -83,6 +83,8 @@ class ASH_LayoutTool
 				continue;
 			}
 
+			entity.SetWorldTransform(transform);
+			entity.Update();
 			s_aSpawned.Insert(entity);
 			spawned++;
 		}

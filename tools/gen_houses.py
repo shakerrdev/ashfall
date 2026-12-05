@@ -30,6 +30,14 @@ P = {
     "crate_wood": ("GenericEntity", "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et"),
     "planks": ("GenericEntity", "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et"),
     "pallet": ("GenericEntity", "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et"),
+    "gate_green4": ("StaticModelEntity", "{A243DD5224FA72CF}Prefabs/Structures/BuildingParts/Doors/DoorSet_WoodenWall_02_Gate_green.et"),
+    "gate_plank5": ("StaticModelEntity", "{A92AE33D1BA3E0B9}Prefabs/Structures/BuildingParts/Doors/DoorSet_WoodenWall_01_Gate.et"),
+    "gate_rust_big": ("StaticModelEntity", "{8B6AF6E16B1FFA65}Prefabs/Structures/BuildingParts/Doors/Door_TinWall_01_rusty/DoorSet_TinWall_01_Gate_rusty.et"),
+    "green_pole": ("SCR_DestructibleEntity", "{6BB2540CAAD4120B}Prefabs/Structures/Walls/Wooden/WoodenWall_02/WoodenWall_02_Pole.et"),
+    "smallroof": ("GenericEntity", "{0A87B5B82979BC0A}Prefabs/Structures/BuildingParts/Misc/SmallRoof_01.et"),
+    "roof_debris": ("StaticModelEntity", "{1E0BC50E7000DEFD}Prefabs/Structures/Debris/Debris_HouseVillage/Debris_HouseVillage_Metal_Roof_v1.et"),
+    "wood2": ("SCR_DestructibleEntity", "{63EC0D3983F96A5C}Prefabs/Structures/Walls/Wooden/WoodenWall_02/WoodenWall_02_2m.et"),
+    "wood4": ("SCR_DestructibleEntity", "{13219FE011DD3FEF}Prefabs/Structures/Walls/Wooden/WoodenWall_02/WoodenWall_02_4m_A.et"),
     "hedgehog": ("StaticModelEntity", "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et"),
 }
 
