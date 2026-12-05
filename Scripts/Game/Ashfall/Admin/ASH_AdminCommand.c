@@ -148,6 +148,11 @@ class ASH_AdminCommand : ScrServerCommand
 				return Layout(args, issuerId);
 			case "view":
 				return Ok(ASH_LayoutTool.View(ASH_AdminActions.GetCharacter(issuerId), args));
+			case "showcase":
+				if (args.Count() < 2)
+					return Err("Usage: #ash showcase <vehicle name>");
+
+				return Ok(ASH_LayoutTool.Showcase(ASH_AdminActions.GetCharacter(issuerId), args[1]));
 			case "crash":
 				return OnTarget(ASH_EAdminAction.CRASH_SITE, args, 1, issuerId);
 			case "vehicles":

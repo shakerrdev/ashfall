@@ -8,6 +8,7 @@ class ASH_LayoutTool
 	protected static bool s_bAnchored;
 	protected static vector s_vOrigin;
 	protected static float s_fYaw;
+	protected static IEntity s_Showcase;
 
 	static string Load(IEntity character, string name, bool reanchor)
 	{
@@ -141,6 +142,24 @@ class ASH_LayoutTool
 			case "gate": eye = Vector(0.8, 1.7, 8); target = Vector(0, 1.1, 4.5); break;
 			case "gatein": eye = Vector(-0.8, 1.7, 3.4); target = Vector(0, 1.1, 4.5); break;
 			case "inside": eye = Vector(1.8, 1.6, 1.5); target = Vector(-2, 0.8, -1.5); break;
+			case "orbit":
+			{
+				float angle = 0;
+				float radius = 9;
+				float height = 3;
+				if (args.Count() > 2)
+					angle = args[2].ToFloat();
+				if (args.Count() > 3)
+					radius = args[3].ToFloat();
+				if (args.Count() > 4)
+					height = args[4].ToFloat();
+
+				float radians = angle * Math.DEG2RAD;
+				eye = Vector(Math.Sin(radians) * radius, height, Math.Cos(radians) * radius);
+				target = Vector(0, 1.3, 0);
+				name = "orbit " + angle;
+				break;
+			}
 			default:
 				if (args.Count() < 7)
 					return "Views: front back left right corner top roof door gate gatein inside off, or x y z tx ty tz";
@@ -158,6 +177,61 @@ class ASH_LayoutTool
 			return "Camera failed";
 
 		return "View " + name;
+	}
+
+	static string Showcase(IEntity character, string name)
+	{
+		if (!character)
+			return "No character";
+
+		name.ToLower();
+		ASH_VehicleEntry match;
+		foreach (ASH_VehicleEntry entry : ASH_VehicleManagerComponent.GetEntries())
+		{
+			string entryName = entry.m_sName;
+			entryName.ToLower();
+			entryName.Replace(" ", "");
+			if (entryName.Contains(name))
+			{
+				match = entry;
+				break;
+			}
+		}
+
+		if (!match)
+			return "No vehicle called " + name;
+
+		Resource resource = Resource.Load(match.m_sPrefab);
+		if (!resource || !resource.IsValid())
+			return "Can't load " + match.m_sPrefab;
+
+		if (s_Showcase)
+			SCR_EntityHelper.DeleteEntityAndChildren(s_Showcase);
+
+		vector transform[4];
+		character.GetWorldTransform(transform);
+		vector forward = transform[2];
+		forward[1] = 0;
+		forward.Normalize();
+		BaseWorld world = character.GetWorld();
+		vector position = character.GetOrigin() + forward * 12;
+		position[1] = world.GetSurfaceY(position[0], position[2]);
+
+		s_vOrigin = position;
+		s_fYaw = forward.ToYaw() + 90;
+		s_bAnchored = true;
+
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		vector spawn[4];
+		Math3D.AnglesToMatrix(Vector(s_fYaw, 0, 0), spawn);
+		spawn[3] = position + Vector(0, 0.4, 0);
+		params.Transform = spawn;
+		s_Showcase = GetGame().SpawnEntityPrefab(resource, world, params);
+		if (!s_Showcase)
+			return "Spawn failed";
+
+		return "Showcase " + match.m_sName;
 	}
 
 	static void Clear()
