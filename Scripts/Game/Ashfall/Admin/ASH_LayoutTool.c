@@ -3,6 +3,8 @@ class ASH_LayoutTool
 	static const string DIRECTORY = "$profile:Ashfall/layouts/";
 
 	protected static ref array<IEntity> s_aSpawned = {};
+	protected static ref array<vector> s_aPositions = {};
+	protected static ref array<vector> s_aAngles = {};
 	protected static bool s_bAnchored;
 	protected static vector s_vOrigin;
 	protected static float s_fYaw;
@@ -82,13 +84,31 @@ class ASH_LayoutTool
 				continue;
 			}
 
-			entity.SetWorldTransform(transform);
-			entity.Update();
 			s_aSpawned.Insert(entity);
+			s_aPositions.Insert(transform[3]);
+			s_aAngles.Insert(Vector(s_fYaw + parts[4].ToFloat(), parts[5].ToFloat(), parts[6].ToFloat()));
 			spawned++;
 		}
 
+		Reposition();
+		GetGame().GetCallqueue().CallLater(Reposition, 500);
+		GetGame().GetCallqueue().CallLater(Reposition, 1500);
 		return string.Format("Layout %1: %2 pieces, %3 failed", name, spawned, failed);
+	}
+
+	protected static void Reposition()
+	{
+		foreach (int i, IEntity entity : s_aSpawned)
+		{
+			if (!entity)
+				continue;
+
+			vector transform[4];
+			Math3D.AnglesToMatrix(s_aAngles[i], transform);
+			transform[3] = s_aPositions[i];
+			entity.SetWorldTransform(transform);
+			entity.Update();
+		}
 	}
 
 	static string View(IEntity character, array<string> args)
@@ -149,5 +169,7 @@ class ASH_LayoutTool
 		}
 
 		s_aSpawned.Clear();
+		s_aPositions.Clear();
+		s_aAngles.Clear();
 	}
 }

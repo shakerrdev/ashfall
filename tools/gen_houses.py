@@ -38,10 +38,21 @@ P = {
     "roof_debris": ("StaticModelEntity", "{1E0BC50E7000DEFD}Prefabs/Structures/Debris/Debris_HouseVillage/Debris_HouseVillage_Metal_Roof_v1.et"),
     "wood2": ("SCR_DestructibleEntity", "{63EC0D3983F96A5C}Prefabs/Structures/Walls/Wooden/WoodenWall_02/WoodenWall_02_2m.et"),
     "wood4": ("SCR_DestructibleEntity", "{13219FE011DD3FEF}Prefabs/Structures/Walls/Wooden/WoodenWall_02/WoodenWall_02_4m_A.et"),
+    "tin_green": ("SCR_DestructibleEntity", "@ASH_P_TinGreen"),
+    "door_metal": ("GenericEntity", "{1E01D526381C4B60}Prefabs/Structures/BuildingParts/Doors/DoorSet_MetalDoor_01_R_EXT.et"),
+    "door_prison": ("GenericEntity", "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et"),
+    "door_bunker": ("GenericEntity", "{C3278C09EC34914A}Prefabs/Structures/BuildingParts/Doors/Door_Bunker_02/DoorSet_Bunker_02_A_RIGHT_EXT_ST_B.et"),
+    "door_metal_a": ("GenericEntity", "{82705E62BB2D247E}Prefabs/Structures/BuildingParts/Doors/DoorSet_Metal_01_A_EXT_B.et"),
+    "fence1_2": ("SCR_DestructibleEntity", "{3A52FC23A1DCAE53}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_2m.et"),
+    "fence1_pole": ("SCR_DestructibleEntity", "{FBDCA11BD8FB4220}Prefabs/Structures/Walls/Wooden/WoodenFence_01/WoodenFence_01_Pole.et"),
+    "fence1_gate": ("StaticModelEntity", "{9CB0B2BE02D86B08}Prefabs/Structures/BuildingParts/Doors/DoorSet_WoodenFence_01_Gate.et"),
+    "fence3_2": ("SCR_DestructibleEntity", "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et"),
+    "fence3_pole": ("SCR_DestructibleEntity", "{F03726940E5EB74C}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_Pole.et"),
+    "fence3_gate": ("StaticModelEntity", "{975B3531D47D9E64}Prefabs/Structures/BuildingParts/Doors/DoorSet_WoodenFence_03_Gate.et"),
     "hedgehog": ("StaticModelEntity", "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et"),
 }
 
-LENGTHS = {"green2": 2.04, "green4": 4.07, "plank2": 2.06, "plank4": 4.06, "tin3": 3.06, "rust3": 3.06}
+LENGTHS = {"tin_green": 3.06, "fence1_2": 2.06, "fence3_2": 2.01, "green2": 2.04, "green4": 4.07, "plank2": 2.06, "plank4": 4.06, "tin3": 3.06, "rust3": 3.06}
 WALLS = {"green2", "green4", "plank2", "plank4", "tin3", "rust3", "gate_rust", "gate_plank5", "gate_rust_big", "gate_green4", "door_weathered", "door_plain"}
 
 FLOOR_TOP = 0.24
@@ -50,6 +61,26 @@ FENCE_Z = 4.5
 GATE_WIDTH = 1.49
 HOUSE_X = 2.6
 HOUSE_Z = 2.035
+
+
+PART_PREFABS = {
+    "ASH_P_TinGreen": (
+        "SCR_DestructibleEntity",
+        "{DF3905E54137495D}Prefabs/Structures/Walls/Metal/TinWall_01/TinWall_01_3m.et",
+        [
+            ' components {',
+            '  MeshObject "{56DE7C8DCD0F4E0A}" {',
+            '   Materials {',
+            '    MaterialAssignClass "{5A3C1E7B2D4F6081}" {',
+            '     SourceMaterial "TinWall_01"',
+            '     AssignedMaterial "{20587DE3A21024DD}Assets/Props/Construction/ContainerMetal_01/data/MetalContainer_01_Green.emat"',
+            '    }',
+            '   }',
+            '  }',
+            ' }',
+        ],
+    ),
+}
 
 
 def hex_id(*parts):
@@ -207,6 +238,7 @@ def ref(name):
 
 def child(owner, index, part):
     cls, prefab = P[part["kind"]]
+    prefab = resolve(prefab)
     lines = [
         f'  {cls} : "{prefab}" {{',
         f'   ID "{hex_id(owner, "child", index)}"',
@@ -341,11 +373,36 @@ def build(house, stage, stages, parts):
 
 
 def export_layout(house, parts, folder):
-    (folder / "parts.txt").write_text("\n".join(f"{k}|{v[1]}" for k, v in P.items()) + "\n", newline="\n")
+    (folder / "parts.txt").write_text("\n".join(f"{k}|{resolve(v[1])}" for k, v in P.items()) + "\n", newline="\n")
     lines = []
     for part in parts:
         lines.append(f'{part["kind"]} {part["x"]:g} {part["y"]:g} {part["z"]:g} {part["yaw"]:g} {part["pitch"]:g} 0')
     (folder / f'{house["type"].lower()}.txt').write_text("\n".join(lines) + "\n", newline="\n")
+
+
+def resolve(prefab):
+    if prefab.startswith("@"):
+        name = prefab[1:]
+        return f"{{{guid_for_part(name)}}}{FOLDER}/Parts/{name}.et"
+    return prefab
+
+
+def guid_for_part(name):
+    meta = OUT / "Parts" / f"{name}.et.meta"
+    if meta.exists():
+        return meta.read_text().split('"{', 1)[1].split("}", 1)[0]
+    return hex_id(name, "guid")
+
+
+def write_parts():
+    folder = OUT / "Parts"
+    folder.mkdir(exist_ok=True)
+    for name, (cls, base, extra) in PART_PREFABS.items():
+        lines = [f'{cls} : "{base}" {{', f' ID "{hex_id(name, "root")}"'] + extra + [" placement none", "}"]
+        (folder / f"{name}.et").write_text("\n".join(lines) + "\n", newline="\n")
+        meta_path = folder / f"{name}.et.meta"
+        if not meta_path.exists():
+            meta_path.write_text(meta(guid_for_part(name), f"{FOLDER}/Parts/{name}.et"), newline="\n")
 
 
 def main():
@@ -357,6 +414,7 @@ def main():
             export_layout(house, house["parts"](), folder)
         return
 
+    write_parts()
     for house in HOUSES:
         parts = house["parts"]()
         stages = max(p["stage"] for p in parts)

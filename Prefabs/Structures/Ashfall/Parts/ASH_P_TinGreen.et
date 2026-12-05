@@ -1,0 +1,14 @@
+SCR_DestructibleEntity : "{DF3905E54137495D}Prefabs/Structures/Walls/Metal/TinWall_01/TinWall_01_3m.et" {
+ ID "F7E3CF8B69E9B0B2"
+ components {
+  MeshObject "{56DE7C8DCD0F4E0A}" {
+   Materials {
+    MaterialAssignClass "{5A3C1E7B2D4F6081}" {
+     SourceMaterial "TinWall_01"
+     AssignedMaterial "{20587DE3A21024DD}Assets/Props/Construction/ContainerMetal_01/data/MetalContainer_01_Green.emat"
+    }
+   }
+  }
+ }
+ placement none
+}
