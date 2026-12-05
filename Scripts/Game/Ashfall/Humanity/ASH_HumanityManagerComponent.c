@@ -139,7 +139,7 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 		if (!Replication.IsServer())
 			return;
 
-		GetGame().GetCallqueue().CallLater(RestoreRecord, 500, false, playerId);
+		GetGame().GetCallqueue().CallLater(RestoreRecord, 500, false, playerId, 0);
 		GetGame().GetCallqueue().CallLater(AnnounceJoin, 3000, false, playerId);
 	}
 
