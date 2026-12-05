@@ -135,7 +135,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 
 		next.Setup(house.GetOwnerIdentity(), house.GetCode(), house.GetAllowedIdentities(), house.IsLocked());
 		m_aRemoving.Insert(house);
-		SCR_EntityHelper.DeleteEntityAndChildren(old);
+		DeleteHouseEntity(old);
 		Register(next);
 		Save();
 		return true;
@@ -167,8 +167,89 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 			return;
 
 		m_aRemoving.Insert(house);
-		SCR_EntityHelper.DeleteEntityAndChildren(house.GetOwner());
+		DeleteHouseEntity(house.GetOwner());
 		GetGame().GetCallqueue().CallLater(Save, 100, false);
+	}
+
+	static void DeleteHouseEntity(IEntity root)
+	{
+		if (!root)
+			return;
+
+		set<string> parts = new set<string>();
+		EntityPrefabData data = root.GetPrefabData();
+		if (data)
+		{
+			Resource resource = Resource.Load(data.GetPrefabName());
+			if (resource && resource.IsValid())
+			{
+				IEntitySource source = resource.GetResource().ToEntitySource();
+				for (int i = 0, count = source.GetNumChildren(); i < count; i++)
+				{
+					BaseContainer ancestor = source.GetChild(i).GetAncestor();
+					if (ancestor)
+						parts.Insert(ancestor.GetResourceName());
+				}
+			}
+		}
+
+		array<IEntity> loose = {};
+		vector origin = root.GetOrigin();
+		IEntity child = root.GetChildren();
+		while (child)
+		{
+			loose.Insert(child);
+			child = child.GetSibling();
+		}
+
+		s_aLooseParts = parts;
+		s_aLooseFound = {};
+		s_Root = root;
+		root.GetWorld().QueryEntitiesBySphere(origin, 9, OnLoosePart, null, EQueryEntitiesFlags.ALL);
+		foreach (IEntity found : s_aLooseFound)
+		{
+			if (loose.Find(found) < 0)
+				loose.Insert(found);
+		}
+
+		s_aLooseFound = null;
+		s_aLooseParts = null;
+		s_Root = null;
+		foreach (IEntity entity : loose)
+		{
+			if (entity)
+				SCR_EntityHelper.DeleteEntityAndChildren(entity);
+		}
+
+		SCR_EntityHelper.DeleteEntityAndChildren(root);
+	}
+
+	protected static ref set<string> s_aLooseParts;
+	protected static ref array<IEntity> s_aLooseFound;
+	protected static IEntity s_Root;
+
+	protected static bool OnLoosePart(IEntity entity)
+	{
+		if (entity == s_Root || entity.GetParent() == s_Root)
+			return true;
+
+		EntityPrefabData data = entity.GetPrefabData();
+		if (!data)
+			return true;
+
+		BaseContainer prefab = data.GetPrefab();
+		for (int depth = 0; prefab && depth < 4; depth++)
+		{
+			if (s_aLooseParts.Contains(prefab.GetResourceName()))
+			{
+				s_aLooseFound.Insert(entity);
+				return true;
+			}
+
+			prefab = prefab.GetAncestor();
+		}
+
+		return true;
 	}
 
 	array<ASH_HouseLockComponent> GetHouses()
