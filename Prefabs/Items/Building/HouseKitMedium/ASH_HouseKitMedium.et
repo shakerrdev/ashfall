@@ -4,8 +4,8 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
   InventoryItemComponent "{5222EB4D0C73006B}" {
    Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
     ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
-     Name "Medium House Kit"
-     Description "Everything needed to build a village house with a code lock. Use it facing an open, flat spot."
+     Name "Bandit House Kit"
+     Description "Everything needed to build a level 1 bandit house: a plank shed with a code lock, a plank fence and a ring of hedgehogs. Use it facing an open, flat spot."
     }
     ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
      SizeSetupStrategy Manual
@@ -61,9 +61,9 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
   }
   SCR_ConsumableItemComponent "{B29964946EE3E3D7}" {
    m_ConsumableEffect ASH_ConsumableEffect "{DFC4E5AE77430B2F}" {
-    m_sHousePrefab "{2342AC38728FA3FC}Prefabs/Structures/Ashfall/ASH_House_Medium.et"
+    m_sHousePrefab "{744ADD4EF39C7F43}Prefabs/Structures/Ashfall/ASH_House_BanditL1.et"
     m_fBuildDistance 11
-    m_fClearRadius 8
+    m_fClearRadius 9
    }
   }
  }
