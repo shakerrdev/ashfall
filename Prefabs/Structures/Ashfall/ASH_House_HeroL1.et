@@ -1,0 +1,352 @@
+SCR_DestructibleBuildingEntity : "{1439DAF1055016CD}Prefabs/Structures/Military/Houses/ShedMilitary_01/ShedMilitary_E_01.et" {
+ ID "33F016BA569E03EA"
+ components {
+  ASH_HouseLockComponent "{5D02C9EE94F44192}" {
+  }
+  ActionsManagerComponent "{2848A5257CF7DCFF}" {
+   ActionContexts {
+    UserActionContext "{586F5851CACE783C}" {
+     ContextName "ash_house"
+     Position PointInfo "{6BBB914F136F57E3}" {
+      Offset 0 1.5 0
+     }
+     Radius 6
+    }
+   }
+   additionalActions {
+    ASH_EnterCodeAction "{DA165E9D018AF21C}" {
+     ParentContextList {
+      "ash_house"
+     }
+     UIInfo UIInfo "{986513A39DD1C79E}" {
+      Name "Enter door code"
+     }
+     VisibilityRange 10
+    }
+    ASH_ToggleLockAction "{4FFA1546ABC78BBE}" {
+     ParentContextList {
+      "ash_house"
+     }
+     UIInfo UIInfo "{BDCF1A95B8239B4F}" {
+      Name "Lock doors"
+     }
+     VisibilityRange 10
+    }
+    ASH_ShowCodeAction "{C8DB7B72C419C967}" {
+     ParentContextList {
+      "ash_house"
+     }
+     UIInfo UIInfo "{3C9C76FB7F806962}" {
+      Name "Show door code"
+     }
+     VisibilityRange 10
+    }
+    ASH_ChangeCodeAction "{FC5D95580DFA7B27}" {
+     ParentContextList {
+      "ash_house"
+     }
+     UIInfo UIInfo "{718AD037E915989E}" {
+      Name "Change door code"
+     }
+     VisibilityRange 10
+    }
+   }
+  }
+ }
+ {
+  SCR_DestructibleEntity : "{403A3EB785E80867}Prefabs/Structures/Walls/Wooden/WoodenFence_02/WoodenFence_02_4m.et" {
+   ID "C45C8454753E8755"
+   components {
+    Hierarchy "{ECD27526F6A82940}" {
+     Enabled 1
+    }
+   }
+   coords -6 0 -6
+  }
+  SCR_DestructibleEntity : "{403A3EB785E80867}Prefabs/Structures/Walls/Wooden/WoodenFence_02/WoodenFence_02_4m.et" {
+   ID "3DD1DDF672EA2D4A"
+   components {
+    Hierarchy "{BC4400EBF6A60763}" {
+     Enabled 1
+    }
+   }
+   coords -6 0 6
+  }
+  SCR_DestructibleEntity : "{403A3EB785E80867}Prefabs/Structures/Walls/Wooden/WoodenFence_02/WoodenFence_02_4m.et" {
+   ID "78815F603239341E"
+   components {
+    Hierarchy "{EDA2854FD25111BF}" {
+     Enabled 1
+    }
+   }
+   coords -2 0 -6
+  }
+  SCR_DestructibleEntity : "{403A3EB785E80867}Prefabs/Structures/Walls/Wooden/WoodenFence_02/WoodenFence_02_4m.et" {
+   ID "508543D5E2643858"
+   components {
+    Hierarchy "{6E43B71061EE5D7B}" {
+     Enabled 1
+    }
+   }
+   coords 2 0 -6
+  }
+  SCR_DestructibleEntity : "{403A3EB785E80867}Prefabs/Structures/Walls/Wooden/WoodenFence_02/WoodenFence_02_4m.et" {
+   ID "364044AE51FDC41E"
+   components {
+    Hierarchy "{9A014F633CF6B9E7}" {
+     Enabled 1
+    }
+   }
+   coords 2 0 6
+  }
+  SCR_DestructibleEntity : "{403A3EB785E80867}Prefabs/Structures/Walls/Wooden/WoodenFence_02/WoodenFence_02_4m.et" {
+   ID "86A9ECC50F0E8749"
+   components {
+    Hierarchy "{3F9432C5A52E7035}" {
+     Enabled 1
+    }
+   }
+   coords -6 0 -2
+   angleY 90
+  }
+  SCR_DestructibleEntity : "{403A3EB785E80867}Prefabs/Structures/Walls/Wooden/WoodenFence_02/WoodenFence_02_4m.et" {
+   ID "A740381D3C31FB3A"
+   components {
+    Hierarchy "{14CBD40F26F2E6A8}" {
+     Enabled 1
+    }
+   }
+   coords 6 0 -2
+   angleY 90
+  }
+  SCR_DestructibleEntity : "{403A3EB785E80867}Prefabs/Structures/Walls/Wooden/WoodenFence_02/WoodenFence_02_4m.et" {
+   ID "E94A3716553E06B1"
+   components {
+    Hierarchy "{358AEFEFC05CFD33}" {
+     Enabled 1
+    }
+   }
+   coords -6 0 2
+   angleY 90
+  }
+  SCR_DestructibleEntity : "{403A3EB785E80867}Prefabs/Structures/Walls/Wooden/WoodenFence_02/WoodenFence_02_4m.et" {
+   ID "E1D9BB2949D1CE28"
+   components {
+    Hierarchy "{2CA926560F7B117F}" {
+     Enabled 1
+    }
+   }
+   coords 6 0 2
+   angleY 90
+  }
+  SCR_DestructibleEntity : "{403A3EB785E80867}Prefabs/Structures/Walls/Wooden/WoodenFence_02/WoodenFence_02_4m.et" {
+   ID "F0D9F4EF2C825423"
+   components {
+    Hierarchy "{992CB5980419D3FC}" {
+     Enabled 1
+    }
+   }
+   coords -6 0 6
+   angleY 90
+  }
+  SCR_DestructibleEntity : "{403A3EB785E80867}Prefabs/Structures/Walls/Wooden/WoodenFence_02/WoodenFence_02_4m.et" {
+   ID "94EA3B61DB78B846"
+   components {
+    Hierarchy "{BB4FB2F486251147}" {
+     Enabled 1
+    }
+   }
+   coords 6 0 6
+   angleY 90
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "9A6E194EC9A82B6A"
+   components {
+    Hierarchy "{A6F745E2FE12729D}" {
+     Enabled 1
+    }
+   }
+   coords -8 0 -8
+   angleY 47
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "500829C87D0FE938"
+   components {
+    Hierarchy "{B688859BC1D8FC63}" {
+     Enabled 1
+    }
+   }
+   coords -8 0 8
+   angleY 84
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "F0DB88803E4B880C"
+   components {
+    Hierarchy "{E61BF13D0360DF55}" {
+     Enabled 1
+    }
+   }
+   coords -4 0 -8
+   angleY 31
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "2EFF232C41CA0B56"
+   components {
+    Hierarchy "{B74A590F8D879B75}" {
+     Enabled 1
+    }
+   }
+   coords -4 0 8
+   angleY 68
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "CA3176D2ACCBDC4E"
+   components {
+    Hierarchy "{2D9F34192297C60D}" {
+     Enabled 1
+    }
+   }
+   coords 0 0 -8
+   angleY 15
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "0A9733C7C3200A42"
+   components {
+    Hierarchy "{E7BCE196E8CB7A99}" {
+     Enabled 1
+    }
+   }
+   coords 4 0 -8
+   angleY 52
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "83B7484519340226"
+   components {
+    Hierarchy "{2B6777CFE1617D1F}" {
+     Enabled 1
+    }
+   }
+   coords 4 0 8
+   angleY 89
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "C0FA320C9404850C"
+   components {
+    Hierarchy "{B9F76D61882EBA9B}" {
+     Enabled 1
+    }
+   }
+   coords 8 0 -8
+   angleY 36
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "770BE084C845EB50"
+   components {
+    Hierarchy "{4FDA7F46ECC82C90}" {
+     Enabled 1
+    }
+   }
+   coords 8 0 8
+   angleY 73
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "07266BAA69A7C739"
+   components {
+    Hierarchy "{468ED43AF16379F9}" {
+     Enabled 1
+    }
+   }
+   coords -8 0 -4
+   angleY 20
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "964B27954E0DBB97"
+   components {
+    Hierarchy "{8B00A3FBAC39DC1C}" {
+     Enabled 1
+    }
+   }
+   coords 8 0 -4
+   angleY 57
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "75F05E95B40B5C19"
+   components {
+    Hierarchy "{894E00885CD8D1C4}" {
+     Enabled 1
+    }
+   }
+   coords -8 0 0
+   angleY 4
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "FDCA6BDED553D720"
+   components {
+    Hierarchy "{6BAEBADC6B5B4317}" {
+     Enabled 1
+    }
+   }
+   coords 8 0 0
+   angleY 41
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "9072880BA65A0BC0"
+   components {
+    Hierarchy "{B05A02114F742A21}" {
+     Enabled 1
+    }
+   }
+   coords -8 0 4
+   angleY 78
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "FBB119CAD192F1AA"
+   components {
+    Hierarchy "{955F19C6C09D024E}" {
+     Enabled 1
+    }
+   }
+   coords 8 0 4
+   angleY 25
+  }
+  GenericEntity : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+   ID "26BD66164E6EAA33"
+   components {
+    Hierarchy "{29EDFB76DC9BCDC6}" {
+     Enabled 1
+    }
+   }
+   coords 4.4 0 -4.4
+  }
+  GenericEntity : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+   ID "DBD448BDBC601726"
+   components {
+    Hierarchy "{0083EBBC34E552DE}" {
+     Enabled 1
+    }
+   }
+   coords 4.4 0 -3.3
+   angleY 35
+  }
+  GenericEntity : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et" {
+   ID "E2ED9DCE14C8CAA3"
+   components {
+    Hierarchy "{5E0F040A3421A486}" {
+     Enabled 1
+    }
+   }
+   coords -4.3 0 -4.2
+   angleY 10
+  }
+  GenericEntity : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et" {
+   ID "77E54AEE6876E597"
+   components {
+    Hierarchy "{B188928A757EE117}" {
+     Enabled 1
+    }
+   }
+   coords -4.3 0 -3
+   angleY -5
+  }
+ }
+}
