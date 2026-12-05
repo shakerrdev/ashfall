@@ -222,6 +222,9 @@ class ASH_VehicleManagerComponent : SCR_BaseGameModeComponent
 			total += entry.m_fWeight;
 		}
 
+		if (candidates.IsEmpty() || total <= 0)
+			return null;
+
 		float roll = Math.RandomFloat(0, total);
 		foreach (ASH_VehicleEntry candidate : candidates)
 		{
@@ -229,9 +232,6 @@ class ASH_VehicleManagerComponent : SCR_BaseGameModeComponent
 			if (roll <= 0)
 				return candidate;
 		}
-
-		if (candidates.IsEmpty())
-			return null;
 
 		return candidates[candidates.Count() - 1];
 	}
