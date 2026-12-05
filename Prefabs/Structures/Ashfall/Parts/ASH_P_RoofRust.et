@@ -1,0 +1,14 @@
+GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
+ ID "93DD66CE89A51582"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{D590168F83289D84}" {
+     SourceMaterial "ConcretePanel_01"
+     AssignedMaterial "{441B9CBC8CA7AAD9}Assets/Structures/Walls/Metal/TinWall_01_rusty/Data/Tinwall_01_rusty.emat"
+    }
+   }
+  }
+ }
+ placement none
+}

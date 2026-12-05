@@ -1,0 +1,14 @@
+GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
+ ID "7E40AC06129913AB"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{3F9B49E60BB3E15F}" {
+     SourceMaterial "ConcretePanel_01"
+     AssignedMaterial "{20587DE3A21024DD}Assets/Props/Construction/ContainerMetal_01/data/MetalContainer_01_Green.emat"
+    }
+   }
+  }
+ }
+ placement none
+}

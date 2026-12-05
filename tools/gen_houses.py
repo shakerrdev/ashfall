@@ -50,17 +50,40 @@ P = {
     "fence3_pole": ("SCR_DestructibleEntity", "{F03726940E5EB74C}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_Pole.et"),
     "fence3_gate": ("StaticModelEntity", "{975B3531D47D9E64}Prefabs/Structures/BuildingParts/Doors/DoorSet_WoodenFence_03_Gate.et"),
     "hedgehog": ("StaticModelEntity", "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et"),
+    "roof_green": ("GenericEntity", "@ASH_P_RoofGreen"),
+    "roof_rust": ("GenericEntity", "@ASH_P_RoofRust"),
+    "blocker": ("ASH_InvisibleWall", ""),
 }
 
 LENGTHS = {"tin_green": 3.06, "fence1_2": 2.06, "fence3_2": 2.01, "green2": 2.04, "green4": 4.07, "plank2": 2.06, "plank4": 4.06, "tin3": 3.06, "rust3": 3.06}
-WALLS = {"green2", "green4", "plank2", "plank4", "tin3", "rust3", "gate_rust", "gate_plank5", "gate_rust_big", "gate_green4", "door_weathered", "door_plain"}
+GATES = {"gate_rust", "gate_plank5", "gate_rust_big", "gate_green4", "fence1_gate", "fence3_gate"}
+WALLS = {"tin_green", "fence1_2", "fence3_2", "fence1_gate", "fence3_gate", "green2", "green4", "plank2", "plank4", "tin3", "rust3", "gate_rust", "gate_plank5", "gate_rust_big", "gate_green4", "door_weathered", "door_plain"}
 
 FLOOR_TOP = 0.24
-FENCE_X = 4.45
+FENCE_X = 4.5
 FENCE_Z = 4.5
 GATE_WIDTH = 1.49
 HOUSE_X = 2.6
 HOUSE_Z = 2.035
+BOX_X = 2.56
+BOX_Z = 1.53
+BOX_TOP = FLOOR_TOP + 2.48
+TIN_Y = (0.1, BOX_TOP - 2.02)
+
+
+def material_swap(source, target):
+    return [
+        ' components {',
+        '  MeshObject "{5872F0EB7FA40561}" {',
+        '   Materials {',
+        f'    MaterialAssignClass "{{{hex_id(source, target)}}}" {{',
+        f'     SourceMaterial "{source}"',
+        f'     AssignedMaterial "{target}"',
+        '    }',
+        '   }',
+        '  }',
+        ' }',
+    ]
 
 
 PART_PREFABS = {
@@ -79,6 +102,16 @@ PART_PREFABS = {
             '  }',
             ' }',
         ],
+    ),
+    "ASH_P_RoofGreen": (
+        "GenericEntity",
+        "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et",
+        "@ConcretePanel_01|{20587DE3A21024DD}Assets/Props/Construction/ContainerMetal_01/data/MetalContainer_01_Green.emat",
+    ),
+    "ASH_P_RoofRust": (
+        "GenericEntity",
+        "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et",
+        "@ConcretePanel_01|{441B9CBC8CA7AAD9}Assets/Structures/Walls/Metal/TinWall_01_rusty/Data/Tinwall_01_rusty.emat",
     ),
 }
 
@@ -118,19 +151,23 @@ def foundation():
     return [piece("slab", sx, 0.13, 0, 90, 0, 1) for sx in (-1.93, 0, 1.93)]
 
 
-def shell(wall, door, roof):
-    y = FLOOR_TOP
+def tin_box(wall, door, door_width, roof):
     parts = []
-    parts += side(wall, -HOUSE_X, -0.56, HOUSE_Z, "front", y, 2)
-    parts.append(piece(door, 0, y, HOUSE_Z, 0, 0, 2))
-    parts += side(wall, 0.56, HOUSE_X, HOUSE_Z, "front", y, 2)
-    parts += side(wall, -HOUSE_X, HOUSE_X, -HOUSE_Z, "back", y, 2)
-    parts += side(wall, -HOUSE_Z, HOUSE_Z, -HOUSE_X, "left", y, 2)
-    parts += side(wall, -HOUSE_Z, HOUSE_Z, HOUSE_X, "right", y, 2)
-    roof_y = y + 2.06 + 0.07
-    for rx in (-3.06, 0):
-        parts.append(piece(roof, rx, roof_y + 0.04, 1.67, 0, 90, 2))
-        parts.append(piece(roof, rx, roof_y, -0.33, 0, 90, 2))
+    gap = door_width
+    for row, y in enumerate(TIN_Y):
+        inset = 0.06 * row
+        parts.append(piece(wall, -BOX_X, y, BOX_Z - inset, 0, 0, 2))
+        parts.append(piece(wall, BOX_X, y, -BOX_Z + inset, 180, 0, 2))
+        parts.append(piece(wall, -BOX_X + 3.06, y, -BOX_Z + inset + 0.03, 180, 0, 2))
+        parts.append(piece(wall, -BOX_X + inset, y, -BOX_Z, -90, 0, 2))
+        parts.append(piece(wall, BOX_X - inset, y, BOX_Z, 90, 0, 2))
+    filler = 2 * BOX_X - 3.06 - gap
+    if filler > 0.05:
+        for row, y in enumerate(TIN_Y):
+            parts.append(piece(wall, BOX_X - gap - 3.06, y, BOX_Z - 0.03 - 0.06 * row, 0, 0, 2))
+    parts.append(piece(door, BOX_X - door_width / 2, FLOOR_TOP, BOX_Z, 0, 0, 2))
+    for sx in (-1.93, 0, 1.93):
+        parts.append(piece(roof, sx, BOX_TOP + 0.11, 0, 90, 0, 2))
     return parts
 
 
@@ -146,23 +183,33 @@ def fence(kinds, gate, gate_width):
     return parts
 
 
+def blockers(gate_width):
+    out = []
+    half = gate_width / 2
+    run = FENCE_X - half
+    for sign in (-1, 1):
+        out.append(dict(piece("blocker", sign * (half + run / 2), 1.6, FENCE_Z, 0, 0, 2), size=(run, 3.2, 0.5)))
+    out.append(dict(piece("blocker", 0, 1.6, -FENCE_Z, 0, 0, 2), size=(2 * FENCE_X + 0.5, 3.2, 0.5)))
+    for sign in (-1, 1):
+        out.append(dict(piece("blocker", sign * FENCE_X, 1.6, 0, 90, 0, 2), size=(2 * FENCE_Z + 0.5, 3.2, 0.5)))
+    return out
+
+
 def hedgehogs(gate_width):
     out = []
-    ring_x = FENCE_X + 1.4
-    ring_z = FENCE_Z + 1.4
-    xs = [-ring_x + i * (2 * ring_x) / 4 for i in range(5)]
-    zs = [-ring_z + i * (2 * ring_z) / 4 for i in range(5)]
+    ring = FENCE_X + 1.1
+    steps = [-ring + i * ring / 2.5 for i in range(6)]
     index = 0
-    for x in xs:
-        out.append(piece("hedgehog", round(x, 2), 0, -ring_z, (index * 37) % 90, 0, 2))
+    for t in steps:
+        out.append(piece("hedgehog", round(t, 2), 0, -ring, (index * 37) % 90, 0, 2))
         index += 1
-        if abs(x) > gate_width / 2 + 0.9:
-            out.append(piece("hedgehog", round(x, 2), 0, ring_z, (index * 37) % 90, 0, 2))
+        if abs(t) > gate_width / 2 + 1.2:
+            out.append(piece("hedgehog", round(t, 2), 0, ring, (index * 37) % 90, 0, 2))
             index += 1
-    for z in zs[1:-1]:
-        out.append(piece("hedgehog", -ring_x, 0, round(z, 2), (index * 37) % 90, 0, 2))
+    for t in steps[1:-1]:
+        out.append(piece("hedgehog", -ring, 0, round(t, 2), (index * 37) % 90, 0, 2))
         index += 1
-        out.append(piece("hedgehog", ring_x, 0, round(z, 2), (index * 37) % 90, 0, 2))
+        out.append(piece("hedgehog", ring, 0, round(t, 2), (index * 37) % 90, 0, 2))
         index += 1
     return out
 
@@ -170,22 +217,20 @@ def hedgehogs(gate_width):
 def hero_l1():
     y = FLOOR_TOP
     parts = foundation()
-    parts += shell(("green4", "green2"), "door_weathered", "tin3")
-    parts += fence(("plank4", "plank2"), "gate_plank5", 4.78)
-    parts += hedgehogs(4.78)
+    parts += tin_box("tin_green", "door_metal_a", 2.06, "roof_green")
+    parts += fence(("fence3_2", "fence3_2"), "fence3_gate", 2.0)
+    parts += blockers(2.0)
+    parts += hedgehogs(2.0)
     parts += [
-        piece("bed", -1.9, y, -0.7, 0),
-        piece("table", 1.3, y, -1.5, 0),
-        piece("chair", 1.3, y, -0.75, 180),
-        piece("cabinet", 2.25, y, 0.9, -90),
-        piece("sandbags", -2.2, 0, 3.2, 0),
-        piece("crate_wood", 2.0, 0, 3.3, 90),
-        piece("crate_green", 2.0, 0.83, 3.3, 10),
-        piece("crate_green", 3.0, 0, 3.6, -20),
-        piece("barrel_blue", 3.9, 0, -3.7, 0),
-        piece("barrel_blue", 3.9, 0, -2.9, 40),
-        piece("planks", 0, 0, -3.3, 90),
-        piece("pallet", 3.8, 0, 2.6, 15),
+        piece("bed", -1.9, y, -0.75, 0),
+        piece("bed", -0.6, y, -0.75, 0),
+        piece("cabinet", 2.15, y, -0.9, -90),
+        piece("sandbags", -1.6, 0, 2.5, 0),
+        piece("crate_wood", -3.4, 0, 2.6, 90),
+        piece("crate_green", -3.4, 0.83, 2.6, 10),
+        piece("barrel_blue", 3.7, 0, -3.6, 0),
+        piece("barrel_blue", 3.7, 0, -2.9, 40),
+        piece("pallet", -3.6, 0, -3.4, 15),
     ]
     return parts
 
@@ -193,21 +238,21 @@ def hero_l1():
 def bandit_l1():
     y = FLOOR_TOP
     parts = foundation()
-    parts += shell(("plank4", "plank2"), "door_plain", "rust3")
-    parts += fence(("rust3", "rust3"), "gate_rust", 1.49)
-    parts += hedgehogs(1.49)
+    parts += tin_box("rust3", "door_metal", 1.49, "roof_rust")
+    parts += fence(("fence1_2", "fence1_2"), "fence1_gate", 2.0)
+    parts += blockers(2.0)
+    parts += hedgehogs(2.0)
     parts += [
-        piece("bed", 1.9, y, -0.7, 0),
-        piece("stove", -1.7, y, -1.6, 0),
-        piece("table", -1.2, y, 0.6, 90),
-        piece("chair", -0.5, y, 0.6, -90),
-        piece("sandbags", 2.2, 0, 3.2, 0),
-        piece("crate_wood", -2.1, 0, 3.4, 20),
-        piece("barrel_rust", -3.9, 0, -3.7, 0),
-        piece("barrel_rust", -3.1, 0, -3.8, 60),
-        piece("planks", 0.5, 0, -3.3, 90),
-        piece("pallet", -3.8, 0, 2.6, -20),
-        piece("pallet", -3.8, 0.15, 2.6, 10),
+        piece("bed", -1.9, y, -0.75, 0),
+        piece("stove", 1.9, y, -1.1, 180),
+        piece("table", 0.2, y, -0.6, 90),
+        piece("chair", 0.9, y, -0.6, -90),
+        piece("sandbags", -1.6, 0, 2.5, 0),
+        piece("crate_wood", -3.4, 0, 2.6, 20),
+        piece("barrel_rust", 3.7, 0, -3.6, 0),
+        piece("barrel_rust", 3.0, 0, -3.7, 60),
+        piece("pallet", -3.6, 0, -3.4, -20),
+        piece("pallet", -3.6, 0.15, -3.4, 10),
     ]
     return parts
 
@@ -236,7 +281,21 @@ def ref(name):
     return f"{{{guid_for(name)}}}{FOLDER}/{name}.et"
 
 
+def blocker(owner, index, part):
+    return [
+        "  ASH_InvisibleWall {",
+        f'   ID "{hex_id(owner, "child", index)}"',
+        f'   coords {part["x"]:g} {part["y"]:g} {part["z"]:g}',
+        "   placement none",
+        f'   angleY {part["yaw"]:g}',
+        f'   m_vSize {part["size"][0]:g} {part["size"][1]:g} {part["size"][2]:g}',
+        "  }",
+    ]
+
+
 def child(owner, index, part):
+    if part["kind"] == "blocker":
+        return blocker(owner, index, part)
     cls, prefab = P[part["kind"]]
     prefab = resolve(prefab)
     lines = [
@@ -362,7 +421,7 @@ def meta(guid, path):
 
 def build(house, stage, stages, parts):
     owner = stage_name(house, stage, stages)
-    fenced = any(p["kind"].startswith("gate") and p["stage"] <= stage for p in parts)
+    fenced = any(p["kind"] in GATES and p["stage"] <= stage for p in parts)
     lines = root(owner, house, stage, stages, fenced)
     lines.append(" {")
     for index, part in enumerate(parts):
@@ -376,6 +435,8 @@ def export_layout(house, parts, folder):
     (folder / "parts.txt").write_text("\n".join(f"{k}|{resolve(v[1])}" for k, v in P.items()) + "\n", newline="\n")
     lines = []
     for part in parts:
+        if part["kind"] == "blocker":
+            continue
         lines.append(f'{part["kind"]} {part["x"]:g} {part["y"]:g} {part["z"]:g} {part["yaw"]:g} {part["pitch"]:g} 0')
     (folder / f'{house["type"].lower()}.txt').write_text("\n".join(lines) + "\n", newline="\n")
 
@@ -398,6 +459,8 @@ def write_parts():
     folder = OUT / "Parts"
     folder.mkdir(exist_ok=True)
     for name, (cls, base, extra) in PART_PREFABS.items():
+        if isinstance(extra, str):
+            extra = material_swap(*extra[1:].split("|"))
         lines = [f'{cls} : "{base}" {{', f' ID "{hex_id(name, "root")}"'] + extra + [" placement none", "}"]
         (folder / f"{name}.et").write_text("\n".join(lines) + "\n", newline="\n")
         meta_path = folder / f"{name}.et.meta"

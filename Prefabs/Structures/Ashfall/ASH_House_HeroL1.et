@@ -19,7 +19,7 @@ GenericEntity {
    m_sHouseType "HeroL1"
    m_iStage 2
    m_iStageCount 2
-   m_vYardHalfSize 5.25 0 5.3
+   m_vYardHalfSize 5.3 0 5.3
   }
   ActionsManagerComponent "{2848A5257CF7DCFF}" {
    ActionContexts {
@@ -136,7 +136,7 @@ GenericEntity {
    placement none
    angleY 90
   }
-  SCR_DestructibleEntity : "{82E05DC9AB962EB3}Prefabs/Structures/Walls/Wooden/WoodenWall_02/WoodenWall_02_2m_green.et" {
+  SCR_DestructibleEntity : "{683B96065DC66AA6}Prefabs/Structures/Ashfall/Parts/ASH_P_TinGreen.et" {
    ID "508543D5E2643858"
    components {
     ClimbingDataComponent "{DBC3BE552255F379}" {
@@ -146,12 +146,12 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -2.6 0.24 2.035
+   coords -2.56 0.1 1.53
    placement none
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  GenericEntity : "{543112CE57DF65BA}Prefabs/Structures/BuildingParts/Doors/DoorSet_Shed_02_R_EXT_B_weathered.et" {
+  SCR_DestructibleEntity : "{683B96065DC66AA6}Prefabs/Structures/Ashfall/Parts/ASH_P_TinGreen.et" {
    ID "364044AE51FDC41E"
    components {
     ClimbingDataComponent "{7791EECDE3B07D7F}" {
@@ -161,10 +161,13 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 0 0.24 2.035
+   coords 2.56 0.1 -1.53
    placement none
+   angleY 180
+   MaxHealth 1000000
+   DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{82E05DC9AB962EB3}Prefabs/Structures/Walls/Wooden/WoodenWall_02/WoodenWall_02_2m_green.et" {
+  SCR_DestructibleEntity : "{683B96065DC66AA6}Prefabs/Structures/Ashfall/Parts/ASH_P_TinGreen.et" {
    ID "86A9ECC50F0E8749"
    components {
     ClimbingDataComponent "{F21D263A58E6E803}" {
@@ -174,12 +177,13 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 0.56 0.24 2.035
+   coords 0.5 0.1 -1.5
    placement none
+   angleY 180
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{79A9D4110FDDE7AD}Prefabs/Structures/Walls/Wooden/WoodenWall_02/WoodenWall_02_4m_A_green.et" {
+  SCR_DestructibleEntity : "{683B96065DC66AA6}Prefabs/Structures/Ashfall/Parts/ASH_P_TinGreen.et" {
    ID "A740381D3C31FB3A"
    components {
     ClimbingDataComponent "{720EAB7B9C145662}" {
@@ -189,13 +193,13 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 2.6 0.24 -2.035
+   coords -2.56 0.1 -1.53
    placement none
-   angleY 180
+   angleY -90
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{82E05DC9AB962EB3}Prefabs/Structures/Walls/Wooden/WoodenWall_02/WoodenWall_02_2m_green.et" {
+  SCR_DestructibleEntity : "{683B96065DC66AA6}Prefabs/Structures/Ashfall/Parts/ASH_P_TinGreen.et" {
    ID "E94A3716553E06B1"
    components {
     ClimbingDataComponent "{3DC11C260657188E}" {
@@ -205,13 +209,13 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -0.56 0.24 -1.995
+   coords 2.56 0.1 1.53
    placement none
-   angleY 180
+   angleY 90
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{79A9D4110FDDE7AD}Prefabs/Structures/Walls/Wooden/WoodenWall_02/WoodenWall_02_4m_A_green.et" {
+  SCR_DestructibleEntity : "{683B96065DC66AA6}Prefabs/Structures/Ashfall/Parts/ASH_P_TinGreen.et" {
    ID "E1D9BB2949D1CE28"
    components {
     ClimbingDataComponent "{6F7D77ADA3B5C800}" {
@@ -221,13 +225,12 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -2.6 0.24 -2.035
+   coords -2.56 0.7 1.47
    placement none
-   angleY -90
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{79A9D4110FDDE7AD}Prefabs/Structures/Walls/Wooden/WoodenWall_02/WoodenWall_02_4m_A_green.et" {
+  SCR_DestructibleEntity : "{683B96065DC66AA6}Prefabs/Structures/Ashfall/Parts/ASH_P_TinGreen.et" {
    ID "F0D9F4EF2C825423"
    components {
     ClimbingDataComponent "{97677EE12559CA19}" {
@@ -237,13 +240,13 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 2.6 0.24 2.035
+   coords 2.56 0.7 -1.47
    placement none
-   angleY 90
+   angleY 180
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{DF3905E54137495D}Prefabs/Structures/Walls/Metal/TinWall_01/TinWall_01_3m.et" {
+  SCR_DestructibleEntity : "{683B96065DC66AA6}Prefabs/Structures/Ashfall/Parts/ASH_P_TinGreen.et" {
    ID "94EA3B61DB78B846"
    components {
     ClimbingDataComponent "{CB59E3030F0DC333}" {
@@ -253,13 +256,13 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -3.06 2.41 1.67
+   coords 0.5 0.7 -1.44
    placement none
-   angleX 90
+   angleY 180
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{DF3905E54137495D}Prefabs/Structures/Walls/Metal/TinWall_01/TinWall_01_3m.et" {
+  SCR_DestructibleEntity : "{683B96065DC66AA6}Prefabs/Structures/Ashfall/Parts/ASH_P_TinGreen.et" {
    ID "9A6E194EC9A82B6A"
    components {
     ClimbingDataComponent "{CBE2FC61FD53E6A9}" {
@@ -269,13 +272,13 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -3.06 2.37 -0.33
+   coords -2.5 0.7 -1.53
    placement none
-   angleX 90
+   angleY -90
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{DF3905E54137495D}Prefabs/Structures/Walls/Metal/TinWall_01/TinWall_01_3m.et" {
+  SCR_DestructibleEntity : "{683B96065DC66AA6}Prefabs/Structures/Ashfall/Parts/ASH_P_TinGreen.et" {
    ID "500829C87D0FE938"
    components {
     ClimbingDataComponent "{47469CE9AA74E9A0}" {
@@ -285,69 +288,56 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 0 2.41 1.67
+   coords 2.5 0.7 1.53
    placement none
-   angleX 90
+   angleY 90
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{DF3905E54137495D}Prefabs/Structures/Walls/Metal/TinWall_01/TinWall_01_3m.et" {
+  GenericEntity : "{82705E62BB2D247E}Prefabs/Structures/BuildingParts/Doors/DoorSet_Metal_01_A_EXT_B.et" {
    ID "F0DB88803E4B880C"
    components {
-    ClimbingDataComponent "{B51F2444BBFA1A16}" {
-     CanClimbOver 0
-    }
     Hierarchy "{E61BF13D0360DF55}" {
      Enabled 1
     }
    }
-   coords 0 2.37 -0.33
+   coords 1.53 0.24 1.53
    placement none
-   angleX 90
-   MaxHealth 1000000
-   DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{E82F2EE016E77CD1}Prefabs/Structures/Walls/Wooden/WoodenWall_01/WoodenWall_01_weathered_2m.et" {
+  GenericEntity : "{BCB9A6D9774D4744}Prefabs/Structures/Ashfall/Parts/ASH_P_RoofGreen.et" {
    ID "2EFF232C41CA0B56"
    components {
-    ClimbingDataComponent "{DBE326595F8B5F24}" {
-     CanClimbOver 0
-    }
     Hierarchy "{B74A590F8D879B75}" {
      Enabled 1
     }
    }
-   coords -4.45 0 4.5
+   coords -1.93 2.83 0
    placement none
-   MaxHealth 1000000
-   DamageThreshold 1000000
+   angleY 90
   }
-  StaticModelEntity : "{A92AE33D1BA3E0B9}Prefabs/Structures/BuildingParts/Doors/DoorSet_WoodenWall_01_Gate.et" {
+  GenericEntity : "{BCB9A6D9774D4744}Prefabs/Structures/Ashfall/Parts/ASH_P_RoofGreen.et" {
    ID "CA3176D2ACCBDC4E"
    components {
-    ClimbingDataComponent "{D5A7CBC34BDCFB8E}" {
-     CanClimbOver 0
+    Hierarchy "{2D9F34192297C60D}" {
+     Enabled 1
     }
    }
-   coords -2.39 0 4.5
+   coords 0 2.83 0
    placement none
+   angleY 90
   }
-  SCR_DestructibleEntity : "{E82F2EE016E77CD1}Prefabs/Structures/Walls/Wooden/WoodenWall_01/WoodenWall_01_weathered_2m.et" {
+  GenericEntity : "{BCB9A6D9774D4744}Prefabs/Structures/Ashfall/Parts/ASH_P_RoofGreen.et" {
    ID "0A9733C7C3200A42"
    components {
-    ClimbingDataComponent "{766694CCBED47694}" {
-     CanClimbOver 0
-    }
     Hierarchy "{E7BCE196E8CB7A99}" {
      Enabled 1
     }
    }
-   coords 2.39 0 4.5
+   coords 1.93 2.83 0
    placement none
-   MaxHealth 1000000
-   DamageThreshold 1000000
+   angleY 90
   }
-  SCR_DestructibleEntity : "{98E2BC3984C32962}Prefabs/Structures/Walls/Wooden/WoodenWall_01/WoodenWall_01_weathered_4m.et" {
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
    ID "83B7484519340226"
    components {
     ClimbingDataComponent "{16C0C964F0DC93D1}" {
@@ -357,13 +347,12 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 4.45 0 -4.5
+   coords -4.5 0 4.5
    placement none
-   angleY 180
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{98E2BC3984C32962}Prefabs/Structures/Walls/Wooden/WoodenWall_01/WoodenWall_01_weathered_4m.et" {
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
    ID "C0FA320C9404850C"
    components {
     ClimbingDataComponent "{063D5F90A37853F3}" {
@@ -373,29 +362,22 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 0.39 0 -4.46
+   coords -3.01 0 4.46
    placement none
-   angleY 180
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{E82F2EE016E77CD1}Prefabs/Structures/Walls/Wooden/WoodenWall_01/WoodenWall_01_weathered_2m.et" {
+  StaticModelEntity : "{975B3531D47D9E64}Prefabs/Structures/BuildingParts/Doors/DoorSet_WoodenFence_03_Gate.et" {
    ID "770BE084C845EB50"
    components {
     ClimbingDataComponent "{9DA633B926B1E1A1}" {
      CanClimbOver 0
     }
-    Hierarchy "{4FDA7F46ECC82C90}" {
-     Enabled 1
-    }
    }
-   coords -2.39 0 -4.5
+   coords -1 0 4.5
    placement none
-   angleY 180
-   MaxHealth 1000000
-   DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{98E2BC3984C32962}Prefabs/Structures/Walls/Wooden/WoodenWall_01/WoodenWall_01_weathered_4m.et" {
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
    ID "07266BAA69A7C739"
    components {
     ClimbingDataComponent "{D453A8C975BC6480}" {
@@ -405,13 +387,12 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -4.45 0 -4.5
+   coords 1 0 4.5
    placement none
-   angleY -90
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{98E2BC3984C32962}Prefabs/Structures/Walls/Wooden/WoodenWall_01/WoodenWall_01_weathered_4m.et" {
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
    ID "964B27954E0DBB97"
    components {
     ClimbingDataComponent "{E5E76CCB8EFFC5A8}" {
@@ -421,13 +402,12 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -4.41 0 -0.44
+   coords 2.49 0 4.46
    placement none
-   angleY -90
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{E82F2EE016E77CD1}Prefabs/Structures/Walls/Wooden/WoodenWall_01/WoodenWall_01_weathered_2m.et" {
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
    ID "75F05E95B40B5C19"
    components {
     ClimbingDataComponent "{C7D0ED72C8DDB41B}" {
@@ -437,13 +417,13 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -4.45 0 2.44
+   coords 4.5 0 -4.5
    placement none
-   angleY -90
+   angleY 180
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{98E2BC3984C32962}Prefabs/Structures/Walls/Wooden/WoodenWall_01/WoodenWall_01_weathered_4m.et" {
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
    ID "FDCA6BDED553D720"
    components {
     ClimbingDataComponent "{4CE43AF3156F029E}" {
@@ -453,13 +433,13 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 4.45 0 4.5
+   coords 2.49 0 -4.46
    placement none
-   angleY 90
+   angleY 180
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{98E2BC3984C32962}Prefabs/Structures/Walls/Wooden/WoodenWall_01/WoodenWall_01_weathered_4m.et" {
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
    ID "9072880BA65A0BC0"
    components {
     ClimbingDataComponent "{34ECD0FDFADA130E}" {
@@ -469,13 +449,13 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 4.41 0 0.44
+   coords 0.48 0 -4.5
    placement none
-   angleY 90
+   angleY 180
    MaxHealth 1000000
    DamageThreshold 1000000
   }
-  SCR_DestructibleEntity : "{E82F2EE016E77CD1}Prefabs/Structures/Walls/Wooden/WoodenWall_01/WoodenWall_01_weathered_2m.et" {
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
    ID "FBB119CAD192F1AA"
    components {
     ClimbingDataComponent "{99D0FF6633B6B092}" {
@@ -485,240 +465,458 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords 4.45 0 -2.44
+   coords -1.53 0 -4.46
+   placement none
+   angleY 180
+   MaxHealth 1000000
+   DamageThreshold 1000000
+  }
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
+   ID "26BD66164E6EAA33"
+   components {
+    ClimbingDataComponent "{CD7EF35BD409249D}" {
+     CanClimbOver 0
+    }
+    Hierarchy "{29EDFB76DC9BCDC6}" {
+     Enabled 1
+    }
+   }
+   coords -2.49 0 -4.5
+   placement none
+   angleY 180
+   MaxHealth 1000000
+   DamageThreshold 1000000
+  }
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
+   ID "DBD448BDBC601726"
+   components {
+    ClimbingDataComponent "{CCE19A1277B360F3}" {
+     CanClimbOver 0
+    }
+    Hierarchy "{0083EBBC34E552DE}" {
+     Enabled 1
+    }
+   }
+   coords -4.5 0 -4.5
+   placement none
+   angleY -90
+   MaxHealth 1000000
+   DamageThreshold 1000000
+  }
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
+   ID "E2ED9DCE14C8CAA3"
+   components {
+    ClimbingDataComponent "{15F068477AC308C2}" {
+     CanClimbOver 0
+    }
+    Hierarchy "{5E0F040A3421A486}" {
+     Enabled 1
+    }
+   }
+   coords -4.46 0 -2.49
+   placement none
+   angleY -90
+   MaxHealth 1000000
+   DamageThreshold 1000000
+  }
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
+   ID "77E54AEE6876E597"
+   components {
+    ClimbingDataComponent "{838DEC46D8128B5C}" {
+     CanClimbOver 0
+    }
+    Hierarchy "{B188928A757EE117}" {
+     Enabled 1
+    }
+   }
+   coords -4.5 0 -0.48
+   placement none
+   angleY -90
+   MaxHealth 1000000
+   DamageThreshold 1000000
+  }
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
+   ID "F965C17FA6F6691B"
+   components {
+    ClimbingDataComponent "{CDA2E5382D43BCFC}" {
+     CanClimbOver 0
+    }
+    Hierarchy "{6D4B1C623C790ECF}" {
+     Enabled 1
+    }
+   }
+   coords -4.46 0 1.53
+   placement none
+   angleY -90
+   MaxHealth 1000000
+   DamageThreshold 1000000
+  }
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
+   ID "6FFCC780EBB82355"
+   components {
+    ClimbingDataComponent "{FE2EE414A4D33822}" {
+     CanClimbOver 0
+    }
+    Hierarchy "{09485DE75F98B03A}" {
+     Enabled 1
+    }
+   }
+   coords -4.5 0 2.49
+   placement none
+   angleY -90
+   MaxHealth 1000000
+   DamageThreshold 1000000
+  }
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
+   ID "D39D6BECE374F07C"
+   components {
+    ClimbingDataComponent "{D265FF40210346AB}" {
+     CanClimbOver 0
+    }
+    Hierarchy "{BAE2163065B63506}" {
+     Enabled 1
+    }
+   }
+   coords 4.5 0 4.5
    placement none
    angleY 90
    MaxHealth 1000000
    DamageThreshold 1000000
   }
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
+   ID "CF97A5801D1219EE"
+   components {
+    ClimbingDataComponent "{AD9C0DC8896AE4F4}" {
+     CanClimbOver 0
+    }
+    Hierarchy "{4A595A0C3AA563EE}" {
+     Enabled 1
+    }
+   }
+   coords 4.46 0 2.49
+   placement none
+   angleY 90
+   MaxHealth 1000000
+   DamageThreshold 1000000
+  }
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
+   ID "D48193C752D36223"
+   components {
+    ClimbingDataComponent "{4B963EC75613044E}" {
+     CanClimbOver 0
+    }
+    Hierarchy "{6627BFC68C5A1268}" {
+     Enabled 1
+    }
+   }
+   coords 4.5 0 0.48
+   placement none
+   angleY 90
+   MaxHealth 1000000
+   DamageThreshold 1000000
+  }
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
+   ID "C2F9B1D1C6AD12FA"
+   components {
+    ClimbingDataComponent "{B0BF67F2F934BBDF}" {
+     CanClimbOver 0
+    }
+    Hierarchy "{64AE0A90BB875E90}" {
+     Enabled 1
+    }
+   }
+   coords 4.46 0 -1.53
+   placement none
+   angleY 90
+   MaxHealth 1000000
+   DamageThreshold 1000000
+  }
+  SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
+   ID "35DB819255041394"
+   components {
+    ClimbingDataComponent "{7999C1C100435FBC}" {
+     CanClimbOver 0
+    }
+    Hierarchy "{736069E03BF28CF2}" {
+     Enabled 1
+    }
+   }
+   coords 4.5 0 -2.49
+   placement none
+   angleY 90
+   MaxHealth 1000000
+   DamageThreshold 1000000
+  }
+  ASH_InvisibleWall {
+   ID "99B2CE7234A6C156"
+   coords -2.75 1.6 4.5
+   placement none
+   angleY 0
+   m_vSize 3.5 3.2 0.5
+  }
+  ASH_InvisibleWall {
+   ID "000AE440FD0A5666"
+   coords 2.75 1.6 4.5
+   placement none
+   angleY 0
+   m_vSize 3.5 3.2 0.5
+  }
+  ASH_InvisibleWall {
+   ID "39F6BA4A598826F2"
+   coords 0 1.6 -4.5
+   placement none
+   angleY 0
+   m_vSize 9.5 3.2 0.5
+  }
+  ASH_InvisibleWall {
+   ID "5A67BBAE81915203"
+   coords -4.5 1.6 0
+   placement none
+   angleY 90
+   m_vSize 9.5 3.2 0.5
+  }
+  ASH_InvisibleWall {
+   ID "1F7A0B296AF94F92"
+   coords 4.5 1.6 0
+   placement none
+   angleY 90
+   m_vSize 9.5 3.2 0.5
+  }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "26BD66164E6EAA33"
+   ID "EA97338C804EBED5"
    components {
    }
-   coords -5.85 0 -5.9
+   coords -5.6 0 -5.6
    placement none
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "DBD448BDBC601726"
+   ID "67D0129415377EF5"
    components {
    }
-   coords -5.85 0 5.9
+   coords -5.6 0 5.6
    placement none
    angleY 37
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "E2ED9DCE14C8CAA3"
+   ID "3C9AA87BFE51BE5B"
    components {
    }
-   coords -2.92 0 -5.9
+   coords -3.36 0 -5.6
    placement none
    angleY 74
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "77E54AEE6876E597"
+   ID "3A029B262A36B8B9"
    components {
    }
-   coords 0 0 -5.9
+   coords -3.36 0 5.6
    placement none
    angleY 21
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "F965C17FA6F6691B"
+   ID "1F91C214942C596F"
    components {
    }
-   coords 2.92 0 -5.9
+   coords -1.12 0 -5.6
    placement none
    angleY 58
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "6FFCC780EBB82355"
+   ID "E307DB0800A2DDB3"
    components {
    }
-   coords 5.85 0 -5.9
+   coords 1.12 0 -5.6
    placement none
    angleY 5
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "D39D6BECE374F07C"
+   ID "E1FA1F69C2506182"
    components {
    }
-   coords 5.85 0 5.9
+   coords 3.36 0 -5.6
    placement none
    angleY 42
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "CF97A5801D1219EE"
+   ID "09B22C5EBEA3D33F"
    components {
    }
-   coords -5.85 0 -2.95
+   coords 3.36 0 5.6
    placement none
    angleY 79
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "D48193C752D36223"
+   ID "49A83485319CA5EC"
    components {
    }
-   coords 5.85 0 -2.95
+   coords 5.6 0 -5.6
    placement none
    angleY 26
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "C2F9B1D1C6AD12FA"
+   ID "2C828D260551A024"
    components {
    }
-   coords -5.85 0 0
+   coords 5.6 0 5.6
    placement none
    angleY 63
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "35DB819255041394"
+   ID "B9210D9C78CFEB7E"
    components {
    }
-   coords 5.85 0 0
+   coords -5.6 0 -3.36
    placement none
    angleY 10
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "99B2CE7234A6C156"
+   ID "2B608EB314122A91"
    components {
    }
-   coords -5.85 0 2.95
+   coords 5.6 0 -3.36
    placement none
    angleY 47
   }
   StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
-   ID "000AE440FD0A5666"
+   ID "CEB25B1CA8CDF62C"
    components {
    }
-   coords 5.85 0 2.95
+   coords -5.6 0 -1.12
    placement none
    angleY 84
   }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "2FE65187E8572DEE"
+   components {
+   }
+   coords 5.6 0 -1.12
+   placement none
+   angleY 31
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "894AFA10D678529B"
+   components {
+   }
+   coords -5.6 0 1.12
+   placement none
+   angleY 68
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "09CE6DA3EA4149C7"
+   components {
+   }
+   coords 5.6 0 1.12
+   placement none
+   angleY 15
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "FBB5D82E19F825DD"
+   components {
+   }
+   coords -5.6 0 3.36
+   placement none
+   angleY 52
+  }
+  StaticModelEntity : "{AE28D47CF26E91EA}Prefabs/Props/Military/Fortification/CzechHedgehog_01_rusty.et" {
+   ID "2A714742DC64B983"
+   components {
+   }
+   coords 5.6 0 3.36
+   placement none
+   angleY 89
+  }
   GenericEntity : "{0164749D6EAA4518}Prefabs/Props/Furniture/Bed_01.et" {
-   ID "39F6BA4A598826F2"
+   ID "3FC3B3D8C8A08750"
    components {
-    Hierarchy "{36CC4EDFF089E5BE}" {
+    Hierarchy "{CDCF69CFAF9861C4}" {
      Enabled 1
     }
    }
-   coords -1.9 0.24 -0.7
+   coords -1.9 0.24 -0.75
    placement none
   }
-  GenericEntity : "{2DB729170DBCE7BE}Prefabs/Props/Furniture/TableOld_01/TableOld_01.et" {
-   ID "5A67BBAE81915203"
+  GenericEntity : "{0164749D6EAA4518}Prefabs/Props/Furniture/Bed_01.et" {
+   ID "7CC29855A161B814"
    components {
-    Hierarchy "{D8BB0B5445829B15}" {
+    Hierarchy "{96F575698252518E}" {
      Enabled 1
     }
    }
-   coords 1.3 0.24 -1.5
+   coords -0.6 0.24 -0.75
    placement none
-  }
-  GenericEntity : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
-   ID "1F7A0B296AF94F92"
-   components {
-    Hierarchy "{EF388B5E51C58697}" {
-     Enabled 1
-    }
-   }
-   coords 1.3 0.24 -0.75
-   placement none
-   angleY 180
   }
   GenericEntity : "{934C28C99D732BDD}Prefabs/Props/Furniture/CabinetMetal_01_olive_V1.et" {
-   ID "EA97338C804EBED5"
+   ID "3C1459F2A5368901"
    components {
-    Hierarchy "{15FFF8639738826E}" {
+    Hierarchy "{837B8744333A0E81}" {
      Enabled 1
     }
    }
-   coords 2.25 0.24 0.9
+   coords 2.15 0.24 -0.9
    placement none
    angleY -90
   }
   GenericEntity : "{CFFEB23FBEA00322}Prefabs/Props/Military/Sandbags/Sandbag_01_short_burlap.et" {
-   ID "67D0129415377EF5"
+   ID "2708182B44DA588D"
    components {
-    Hierarchy "{484FBE557AB32ABF}" {
+    Hierarchy "{A6E9E71A3D9024E3}" {
      Enabled 1
     }
    }
-   coords -2.2 0 3.2
+   coords -1.6 0 2.5
    placement none
   }
   GenericEntity : "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et" {
-   ID "3C9AA87BFE51BE5B"
+   ID "1E3E548FAFACA5A4"
    components {
-    Hierarchy "{1A9E95B3F9559F86}" {
+    Hierarchy "{33551D7AB070E133}" {
      Enabled 1
     }
    }
-   coords 2 0 3.3
+   coords -3.4 0 2.6
    placement none
    angleY 90
   }
   GenericEntity : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et" {
-   ID "3A029B262A36B8B9"
+   ID "5FF46206C9385440"
    components {
-    Hierarchy "{4A92458AFADEE583}" {
+    Hierarchy "{7CFEFDF5789DCFDB}" {
      Enabled 1
     }
    }
-   coords 2 0.83 3.3
+   coords -3.4 0.83 2.6
    placement none
    angleY 10
   }
-  GenericEntity : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et" {
-   ID "1F91C214942C596F"
-   components {
-    Hierarchy "{5BA0DFBF3DDFB041}" {
-     Enabled 1
-    }
-   }
-   coords 3 0 3.6
-   placement none
-   angleY -20
-  }
   GenericEntity : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
-   ID "E307DB0800A2DDB3"
+   ID "634206DD14730B75"
    components {
-    Hierarchy "{C547632BF06930DA}" {
+    Hierarchy "{04BEA5888351A304}" {
      Enabled 1
     }
    }
-   coords 3.9 0 -3.7
+   coords 3.7 0 -3.6
    placement none
   }
   GenericEntity : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
-   ID "E1FA1F69C2506182"
+   ID "312A84CBAF6959CB"
    components {
-    Hierarchy "{8092F59CB05D67FB}" {
+    Hierarchy "{9E80417800BE2ACD}" {
      Enabled 1
     }
    }
-   coords 3.9 0 -2.9
+   coords 3.7 0 -2.9
    placement none
    angleY 40
   }
-  GenericEntity : "{67B5336A6D63CCA4}Prefabs/Props/Construction/PlankPile/PlankPile_01_Medium.et" {
-   ID "09B22C5EBEA3D33F"
-   components {
-    Hierarchy "{A54E68DBA7D42AA6}" {
-     Enabled 1
-    }
-   }
-   coords 0 0 -3.3
-   placement none
-   angleY 90
-  }
   GenericEntity : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
-   ID "49A83485319CA5EC"
+   ID "9B754CE3699759F0"
    components {
-    Hierarchy "{63CFAF1DBDEF1844}" {
+    Hierarchy "{99C983A57FD46533}" {
      Enabled 1
     }
    }
-   coords 3.8 0 2.6
+   coords -3.6 0 -3.4
    placement none
    angleY 15
   }
