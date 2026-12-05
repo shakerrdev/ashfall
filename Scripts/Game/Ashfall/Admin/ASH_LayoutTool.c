@@ -21,9 +21,8 @@ class ASH_LayoutTool
 			vector forward = transform[2];
 			forward[1] = 0;
 			forward.Normalize();
-			s_vOrigin = character.GetOrigin() + forward * 12;
-			s_vOrigin[1] = character.GetWorld().GetSurfaceY(s_vOrigin[0], s_vOrigin[2]);
-			s_fYaw = forward.ToYaw() + 180;
+			s_vOrigin = character.GetOrigin();
+			s_fYaw = forward.ToYaw();
 			s_bAnchored = true;
 		}
 
