@@ -71,7 +71,10 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "zombiesInfectScale": 1,
  "zombiesSpawnGraceSeconds": 60,
  "vehiclesEnabled": 1,
- "vehiclesCount": 10,
+ "vehiclesCount": 14,
+ "vehiclesMilitaryCount": 5,
+ "vehiclesHelicopterCount": 2,
+ "vehiclesBoatCount": 2,
  "vehiclesMaxFuel": 0.25,
  "humanityMurderPenalty": -2000,
  "humanityBanditKillReward": 500,
@@ -114,5 +117,5 @@ Everything below lives as attributes on the game mode entity in `Worlds/Ashfall_
 | `ASH_LootManagerComponent` | spawn radius, items per building, respawn and cleanup times, world cap |
 | `ASH_ZombieManagerComponent` | zombies per player, world cap, spawn and despawn distances, gunshot range, drop chance |
 | `ASH_HumanityManagerComponent` | murder penalty, bandit kill reward, recovery per minute |
-| `ASH_VehicleManagerComponent` | number of abandoned vehicles, fuel range, prefabs, refill interval |
+| `ASH_VehicleManagerComponent` | civilian, military, helicopter and boat counts, fuel range, refill interval (the vehicle list is `tools/vehicle_table.py`) |
 | `ASH_CrashSiteManagerComponent` | interval, lifetime, number of sites, loot per site |
