@@ -83,6 +83,15 @@ if (Test-Path $out) {
 }
 New-Item -ItemType Directory -Force -Path $out, $logs | Out-Null
 
+$game = Get-Process -Name 'ArmaReforgerSteam', 'ArmaReforger' -ErrorAction SilentlyContinue
+if ($game) {
+    Write-Host 'Closing the running game so the pak can be rebuilt'
+    $game | ForEach-Object { $_.CloseMainWindow() | Out-Null }
+    $game | Wait-Process -Timeout 15 -ErrorAction SilentlyContinue
+    Get-Process -Name 'ArmaReforgerSteam', 'ArmaReforger' -ErrorAction SilentlyContinue | Stop-Process -Force
+    Start-Sleep -Seconds 2
+}
+
 $workshopAddons = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\ArmaReforger\addons'
 $arguments = @(
     '-wbModule=ResourceManager',
