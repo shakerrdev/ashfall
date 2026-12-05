@@ -49,6 +49,20 @@ class ASH_FreeCamera
 		return s_Camera != null;
 	}
 
+	static bool LookAt(vector position, vector target)
+	{
+		if (!s_Camera && !Start(position, true))
+			return false;
+
+		vector transform[4];
+		Math3D.AnglesToMatrix((target - position).VectorToAngles(), transform);
+		transform[3] = position;
+		s_Camera.SetInputEnabled(false);
+		s_Camera.SetTransform(transform);
+		s_Camera.SetDirty(true);
+		return true;
+	}
+
 	static void Stop()
 	{
 		if (!s_Camera)

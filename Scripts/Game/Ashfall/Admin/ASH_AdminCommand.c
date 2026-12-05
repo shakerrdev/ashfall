@@ -146,6 +146,8 @@ class ASH_AdminCommand : ScrServerCommand
 				return OnTarget(ASH_EAdminAction.HORDE, args, 1, issuerId);
 			case "layout":
 				return Layout(args, issuerId);
+			case "view":
+				return Ok(ASH_LayoutTool.View(ASH_AdminActions.GetCharacter(issuerId), args));
 			case "crash":
 				return OnTarget(ASH_EAdminAction.CRASH_SITE, args, 1, issuerId);
 			case "vehicles":

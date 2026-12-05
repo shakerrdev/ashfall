@@ -73,6 +73,55 @@ class ASH_LayoutTool
 		return string.Format("Layout %1: %2 pieces, %3 failed", name, spawned, failed);
 	}
 
+	static string View(IEntity character, array<string> args)
+	{
+		if (args.Count() > 1 && args[1] == "off")
+		{
+			ASH_FreeCamera.Stop();
+			return "View off";
+		}
+
+		if (!s_bAnchored)
+			return "Load a layout first";
+
+		vector eye;
+		vector target = Vector(0, 1.2, 0);
+		string name = "front";
+		if (args.Count() > 1)
+			name = args[1];
+
+		switch (name)
+		{
+			case "front": eye = Vector(0, 2, 12); break;
+			case "back": eye = Vector(0, 2, -12); break;
+			case "left": eye = Vector(-12, 2, 0); break;
+			case "right": eye = Vector(12, 2, 0); break;
+			case "corner": eye = Vector(9, 6, 10); break;
+			case "top": eye = Vector(0, 18, 3); target = vector.Zero; break;
+			case "roof": eye = Vector(5, 5, 5); target = Vector(0, 2.3, 0); break;
+			case "door": eye = Vector(0.6, 1.7, 4.2); target = Vector(0, 1.2, 2); break;
+			case "gate": eye = Vector(0.8, 1.7, 8); target = Vector(0, 1.1, 4.5); break;
+			case "gatein": eye = Vector(-0.8, 1.7, 3.4); target = Vector(0, 1.1, 4.5); break;
+			case "inside": eye = Vector(1.8, 1.6, 1.5); target = Vector(-2, 0.8, -1.5); break;
+			default:
+				if (args.Count() < 7)
+					return "Views: front back left right corner top roof door gate gatein inside off, or x y z tx ty tz";
+
+				eye = Vector(args[1].ToFloat(), args[2].ToFloat(), args[3].ToFloat());
+				target = Vector(args[4].ToFloat(), args[5].ToFloat(), args[6].ToFloat());
+		}
+
+		vector anchor[4];
+		Math3D.AnglesToMatrix(Vector(s_fYaw, 0, 0), anchor);
+		anchor[3] = s_vOrigin;
+		vector worldEye = anchor[0] * eye[0] + anchor[1] * eye[1] + anchor[2] * eye[2] + anchor[3];
+		vector worldTarget = anchor[0] * target[0] + anchor[1] * target[1] + anchor[2] * target[2] + anchor[3];
+		if (!ASH_FreeCamera.LookAt(worldEye, worldTarget))
+			return "Camera failed";
+
+		return "View " + name;
+	}
+
 	static void Clear()
 	{
 		foreach (IEntity entity : s_aSpawned)
