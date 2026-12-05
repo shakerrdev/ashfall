@@ -109,6 +109,8 @@ class ASH_AdminActions
 				return SendHorde(targetId);
 			case ASH_EAdminAction.HOUSE_REMOVE:
 				return RemoveHouse(targetId);
+			case ASH_EAdminAction.HOUSE_PLACE:
+				return PlaceHouse(issuerId, text, a);
 			case ASH_EAdminAction.BROADCAST:
 				return Broadcast(text);
 			case ASH_EAdminAction.HEAL_ALL:
@@ -557,6 +559,28 @@ class ASH_AdminActions
 
 		houses.RemoveHouse(house);
 		return Ok("Removed the nearest player house");
+	}
+
+	static ASH_AdminResult PlaceHouse(int issuerId, string text, float yaw)
+	{
+		ASH_HouseManagerComponent houses = ASH_HouseManagerComponent.GetInstance();
+		if (!houses)
+			return Fail("No house manager in this scenario");
+
+		IEntity character = GetCharacter(issuerId);
+		if (!character)
+			return NoTarget();
+
+		array<string> parts = {};
+		text.Split("|", parts, false);
+		if (parts.Count() != 4)
+			return Fail("Bad house placement");
+
+		vector position = Vector(parts[1].ToFloat(), parts[2].ToFloat(), parts[3].ToFloat());
+		if (!houses.PlaceHouse(character, parts[0], position, yaw, 0, true))
+			return Fail("Could not place the house");
+
+		return Ok("House placed");
 	}
 
 	static ASH_AdminResult SendHorde(int targetId)

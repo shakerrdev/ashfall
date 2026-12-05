@@ -185,7 +185,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		}
 	}
 
-	bool PlaceHouse(IEntity user, ResourceName prefab, vector position, float yaw, float clearRadius)
+	bool PlaceHouse(IEntity user, ResourceName prefab, vector position, float yaw, float clearRadius, bool force = false)
 	{
 		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user);
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
@@ -194,7 +194,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		if (identity.IsEmpty())
 			return false;
 
-		if (OwnsHouse(identity, ASH_HouseLockComponent.HouseTypeOf(prefab)))
+		if (!force && OwnsHouse(identity, ASH_HouseLockComponent.HouseTypeOf(prefab)))
 		{
 			if (stats)
 				stats.ShowMessage("Can't build here", "You already have a house of this kind. Each survivor can own one of each.");
@@ -205,7 +205,10 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		BaseWorld world = user.GetWorld();
 		position[1] = world.GetSurfaceY(position[0], position[2]);
 
-		string problem = CheckSite(world, position, clearRadius);
+		string problem;
+		if (!force)
+			problem = CheckSite(world, position, clearRadius);
+
 		if (!problem.IsEmpty())
 		{
 			if (stats)

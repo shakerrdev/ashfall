@@ -60,6 +60,22 @@ class ASH_DevMenuUI : ChimeraMenuBase
 	protected static const float STATS_INTERVAL = 0.25;
 	protected static const ref array<string> TAB_NAMES = {"PLAYER", "TELEPORT", "ITEMS", "WORLD"};
 	protected static const ref array<int> SPAWN_AMOUNTS = {1, 5, 10, 20};
+	protected static const ref array<string> HOUSE_LABELS = {"Hero L1 foundation", "Hero L1 finished", "Bandit L1 foundation", "Bandit L1 finished", "Village house"};
+	protected static const ref array<ResourceName> HOUSE_PREFABS = {
+		"{6C78C4ABA01F9E8A}Prefabs/Structures/Ashfall/ASH_House_HeroL1_S1.et",
+		"{2C5E92046A9E5B9D}Prefabs/Structures/Ashfall/ASH_House_HeroL1.et",
+		"{85337636900820D7}Prefabs/Structures/Ashfall/ASH_House_BanditL1_S1.et",
+		"{744ADD4EF39C7F43}Prefabs/Structures/Ashfall/ASH_House_BanditL1.et",
+		"{3E1F6B0507F1BDA4}Prefabs/Structures/Ashfall/ASH_House_Large.et"
+	};
+	protected static const ref array<ResourceName> HOUSE_PREVIEWS = {
+		"{2C5E92046A9E5B9D}Prefabs/Structures/Ashfall/ASH_House_HeroL1.et",
+		"{2C5E92046A9E5B9D}Prefabs/Structures/Ashfall/ASH_House_HeroL1.et",
+		"{744ADD4EF39C7F43}Prefabs/Structures/Ashfall/ASH_House_BanditL1.et",
+		"{744ADD4EF39C7F43}Prefabs/Structures/Ashfall/ASH_House_BanditL1.et",
+		"{3E1F6B0507F1BDA4}Prefabs/Structures/Ashfall/ASH_House_Large.et"
+	};
+	protected static const ref array<float> HOUSE_RADII = {8, 8, 8, 8, 10};
 
 	protected static ASH_EDevTab s_eTab;
 	protected static int s_iTargetId;
@@ -631,6 +647,17 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		AddButton(row, "Remove all zombies", ASH_DevButton.Remote(ASH_EAdminAction.ZOMBIES_CLEAR));
 		AddButton(row, "Spawning on / off", ASH_DevButton.Remote(ASH_EAdminAction.ZOMBIES_TOGGLE));
 		AddButton(row, "Horde at target", ASH_DevButton.Remote(ASH_EAdminAction.HORDE));
+
+		AddHeading("Houses (place anywhere, no kit or limit)");
+		row = AddRow();
+		foreach (int houseIndex, string houseLabel : HOUSE_LABELS)
+		{
+			if (houseIndex == 4)
+				row = AddRow();
+
+			AddButton(row, houseLabel, ASH_DevButton.Local("house", houseIndex));
+		}
+
 		AddButton(row, "Remove house near target", ASH_DevButton.Remote(ASH_EAdminAction.HOUSE_REMOVE));
 
 		AddHeading("Vehicles");
@@ -721,6 +748,9 @@ class ASH_DevMenuUI : ChimeraMenuBase
 			case "freecam":
 				ToggleFreeCamera();
 				return;
+			case "house":
+				PlaceHouse(data.m_fA);
+				return;
 			case "gamemaster":
 				OpenEditor(false);
 				return;
@@ -728,6 +758,15 @@ class ASH_DevMenuUI : ChimeraMenuBase
 				OpenEditor(true);
 				return;
 		}
+	}
+
+	protected void PlaceHouse(int index)
+	{
+		if (index < 0 || index >= HOUSE_PREFABS.Count())
+			return;
+
+		Close();
+		ASH_HousePlacement.StartAdmin(HOUSE_PREFABS[index], HOUSE_PREVIEWS[index], HOUSE_RADII[index]);
 	}
 
 	protected void CycleTarget(int direction)

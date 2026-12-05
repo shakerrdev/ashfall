@@ -15,6 +15,7 @@ class ASH_HousePlacement
 
 	protected ResourceName m_sKit;
 	protected ResourceName m_sHouse;
+	protected ResourceName m_sAdminPrefab;
 	protected float m_fClearRadius;
 	protected IEntity m_Preview;
 	protected vector m_vPosition;
@@ -45,6 +46,13 @@ class ASH_HousePlacement
 			return;
 
 		s_Instance = placement;
+	}
+
+	static void StartAdmin(ResourceName house, ResourceName preview, float clearRadius)
+	{
+		Start(string.Empty, preview, clearRadius);
+		if (s_Instance)
+			s_Instance.m_sAdminPrefab = house;
 	}
 
 	static void Stop()
@@ -174,7 +182,9 @@ class ASH_HousePlacement
 		m_sShownProblem = m_sProblem;
 		m_bHintShown = true;
 		string text = "Look where the house should go. Mouse wheel rotates it, left click builds it, right click cancels.";
-		if (!m_sProblem.IsEmpty())
+		if (!m_sProblem.IsEmpty() && !m_sAdminPrefab.IsEmpty())
+			text = m_sProblem + " Admin placement builds it anyway.\n\n" + text;
+		else if (!m_sProblem.IsEmpty())
 			text = m_sProblem + "\n\n" + text;
 
 		SCR_HintManagerComponent.ShowCustomHint(text, "Place house", 600, true);
@@ -187,6 +197,16 @@ class ASH_HousePlacement
 
 		if (!m_bChecked || vector.Distance(m_vPosition, m_vCheckedPosition) > 0.4)
 			Check(GetGame().GetWorld().GetWorldTime());
+
+		if (!m_sAdminPrefab.IsEmpty())
+		{
+			ASH_AdminComponent admin = ASH_AdminComponent.GetLocal();
+			if (admin)
+				admin.Request(ASH_EAdminAction.HOUSE_PLACE, SCR_PlayerController.GetLocalPlayerId(), m_fYaw, 0, string.Format("%1|%2|%3|%4", m_sAdminPrefab, m_vPosition[0], m_vPosition[1], m_vPosition[2]));
+
+			Finish();
+			return;
+		}
 
 		if (!m_sProblem.IsEmpty())
 			return;
