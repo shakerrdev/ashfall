@@ -105,19 +105,40 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		Save();
 	}
 
-	bool OwnsHouse(string identity, ResourceName prefab)
+	bool OwnsHouse(string identity, string houseType)
 	{
 		foreach (ASH_HouseLockComponent house : m_aHouses)
 		{
-			if (!house || house.GetOwnerIdentity() != identity)
-				continue;
-
-			EntityPrefabData data = house.GetOwner().GetPrefabData();
-			if (data && data.GetPrefabName() == prefab)
+			if (house && house.GetOwnerIdentity() == identity && house.GetHouseType() == houseType)
 				return true;
 		}
 
 		return false;
+	}
+
+	bool BuildNextStage(ASH_HouseLockComponent house, IEntity user)
+	{
+		if (!house || house.GetNextStage().IsEmpty())
+			return false;
+
+		IEntity old = house.GetOwner();
+		vector angles = old.GetYawPitchRoll();
+		IEntity building = ASH_WorldUtils.SpawnPrefab(house.GetNextStage(), old.GetOrigin(), angles[0]);
+		ASH_HouseLockComponent next = ASH_HouseLockComponent.FindFor(building);
+		if (!next)
+		{
+			if (building)
+				SCR_EntityHelper.DeleteEntityAndChildren(building);
+
+			return false;
+		}
+
+		next.Setup(house.GetOwnerIdentity(), house.GetCode(), house.GetAllowedIdentities(), house.IsLocked());
+		m_aRemoving.Insert(house);
+		SCR_EntityHelper.DeleteEntityAndChildren(old);
+		Register(next);
+		Save();
+		return true;
 	}
 
 	ASH_HouseLockComponent FindNearest(vector position, float range)
@@ -173,10 +194,10 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		if (identity.IsEmpty())
 			return false;
 
-		if (OwnsHouse(identity, prefab))
+		if (OwnsHouse(identity, ASH_HouseLockComponent.HouseTypeOf(prefab)))
 		{
 			if (stats)
-				stats.ShowMessage("Can't build here", "You already have a house of this size. Each survivor can own one of each.");
+				stats.ShowMessage("Can't build here", "You already have a house of this kind. Each survivor can own one of each.");
 
 			return false;
 		}

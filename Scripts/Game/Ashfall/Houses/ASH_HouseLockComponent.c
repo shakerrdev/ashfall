@@ -4,6 +4,23 @@ class ASH_HouseLockComponentClass : ScriptComponentClass
 
 class ASH_HouseLockComponent : ScriptComponent
 {
+	[Attribute(desc: "Houses of the same type count as one for the one-per-player limit")]
+	protected string m_sHouseType;
+
+	[Attribute("1")]
+	protected int m_iStage;
+
+	[Attribute("1")]
+	protected int m_iStageCount;
+
+	[Attribute(desc: "Prefab of the next build stage", params: "et")]
+	protected ResourceName m_sNextStage;
+
+	[Attribute("0 0 0", desc: "Half size of the fenced yard around the root; zero when there is no fence yet")]
+	protected vector m_vYardHalfSize;
+
+	protected static ref array<ASH_HouseLockComponent> s_aAll = {};
+
 	[RplProp()]
 	protected bool m_bLocked = true;
 
@@ -26,15 +43,86 @@ class ASH_HouseLockComponent : ScriptComponent
 		return ASH_HouseLockComponent.Cast(root.FindComponent(ASH_HouseLockComponent));
 	}
 
+	static string HouseTypeOf(ResourceName prefab)
+	{
+		Resource resource = Resource.Load(prefab);
+		if (!resource || !resource.IsValid())
+			return prefab;
+
+		IEntityComponentSource source = SCR_BaseContainerTools.FindComponentSource(resource, ASH_HouseLockComponent);
+		string type;
+		if (source)
+			source.Get("m_sHouseType", type);
+
+		if (type.IsEmpty())
+			return prefab;
+
+		return type;
+	}
+
+	static bool BlocksClimbing(IEntity character)
+	{
+		if (!character)
+			return false;
+
+		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(character);
+		vector position = character.GetOrigin();
+		foreach (ASH_HouseLockComponent house : s_aAll)
+		{
+			if (house && house.IsInsideYard(position) && house.IsLocked() && !house.IsAllowed(playerId))
+				return true;
+		}
+
+		return false;
+	}
+
+	bool IsInsideYard(vector position)
+	{
+		if (m_vYardHalfSize[0] <= 0 || m_vYardHalfSize[2] <= 0)
+			return false;
+
+		vector local = GetOwner().CoordToLocal(position);
+		return Math.AbsFloat(local[0]) <= m_vYardHalfSize[0] && Math.AbsFloat(local[2]) <= m_vYardHalfSize[2] && Math.AbsFloat(local[1]) < 6;
+	}
+
+	string GetHouseType()
+	{
+		if (!m_sHouseType.IsEmpty())
+			return m_sHouseType;
+
+		EntityPrefabData data = GetOwner().GetPrefabData();
+		if (data)
+			return data.GetPrefabName();
+
+		return string.Empty;
+	}
+
+	int GetStage()
+	{
+		return m_iStage;
+	}
+
+	int GetStageCount()
+	{
+		return m_iStageCount;
+	}
+
+	ResourceName GetNextStage()
+	{
+		return m_sNextStage;
+	}
+
 	override void OnPostInit(IEntity owner)
 	{
 		super.OnPostInit(owner);
+		s_aAll.Insert(this);
 		if (GetGame().InPlayMode() && Replication.IsServer())
 			GetGame().GetCallqueue().CallLater(RegisterWithManager, 0, false);
 	}
 
 	override void OnDelete(IEntity owner)
 	{
+		s_aAll.RemoveItem(this);
 		ASH_HouseManagerComponent manager = ASH_HouseManagerComponent.GetInstance();
 		if (manager)
 			manager.Unregister(this);

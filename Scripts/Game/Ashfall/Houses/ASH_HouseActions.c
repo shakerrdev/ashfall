@@ -116,6 +116,41 @@ class ASH_ShowCodeAction : ASH_HouseAction
 	}
 }
 
+class ASH_BuildStageAction : ASH_HouseAction
+{
+	override bool CanBeShownScript(IEntity user)
+	{
+		ASH_HouseLockComponent lock = GetLock();
+		return lock && !lock.GetNextStage().IsEmpty() && lock.IsAllowed(GetPlayerId(user));
+	}
+
+	override bool GetActionNameScript(out string outName)
+	{
+		ASH_HouseLockComponent lock = GetLock();
+		if (!lock)
+			return false;
+
+		outName = string.Format("Build stage %1 of %2", lock.GetStage() + 1, lock.GetStageCount());
+		return true;
+	}
+
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		if (!Replication.IsServer())
+			return;
+
+		ASH_HouseLockComponent lock = GetLock();
+		ASH_HouseManagerComponent manager = ASH_HouseManagerComponent.GetInstance();
+		if (!lock || !manager || !lock.IsAllowed(GetPlayerId(pUserEntity)))
+			return;
+
+		int stage = lock.GetStage() + 1;
+		int count = lock.GetStageCount();
+		if (manager.BuildNextStage(lock, pUserEntity))
+			Tell(pUserEntity, "House", string.Format("Stage %1 of %2 built.", stage, count));
+	}
+}
+
 modded class SCR_DoorUserAction
 {
 	override bool CanBePerformedScript(IEntity user)
