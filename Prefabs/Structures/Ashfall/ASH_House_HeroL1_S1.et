@@ -1,0 +1,127 @@
+GenericEntity {
+ ID "735355397B02FFE1"
+ components {
+  MeshObject "{CE437BFA7FA3CA32}" {
+   Object "{C7E179853641985E}Assets/Props/Industrial/ConcretePanel_01/ConcretePanel_01_V1.xob"
+  }
+  RigidBody "{CE27CBE6427D265B}" {
+   ResponseIndex "Normal"
+   ModelGeometry 1
+   Static 1
+  }
+  RplComponent "{682CAEFD05A680A5}" {
+   Enabled 1
+  }
+  Hierarchy "{EC2754589AFB0295}" {
+  }
+  ASH_HouseLockComponent "{D7D43F4BC3942BBD}" {
+   m_sHouseType "HeroL1"
+   m_iStage 1
+   m_iStageCount 2
+   m_sNextStage "{2C5E92046A9E5B9D}Prefabs/Structures/Ashfall/ASH_House_HeroL1.et"
+  }
+  ActionsManagerComponent "{287C255C558EBE7D}" {
+   ActionContexts {
+    UserActionContext "{A751029441CC45AB}" {
+     ContextName "ash_gate"
+     Position PointInfo "{F3255B48C465ED93}" {
+      Offset 0 1.3 5
+     }
+     Radius 2.5
+    }
+    UserActionContext "{786121A6FA6B6AB7}" {
+     ContextName "ash_house"
+     Position PointInfo "{DE608E009999A854}" {
+      Offset 0 1.3 2.535
+     }
+     Radius 2.5
+    }
+   }
+   additionalActions {
+    ASH_EnterCodeAction "{69B8392CF040F4EE}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{7DF71886FFA3B81E}" {
+      Name "Enter code"
+     }
+     VisibilityRange 4
+    }
+    ASH_ToggleLockAction "{EC91DFD558E2CE3F}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{C951CC6076538886}" {
+      Name "Lock"
+     }
+     VisibilityRange 4
+    }
+    ASH_ShowCodeAction "{A4C48776E584FAA4}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{E0D66A1CB04F373A}" {
+      Name "Show code"
+     }
+     VisibilityRange 4
+    }
+    ASH_ChangeCodeAction "{F86419554121690D}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{337B7618DAD97AB6}" {
+      Name "Change code"
+     }
+     VisibilityRange 4
+    }
+    ASH_BuildStageAction "{3C7E56CCF17D99E6}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{5F67CB8CA3F86F77}" {
+      Name "Build next stage"
+     }
+     VisibilityRange 4
+    }
+   }
+  }
+ }
+ Flags 0x80403 0
+ {
+  GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
+   ID "5B00D20BD7E6D1D0"
+   components {
+    Hierarchy "{10BDAEB4C8B5BE92}" {
+     Enabled 1
+    }
+   }
+   coords -1.93 0.13 0
+   angleY 90
+  }
+  GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
+   ID "CF18F26B6FEFE01B"
+   components {
+    Hierarchy "{6FF4C51E96C63150}" {
+     Enabled 1
+    }
+   }
+   coords 0 0.13 0
+   angleY 90
+  }
+  GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
+   ID "99F28D9EFB1A6D87"
+   components {
+    Hierarchy "{2AAB9CB8E5BEF299}" {
+     Enabled 1
+    }
+   }
+   coords 1.93 0.13 0
+   angleY 90
+  }
+ }
+}
