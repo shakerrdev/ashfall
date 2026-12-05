@@ -25,7 +25,6 @@ VANILLA_GROUPS = [
     ("Headgear", r"Prefabs/Characters/HeadGear/"),
     ("Uniforms", r"Prefabs/Characters/Uniforms/"),
     ("Footwear", r"Prefabs/Characters/Footwear/"),
-    ("Vehicles", r"Prefabs/Vehicles/Wheeled/(S105|S1203|UAZ469|Ural4320|M151A2|M998|M923A1|BTR70|BRDM2)/[^/]+\.et$"),
 ]
 
 EXCLUDE = re.compile(
@@ -81,9 +80,14 @@ def mod_items():
     return entries
 
 
+def vehicles():
+    from vehicle_table import VEHICLES
+    return [("Vehicles", name, prefab) for name, prefab, _, _ in VEHICLES]
+
+
 def main():
     index_path = sys.argv[1] if len(sys.argv) > 1 else str(ROOT.parent / "ashfall-vanilla/rdb-index.txt")
-    entries = ashfall_items() + mod_items() + vanilla_items(index_path)
+    entries = ashfall_items() + mod_items() + vanilla_items(index_path) + vehicles()
     rows = ",\n".join(f'\t\t"{label}|{name}|{resource}"' for label, name, resource in entries)
     OUTPUT.write_text(
         "class ASH_ItemCatalog\n{\n"
