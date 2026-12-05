@@ -583,6 +583,67 @@ class ASH_AdminActions
 		return Ok("House placed");
 	}
 
+	static ResourceName HousePrefabByName(string name)
+	{
+		switch (name)
+		{
+			case "hero":
+				return "{6C78C4ABA01F9E8A}Prefabs/Structures/Ashfall/ASH_House_HeroL1_S1.et";
+			case "herof":
+				return "{2C5E92046A9E5B9D}Prefabs/Structures/Ashfall/ASH_House_HeroL1.et";
+			case "bandit":
+				return "{85337636900820D7}Prefabs/Structures/Ashfall/ASH_House_BanditL1_S1.et";
+			case "banditf":
+				return "{744ADD4EF39C7F43}Prefabs/Structures/Ashfall/ASH_House_BanditL1.et";
+			case "village":
+				return "{3E1F6B0507F1BDA4}Prefabs/Structures/Ashfall/ASH_House_Large.et";
+		}
+
+		return ResourceName.Empty;
+	}
+
+	static ASH_AdminResult PlaceHouseInFront(int issuerId, ResourceName prefab)
+	{
+		ASH_HouseManagerComponent houses = ASH_HouseManagerComponent.GetInstance();
+		IEntity character = GetCharacter(issuerId);
+		if (!houses || !character)
+			return NoTarget();
+
+		vector transform[4];
+		character.GetWorldTransform(transform);
+		vector forward = transform[2];
+		forward[1] = 0;
+		forward.Normalize();
+		if (!houses.PlaceHouse(character, prefab, character.GetOrigin() + forward * 12, forward.ToYaw() + 180, 0, true))
+			return Fail("Could not place the house");
+
+		return Ok("House placed 12 m ahead");
+	}
+
+	static ASH_AdminResult RemoveHousesNear(int issuerId, float range)
+	{
+		ASH_HouseManagerComponent houses = ASH_HouseManagerComponent.GetInstance();
+		IEntity character = GetCharacter(issuerId);
+		if (!houses || !character)
+			return NoTarget();
+
+		array<ASH_HouseLockComponent> nearby = {};
+		foreach (ASH_HouseLockComponent house : houses.GetHouses())
+		{
+			if (house && vector.Distance(house.GetOwner().GetOrigin(), character.GetOrigin()) <= range)
+				nearby.Insert(house);
+		}
+
+		int removed;
+		foreach (ASH_HouseLockComponent house : nearby)
+		{
+			houses.RemoveHouse(house);
+			removed++;
+		}
+
+		return Ok(string.Format("Removed %1 houses", removed));
+	}
+
 	static ASH_AdminResult SendHorde(int targetId)
 	{
 		ASH_ZombieManagerComponent zombies = ASH_ZombieManagerComponent.GetInstance();
