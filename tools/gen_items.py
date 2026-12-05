@@ -38,7 +38,6 @@ def effect_block(item, item_id):
         lines.append(f"    m_fSafeWaterMinutes {num(item['safe_water_minutes'])}")
     if item.get("house_prefab"):
         lines.append(f'    m_sHousePrefab "{item["house_prefab"]}"')
-        lines.append(f"    m_fBuildDistance {num(item['build_distance'])}")
         lines.append(f"    m_fClearRadius {num(item['clear_radius'])}")
     if item.get("dries"):
         lines.append("    m_bDries 1")
@@ -69,7 +68,7 @@ def actions_block(item, item_id):
       "default"
      }}
      UIInfo UIInfo "{{{guid(item_id, "buildui")}}}" {{
-      Name "Build house here"
+      Name "Place house"
      }}
      Duration 5
     }}

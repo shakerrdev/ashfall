@@ -22,7 +22,7 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
      ItemActionAnimAttributes "{A7EF3C60DCA5FCEA}" {
       AnimationGraphTemplate "{DFFC0A34A77ADCB4}anims/workspaces/player/player_main.agr"
       ActionAnimationCommandName "CMD_HealSelf"
-      ActionAnimDuration 10
+      ActionAnimDuration 1
       AllowMovementDuringAction 1
      }
     }
@@ -53,7 +53,7 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
       "default"
      }
      UIInfo UIInfo "{59EC4DCFCCD5137C}" {
-      Name "Build house here"
+      Name "Place house"
      }
      Duration 5
     }
@@ -62,7 +62,6 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
   SCR_ConsumableItemComponent "{DCC30F2FC88186E6}" {
    m_ConsumableEffect ASH_ConsumableEffect "{D9BC6CD6A4197C16}" {
     m_sHousePrefab "{3E1F6B0507F1BDA4}Prefabs/Structures/Ashfall/ASH_House_Large.et"
-    m_fBuildDistance 13
     m_fClearRadius 10
    }
   }
