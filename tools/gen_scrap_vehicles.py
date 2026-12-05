@@ -35,9 +35,10 @@ PRAGA = {
     "name": "ASH_PragaCopter",
     "parent": "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et",
     "hide": [
-        "UH_1H_Body01", "UH_1H_Interior01", "UH_1H_Interior02", "UH1H_Decals", "UH1H_Decals_int",
-        "UH1H_Text_Decals_Ext", "UH_1H_Text_Decals", "Color_palette_02", "Ural_4320_Lights_int",
-        "m_PRT_Doors_half", "m_PRT_DoubleDoors_half_light", "m_PRT_NoLight_Block", "m_PRT_Windows",
+        "UH_1H_Body01_6224CA051369DE45", "UH_1H_Interior01_04455994F64CAB1E", "UH_1H_Interior02_5AAD70D749C12511",
+        "UH1H_Decals_8F0C257CDF7A2363", "UH1H_Decals_int_929DCC979659C6BC", "UH1H_Text_Decals_Ext_30EC8A12786836F9",
+        "m_PRT_Doors_half_CE936A913B4C878C", "m_PRT_NoLight_Block_BF0B3ECDF2E314C0", "m_PRT_DoubleDoors_half_182B20BE4A5DF38E",
+        "Color_palette_02", "Ural_4320_Lights_int", "UH_1H_Text_Decals", "m_PRT_Windows",
     ],
     "empty_slots": [
         "Glass_Windshield_Right", "Glass_Windshield_Left", "Glass_Skylight_Right", "Glass_Skylight_Left",
@@ -62,8 +63,9 @@ BUGGY = {
     "name": "ASH_ScrapBuggy",
     "parent": "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et",
     "hide": [
-        "M151A2_Body", "M151A2_Body_int", "M151A2_Dashboard", "M151A2_Decals", "M151A2_Details",
-        "M151A2_Details_int", "M151A2_Glass", "Mirror_generic",
+        "M151A2_Body", "M151A2_Body_int_EB6777DEDBC38FB3", "M151A2_Dashboard_40AFF3BF0853A645",
+        "M151A2_Decals_5574C43D5C02F1C4", "M151A2_Details", "M151A2_Details_int_A1A2EA76447618A2",
+        "M151A2_Glass_1EAC46CC5F26A753", "Mirror_generic_A47C5D03ADB1464C",
     ],
     "empty_slots": [],
     "props": [

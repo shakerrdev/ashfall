@@ -7,32 +7,32 @@ Vehicle : "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et" {
      SourceMaterial "M151A2_Body"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
-    MaterialAssignClass "{46678A55C2F28D55}" {
-     SourceMaterial "M151A2_Body_int"
+    MaterialAssignClass "{28FAD07325E7487B}" {
+     SourceMaterial "M151A2_Body_int_EB6777DEDBC38FB3"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
-    MaterialAssignClass "{E5D2AA9404DC7AEB}" {
-     SourceMaterial "M151A2_Dashboard"
+    MaterialAssignClass "{25809C39D7EBC955}" {
+     SourceMaterial "M151A2_Dashboard_40AFF3BF0853A645"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
-    MaterialAssignClass "{05D6307480B0077B}" {
-     SourceMaterial "M151A2_Decals"
+    MaterialAssignClass "{13DF7BDE0EE90173}" {
+     SourceMaterial "M151A2_Decals_5574C43D5C02F1C4"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
     MaterialAssignClass "{241CCB185AD1C00E}" {
      SourceMaterial "M151A2_Details"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
-    MaterialAssignClass "{B183D81A166A1742}" {
-     SourceMaterial "M151A2_Details_int"
+    MaterialAssignClass "{D3D6BFFEFEB52494}" {
+     SourceMaterial "M151A2_Details_int_A1A2EA76447618A2"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
-    MaterialAssignClass "{48066189986F3D74}" {
-     SourceMaterial "M151A2_Glass"
+    MaterialAssignClass "{18A2A77FDDD59669}" {
+     SourceMaterial "M151A2_Glass_1EAC46CC5F26A753"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
-    MaterialAssignClass "{B64F47F35CB05531}" {
-     SourceMaterial "Mirror_generic"
+    MaterialAssignClass "{54B29EA7A426C84C}" {
+     SourceMaterial "Mirror_generic_A47C5D03ADB1464C"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
    }

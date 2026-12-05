@@ -3,32 +3,40 @@ Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
  components {
   MeshObject "{51DAA09FEFBFC0E7}" {
    Materials {
-    MaterialAssignClass "{C8AB2E3C08CDA1A3}" {
-     SourceMaterial "UH_1H_Body01"
+    MaterialAssignClass "{F9FBD41038F3057F}" {
+     SourceMaterial "UH_1H_Body01_6224CA051369DE45"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
-    MaterialAssignClass "{ADD81E62BB608307}" {
-     SourceMaterial "UH_1H_Interior01"
+    MaterialAssignClass "{4A88BDA1733E6832}" {
+     SourceMaterial "UH_1H_Interior01_04455994F64CAB1E"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
-    MaterialAssignClass "{20AF666133912593}" {
-     SourceMaterial "UH_1H_Interior02"
+    MaterialAssignClass "{7A4ED904F6E0E711}" {
+     SourceMaterial "UH_1H_Interior02_5AAD70D749C12511"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
-    MaterialAssignClass "{B1E1D509E97A6EF5}" {
-     SourceMaterial "UH1H_Decals"
+    MaterialAssignClass "{29FB8F094D3E81EA}" {
+     SourceMaterial "UH1H_Decals_8F0C257CDF7A2363"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
-    MaterialAssignClass "{02676977CF2BD4AE}" {
-     SourceMaterial "UH1H_Decals_int"
+    MaterialAssignClass "{34D1700CD74BF638}" {
+     SourceMaterial "UH1H_Decals_int_929DCC979659C6BC"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
-    MaterialAssignClass "{5B6F9EAFC0C07476}" {
-     SourceMaterial "UH1H_Text_Decals_Ext"
+    MaterialAssignClass "{366E80B20BF3A561}" {
+     SourceMaterial "UH1H_Text_Decals_Ext_30EC8A12786836F9"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
-    MaterialAssignClass "{1851C72551E4A1F4}" {
-     SourceMaterial "UH_1H_Text_Decals"
+    MaterialAssignClass "{45F027EFA96B3D2C}" {
+     SourceMaterial "m_PRT_Doors_half_CE936A913B4C878C"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{959379DBF01CD7EE}" {
+     SourceMaterial "m_PRT_NoLight_Block_BF0B3ECDF2E314C0"
+     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
+    }
+    MaterialAssignClass "{A75AA9CCE798FE35}" {
+     SourceMaterial "m_PRT_DoubleDoors_half_182B20BE4A5DF38E"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
     MaterialAssignClass "{771184A5DF3F79C2}" {
@@ -39,16 +47,8 @@ Vehicle : "{70BAEEFC2D3FEE64}Prefabs/Vehicles/Helicopters/UH1H/UH1H.et" {
      SourceMaterial "Ural_4320_Lights_int"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
-    MaterialAssignClass "{926940A27E2A1EEB}" {
-     SourceMaterial "m_PRT_Doors_half"
-     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
-    }
-    MaterialAssignClass "{F8A9E78486CD1966}" {
-     SourceMaterial "m_PRT_DoubleDoors_half_light"
-     AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
-    }
-    MaterialAssignClass "{B248B2D8E10064C5}" {
-     SourceMaterial "m_PRT_NoLight_Block"
+    MaterialAssignClass "{1851C72551E4A1F4}" {
+     SourceMaterial "UH_1H_Text_Decals"
      AssignedMaterial "{8FBC3A6E946F056E}Common/Materials/Default_Transparent.emat"
     }
     MaterialAssignClass "{A55BE5BB04DBD557}" {
