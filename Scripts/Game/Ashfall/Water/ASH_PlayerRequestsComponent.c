@@ -18,6 +18,123 @@ class ASH_PlayerRequestsComponent : ScriptComponent
 		return ASH_PlayerRequestsComponent.Cast(controller.FindComponent(ASH_PlayerRequestsComponent));
 	}
 
+	static ASH_PlayerRequestsComponent Find(int playerId)
+	{
+		PlayerController controller = GetGame().GetPlayerManager().GetPlayerController(playerId);
+		if (!controller)
+			return null;
+
+		return ASH_PlayerRequestsComponent.Cast(controller.FindComponent(ASH_PlayerRequestsComponent));
+	}
+
+	void StartHousePlacement(ResourceName kit, ResourceName house, float clearRadius)
+	{
+		if (GetOwner() == GetGame().GetPlayerController())
+		{
+			RpcDo_StartHousePlacement(kit, house, clearRadius);
+			return;
+		}
+
+		Rpc(RpcDo_StartHousePlacement, kit, house, clearRadius);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
+	protected void RpcDo_StartHousePlacement(ResourceName kit, ResourceName house, float clearRadius)
+	{
+		ASH_HousePlacement.Start(kit, house, clearRadius);
+	}
+
+	protected static const float PLACE_REACH = 35;
+	protected static const float KIT_REACH = 6;
+	protected static const float PLACE_COOLDOWN_MS = 2000;
+	protected float m_fNextPlace;
+	protected ResourceName m_sSearchedKit;
+	protected IEntity m_FoundKit;
+
+	void RequestPlaceHouse(ResourceName kit, vector position, float yaw)
+	{
+		if (Replication.IsServer())
+		{
+			RpcAsk_PlaceHouse(kit, position, yaw);
+			return;
+		}
+
+		Rpc(RpcAsk_PlaceHouse, kit, position, yaw);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RpcAsk_PlaceHouse(ResourceName kit, vector position, float yaw)
+	{
+		float now = GetGame().GetWorld().GetWorldTime();
+		if (now < m_fNextPlace)
+			return;
+
+		m_fNextPlace = now + PLACE_COOLDOWN_MS;
+		PlayerController controller = PlayerController.Cast(GetOwner());
+		IEntity character = controller.GetControlledEntity();
+		ASH_HouseManagerComponent houses = ASH_HouseManagerComponent.GetInstance();
+		if (!character || !houses || vector.DistanceXZ(character.GetOrigin(), position) > PLACE_REACH)
+			return;
+
+		IEntity item = FindKit(character, kit);
+		if (!item)
+		{
+			ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(controller.GetPlayerId());
+			if (stats)
+				stats.ShowMessage("Can't build here", "You need the house kit with you or on the ground next to you.");
+
+			return;
+		}
+
+		ASH_ConsumableEffect effect = ASH_ConsumableEffect.FromItem(item);
+		if (!effect || !houses.PlaceHouse(character, effect.GetHousePrefab(), position, yaw, effect.GetClearRadius()))
+			return;
+
+		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(character.FindComponent(SCR_InventoryStorageManagerComponent));
+		if (item.GetParent() && storage && storage.TryDeleteItem(item))
+			return;
+
+		SCR_EntityHelper.DeleteEntityAndChildren(item);
+	}
+
+	protected IEntity FindKit(IEntity character, ResourceName kit)
+	{
+		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(character.FindComponent(SCR_InventoryStorageManagerComponent));
+		if (storage)
+		{
+			array<IEntity> items = {};
+			storage.GetItems(items);
+			foreach (IEntity item : items)
+			{
+				if (IsKit(item, kit))
+					return item;
+			}
+		}
+
+		m_sSearchedKit = kit;
+		m_FoundKit = null;
+		GetGame().GetWorld().QueryEntitiesBySphere(character.GetOrigin(), KIT_REACH, OnKitEntity, null, EQueryEntitiesFlags.ALL);
+		return m_FoundKit;
+	}
+
+	protected bool OnKitEntity(IEntity entity)
+	{
+		if (entity.GetParent() || !IsKit(entity, m_sSearchedKit))
+			return true;
+
+		m_FoundKit = entity;
+		return false;
+	}
+
+	protected static bool IsKit(IEntity item, ResourceName kit)
+	{
+		if (!item || kit.IsEmpty())
+			return false;
+
+		EntityPrefabData data = item.GetPrefabData();
+		return data && data.GetPrefabName() == kit && ASH_ConsumableEffect.FromItem(item);
+	}
+
 	void RequestDrinkFromWell()
 	{
 		if (Replication.IsServer())

@@ -164,17 +164,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		}
 	}
 
-	bool PlaceHouse(IEntity user, ResourceName prefab, float distance, float clearRadius)
-	{
-		vector transform[4];
-		user.GetWorldTransform(transform);
-		vector forward = transform[2];
-		forward[1] = 0;
-		forward.Normalize();
-		return PlaceHouseAt(user, prefab, user.GetOrigin() + forward * distance, forward, clearRadius);
-	}
-
-	bool PlaceHouseAt(IEntity user, ResourceName prefab, vector position, vector forward, float clearRadius)
+	bool PlaceHouse(IEntity user, ResourceName prefab, vector position, float yaw, float clearRadius)
 	{
 		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user);
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
@@ -203,7 +193,6 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 			return false;
 		}
 
-		float yaw = forward.ToYaw() + 180;
 		IEntity building = ASH_WorldUtils.SpawnPrefab(prefab, position, yaw);
 		ASH_HouseLockComponent house = ASH_HouseLockComponent.FindFor(building);
 		if (!house)
@@ -225,7 +214,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		return true;
 	}
 
-	protected string CheckSite(BaseWorld world, vector position, float radius)
+	static string CheckSite(BaseWorld world, vector position, float radius)
 	{
 		float sea = 0;
 		if (world.IsOcean())

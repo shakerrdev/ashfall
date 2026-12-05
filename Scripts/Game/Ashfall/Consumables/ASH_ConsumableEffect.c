@@ -36,9 +36,6 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 	[Attribute(desc: "House this kit builds", params: "et")]
 	protected ResourceName m_sHousePrefab;
 
-	[Attribute("10", desc: "How far in front of the user the house is built")]
-	protected float m_fBuildDistance;
-
 	[Attribute("6", desc: "Open ground needed around the house")]
 	protected float m_fClearRadius;
 
@@ -119,6 +116,19 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		}
 	}
 
+	static ASH_ConsumableEffect FromItem(IEntity item)
+	{
+		SCR_ConsumableItemComponent consumable = SCR_ConsumableItemComponent.Cast(item.FindComponent(SCR_ConsumableItemComponent));
+		if (!consumable)
+			return null;
+
+		ASH_ConsumableEffect effect = ASH_ConsumableEffect.Cast(consumable.GetConsumableEffect());
+		if (!effect || effect.GetHousePrefab().IsEmpty())
+			return null;
+
+		return effect;
+	}
+
 	ResourceName GetHousePrefab()
 	{
 		return m_sHousePrefab;
@@ -131,15 +141,16 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 
 	protected void BuildHouse(IEntity user, IEntity item)
 	{
-		ASH_HouseManagerComponent houses = ASH_HouseManagerComponent.GetInstance();
-		if (houses && houses.PlaceHouse(user, m_sHousePrefab, m_fBuildDistance, m_fClearRadius))
-			return;
-
 		if (!item || !item.GetPrefabData())
 			return;
 
 		ResourceName kit = item.GetPrefabData().GetPrefabName();
 		GetGame().GetCallqueue().CallLater(ReturnKit, 500, false, user, kit);
+
+		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user);
+		ASH_PlayerRequestsComponent requests = ASH_PlayerRequestsComponent.Find(playerId);
+		if (requests)
+			requests.StartHousePlacement(kit, m_sHousePrefab, m_fClearRadius);
 	}
 
 	protected static void ReturnKit(IEntity user, ResourceName kit)
