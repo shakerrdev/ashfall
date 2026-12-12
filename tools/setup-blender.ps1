@@ -1,5 +1,5 @@
 param(
-    [string]$Version = '4.2.23',
+    [string]$Version = '4.5.17',
     [string]$Root = 'D:\Tools'
 )
 
@@ -37,7 +37,7 @@ try {
 
     if (-not (Test-Path $blender)) {
         $zip = Join-Path $Root "$name.zip"
-        $url = "https://download.blender.org/release/Blender4.2/$name.zip"
+        $url = "https://download.blender.org/release/Blender$($Version.Split('.')[0..1] -join '.')/$name.zip"
         Write-Host "Downloading $url"
         Start-BitsTransfer -Source $url -Destination $zip
         Write-Host 'Extracting'
@@ -97,7 +97,7 @@ print('Enabled:', 'EnfusionBlenderTools' in bpy.context.preferences.addons.keys(
         throw 'EnfusionBlenderTools did not enable'
     }
 
-    $shortcut = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Blender 4.2 (Reforger).lnk'
+    $shortcut = Join-Path ([Environment]::GetFolderPath('Desktop')) "Blender $($Version.Split('.')[0..1] -join '.') (Reforger).lnk"
     $shell = New-Object -ComObject WScript.Shell
     $link = $shell.CreateShortcut($shortcut)
     $link.TargetPath = $blender
