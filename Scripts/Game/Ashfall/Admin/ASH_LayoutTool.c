@@ -287,6 +287,33 @@ class ASH_LayoutTool
 		return string.Format("Bones %1/%2 written", found, names.Count());
 	}
 
+	static string Seat(IEntity character, int index)
+	{
+		if (!character)
+			return "No character";
+
+		if (!s_Showcase)
+			return "No showcase vehicle";
+
+		BaseCompartmentManagerComponent manager = BaseCompartmentManagerComponent.Cast(s_Showcase.FindComponent(BaseCompartmentManagerComponent));
+		if (!manager)
+			return "Showcase has no seats";
+
+		array<BaseCompartmentSlot> slots = {};
+		manager.GetCompartments(slots);
+		if (index < 0 || index >= slots.Count())
+			return string.Format("Seat %1 of %2 does not exist", index, slots.Count());
+
+		CompartmentAccessComponent access = CompartmentAccessComponent.Cast(character.FindComponent(CompartmentAccessComponent));
+		if (!access)
+			return "Character cannot use seats";
+
+		if (!access.GetInVehicle(s_Showcase, slots[index], true, -1, ECloseDoorAfterActions.INVALID, false))
+			return "Could not get in";
+
+		return string.Format("Seat %1 of %2 (%3)", index, slots.Count(), typename.EnumToString(ECompartmentType, slots[index].GetType()));
+	}
+
 	static void Clear()
 	{
 		foreach (IEntity entity : s_aSpawned)

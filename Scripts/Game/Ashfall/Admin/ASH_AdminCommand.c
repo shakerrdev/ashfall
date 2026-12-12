@@ -153,6 +153,14 @@ class ASH_AdminCommand : ScrServerCommand
 					return Err("Usage: #ash showcase <vehicle name>");
 
 				return Ok(ASH_LayoutTool.Showcase(ASH_AdminActions.GetCharacter(issuerId), args[1]));
+			case "seat":
+			{
+				int seat;
+				if (args.Count() > 1)
+					seat = args[1].ToInt();
+
+				return Ok(ASH_LayoutTool.Seat(ASH_AdminActions.GetCharacter(issuerId), seat));
+			}
 			case "bones":
 			{
 				array<string> names = {};
