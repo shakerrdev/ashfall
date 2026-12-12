@@ -70,26 +70,8 @@ PRAGA = {
     ],
 }
 
-BUGGY = {
-    "name": "ASH_ScrapBuggy",
-    "parent": "{F649585ABB3706C4}Prefabs/Vehicles/Wheeled/M151A2/M151A2.et",
-    "hide": [
-        "M151A2_Body", "M151A2_Body_int_EB6777DEDBC38FB3",
-        "M151A2_Decals_5574C43D5C02F1C4", "M151A2_Details", "M151A2_Details_int_A1A2EA76447618A2",
-        "M151A2_Glass_1EAC46CC5F26A753", "Mirror_generic_A47C5D03ADB1464C",
-    ],
-    "empty_slots": [],
-    "props": [
-        prop("sheets", 0, 0.38, 0, 0, 0, 0, 0.55),
-        prop("bench", 0, -0.1, 0.55),
-        prop("roof_frame", 0, -0.2, 0.25),
-        prop("brushguard", 0, -0.2, -0.55),
-        prop("rollbar", 0, -0.15, -0.6),
-        *[prop("rollbar", x, -1.18, z, 90) for x in (-0.72, 0.72) for z in (-0.9, 0.95)],
-    ],
-}
 
-VEHICLES = [PRAGA, BUGGY]
+VEHICLES = [PRAGA]
 
 
 def prefab(vehicle):
