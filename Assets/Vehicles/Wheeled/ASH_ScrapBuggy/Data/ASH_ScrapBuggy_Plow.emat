@@ -1,4 +1,10 @@
-MatPBRBasic {
- BCRMap "{8CE83192FC9A6EBD}Assets/_SharedData/Metal/ST_Metal_Rust_Rough01_1m_BCR.edds" 
- NMOMap "{B4308A0025ED3C23}Assets/_SharedData/Metal/ST_Metal_Rust_Rough01_1m_NMO.edds" 
+MatPBRMulti {
+ Color_1 0.35 0.17 0.1 1.0
+ BCR_1 "{8CE83192FC9A6EBD}Assets/_SharedData/Metal/ST_Metal_Rust_Rough01_1m_BCR.edds" 
+ NMO_1 "{B4308A0025ED3C23}Assets/_SharedData/Metal/ST_Metal_Rust_Rough01_1m_NMO.edds" 
+ UVTransform_1 MatUVTransform "{6B1F0C2E9A3D4471}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_1 1.2
 }
