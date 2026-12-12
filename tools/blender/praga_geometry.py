@@ -120,14 +120,14 @@ def cab_shell(d):
     shield_center_y = (front + 0.04 + front - 0.22) / 2 - 0.02
     shield_center_z = (belt + 0.05 + roof - 0.12) / 2
     for x in (-w * 0.48, w * 0.48):
-        win = temp_object("shield", lambda b, x=x: b.box((x, shield_center_y, shield_center_z), (w * 0.86, 0.4, roof - belt - 0.42), "Cab", rot=Matrix.Rotation(-tilt, 3, "X")))
+        win = temp_object("shield", lambda b, x=x: b.box((x, shield_center_y, shield_center_z), (w * 0.9, 0.4, roof - belt - 0.3), "Cab", rot=Matrix.Rotation(-tilt, 3, "X")))
         bevel(win, 0.08, 4, 60)
         cut(shell, bake(win))
     for s in (-1, 1):
-        side = temp_object("side_window", lambda b, s=s: b.box((s * w, (back + front) / 2 + 0.05, (belt + roof) / 2 + 0.04), (0.4, front - back - 0.5, roof - belt - 0.32), "Cab"))
+        side = temp_object("side_window", lambda b, s=s: b.box((s * w, (back + front) / 2 + 0.05, (belt + roof) / 2 + 0.04), (0.4, front - back - 0.42, roof - belt - 0.24), "Cab"))
         bevel(side, 0.1, 4, 60)
         cut(shell, bake(side))
-    rear = temp_object("rear_window", lambda b: b.box((0, back, (belt + roof) / 2 + 0.05), (w * 1.1, 0.4, roof - belt - 0.4), "Cab"))
+    rear = temp_object("rear_window", lambda b: b.box((0, back, (belt + roof) / 2 + 0.05), (w * 1.2, 0.4, roof - belt - 0.32), "Cab"))
     bevel(rear, 0.06, 3, 60)
     cut(shell, bake(rear))
     return bake(shell)
@@ -187,19 +187,22 @@ def cab_details(b, d):
         bevel(backrest, 0.05, 3, 40)
         b.absorb(bake(backrest))
 
-    console_y = front - 0.12
+    console_y = front - 0.1
     console = temp_object("console", lambda c: c.hexa([
-        (-0.42, console_y - 0.35, floor + 0.65), (0.42, console_y - 0.35, floor + 0.65), (0.42, console_y, floor + 0.65), (-0.42, console_y, floor + 0.65),
-        (-0.42, console_y - 0.25, floor + 1.02), (0.42, console_y - 0.25, floor + 1.02), (0.42, console_y, floor + 1.08), (-0.42, console_y, floor + 1.08)], "Console"))
+        (-0.36, console_y - 0.28, floor + 0.5), (0.36, console_y - 0.28, floor + 0.5), (0.36, console_y, floor + 0.5), (-0.36, console_y, floor + 0.5),
+        (-0.36, console_y - 0.2, floor + 0.78), (0.36, console_y - 0.2, floor + 0.78), (0.36, console_y, floor + 0.82), (-0.36, console_y, floor + 0.82)], "Console"))
     bevel(console, 0.02, 2, 40)
     b.absorb(bake(console))
-    b.box((0, console_y - 0.1, floor + 0.33), (0.3, 0.25, 0.65), "Console")
-    slope = Vector((0, -0.25, 0.37)).normalized()
-    face_normal = Vector((0, -0.37, -0.25)).normalized() * -1
-    for i, (gx, gz) in enumerate([(-0.28, 0.2), (-0.09, 0.2), (0.1, 0.2), (0.29, 0.2), (-0.2, 0.06), (0.0, 0.06), (0.2, 0.06)]):
-        center = Vector((gx, console_y - 0.35, floor + 0.65)) + slope * (0.1 + gz * 1.1) + face_normal * 0.005
-        b.disc(center, face_normal, 0.055 if i < 4 else 0.04, 0.02, "Gauge", 16, "Steel")
-    b.box((0, console_y - 0.45, floor + 0.55), (0.9, 0.05, 0.25), "Interior")
+    b.box((0, console_y - 0.1, floor + 0.25), (0.26, 0.2, 0.5), "Console")
+    slope = Vector((0, 0.08, 0.28)).normalized()
+    face_normal = Vector((0, -0.28, 0.08)).normalized()
+    for i, (gx, gz) in enumerate([(-0.24, 0.19), (-0.08, 0.19), (0.08, 0.19), (0.24, 0.19), (-0.16, 0.07), (0.0, 0.07), (0.16, 0.07)]):
+        center = Vector((gx, console_y - 0.28, floor + 0.5)) + slope * gz * 1.0 + face_normal * 0.005
+        b.disc(center, face_normal, 0.05 if i < 4 else 0.036, 0.02, "Gauge", 16, "Steel")
+    for s in (-1, 1):
+        x = s * d["seat_x"]
+        b.tube((x, d["seat_y"] + 0.05, floor + 0.05), (x, d["seat_y"] + 0.42, floor + 0.62), 0.018, "Steel", 8)
+        b.ball((x, d["seat_y"] + 0.43, floor + 0.64), 0.035, "Rubber")
 
 
 def mast(b, d):

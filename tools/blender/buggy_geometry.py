@@ -152,9 +152,12 @@ def body(b, d):
     for s in (-1, 1):
         bucket_seat(b, s * d["seat_x"], d["seat_y"], fz + 0.08)
 
-    b.box((0, hf - 0.03, 0.82), (1.1, 0.04, 0.2), "Floor")
-    for i, gx in enumerate((-0.48, -0.32, -0.16)):
-        b.disc((gx, hf - 0.055, 0.84), (0, 1, 0), 0.04, 0.012, "Gauge", 14, "Engine")
+    b.tube((-cw + 0.02, hf - 0.02, 0.76), (cw - 0.02, hf - 0.02, 0.76), 0.022, "Frame", 8)
+    plate = temp_object("dash", lambda c: c.box((-0.32, hf - 0.04, 0.8), (0.46, 0.03, 0.13), "Engine"))
+    bevel(plate, 0.01, 2, 40)
+    b.absorb(bake(plate))
+    for i, gx in enumerate((-0.47, -0.32, -0.17)):
+        b.disc((gx, hf - 0.06, 0.81), (0, 1, 0), 0.04, 0.012, "Gauge", 14, "Engine")
     b.tube((-0.33, hf - 0.05, 0.82), (-0.33, 0.34, 0.89), 0.022, "Engine", 8)
 
     ey = ry + 0.4

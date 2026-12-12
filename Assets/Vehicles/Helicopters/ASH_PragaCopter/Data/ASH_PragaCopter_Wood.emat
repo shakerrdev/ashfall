@@ -1,6 +1,10 @@
-MatPBRBasic {
- Color 0.8 0.75 0.7 1
- MetalnessScale 0
- BCRMap "{1DADF5196CDE6B12}Assets/_SharedData/Wood/ST_WoodPlanks_Floor_01_BCR.edds" 
- NMOMap "{25754E8BB5A9398C}Assets/_SharedData/Wood/ST_WoodPlanks_Floor_01_NMO.edds" 
+MatPBRMulti {
+ Color_1 0.32 0.2 0.11 1.0
+ BCR_1 "{1DADF5196CDE6B12}Assets/_SharedData/Wood/ST_WoodPlanks_Floor_01_BCR.edds" 
+ NMO_1 "{25754E8BB5A9398C}Assets/_SharedData/Wood/ST_WoodPlanks_Floor_01_NMO.edds" 
+ UVTransform_1 MatUVTransform "{3A7C51E08B2D9F14}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_1 1.6
 }

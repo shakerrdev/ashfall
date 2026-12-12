@@ -16,6 +16,11 @@ VIEWS = {
     "buggy": (Vector((0, 0.1, 0.7)), [("front", 35, 1.6, 6), ("side", 90, 0.8, 6.5), ("rear", 215, 2.0, 6), ("top", 140, 5, 4), ("front_low", 10, 0.5, 4.5), ("cockpit", 160, 1.8, 2.6)]),
 }
 
+POV = {
+    "praga": (Vector((0.45, 0.1, 1.85)), Vector((0.3, 3.0, 1.45))),
+    "buggy": (Vector((-0.36, -0.25, 1.22)), Vector((-0.3, 3.0, 0.85))),
+}
+
 
 def render(kind, out, only=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -85,6 +90,13 @@ def render(kind, out, only=None):
         cam.location = target + Vector((math.sin(a) * dist, math.cos(a) * dist, height))
         cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
         scene.render.filepath = str(out / f"{name}.png")
+        bpy.ops.render.render(write_still=True)
+    if not only or "pov" in only:
+        eye, look = POV[kind]
+        cam.data.lens = 18
+        cam.location = eye
+        cam.rotation_euler = (look - eye).to_track_quat("-Z", "Y").to_euler()
+        scene.render.filepath = str(out / "pov.png")
         bpy.ops.render.render(write_still=True)
 
 
