@@ -53,6 +53,11 @@ class ASH_AdminCommand : ScrServerCommand
 		return Ok(string.Empty);
 	}
 
+	ScrServerCmdResult Run(array<string> argv, int issuerId)
+	{
+		return HandleCommand(NormalizeArgs(argv), issuerId);
+	}
+
 	protected ScrServerCmdResult HandleCommand(array<string> args, int issuerId)
 	{
 		if (args.IsEmpty())

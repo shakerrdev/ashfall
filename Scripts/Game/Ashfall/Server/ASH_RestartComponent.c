@@ -12,6 +12,7 @@ class ASH_RestartComponent : SCR_BaseGameModeComponent
 	override void OnGameModeStart()
 	{
 		super.OnGameModeStart();
+		ASH_CommandFile.Start();
 		float hours = ASH_ServerSettings.GetFloat("restartEveryHours", 0);
 		if (hours <= 0 || !Replication.IsServer() || RplSession.Mode() != RplMode.Dedicated)
 			return;
@@ -23,6 +24,7 @@ class ASH_RestartComponent : SCR_BaseGameModeComponent
 	override void OnDelete(IEntity owner)
 	{
 		GetGame().GetCallqueue().Remove(Check);
+		ASH_CommandFile.Stop();
 		super.OnDelete(owner);
 	}
 
@@ -32,6 +34,7 @@ class ASH_RestartComponent : SCR_BaseGameModeComponent
 		if (remaining <= 0)
 		{
 			GetGame().GetCallqueue().Remove(Check);
+		ASH_CommandFile.Stop();
 			Print("[Ashfall] scheduled restart", LogLevel.NORMAL);
 			GetGame().RequestClose();
 			return;
