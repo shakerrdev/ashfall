@@ -66,6 +66,13 @@ if ($Pull) {
     }
 }
 
+$setupRequest = Join-Path $work 'setup-blender-request'
+if (Test-Path $setupRequest) {
+    Remove-Item $setupRequest -Force
+    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'setup-blender.ps1')
+    exit 0
+}
+
 $workshopRequest = Join-Path $work 'workshop-request'
 if (Test-Path $workshopRequest) {
     Remove-Item $workshopRequest -Force
