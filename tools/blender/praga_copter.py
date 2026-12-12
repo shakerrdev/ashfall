@@ -1,3 +1,4 @@
+import json
 import math
 import pathlib
 import sys
@@ -11,28 +12,13 @@ from mesh_kit import Builder
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 REFERENCE = REPO / "tools" / "blender" / "uh1h_bones.txt"
-TARGET = REPO / "Assets" / "Vehicles" / "Helicopters" / "ASH_PragaCopter" / "ASH_PragaCopter.fbx"
+FOLDER = REPO / "Assets" / "Vehicles" / "Helicopters" / "ASH_PragaCopter"
+TARGET = FOLDER / "ASH_PragaCopter.fbx"
+ROTOR_MAIN = FOLDER / "ASH_PragaCopter_RotorMain.fbx"
+ROTOR_TAIL = FOLDER / "ASH_PragaCopter_RotorTail.fbx"
 PREVIEW = REPO / "work" / "praga"
 
-DIMENSIONS = {
-    "barrel_radius": 0.29,
-    "barrel_length": 0.88,
-    "barrels": [(-0.95, 0.75), (-0.95, -0.25), (0.95, 0.75), (0.95, -0.25), (0.0, -1.35)],
-    "deck": (2.5, 3.1, 0.08),
-    "deck_center_y": 0.0,
-    "cab_width": 2.0,
-    "cab_front": 1.25,
-    "cab_back": -0.45,
-    "cab_height": 1.78,
-    "seat_x": 0.5672,
-    "seat_y": 0.3,
-    "seat_height": 0.62,
-    "rotor_hub": (0.0, 0.25, 3.15),
-    "rotor_diameter": 8.6,
-    "tail_rotor": (-0.17, -5.2, 2.05),
-    "tail_rotor_diameter": 1.45,
-    "mass": 900,
-}
+DIMENSIONS = json.loads((pathlib.Path(__file__).resolve().parent / "praga_dimensions.json").read_text())
 
 MATERIALS = {
     "Cab": "{05D9F37F45618F0B}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_Cab.emat",
@@ -339,6 +325,84 @@ def build_colliders():
     collider("UTM_FG_Body", "FireGeo", "metal_3mm", build_body)
 
 
+def blade(b, hub, direction, inner, outer, chord, thickness, droop, material):
+    d = direction.normalized()
+    side = Vector((0, 0, 1)).cross(d).normalized() if abs(d.z) < 0.9 else Vector((1, 0, 0))
+    up = d.cross(side).normalized()
+    a = hub + d * inner
+    c = hub + d * outer - up * droop
+    lo = [a - side * chord / 2 - up * thickness / 2, a + side * chord / 2 - up * thickness / 2, c + side * chord * 0.42 - up * thickness / 2, c - side * chord * 0.42 - up * thickness / 2]
+    hi = [v + up * thickness for v in lo]
+    b.hexa(lo + hi, material)
+
+
+def rotor_skeleton(collection, hub_matrix):
+    from EnfusionBlenderTools.core import skeleton_utils
+
+    root = bpy.data.objects.new("Armature", None)
+    root.ebt_fbx_type = skeleton_utils.FBX_TYPE_LOCATOR
+    collection.objects.link(root)
+    v_root = skeleton_utils.create_bone_empty("v_root", Matrix.Identity(4))
+    collection.objects.link(v_root)
+    v_root.parent = root
+    v_rotor = skeleton_utils.create_bone_empty("v_rotor", hub_matrix)
+    collection.objects.link(v_rotor)
+    v_rotor.parent = v_root
+    bpy.context.view_layer.update()
+    armature = skeleton_utils.build_armature_from_bones([v_root, v_rotor])
+    for c in list(armature.users_collection):
+        c.objects.unlink(armature)
+    collection.objects.link(armature)
+    return armature
+
+
+def build_rotor(name, hub_matrix, builder_fn, hub_colliders):
+    from EnfusionBlenderTools.core import skeleton_utils
+
+    collection = bpy.data.collections.new(name)
+    bpy.context.scene.collection.children.link(collection)
+    armature = rotor_skeleton(collection, hub_matrix)
+    mesh = bpy.data.objects.new(name + "_LOD0", bpy.data.meshes.new(name + "_LOD0"))
+    collection.objects.link(mesh)
+    b = Builder()
+    builder_fn(b)
+    b.finish(mesh, material, bone="v_rotor")
+    skeleton_utils.bind_mesh_to_armature(mesh, armature)
+    for collider_name, fn in hub_colliders:
+        obj = bpy.data.objects.new(collider_name, bpy.data.meshes.new(collider_name))
+        collection.objects.link(obj)
+        obj["usage"] = "FireGeo"
+        cb = Builder()
+        fn(cb)
+        for face in cb.bm.faces:
+            face.material_index = 0
+        obj.data.materials.append(collider_material("metal"))
+        cb.bm.to_mesh(obj.data)
+        cb.bm.free()
+    return collection
+
+
+def main_rotor_geometry(b):
+    d = DIMENSIONS
+    hub = Vector(d["rotor_hub"])
+    radius = d["rotor_diameter"] / 2
+    b.tube(hub - Vector((0, 0, 0.25)), hub + Vector((0, 0, 0.12)), 0.07, "Steel", 12)
+    b.box(tuple(hub + Vector((0, 0, 0.05))), (0.7, 0.16, 0.1), "Steel")
+    b.disc(tuple(hub + Vector((0, 0, 0.14))), (0, 0, 1), 0.1, 0.06, "Steel", 12)
+    for sign in (-1, 1):
+        blade(b, hub + Vector((0, 0, 0.05)), Vector((sign, 0, 0)), 0.3, radius, 0.3, 0.04, 0.08, "Truss")
+        b.box(tuple(hub + Vector((sign * 0.3, 0, 0.05))), (0.16, 0.2, 0.08), "Steel")
+
+
+def tail_rotor_geometry(b):
+    d = DIMENSIONS
+    hub = Vector(d["tail_rotor"])
+    radius = d["tail_rotor_diameter"] / 2
+    b.disc(tuple(hub), (1, 0, 0), 0.07, 0.16, "Steel", 10)
+    for sign in (-1, 1):
+        blade(b, hub + Vector((-0.06, 0, 0)), Vector((0, 0, sign)), 0.06, radius, 0.12, 0.025, 0.0, "Truss")
+
+
 def render_previews():
     PREVIEW.mkdir(parents=True, exist_ok=True)
     scene = bpy.context.scene
@@ -357,18 +421,6 @@ def render_previews():
     for obj in bpy.data.objects:
         if obj.type == "MESH" and obj.name.startswith("U"):
             obj.hide_render = True
-    d = DIMENSIONS
-    rotor = Builder()
-    hub = Vector(d["rotor_hub"])
-    for angle in (0, 90):
-        a = math.radians(angle + 20)
-        v = Vector((math.cos(a), math.sin(a), 0)) * d["rotor_diameter"] / 2
-        rotor.tube(hub - v, hub + v, 0.06, "Steel", 6)
-    tail = Vector(d["tail_rotor"])
-    rotor.tube(tail + Vector((0, 0, d["tail_rotor_diameter"] / 2)), tail - Vector((0, 0, d["tail_rotor_diameter"] / 2)), 0.04, "Steel", 6)
-    rotor_obj = bpy.data.objects.new("preview_rotor", bpy.data.meshes.new("preview_rotor"))
-    scene.collection.objects.link(rotor_obj)
-    rotor.finish(rotor_obj, material)
     sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
     sun.data.energy = 4
     sun.rotation_euler = (math.radians(50), 0, math.radians(35))
@@ -415,8 +467,6 @@ def main():
     com.ebt_fbx_type = skeleton_utils.FBX_TYPE_LOCATOR
     com.location = matrices["COM_UH1"].translation
 
-    bpy.ops.wm.save_as_mainfile(filepath=str(REPO / "work" / "ASH_PragaCopter.blend"))
-
     if "--no-export" not in sys.argv:
         TARGET.parent.mkdir(parents=True, exist_ok=True)
         settings = fbx_io.FBXExportSettings(
@@ -429,6 +479,22 @@ def main():
         result = fbx_io.export_collection(TARGET, collection, settings)
         for xob in result.xob_resources:
             print("XOB", xob.resource_name)
+        hub = Vector(d["rotor_hub"])
+        tail = Vector(d["tail_rotor"])
+        rotors = [
+            (ROTOR_MAIN, build_rotor("ASH_PragaCopter_RotorMain", matrices["v_rotor"], main_rotor_geometry, [
+                ("UTM_FG_RotorHub_Bottom", lambda b: b.tube(hub - Vector((0, 0, 0.3)), hub, 0.1, "Steel", 8)),
+                ("UTM_FG_RotorHub_Upper", lambda b: b.box(tuple(hub + Vector((0, 0, 0.06))), (0.8, 0.22, 0.14), "Steel")),
+            ])),
+            (ROTOR_TAIL, build_rotor("ASH_PragaCopter_RotorTail", matrices["v_tail_rotor"], tail_rotor_geometry, [
+                ("UTM_FG_RotorHub", lambda b: b.disc(tuple(tail), (1, 0, 0), 0.1, 0.2, "Steel", 8)),
+            ])),
+        ]
+        for path, rotor_collection in rotors:
+            for xob in fbx_io.export_collection(path, rotor_collection, settings).xob_resources:
+                print("XOB", xob.resource_name)
+
+    bpy.ops.wm.save_as_mainfile(filepath=str(REPO / "work" / "ASH_PragaCopter.blend"))
 
     if "--preview" in sys.argv:
         render_previews()
