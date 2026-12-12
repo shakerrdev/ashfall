@@ -369,7 +369,8 @@ def colliders(d):
     for i, x in enumerate((-d["pontoon_x"], d["pontoon_x"])):
         out.append((f"UCX_Pontoon_{i + 1:02d}", "Vehicle", "metal", lambda b, x=x: b.lathe((x, d["pontoon_center_y"] - length / 2, r), (0, 1, 0), [(r, 0), (r, length)], "Steel", 12)))
     out.append(("UBX_Frame", "Vehicle", "metal", lambda b: b.box((0, (d["cross_beams"][0] + d["cross_beams"][-1]) / 2, 2 * r + 0.05), (2 * d["pontoon_x"] + 0.2, d["cross_beams"][-1] - d["cross_beams"][0] + 0.2, 0.12), "Steel")))
-    out.append(("UCX_Cab", "Vehicle", "metal", lambda b: b.prism(cab_profile(d), -w, w, "Cab")))
+    out.append(("UBX_Cab", "Vehicle", "metal", lambda b: b.box((0, (d["cab_back"] + d["cab_front"]) / 2, floor + d["cab_height"] / 2), (2 * w, d["cab_front"] - d["cab_back"], d["cab_height"]), "Cab")))
+    out.append(("UBX_Nose", "Vehicle", "metal", lambda b: b.box((0, (d["cab_front"] + d["nose_front"]) / 2, floor + d["belt_height"] / 2), (2 * w, d["nose_front"] - d["cab_front"], d["belt_height"]), "Cab")))
     out.append(("UBX_Engine", "Vehicle", "metal", lambda b: b.box((0, d["cab_back"] - 0.55, floor + 0.75), (1.0, 1.0, 1.0), "Steel")))
     out.append(("UBX_Mast", "Vehicle", "metal", lambda b: b.box((hub.x, hub.y - 0.2, (floor + d["cab_height"] + hub.z) / 2), (0.9, 1.0, hub.z - floor - d["cab_height"]), "Steel")))
     out.append(("UCX_Tail", "Vehicle", "metal", lambda b: b.hexa([
