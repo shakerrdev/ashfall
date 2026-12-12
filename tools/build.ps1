@@ -53,11 +53,24 @@ if ($Pull) {
     if (Get-Command git -ErrorAction SilentlyContinue) {
         $safe = "safe.directory=$($repo -replace '\\', '/')"
         git -c $safe -C $repo fetch --quiet
+        $backup = Join-Path $work 'generated-backup'
+        $generated = @(git -c $safe -C $repo status --porcelain --untracked-files=all -- Assets | ForEach-Object { $_.Substring(3).Trim('"') } | Where-Object { $_ -match '\.(xob|txo|fbx)(\.meta)?$' })
+        foreach ($path in $generated) {
+            $target = Join-Path $backup $path
+            New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null
+            Copy-Item -Path (Join-Path $repo $path) -Destination $target -Force
+        }
         if (git -c $safe -C $repo status --porcelain) {
             git -c $safe -C $repo stash push --include-untracked --quiet -m "dev-loop autostash $(Get-Date -Format s)"
             Write-Host 'Local changes were stashed (git stash list)'
         }
         git -c $safe -C $repo merge --ff-only --quiet '@{u}'
+        foreach ($path in $generated) {
+            Copy-Item -Path (Join-Path $backup $path) -Destination (Join-Path $repo $path) -Force
+        }
+        if ($generated.Count) {
+            Write-Host "Kept $($generated.Count) generated model files"
+        }
         if ($LASTEXITCODE -ne 0) {
             Write-Host 'Local commits differ from GitHub, building the files as they are'
         }
