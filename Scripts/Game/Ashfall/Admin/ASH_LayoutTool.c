@@ -234,6 +234,42 @@ class ASH_LayoutTool
 		return "Showcase " + match.m_sName;
 	}
 
+	static string DumpBones(array<string> names)
+	{
+		if (!s_Showcase)
+			return "No showcase vehicle";
+
+		Animation animation = s_Showcase.GetAnimation();
+		if (!animation)
+			return "Showcase has no skeleton";
+
+		if (!FileIO.FileExists(ASH_ServerSettings.DIRECTORY))
+			FileIO.MakeDirectory(ASH_ServerSettings.DIRECTORY);
+
+		FileHandle file = FileIO.OpenFile(ASH_ServerSettings.DIRECTORY + "/bones.txt", FileMode.WRITE);
+		if (!file)
+			return "Cannot write bones.txt";
+
+		int found;
+		foreach (string name : names)
+		{
+			int bone = animation.GetBoneIndex(name);
+			if (bone == -1)
+			{
+				file.WriteLine(name + " missing");
+				continue;
+			}
+
+			vector matrix[4];
+			animation.GetBoneMatrix(bone, matrix);
+			file.WriteLine(string.Format("%1 %2 %3 %4", name, matrix[3][0], matrix[3][1], matrix[3][2]));
+			found++;
+		}
+
+		file.Close();
+		return string.Format("Bones %1/%2 written", found, names.Count());
+	}
+
 	static void Clear()
 	{
 		foreach (IEntity entity : s_aSpawned)

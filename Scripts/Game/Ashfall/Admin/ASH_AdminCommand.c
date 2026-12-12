@@ -153,6 +153,19 @@ class ASH_AdminCommand : ScrServerCommand
 					return Err("Usage: #ash showcase <vehicle name>");
 
 				return Ok(ASH_LayoutTool.Showcase(ASH_AdminActions.GetCharacter(issuerId), args[1]));
+			case "bones":
+			{
+				array<string> names = {};
+				for (int i = 1; i < args.Count(); i++)
+				{
+					names.Insert(args[i]);
+				}
+
+				if (names.IsEmpty())
+					names = {"v_root", "v_body", "v_rotor", "v_tail_rotor", "rotor_fx", "pilot_idle", "copilot_idle", "passanger_L01_idle", "passanger_R01_idle", "stepIn_pilot", "stepIn_copilot", "snap_gunner_left", "snap_gunner_right", "v_ground_contact_L01", "v_ground_contact_L02", "v_ground_contact_R01", "v_ground_contact_R02", "v_door_L_01", "v_door_R_01", "v_door_L_03", "v_door_R_03", "v_exhaus", "v_cyclic_control_L", "v_cyclic_control_R", "v_collective_control_L", "v_pedal_R", "v_antitorquepedal_L_L01"};
+
+				return Ok(ASH_LayoutTool.DumpBones(names));
+			}
 			case "crash":
 				return OnTarget(ASH_EAdminAction.CRASH_SITE, args, 1, issuerId);
 			case "vehicles":
