@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{CA3F77DE6CDF546A}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_Seat.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

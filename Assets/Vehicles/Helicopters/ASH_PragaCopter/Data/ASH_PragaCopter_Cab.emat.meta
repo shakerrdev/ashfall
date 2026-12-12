@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{05D9F37F45618F0B}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_Cab.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

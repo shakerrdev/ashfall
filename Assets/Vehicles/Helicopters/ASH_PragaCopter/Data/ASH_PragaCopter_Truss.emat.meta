@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{EEC599D5DEBADE04}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_Truss.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

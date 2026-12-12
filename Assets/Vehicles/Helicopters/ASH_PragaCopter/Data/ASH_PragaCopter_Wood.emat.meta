@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{B0A118B650520238}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_Wood.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
