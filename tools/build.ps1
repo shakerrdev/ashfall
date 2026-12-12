@@ -66,6 +66,12 @@ if ($Pull) {
     }
 }
 
+$netRequest = Join-Path $work 'workbench-netapi-request'
+if (Test-Path $netRequest) {
+    Remove-Item $netRequest -Force
+    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'workbench-netapi.ps1')
+    exit 0
+}
 $setupRequest = Join-Path $work 'setup-blender-request'
 if (Test-Path $setupRequest) {
     Remove-Item $setupRequest -Force
