@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{7D1E3A55C02B9F41}Prefabs/Vehicles/Ashfall/ASH_PragaCopter_Base.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

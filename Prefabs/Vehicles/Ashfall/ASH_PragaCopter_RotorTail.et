@@ -1,0 +1,36 @@
+VehiclePartRotor : "{76B300C2C276C07B}Prefabs/Vehicles/Helicopters/UH1H/VehParts/Rotor/VehPart_UH1H_rotor_base.et" {
+ ID "4B42E71698F5739C"
+ components {
+  MeshObject "{4B42E716914465B9}" {
+   Object "{4DD4C0DC5BC5436A}Assets/Vehicles/Helicopters/ASH_PragaCopter/ASH_PragaCopter_RotorTail.xob"
+  }
+  RigidBody "{4B42E71692C2FB79}" {
+   Mass 15
+   CenterOfMass -0.170 2.050 -5.200
+  }
+  SCR_RotorDamageManagerComponent "{3EBB276D48AFFF41}" {
+   "Additional hit zones" {
+    SCR_RotorHitZone RotorTail : "{185413B5BB8B835D}Prefabs/Vehicles/Core/Configs/HitZones/Rotor.conf" {
+     HZDefault 1
+     MaxHealth 200
+     AreaOverride 1
+     "Kinetic multiplier" 2
+     m_sDestructionSoundEvent "SOUND_VEHICLE_ROTOR_TAIL_DESTROYED"
+     m_sDestructionParticle "{4633E739F3513EBA}Particles/Vehicle/Helicopter/Helicopter_UH1H_rotor_tail_destruction.ptc"
+     m_vParticleOffset -0.170 2.050 -5.200
+     m_eHitZoneGroup TAIL_ROTOR
+     m_iRotorId 1
+     m_RotorPointInfo PointInfo "{5E21339164BABE44}" {
+      PivotID "v_rotor"
+      Angles 0 0 -90
+     }
+     m_fRotorRadius 0.725
+     m_fRotorThickness 0.3
+     m_fBladeWidth 0.12
+     m_iBladeCount 2
+    }
+   }
+   m_sImpactSoundEvent "SOUND_VEHICLE_IMPACT_TAIL_ROTOR"
+  }
+ }
+}
