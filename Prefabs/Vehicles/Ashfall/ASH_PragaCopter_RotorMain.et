@@ -6,7 +6,7 @@ VehiclePartRotor : "{76B300C2C276C07B}Prefabs/Vehicles/Helicopters/UH1H/VehParts
   }
   RigidBody "{4B42E71692C2FB79}" {
    Mass 60
-   CenterOfMass 0.000 3.150 0.250
+   CenterOfMass 0.000 3.250 -0.750
   }
   SCR_RotorDamageManagerComponent "{3EBB276D48AFFF41}" {
    "Additional hit zones" {
@@ -28,7 +28,7 @@ VehiclePartRotor : "{76B300C2C276C07B}Prefabs/Vehicles/Helicopters/UH1H/VehParts
       Offset 0 0 0.05
       Angles -90 0 0
      }
-     m_fRotorRadius 4.300
+     m_fRotorRadius 4.500
      m_fRotorThickness 0.6
      m_fBladeWidth 0.3
      m_iBladeCount 2

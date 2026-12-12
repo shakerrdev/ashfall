@@ -956,7 +956,7 @@ Vehicle : "{CBD8C2393BE87581}Prefabs/Vehicles/Core/Helicopter_Base.et" {
       }
       Force 1000 41000
       TargetRPM 324
-      RotorDiameter 8.6
+      RotorDiameter 9.0
       Clockwise 0
       ForceSpeedCoefs 3 -14.5
       TorqueForce 10000 20000
@@ -976,7 +976,7 @@ Vehicle : "{CBD8C2393BE87581}Prefabs/Vehicles/Core/Helicopter_Base.et" {
       }
       Force -30000 15000
       TargetRPM 1782
-      RotorDiameter 1.45
+      RotorDiameter 1.4
       Clockwise 0
       AntiTorqueSpeedCoef 0.2
      }
@@ -1230,24 +1230,6 @@ Vehicle : "{CBD8C2393BE87581}Prefabs/Vehicles/Core/Helicopter_Base.et" {
     RegisteringComponentSlotInfo RotorTail {
      MergePhysics 1
      Prefab "{7D1E3A55C02B9F43}Prefabs/Vehicles/Ashfall/ASH_PragaCopter_RotorTail.et"
-     RegisterDamage 1
-    }
-    RegisteringComponentSlotInfo CockpitPanel_Top {
-     Offset 0.0 0.1196 -2.1243
-     MergePhysics 1
-     Prefab "{1729445C401CE9ED}Prefabs/Vehicles/Helicopters/UH1H/VehParts/Cockpit/VehPart_UH1H_cockpitpanel_top.et"
-     RegisterDamage 1
-    }
-    RegisteringComponentSlotInfo CockpitPanel_Main {
-     Offset 0.0 0.1196 -2.1243
-     MergePhysics 1
-     Prefab "{6647CF61BDFD223D}Prefabs/Vehicles/Helicopters/UH1H/VehParts/Cockpit/VehPart_UH1H_cockpitpanel_main.et"
-     RegisterDamage 1
-    }
-    RegisteringComponentSlotInfo CockpitPanel_Bottom {
-     Offset 0.0 0.1196 -2.1243
-     MergePhysics 1
-     Prefab "{2C2478E4F8213149}Prefabs/Vehicles/Helicopters/UH1H/VehParts/Cockpit/VehPart_UH1H_cockpitpanel_bottom.et"
      RegisterDamage 1
     }
    }
