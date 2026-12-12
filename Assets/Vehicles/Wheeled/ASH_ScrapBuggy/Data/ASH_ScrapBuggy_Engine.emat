@@ -1,0 +1,5 @@
+MatPBRBasic {
+ Color 0.22 0.22 0.22 1
+ BCRMap "{FA742FE6A11B2766}Assets/_SharedData/Metal/ST_Steel_Base_01_BCR.edds" 
+ NMOMap "{C2AC9474786C75F8}Assets/_SharedData/Metal/ST_Steel_Base_01_NMO.edds" 
+}

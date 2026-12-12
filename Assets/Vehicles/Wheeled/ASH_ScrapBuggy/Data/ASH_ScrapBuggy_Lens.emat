@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color 1 0.97 0.85 1
+ MetalnessScale 0.2
+ RoughnessScale 0.2
+ BCRMap "{FA742FE6A11B2766}Assets/_SharedData/Metal/ST_Steel_Base_01_BCR.edds" 
+}

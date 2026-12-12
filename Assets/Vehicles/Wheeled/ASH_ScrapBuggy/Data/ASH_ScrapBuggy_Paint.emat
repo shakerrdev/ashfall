@@ -1,0 +1,5 @@
+MatPBRBasic {
+ Color 0.62 0.2 0.14 1
+ BCRMap "{16DE4E86EFB365EA}Assets/_SharedData/Metal/ST_Lighthouse_PaintedMetal_Rusted_BCR.edds" 
+ NMOMap "{E612484F08A45E18}Assets/_SharedData/Metal/ST_Lighthouse_PaintedMetal_Rusted_NMO.edds" 
+}

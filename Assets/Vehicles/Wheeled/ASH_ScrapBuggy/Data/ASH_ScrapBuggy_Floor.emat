@@ -1,0 +1,4 @@
+MatPBRBasic {
+ Color 0.55 0.52 0.48 1
+ BCRMap "{21A155389C6BDF4C}Assets/_SharedData/Metal/ST_Metal_Floor_Diamond_BCR.edds" 
+}

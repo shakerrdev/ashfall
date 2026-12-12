@@ -1,0 +1,5 @@
+MatPBRBasic {
+ Color 0.72 0.1 0.08 1
+ MetalnessScale 0
+ BCRMap "{2C2411924177AC7B}Assets/_SharedData/Fabric/ST_Leather_01_BCR.edds" 
+}
