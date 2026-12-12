@@ -55,6 +55,17 @@ try {
         throw 'EnfusionBlenderTools add-on folder not found in Arma Reforger Tools\Blender\scripts\addons'
     }
 
+    $addon = Join-Path $scripts 'addons\EnfusionBlenderTools'
+    Get-ChildItem -Path $addon -Recurse -Include 'requirements*.txt' | ForEach-Object { Write-Host "requirements: $($_.FullName)"; Get-Content $_ | ForEach-Object { Write-Host "  $_" } }
+    Select-String -Path (Join-Path $addon 'setup\*.py'), (Join-Path $addon '__init__.py') -Pattern 'pip|import ' -ErrorAction SilentlyContinue | Select-Object -First 40 | ForEach-Object { Write-Host "  $($_.Filename):$($_.LineNumber) $($_.Line.Trim())" }
+
+    $python = Get-ChildItem -Path $folder -Recurse -Filter 'python.exe' | Where-Object { $_.FullName -match '\\python\\bin\\' } | Select-Object -First 1 -ExpandProperty FullName
+    Write-Host "Blender python: $python"
+    $ErrorActionPreference = 'Continue'
+    & cmd /c "`"$python`" -m ensurepip 2>&1" | ForEach-Object { Write-Host $_ }
+    & cmd /c "`"$python`" -m pip install --upgrade --no-warn-script-location PySide6 2>&1" | Select-Object -Last 5 | ForEach-Object { Write-Host $_ }
+    $ErrorActionPreference = 'Stop'
+
     $data = (Get-ChildItem -Path $toolsBlender -Filter '*Data*.zip' | Select-Object -First 1).FullName
     $dataFolder = Join-Path $Root 'EnfusionBlenderTools-Data'
     if ($data) {
