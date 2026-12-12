@@ -66,6 +66,14 @@ if ($Pull) {
     }
 }
 
+$focusRequest = Join-Path $work 'focus-game-request'
+if (Test-Path $focusRequest) {
+    Remove-Item $focusRequest -Force
+    $shell = New-Object -ComObject WScript.Shell
+    $shell.SendKeys('%')
+    $shell.AppActivate('Arma Reforger') | Out-Null
+    exit 0
+}
 $blenderRequest = Join-Path $work 'blender-request'
 if (Test-Path $blenderRequest) {
     $request = (Get-Content $blenderRequest -Raw).Trim() -split '\s+'
