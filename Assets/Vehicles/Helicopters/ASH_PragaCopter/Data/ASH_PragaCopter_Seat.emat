@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.2 0.15 0.1 1
+ Color_1 0.029 0.0154 0.0063 1.0
  BCR_1 "{2C2411924177AC7B}Assets/_SharedData/Fabric/ST_Leather_01_BCR.edds" 
  UVTransform_1 MatUVTransform "{1036BE3B9652AB90}" {
   TilingU 1
