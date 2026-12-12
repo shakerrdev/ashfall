@@ -1,7 +1,7 @@
 MatPBRMulti {
  Color_1 0.06 0.06 0.06 1
  BCR_1 "{FA742FE6A11B2766}Assets/_SharedData/Metal/ST_Steel_Base_01_BCR.edds" 
- UVTransform_1 MatUVTransform {
+ UVTransform_1 MatUVTransform "{354BE7C344400BFB}" {
   TilingU 1
   TilingV 1
  }
