@@ -4,9 +4,9 @@ MetaFileClass {
   FBXResourceClass PC {
    ExportSkinning 1
    MaterialAssigns {
-    MaterialAssignClass "{6B18E82F6EC5E549}" {
-     SourceMaterial "ASH_PragaCopter_Truss"
-     AssignedMaterial "{EEC599D5DEBADE04}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_Truss.emat"
+    MaterialAssignClass "{6B19396C7C882021}" {
+     SourceMaterial "ASH_PragaCopter_TailBlade"
+     AssignedMaterial "{D4CF025E83A658F0}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_TailBlade.emat"
     }
     MaterialAssignClass "{6B18E82F6EC5E535}" {
      SourceMaterial "ASH_PragaCopter_Steel"

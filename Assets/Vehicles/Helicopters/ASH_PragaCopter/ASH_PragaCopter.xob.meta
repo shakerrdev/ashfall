@@ -16,9 +16,9 @@ MetaFileClass {
      SourceMaterial "ASH_PragaCopter_Truss"
      AssignedMaterial "{EEC599D5DEBADE04}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_Truss.emat"
     }
-    MaterialAssignClass "{6B18E82FDA37CADD}" {
-     SourceMaterial "ASH_PragaCopter_Barrel"
-     AssignedMaterial "{A6A97EB5A1ECABBA}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_Barrel.emat"
+    MaterialAssignClass "{6B19396C7D327073}" {
+     SourceMaterial "ASH_PragaCopter_Lens"
+     AssignedMaterial "{07FB7588B449E348}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_Lens.emat"
     }
     MaterialAssignClass "{6B18E82FDA37CAFC}" {
      SourceMaterial "ASH_PragaCopter_Steel"
@@ -31,6 +31,30 @@ MetaFileClass {
     MaterialAssignClass "{6B18E82FDA37CAB2}" {
      SourceMaterial "ASH_PragaCopter_Interior"
      AssignedMaterial "{A6CA3F774B8C0A0F}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_Interior.emat"
+    }
+    MaterialAssignClass "{6B19396C7D326F89}" {
+     SourceMaterial "ASH_PragaCopter_BarrelB"
+     AssignedMaterial "{5D5DCDE3628DD0B5}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_BarrelB.emat"
+    }
+    MaterialAssignClass "{6B19396C7D326F13}" {
+     SourceMaterial "ASH_PragaCopter_Gauge"
+     AssignedMaterial "{2ED933DB386B7386}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_Gauge.emat"
+    }
+    MaterialAssignClass "{6B19396C7D326F29}" {
+     SourceMaterial "ASH_PragaCopter_Console"
+     AssignedMaterial "{30743A0AEBF4A605}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_Console.emat"
+    }
+    MaterialAssignClass "{6B19396C7D3270CD}" {
+     SourceMaterial "ASH_PragaCopter_BarrelA"
+     AssignedMaterial "{55DEA6C49D38EF2F}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_BarrelA.emat"
+    }
+    MaterialAssignClass "{6B19396C7D327094}" {
+     SourceMaterial "ASH_PragaCopter_BarrelC"
+     AssignedMaterial "{AFEFCFCAF81ABE58}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_BarrelC.emat"
+    }
+    MaterialAssignClass "{6B19396C7D3270AE}" {
+     SourceMaterial "ASH_PragaCopter_CabDark"
+     AssignedMaterial "{30CE9F39DF48E634}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_CabDark.emat"
     }
    }
    MeshParams {
@@ -46,7 +70,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_Deck {
+    GeometryParam UBX_Engine {
      LayerPreset "Vehicle"
      SurfaceProperties {
       "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
@@ -54,7 +78,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_Tail {
+    GeometryParam UBX_Frame {
      LayerPreset "Vehicle"
      SurfaceProperties {
       "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
@@ -62,7 +86,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UCX_Barrel_01 {
+    GeometryParam UBX_Mast {
      LayerPreset "Vehicle"
      SurfaceProperties {
       "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
@@ -70,31 +94,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UCX_Barrel_02 {
-     LayerPreset "Vehicle"
-     SurfaceProperties {
-      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UCX_Barrel_03 {
-     LayerPreset "Vehicle"
-     SurfaceProperties {
-      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UCX_Barrel_04 {
-     LayerPreset "Vehicle"
-     SurfaceProperties {
-      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UCX_Barrel_05 {
+    GeometryParam UBX_Nose {
      LayerPreset "Vehicle"
      SurfaceProperties {
       "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
@@ -114,6 +114,30 @@ MetaFileClass {
      LayerPreset "FireGeo"
      SurfaceProperties {
       "{2E934203697527B6}Common/Materials/Game/VehicleParts/fuel_tank.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Pontoon_01 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Pontoon_02 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Tail {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
      }
      Mass 0
      Margin 0

@@ -20,13 +20,13 @@ MetaFileClass {
      SourceMaterial "ASH_ScrapBuggy_Frame"
      AssignedMaterial "{E4F6CF88518CFBFB}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Frame.emat"
     }
-    MaterialAssignClass "{6B18E82B2EE012C2}" {
-     SourceMaterial "SampleCar_01_interior_02"
-     AssignedMaterial "{AB7820475F08E45E}Assets/Vehicles/Wheeled/SampleCar_01/Data/SampleCar_01_interior_02.emat"
+    MaterialAssignClass "{6B19396C6C132222}" {
+     SourceMaterial "ASH_ScrapBuggy_Plow"
+     AssignedMaterial "{D88E034CC67ADB57}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Plow.emat"
     }
-    MaterialAssignClass "{6B18E82B2EE012ED}" {
-     SourceMaterial "ASH_ScrapBuggy_Paint"
-     AssignedMaterial "{9D02453554DA8411}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Paint.emat"
+    MaterialAssignClass "{6B19396C6C132218}" {
+     SourceMaterial "ASH_ScrapBuggy_SeatDark"
+     AssignedMaterial "{587CFFF8A7789F20}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_SeatDark.emat"
     }
     MaterialAssignClass "{6B18E82B2EE0128E}" {
      SourceMaterial "SampleCar_01_interior_01"
@@ -44,19 +44,37 @@ MetaFileClass {
      SourceMaterial "ASH_ScrapBuggy_Floor"
      AssignedMaterial "{DC9E1A38CEDC85E2}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Floor.emat"
     }
+    MaterialAssignClass "{6B19396C6C13210E}" {
+     SourceMaterial "ASH_ScrapBuggy_Crate"
+     AssignedMaterial "{09FD984B823D49F3}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Crate.emat"
+    }
+    MaterialAssignClass "{6B19396C6C13229C}" {
+     SourceMaterial "ASH_ScrapBuggy_Red"
+     AssignedMaterial "{AE1E5ACBE7CED274}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Red.emat"
+    }
+    MaterialAssignClass "{6B19396C6C1322A4}" {
+     SourceMaterial "ASH_ScrapBuggy_Gauge"
+     AssignedMaterial "{FA4DA60FB56222F5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Gauge.emat"
+    }
    }
    MeshParams {
     MeshParam body {
     }
     MeshParam interior {
     }
-    MeshParam interior2 {
-    }
     MeshParam undercarriage {
     }
    }
    GeometryParams {
     GeometryParam UBX_MainCol_01 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_Plow {
      LayerPreset "Vehicle"
      SurfaceProperties {
       "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
@@ -140,22 +158,6 @@ MetaFileClass {
      LayerPreset "FireGeo"
      SurfaceProperties {
       "{EDB153DC99889624}Common/Materials/Game/Metal/metal_3mm.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UTM_FG_Dashboard {
-     LayerPreset "FireGeo"
-     SurfaceProperties {
-      "{C17486F3DA1510F6}Common/Materials/Game/Plastic/plastic_3mm.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UTM_FG_Interior {
-     LayerPreset "FireGeo"
-     SurfaceProperties {
-      "{5EE22D6E62DCE04A}Common/Materials/Game/Fabric/fabric_6mm_min.gamemat"
      }
      Mass 0
      Margin 0
