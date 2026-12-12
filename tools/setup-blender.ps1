@@ -51,14 +51,12 @@ try {
         throw 'Arma Reforger Tools\Blender folder not found'
     }
     Get-ChildItem -Path $toolsBlender -Recurse | ForEach-Object { Write-Host "  $($_.FullName) $($_.Length)" }
-    $zips = Get-ChildItem -Path $toolsBlender -Recurse -Filter '*.zip'
-    $plugin = ($zips | Where-Object { $_.Name -notmatch 'Data' } | Select-Object -First 1).FullName
-    if (-not $plugin) {
-        throw 'No Enfusion Blender Tools add-on zip in Arma Reforger Tools\Blender'
+    $scripts = Join-Path $toolsBlender 'scripts'
+    if (-not (Test-Path (Join-Path $scripts 'addons\EnfusionBlenderTools'))) {
+        throw 'EnfusionBlenderTools add-on folder not found in Arma Reforger Tools\Blender\scripts\addons'
     }
-    Write-Host "EBT plugin: $plugin"
 
-    $data = ($zips | Where-Object { $_.Name -match 'Data' } | Select-Object -First 1).FullName
+    $data = (Get-ChildItem -Path $toolsBlender -Filter '*Data*.zip' | Select-Object -First 1).FullName
     $dataFolder = Join-Path $Root 'EnfusionBlenderTools-Data'
     if ($data) {
         Expand-Archive -Path $data -DestinationPath $dataFolder -Force
@@ -67,16 +65,17 @@ try {
 
     $script = Join-Path $env:TEMP 'ash_install_ebt.py'
     @"
-import bpy, addon_utils
-before = {m.__name__ for m in addon_utils.modules()}
-bpy.ops.preferences.addon_install(filepath=r'$plugin', overwrite=True)
-after = {m.__name__ for m in addon_utils.modules(refresh=True)}
-new = sorted(after - before) or sorted(n for n in after if 'enfusion' in n.lower() or 'ebt' in n.lower())
-print('EBT modules:', new)
-for module in new:
-    bpy.ops.preferences.addon_enable(module=module)
+import bpy, addon_utils, sys
+paths = bpy.context.preferences.filepaths.script_directories
+if not any(d.directory.rstrip('\\/').lower() == r'$scripts'.lower() for d in paths):
+    entry = paths.new()
+    entry.name = 'Arma Reforger Tools'
+    entry.directory = r'$scripts'
+bpy.utils.refresh_script_paths()
+addon_utils.modules(refresh=True)
+bpy.ops.preferences.addon_enable(module='EnfusionBlenderTools')
 bpy.ops.wm.save_userpref()
-print('Enabled:', [m for m in bpy.context.preferences.addons.keys()])
+print('Enabled:', 'EnfusionBlenderTools' in bpy.context.preferences.addons.keys())
 "@ | Set-Content -Path $script -Encoding UTF8
 
     & $blender --background --python $script 2>&1 | ForEach-Object { Write-Host $_ }
