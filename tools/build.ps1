@@ -66,6 +66,18 @@ if ($Pull) {
     }
 }
 
+$blenderRequest = Join-Path $work 'blender-request'
+if (Test-Path $blenderRequest) {
+    $request = (Get-Content $blenderRequest -Raw).Trim() -split '\s+'
+    Remove-Item $blenderRequest -Force
+    $blender = Get-ChildItem -Path 'D:\Tools' -Directory -Filter 'blender-*-windows-x64' | Sort-Object Name -Descending | Select-Object -First 1
+    $script = Join-Path $repo $request[0]
+    $log = Join-Path $work 'blender.txt'
+    $ErrorActionPreference = 'Continue'
+    & cmd /c "`"$(Join-Path $blender.FullName 'blender.exe')`" --background --python `"$script`" -- $($request[1..($request.Length)] -join ' ') > `"$log`" 2>&1"
+    $ErrorActionPreference = 'Stop'
+    exit 0
+}
 $netRequest = Join-Path $work 'workbench-netapi-request'
 if (Test-Path $netRequest) {
     Remove-Item $netRequest -Force
