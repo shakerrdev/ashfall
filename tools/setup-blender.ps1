@@ -77,7 +77,13 @@ bpy.ops.wm.save_userpref()
 print('Enabled:', 'EnfusionBlenderTools' in bpy.context.preferences.addons.keys())
 "@ | Set-Content -Path $script -Encoding UTF8
 
-    & $blender --background --python $script 2>&1 | ForEach-Object { Write-Host $_ }
+    $ErrorActionPreference = 'Continue'
+    $output = & cmd /c "`"$blender`" --background --factory-startup --python `"$script`" 2>&1"
+    $ErrorActionPreference = 'Stop'
+    $output | ForEach-Object { Write-Host $_ }
+    if (-not ($output -match 'Enabled: True')) {
+        throw 'EnfusionBlenderTools did not enable'
+    }
 
     $shortcut = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Blender 4.2 (Reforger).lnk'
     $shell = New-Object -ComObject WScript.Shell
