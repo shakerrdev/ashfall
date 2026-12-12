@@ -1,5 +1,10 @@
-MatPBRBasic {
- Color 0.22 0.22 0.22 1
- BCRMap "{FA742FE6A11B2766}Assets/_SharedData/Metal/ST_Steel_Base_01_BCR.edds" 
- NMOMap "{C2AC9474786C75F8}Assets/_SharedData/Metal/ST_Steel_Base_01_NMO.edds" 
+MatPBRMulti {
+ Color_1 0.22 0.22 0.22 1
+ BCR_1 "{FA742FE6A11B2766}Assets/_SharedData/Metal/ST_Steel_Base_01_BCR.edds" 
+ NMO_1 "{C2AC9474786C75F8}Assets/_SharedData/Metal/ST_Steel_Base_01_NMO.edds" 
+ UVTransform_1 MatUVTransform {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_1 1.5
 }

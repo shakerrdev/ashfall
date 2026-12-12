@@ -1,5 +1,9 @@
-MatPBRBasic {
- Color 0.72 0.1 0.08 1
- MetalnessScale 0
- BCRMap "{2C2411924177AC7B}Assets/_SharedData/Fabric/ST_Leather_01_BCR.edds" 
+MatPBRMulti {
+ Color_1 0.72 0.1 0.08 1
+ BCR_1 "{2C2411924177AC7B}Assets/_SharedData/Fabric/ST_Leather_01_BCR.edds" 
+ UVTransform_1 MatUVTransform {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_1 2.0
 }
