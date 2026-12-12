@@ -46,13 +46,19 @@ try {
     }
     Write-Host "Blender: $blender"
 
-    $plugin = Find-SteamFile 'steamapps\common\Arma Reforger Tools\Blender\EnfusionBlenderTools-Plugin.zip'
+    $toolsBlender = Find-SteamFile 'steamapps\common\Arma Reforger Tools\Blender'
+    if (-not $toolsBlender) {
+        throw 'Arma Reforger Tools\Blender folder not found'
+    }
+    Get-ChildItem -Path $toolsBlender -Recurse | ForEach-Object { Write-Host "  $($_.FullName) $($_.Length)" }
+    $zips = Get-ChildItem -Path $toolsBlender -Recurse -Filter '*.zip'
+    $plugin = ($zips | Where-Object { $_.Name -notmatch 'Data' } | Select-Object -First 1).FullName
     if (-not $plugin) {
-        throw 'EnfusionBlenderTools-Plugin.zip not found in Arma Reforger Tools'
+        throw 'No Enfusion Blender Tools add-on zip in Arma Reforger Tools\Blender'
     }
     Write-Host "EBT plugin: $plugin"
 
-    $data = Find-SteamFile 'steamapps\common\Arma Reforger Tools\Blender\EnfusionBlenderTools-Data.zip'
+    $data = ($zips | Where-Object { $_.Name -match 'Data' } | Select-Object -First 1).FullName
     $dataFolder = Join-Path $Root 'EnfusionBlenderTools-Data'
     if ($data) {
         Expand-Archive -Path $data -DestinationPath $dataFolder -Force
