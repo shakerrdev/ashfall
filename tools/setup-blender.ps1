@@ -62,8 +62,9 @@ try {
     $python = Get-ChildItem -Path $folder -Recurse -Filter 'python.exe' | Where-Object { $_.FullName -match '\\python\\bin\\' } | Select-Object -First 1 -ExpandProperty FullName
     Write-Host "Blender python: $python"
     $ErrorActionPreference = 'Continue'
+    & cmd /c "`"$python`" -m pip uninstall -y PySide6 PySide6_Addons PySide6_Essentials PySide6_Pdf PySide6_WebEngine shiboken6 2>&1" | Out-Null
     & cmd /c "`"$python`" -m ensurepip 2>&1" | ForEach-Object { Write-Host $_ }
-    & cmd /c "`"$python`" -m pip install --upgrade --no-warn-script-location PySide6 2>&1" | Select-Object -Last 5 | ForEach-Object { Write-Host $_ }
+    & cmd /c "`"$python`" -m pip install --no-warn-script-location -r `"$(Join-Path $addon 'requirements.txt')`" 2>&1" | Select-Object -Last 5 | ForEach-Object { Write-Host $_ }
     $ErrorActionPreference = 'Stop'
 
     $data = (Get-ChildItem -Path $toolsBlender -Filter '*Data*.zip' | Select-Object -First 1).FullName
