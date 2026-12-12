@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{8CE83192FC9A6EBD}Assets/_SharedData/Metal/ST_Metal_Rust_Rough01_1m_BCR.edds" 
+ NMOMap "{B4308A0025ED3C23}Assets/_SharedData/Metal/ST_Metal_Rust_Rough01_1m_NMO.edds" 
+}

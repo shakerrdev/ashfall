@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{7865CA0DF320C8F8}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_Rubber.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

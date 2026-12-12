@@ -9,7 +9,6 @@ DIMENSIONS = json.loads((ROOT / "tools" / "blender" / "praga_dimensions.json").r
 ASSETS = "Assets/Vehicles/Helicopters/ASH_PragaCopter"
 PREFABS = ROOT / "Prefabs" / "Vehicles" / "Ashfall"
 
-UH1H_PILOT = (0.5672, 1.27045, 2.42431)
 UH1H_ROTOR_DIAMETER = 17.46
 UH1H_TAIL_DIAMETER = 2.59
 
@@ -28,6 +27,7 @@ REMOVED_SLOTS = [
     "VehicleSalvageActionEntity",
     "USArmyDecal",
     "Interior_TieDownPoints",
+    r"CockpitPanel_\w+",
 ]
 
 
@@ -43,13 +43,7 @@ def enfusion(blender):
 
 def deck_top():
     d = DIMENSIONS
-    return 2 * d["barrel_radius"] + 0.04 + d["deck"][2] + 0.07
-
-
-def pilot_offset():
-    d = DIMENSIONS
-    pilot = (d["seat_x"], deck_top() + d["seat_height"], d["seat_y"])
-    return tuple(round(pilot[i] - UH1H_PILOT[i], 4) for i in range(3))
+    return 2 * d["barrel_radius"] + d["frame_height"]
 
 
 def remove_block(text, header_pattern, indent):
@@ -181,9 +175,6 @@ def base_prefab(rotor_main, rotor_tail):
     text = text.replace('"{2AE22E2B182784C6}Prefabs/Vehicles/Helicopters/UH1H/VehParts/Rotor/VehPart_UH1H_rotor_tail.et"', f'"{tail_path}"')
     for slot in REMOVED_SLOTS:
         text = remove_block(text, rf"\w*SlotInfo {slot}", 4)
-    offset = pilot_offset()
-    for panel in ("CockpitPanel_Top", "CockpitPanel_Main", "CockpitPanel_Bottom"):
-        text = text.replace(f"    RegisteringComponentSlotInfo {panel} {{\n", f"    RegisteringComponentSlotInfo {panel} {{\n     Offset {offset[0]} {offset[1]} {offset[2]}\n")
     text = re.sub(r'  GameEnvironmentProbeEntity : "[^"]+" \{\n(?:   .*\n)*?  \}\n', "", text)
     return write_prefab("ASH_PragaCopter_Base", GUIDS["base"], text)
 

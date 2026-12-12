@@ -1,0 +1,21 @@
+{
+  "wheel_front_y": 1.18,
+  "wheel_rear_y": -1.28,
+  "wheel_x": 0.815,
+  "wheel_radius": 0.32,
+  "rail_x": 0.55,
+  "rail_z": 0.36,
+  "front_y": 1.85,
+  "rear_y": -1.95,
+  "hoop_front_y": 0.58,
+  "hoop_rear_y": -0.62,
+  "roof_z": 1.5,
+  "cage_half": 0.68,
+  "seat_y": -0.2,
+  "seat_x": 0.36,
+  "floor_z": 0.4,
+  "plow_y": 2.05,
+  "plow_width": 1.9,
+  "plow_height": 0.72,
+  "plow_depth": 0.32
+}

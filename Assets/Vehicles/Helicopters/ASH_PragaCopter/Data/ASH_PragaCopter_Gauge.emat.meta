@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{2ED933DB386B7386}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_Gauge.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
