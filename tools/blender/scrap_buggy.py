@@ -141,11 +141,11 @@ class Builder:
         inverse = obj.matrix_world.inverted()
         bm.transform(inverse)
         mesh = obj.data
-        bm.to_mesh(mesh)
-        bm.free()
         mesh.materials.clear()
         for name in self.slots:
             mesh.materials.append(material("ASH_ScrapBuggy_" + name))
+        bm.to_mesh(mesh)
+        bm.free()
         for group in list(obj.vertex_groups):
             obj.vertex_groups.remove(group)
         group = obj.vertex_groups.new(name="v_body")
@@ -271,10 +271,10 @@ def replace_collider(obj, builder_fn):
     for face in bm.faces:
         face.material_index = 0
     bm.transform(obj.matrix_world.inverted())
-    bm.to_mesh(obj.data)
-    bm.free()
     obj.data.materials.clear()
     obj.data.materials.append(material_slot)
+    bm.to_mesh(obj.data)
+    bm.free()
 
 
 def render_previews(collection):
