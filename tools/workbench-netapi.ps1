@@ -21,4 +21,9 @@ foreach ($root in $roots) {
         }
     }
 }
+$workbench = Get-ChildItem -Path 'D:\SteamLibrary\steamapps\common\Arma Reforger Tools\Workbench' -Filter 'ArmaReforgerWorkbenchSteam.exe' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+if ($workbench -and -not (Get-Process ArmaReforgerWorkbenchSteam -ErrorAction SilentlyContinue)) {
+    Start-Process -FilePath $workbench -WorkingDirectory (Split-Path $workbench)
+    Write-Host "Started $workbench"
+}
 Stop-Transcript | Out-Null
