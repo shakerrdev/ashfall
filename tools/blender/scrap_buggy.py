@@ -157,6 +157,7 @@ def material(name):
         return bpy.data.materials[name]
     mat = bpy.data.materials.new(name)
     short = name.replace("ASH_ScrapBuggy_", "")
+    mat.ebt_enfusion_shader_type = "MatPBRBasic"
     mat.ebt_resource_name = MATERIALS[short]
     colors = {"Frame": (0.35, 0.25, 0.18, 1), "Paint": (0.45, 0.08, 0.05, 1), "Seat": (0.6, 0.05, 0.04, 1), "Engine": (0.08, 0.08, 0.08, 1), "Floor": (0.3, 0.3, 0.28, 1), "Tire": (0.02, 0.02, 0.02, 1), "Lens": (1, 0.95, 0.8, 1)}
     mat.diffuse_color = colors.get(short, (0.5, 0.5, 0.5, 1))
@@ -338,6 +339,7 @@ def main():
 
     for mat in bpy.data.materials:
         if mat.name in SAMPLE_MATERIALS:
+            mat.ebt_enfusion_shader_type = "MatPBRBasic"
             mat.ebt_resource_name = SAMPLE_MATERIALS[mat.name]
 
     body = objects["body_LOD0"]
