@@ -26,7 +26,7 @@ $exes | ForEach-Object { Write-Host "exe: $($_.Name)" }
 Get-Process | Where-Object { $_.Name -match 'Workbench' } | ForEach-Object { Write-Host "running: $($_.Name)" }
 $workbench = $exes | Where-Object { $_.Name -match 'Workbench' } | Sort-Object { $_.Name -match 'Diag' } | Select-Object -First 1 -ExpandProperty FullName
 if ($workbench -and -not (Get-Process | Where-Object { $_.Name -match 'ArmaReforgerWorkbench' })) {
-    Start-Process -FilePath $workbench -WorkingDirectory (Split-Path $workbench)
+    Start-Process -FilePath $workbench -WorkingDirectory (Split-Path $workbench) -ArgumentList "-gproj `"$(Join-Path $PSScriptRoot '..\addon.gproj')`""
     Write-Host "Started $workbench"
 }
 Stop-Transcript | Out-Null
