@@ -239,6 +239,23 @@ class ASH_LayoutTool
 		if (!s_Showcase)
 			return "No showcase vehicle";
 
+		if (names.IsEmpty())
+		{
+			FileHandle list = FileIO.OpenFile(ASH_ServerSettings.DIRECTORY + "/bonenames.txt", FileMode.READ);
+			if (list)
+			{
+				string line;
+				while (list.ReadLine(line) > 0)
+				{
+					line.Trim();
+					if (!line.IsEmpty())
+						names.Insert(line);
+				}
+
+				list.Close();
+			}
+		}
+
 		Animation animation = s_Showcase.GetAnimation();
 		if (!animation)
 			return "Showcase has no skeleton";
@@ -262,7 +279,7 @@ class ASH_LayoutTool
 
 			vector matrix[4];
 			animation.GetBoneMatrix(bone, matrix);
-			file.WriteLine(string.Format("%1 %2 %3 %4", name, matrix[3][0], matrix[3][1], matrix[3][2]));
+			file.WriteLine(string.Format("%1 %2 %3 %4 %5 %6 %7", name, matrix[3][0], matrix[3][1], matrix[3][2], matrix[0], matrix[1], matrix[2]));
 			found++;
 		}
 
