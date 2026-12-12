@@ -53,7 +53,7 @@ if ($Pull) {
     if (Get-Command git -ErrorAction SilentlyContinue) {
         $safe = "safe.directory=$($repo -replace '\\', '/')"
         git -c $safe -C $repo fetch --quiet
-        $backup = Join-Path $work 'generated-backup'
+        $backup = Join-Path $env:TEMP 'ashfall-generated-backup'
         $generated = @(git -c $safe -C $repo status --porcelain --untracked-files=all -- Assets | ForEach-Object { $_.Substring(3).Trim('"') } | Where-Object { $_ -match '\.(xob|txo|fbx)(\.meta)?$' })
         foreach ($path in $generated) {
             $target = Join-Path $backup $path
