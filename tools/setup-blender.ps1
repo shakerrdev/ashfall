@@ -50,7 +50,6 @@ try {
     if (-not $toolsBlender) {
         throw 'Arma Reforger Tools\Blender folder not found'
     }
-    Get-ChildItem -Path $toolsBlender -Recurse | ForEach-Object { Write-Host "  $($_.FullName) $($_.Length)" }
     $scripts = Join-Path $toolsBlender 'scripts'
     if (-not (Test-Path (Join-Path $scripts 'addons\EnfusionBlenderTools'))) {
         throw 'EnfusionBlenderTools add-on folder not found in Arma Reforger Tools\Blender\scripts\addons'
