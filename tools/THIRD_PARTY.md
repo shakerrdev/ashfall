@@ -30,3 +30,7 @@ SOFTWARE.
 
 Ashfall depends on the ARMA-RY CORE, M1911A1 PISTOL, SINGLE-SHOT SHOTGUN, AK47 ASSAULT RIFLE and M14 BATTLE RIFLE mods by the ARMA-RY TEAM (custom Arma Public License with content restrictions). Ashfall only references their prefabs as a dependency and ships none of their files.
 
+
+## Bohemia Interactive sample car
+
+`Assets/Vehicles/Wheeled/SampleCar_01`, `Prefabs/Vehicles/Wheeled/SampleCar_01`, `Prefabs/Vehicles/Core`, `Sounds/Vehicles/Wheeled/SampleCar_01`, `Scripts/Game/UserActions/SCR_CarTrunkUserAction.c` and `tools/blender/SampleCar_01.fbx` come from SampleMod_NewCar in [BohemiaInteractive/Arma-Reforger-Samples](https://github.com/BohemiaInteractive/Arma-Reforger-Samples), © 2022 Bohemia Interactive a.s., under the [Arma Public License](https://www.bohemia.net/community/licenses/arma-public-license). The Scrap Buggy reuses its skeleton, animations, sounds and vehicle setup with a new body built by `tools/blender/scrap_buggy.py`.
