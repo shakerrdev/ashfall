@@ -74,3 +74,4 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 - [ ] Death hint shows the longest life; F7 shows BEST
 - [ ] Soldier zombies appear at a crash site when you get within about 180 m
 - [ ] Infected players are noticed from further away
+- [ ] Houses follow the Origins rules: the hero kit needs hero L1 (`#ash humanity 3000`), the bandit kit bandit L1; a second level 1 house of the other faction is refused; L2 needs an L1 house first (dev menu placement ignores the rules)

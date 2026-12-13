@@ -116,6 +116,56 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		return false;
 	}
 
+	static int HouseLevelOf(string houseType)
+	{
+		int marker = houseType.LastIndexOf("L");
+		if (marker < 0 || marker != houseType.Length() - 2)
+			return 0;
+
+		return houseType.Substring(marker + 1, 1).ToInt();
+	}
+
+	bool OwnsHouseLevel(string identity, int level)
+	{
+		foreach (ASH_HouseLockComponent house : m_aHouses)
+		{
+			if (house && house.GetOwnerIdentity() == identity && HouseLevelOf(house.GetHouseType()) == level)
+				return true;
+		}
+
+		return false;
+	}
+
+	string CheckHouseRules(string identity, string houseType, ASH_PlayerStatsComponent stats)
+	{
+		int level = HouseLevelOf(houseType);
+		if (level <= 0)
+			return string.Empty;
+
+		bool heroHouse = houseType.StartsWith("Hero");
+		if (stats)
+		{
+			int playerLevel = stats.GetBanditLevel();
+			string faction = "bandit";
+			if (heroHouse)
+			{
+				playerLevel = stats.GetHeroLevel();
+				faction = "hero";
+			}
+
+			if (playerLevel < level)
+				return string.Format("You need to be a level %1 %2 to build this house. Your humanity decides which houses you can build.", level, faction);
+		}
+
+		if (OwnsHouseLevel(identity, level))
+			return string.Format("You already have a level %1 house. Each survivor can own one house of each level.", level);
+
+		if (level > 1 && !OwnsHouseLevel(identity, level - 1))
+			return string.Format("Build a level %1 house first.", level - 1);
+
+		return string.Empty;
+	}
+
 	bool BuildNextStage(ASH_HouseLockComponent house, IEntity user)
 	{
 		if (!house || house.GetNextStage().IsEmpty())
@@ -275,12 +325,25 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		if (identity.IsEmpty())
 			return false;
 
-		if (!force && OwnsHouse(identity, ASH_HouseLockComponent.HouseTypeOf(prefab)))
+		string houseType = ASH_HouseLockComponent.HouseTypeOf(prefab);
+		if (!force && OwnsHouse(identity, houseType))
 		{
 			if (stats)
 				stats.ShowMessage("Can't build here", "You already have a house of this kind. Each survivor can own one of each.");
 
 			return false;
+		}
+
+		if (!force)
+		{
+			string rule = CheckHouseRules(identity, houseType, stats);
+			if (!rule.IsEmpty())
+			{
+				if (stats)
+					stats.ShowMessage("Can't build here", rule);
+
+				return false;
+			}
 		}
 
 		BaseWorld world = user.GetWorld();
