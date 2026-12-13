@@ -82,6 +82,7 @@ REMOVE = [
     "UTM_FG_Interior",
     "UTM_FG_Dashboard",
     "interior2_LOD0",
+    "undercarriage_LOD0",
 ]
 
 KEEP_INTERIOR_GROUPS = {"v_steering_wheel", "v_gearshift", "v_handbrake", "v_pedal_throttle", "v_pedal_brake", "v_pedal_clutch"}
@@ -128,6 +129,32 @@ def replace_collider(obj, builder_fn):
     obj.data.materials.append(material_slot)
     bm.to_mesh(obj.data)
     bm.free()
+
+
+def depth(obj):
+    return 0 if obj.parent is None else 1 + depth(obj.parent)
+
+
+def world_of(obj):
+    from EnfusionBlenderTools.core import skeleton_utils
+    if obj.ebt_fbx_type == "Bone":
+        return skeleton_utils.get_bone_bind_matrix_world(obj).copy()
+    return obj.matrix_world.copy()
+
+
+def place(obj, matrix):
+    from EnfusionBlenderTools.core import skeleton_utils
+    if obj.ebt_fbx_type != "Bone":
+        obj.matrix_world = matrix
+        return
+    parent = obj.parent
+    if parent is None:
+        parent_world = Matrix.Identity(4)
+    elif parent.ebt_fbx_type == "Bone":
+        parent_world = skeleton_utils.get_bone_bind_matrix_world(parent)
+    else:
+        parent_world = parent.matrix_world
+    skeleton_utils.set_bone_bind_pose(obj, parent_world.inverted() @ matrix)
 
 
 def collider_from(name, usage, mat, verts, hull):
@@ -221,15 +248,18 @@ def main():
         move = Matrix.Translation((0.0, shift, 0.0))
         interior = objects["interior_LOD0"]
         interior.data.transform(interior.matrix_world.inverted() @ move @ interior.matrix_world)
+    targets = {}
+    if shift:
         for name in SHIFTED_BONES:
             if name in objects:
-                obj = objects[name]
-                obj.matrix_world = move @ obj.matrix_world
+                targets[name] = move @ world_of(objects[name])
     for name, position in DIMENSIONS.get("bone_positions", {}).items():
         if name in objects:
-            matrix = objects[name].matrix_world.copy()
+            matrix = world_of(objects[name])
             matrix.translation = position
-            objects[name].matrix_world = matrix
+            targets[name] = matrix
+    for name in sorted(targets, key=lambda n: depth(objects[n])):
+        place(objects[name], targets[name])
 
     replace_collider(objects["UTM_FG_Body_01"], lambda cb: geometry.body(cb, DIMENSIONS))
     collection = bpy.data.collections.new(NAME)

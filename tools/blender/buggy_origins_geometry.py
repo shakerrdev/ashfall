@@ -255,7 +255,7 @@ def body(b, d):
 
     for s in (-1, 1):
         b.bent([(s * (w - 0.04), d["rear_y"], 0.55), (s * rx, post, rz), (s * rx, cowl, rz), (s * fx, d["cowl_end_y"], rz + 0.02)], 0.035, "FrameGrey", 0.15, 10)
-        b.bent([(s * rx, post, rz), (s * (w - 0.02), post, 1.0), (s * (w - 0.04), post + 0.05, top), (s * (w - 0.04), roof_front, top), (s * (w - 0.02), roof_front + 0.18, top - 0.08), (s * fx, cowl + 0.06, cz + 0.02), (s * fx, cowl + 0.08, rz + 0.04)], 0.03, "FrameGrey", 0.12, 10)
+        b.bent([(s * rx, post, rz), (s * (w - 0.02), post, 1.0), (s * (w - 0.04), post + 0.05, top), (s * (w - 0.04), roof_front, top), (s * (w - 0.02), roof_front + 0.18, top - 0.08), (s * rx, cowl + 0.06, cz + 0.02), (s * rx, cowl + 0.08, rz + 0.02)], 0.03, "FrameGrey", 0.12, 10)
         b.tube((s * rx, roof_front - 0.02, rz), (s * (w - 0.04), roof_front, top - 0.02), 0.026, "FrameGrey", 8)
         b.tube((s * (w - 0.02), post, 0.95), (s * (w - 0.02), roof_front, 0.95), 0.024, "FrameGrey", 8)
         b.tube((s * rx, post + 0.08, rz), (s * (w - 0.04), (post + roof_front) / 2, top - 0.02), 0.02, "FrameGrey", 8)
@@ -263,7 +263,7 @@ def body(b, d):
     for y, z in ((post, top), (roof_front, top), (post, 1.0), (post, rz)):
         b.tube((-(w - 0.04), y, z), (w - 0.04, y, z), 0.028, "FrameGrey", 8)
     b.tube((-(w - 0.04), post, rz + 0.02), (w - 0.04, post + 0.02, top - 0.02), 0.022, "FrameGrey", 8)
-    b.tube((-fx, cowl + 0.06, cz + 0.02), (fx, cowl + 0.06, cz + 0.02), 0.026, "FrameGrey", 8)
+    b.tube((-rx, cowl + 0.06, cz + 0.02), (rx, cowl + 0.06, cz + 0.02), 0.026, "FrameGrey", 8)
     for x in (-0.3, 0.3):
         b.tube((x, post, top + 0.01), (x, roof_front, top + 0.01), 0.018, "FrameGrey", 8)
     for y in (post, roof_front, (post + d["cowl_end_y"]) / 2):
