@@ -28,7 +28,7 @@ __all__ = ["body", "engine_plates", "plow_ram", "plow_ram_blade", "plow_dozer", 
 
 def _engine(b, d):
     y0 = d["engine_y"]
-    z0 = d["rail_z"] + 0.02
+    z0 = d["rail_z"] - 0.04
     block = temp_object("block", lambda c: c.box((0, y0, z0 + 0.16), (0.34, 0.58, 0.26), "Engine"))
     bevel(block, 0.02, 2, 40)
     b.absorb(bake(block))
@@ -47,7 +47,7 @@ def _engine(b, d):
             b.bent([(port.x, y, port.z), (s * 0.34, y + 0.03, port.z - 0.06), (s * 0.4, y + 0.06, z0 + 0.05)], 0.018, "Engine", 0.04, 6)
         b.bent([(s * 0.4, y0 - 0.25, z0 + 0.05), (s * 0.42, y0 - 0.45, z0 + 0.02), (s * 0.44, d["cowl_y"] - 0.2, z0 - 0.02), (s * 0.46, d["seat_y"] + 0.1, z0 - 0.04)], 0.028, "Engine", 0.08, 8)
     b.box((0, y0, z0 + 0.42), (0.16, 0.42, 0.08), "Engine")
-    b.lathe((0, y0 - 0.02, z0 + 0.46), (0, 0, 1), [(0.0, 0.0), (0.17, 0.0), (0.17, 0.07), (0.15, 0.08), (0.0, 0.085)], "Canister", 20)
+    b.lathe((0, y0 - 0.02, z0 + 0.46), (0, 0, 1), [(0.0, 0.0), (0.17, 0.0), (0.17, 0.045), (0.15, 0.055), (0.0, 0.06)], "Canister", 20)
     b.disc((0, y0 + 0.34, z0 + 0.18), (0, 1, 0), 0.14, 0.03, "Engine", 16)
     for i in range(6):
         a = math.radians(i * 60)
@@ -60,13 +60,25 @@ def _engine(b, d):
 def _radiator(b, d):
     y = d["engine_y"] + 0.5
     rz = d["rail_z"]
-    b.box((0, y, rz + 0.25), (0.56, 0.08, 0.4), "Engine")
+    b.box((0, y, rz + 0.17), (0.56, 0.08, 0.32), "Engine")
     for i in range(9):
-        b.box((-0.24 + i * 0.06, y + 0.045, rz + 0.25), (0.012, 0.01, 0.36), "Canister")
-    b.lathe((0.18, y - 0.02, rz + 0.48), (0, 0, 1), [(0.0, 0), (0.03, 0), (0.03, 0.05), (0.0, 0.05)], "Canister", 10)
-    b.bent([(0, y - 0.04, rz + 0.36), (0, y - 0.25, rz + 0.36), (0, d["engine_y"] + 0.3, d["rail_z"] + 0.3)], 0.025, "SeatDark", 0.08, 8)
+        b.box((-0.24 + i * 0.06, y + 0.045, rz + 0.17), (0.012, 0.01, 0.28), "Canister")
+    b.lathe((0.18, y - 0.02, rz + 0.33), (0, 0, 1), [(0.0, 0), (0.03, 0), (0.03, 0.05), (0.0, 0.05)], "Canister", 10)
+    b.bent([(0, y - 0.04, rz + 0.28), (0, y - 0.25, rz + 0.28), (0, d["engine_y"] + 0.3, d["rail_z"] + 0.24)], 0.025, "SeatDark", 0.08, 8)
     for s in (-1, 1):
         b.tube((s * 0.28, y, rz + 0.04), (s * d["front_half"], y, rz + 0.02), 0.015, "Engine", 6)
+
+
+def _hood_line(d):
+    return [(d["cowl_y"], d["cowl_z"] + 0.03), (d["cowl_end_y"], d["front_top_z"] + 0.08), (d["frame_front_y"], d["front_top_z"] + 0.035)]
+
+
+def _hood_z(d, y):
+    line = _hood_line(d)
+    for (y0, z0), (y1, z1) in zip(line, line[1:]):
+        if y <= y1:
+            return z0 + (z1 - z0) * (y - y0) / (y1 - y0)
+    return line[-1][1]
 
 
 def engine_plates(b, d):
@@ -74,29 +86,38 @@ def engine_plates(b, d):
     fx = d["front_half"] + 0.035
     cowl = d["cowl_y"]
     front = d["frame_front_y"]
-    cz = d["cowl_z"]
-    top = d["cowl_z"]
+    line = _hood_line(d)
     for s in (-1, 1):
-        outline = [(cowl + 0.02, rz - 0.04), (front - 0.04, rz - 0.02), (front - 0.04, top + 0.02), (cowl + 0.1, cz), (cowl + 0.02, cz)]
+        outline = [(cowl + 0.02, rz - 0.04), (front - 0.2, rz - 0.04), (front - 0.04, rz + 0.1)] + [(y, z - 0.01) for y, z in reversed(line)]
+        outline[3] = (front - 0.04, outline[3][1])
+        outline[-1] = (cowl + 0.02, outline[-1][1])
         b.prism(outline, s * fx - 0.006, s * fx + 0.006, "Plow")
         for k in range(7):
             y = cowl + 0.08 + k * (front - cowl - 0.2) / 6
-            z_top = cz + (top - cz) * (y - cowl) / (front - cowl)
-            b.disc((s * (fx + 0.008), y, z_top - 0.04), (1, 0, 0), 0.012, 0.006, "Engine", 6)
+            b.disc((s * (fx + 0.008), y, _hood_z(d, y) - 0.05), (1, 0, 0), 0.012, 0.006, "Engine", 6)
             b.disc((s * (fx + 0.008), y, rz + 0.01), (1, 0, 0), 0.012, 0.006, "Engine", 6)
-        b.box((s * (fx + 0.008), (cowl + front) / 2 + 0.12, (rz + top) / 2 + 0.02), (0.006, 0.32, 0.22), "Frame")
+        patch_y = (cowl + front) / 2 + 0.12
+        b.box((s * (fx + 0.008), patch_y, (rz + _hood_z(d, patch_y)) / 2), (0.006, 0.32, 0.2), "Frame")
         for k in range(4):
             y = d["engine_y"] - 0.15 + k * 0.1
-            b.box((s * (fx + 0.004), y, (rz + top) / 2 + 0.12), (0.01, 0.05, 0.03), "Engine")
-    hood = [Vector((-fx - 0.01, cowl, cz + 0.004)), Vector((fx + 0.01, cowl, cz + 0.004)), Vector((fx + 0.01, front, top + 0.03)), Vector((-fx - 0.01, front, top + 0.03))]
-    b.hexa([tuple(c) for c in hood] + [tuple(c + Vector((0, 0, 0.012))) for c in hood], "FrameGrey")
-    for k in range(3):
-        y = d["engine_y"] - 0.2 + k * 0.18
-        z = cz + (top - cz) * (y - cowl) / (front - cowl) + 0.018
-        b.box((0, y, z), (0.36, 0.05, 0.012), "Engine")
-    patch_y = (cowl + front) / 2 - 0.3
-    b.box((0.2, patch_y, cz + (top - cz) * (patch_y - cowl) / (front - cowl) + 0.02), (0.3, 0.26, 0.006), "Plow")
-    b.box((0, front - 0.02, (rz + top) / 2 + 0.03), (2 * fx, 0.012, top - rz - 0.1), "Plow")
+            b.box((s * (fx + 0.004), y, (rz + _hood_z(d, y)) / 2 + 0.1), (0.01, 0.05, 0.03), "Engine")
+    for (y0, z0), (y1, z1) in zip(line, line[1:]):
+        corners = [Vector((-fx - 0.01, y0, z0)), Vector((fx + 0.01, y0, z0)), Vector((fx + 0.01, y1, z1)), Vector((-fx - 0.01, y1, z1))]
+        b.hexa([tuple(c) for c in corners] + [tuple(c + Vector((0, 0, 0.012))) for c in corners], "FrameGrey")
+    scoop_y = d["engine_y"] - 0.02
+    scoop_z = _hood_z(d, scoop_y)
+    slope = math.atan2(_hood_z(d, scoop_y - 0.2) - _hood_z(d, scoop_y + 0.2), 0.4)
+    scoop = temp_object("scoop", lambda c: c.box((0, scoop_y, scoop_z + 0.045), (0.44, 0.46, 0.08), "FrameGrey", rot=Matrix.Rotation(slope, 3, "X")))
+    bevel(scoop, 0.02, 2, 40)
+    b.absorb(bake(scoop))
+    b.box((0, scoop_y + 0.235, scoop_z + 0.035), (0.36, 0.012, 0.05), "Engine", rot=Matrix.Rotation(slope, 3, "X"))
+    for k in range(2):
+        y = d["engine_y"] - 0.42 + k * 0.1
+        b.box((0, y, _hood_z(d, y) + 0.016), (0.36, 0.05, 0.012), "Engine")
+    patch_y = d["engine_y"] + 0.4
+    b.box((0.2, patch_y, _hood_z(d, patch_y) + 0.016), (0.3, 0.26, 0.006), "Plow")
+    top = line[-1][1]
+    b.box((0, front - 0.02, (rz + top) / 2), (2 * fx, 0.012, top - rz + 0.02), "Plow")
     for k in range(5):
         b.box((0, front - 0.012, rz + 0.1 + k * 0.08), (2 * fx - 0.16, 0.008, 0.025), "Engine")
 
