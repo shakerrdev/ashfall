@@ -76,3 +76,18 @@ Bandit L1 (frame 760 of BdOctNsG19o): wall w/h about 2.0, door top sits at the u
 - Bandit L2: A-frame, crossed log rafters at the ridge, roof of patchwork corrugated sheets (grey, red, yellow, light blue, wooden louvres), gable of corrugated sheet over cinder block (left) and red brick (right).
 - Hero L3: green corrugated cottage with a grey corrugated gable roof, gutter and downpipe, two boarded windows, white door, wheelbarrow and sacks at the side.
 - Bandit L3: log-cornered cottage, light block walls, corrugated roof with patches, yellow gable, boarded windows, tyre and cages at the side, white door with step.
+
+## Level 2 and 3 as built (Blender, `tools/blender/house_cottage.py`)
+
+Sizes are estimates from the wiki screenshots, scaled by the 1.8 m character and a 2.05 m door.
+
+| House | Shape | Footprint | Walls | Roof |
+|---|---|---|---|---|
+| Hero L2 | eave-front cottage on a stone plinth, step | 5.0 x 4.2 m, walls 2.55 m | red brick with flaking whitewash, dark wood door frame, boarded window right of the door and one on the side | grey corrugated asbestos, 30 degrees |
+| Bandit L2 | A-frame, door in the gable left of centre | 5.4 m wide, 5.6 m deep, apex 4.7 m | gable: cinder blocks left, whitewashed brick right, corrugated sheet above 2.2 m | patchwork of grey, red, orange, light-blue sheets, yellow boards and wooden louvres, crossed log rafters and a ridge log |
+| Hero L3 | eave-front cottage on a stone plinth, step | 6.0 x 4.6 m, walls 2.7 m | dark green vertical boards, arched boarded windows either side of the door, vent, light switch, gutter and downpipe | grey corrugated asbestos |
+| Bandit L3 | eave-front cottage with log corners and sill/top logs | 6.0 x 4.6 m, walls 2.6 m | pale cinder blocks, weathered planks on the right side, yellow board gables, boarded windows | grey corrugated asbestos with a rusty sheet patch |
+
+Extras: hero L3 has a plank lean-to on the right with a wheelbarrow and cement sacks; bandit L3 a tyre and two wire cages; bandit L2 black and blue garbage bags and cages. All have the plank fence, keypad, post box and hedgehog ring.
+
+Preview renders: `docs/references/houses_l2_l3_previews.jpg`.
