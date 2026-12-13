@@ -1,22 +1,22 @@
 # Ashfall roadmap (gap list against Origins)
 
-Built 2026-12-13 by comparing `docs/origins-wiki` with the Ashfall code (`scripts/Game/Ashfall`) and the Tinker Log notes. Status: **has** / **partial** / **missing**. Effort: S (an hour or two, code only), M (a day, may need prefabs or UI), L (several days, models or big systems). Priority: P1 = quick win (S/M effort, big Origins feel), P2 = important but bigger, P3 = later / nice to have. Source tags as in `origins-wiki/sources.md`.
+Built 2026-12-13 by comparing `docs/origins-wiki` with the Ashfall code (`scripts/Game/Ashfall`) and the Tinker Log notes. Status: **has** / **partial** / **missing**; ✅ = done since the roadmap was written (not yet compiled or tested in game until noted). Effort: S (an hour or two, code only), M (a day, may need prefabs or UI), L (several days, models or big systems). Priority: P1 = quick win (S/M effort, big Origins feel), P2 = important but bigger, P3 = later / nice to have. Source tags as in `origins-wiki/sources.md`.
 
 ## P1 quick wins
 
 | # | Item | Status | Effort | Source |
 |---|---|---|---|---|
-| 1 | Humanity levels: survivor 2000-2900, hero L1-L4 at 2900/6500/15000/25000, bandit L1-L4 below 2000/-6500/-15000/-25000 (Ashfall: one bandit line at -2000, hero at 5000) | partial | S | [O:Humanity System] [J:294] |
-| 2 | Official kill table by killer/victim faction and level (survivor kills survivor -500, kills bandit +400 x level, hero kills bandit +300 x level, ...) instead of flat -2000/+500 | partial | S | [O:Humanity System] |
-| 3 | Zombie kills give humanity (survivor +20, hero L1 +15, L2 +8, L3 +3, bandit +5, L4 0), applied every 15 kills | missing | S | [O:Humanity System] |
-| 4 | Death changes humanity (hero L1-L4 -200/-500/-800/-900, bandit +300/+600/+800/+900, beyond ±35000 ±1800) | missing | S | [O:Humanity System] |
-| 5 | Humanity HUD: faction icon with level shown as stars (hero) or crosses (bandit), always on screen | partial (F7 monitor only) | S | [O:Humanity System] |
-| 6 | Kill message to the killer: "<victim> killed by <killer> using <weapon> from <m>" | missing | S | [G:joenilan .../server_playerDied.sqf] |
-| 7 | House rules from the official wiki: need hero/bandit level N for house level N, one house per level across both factions, no building within 150 m of towns | partial (one per type, no level gate) | S | [O:Base Building] |
+| 1 | ✅ Humanity levels: survivor 2000-2900, hero L1-L4 at 2900/6500/15000/25000, bandit L1-L4 below 2000/-6500/-15000/-25000 (Ashfall: one bandit line at -2000, hero at 5000) | partial | S | [O:Humanity System] [J:294] |
+| 2 | ✅ Official kill table by killer/victim faction and level (survivor kills survivor -500, kills bandit +400 x level, hero kills bandit +300 x level, ...) instead of flat -2000/+500 | partial | S | [O:Humanity System] |
+| 3 | ✅ Zombie kills give humanity (survivor +20, hero L1 +15, L2 +8, L3 +3, bandit +5, L4 0), applied every 15 kills | missing | S | [O:Humanity System] |
+| 4 | ✅ Death changes humanity (hero L1-L4 -200/-500/-800/-900, bandit +300/+600/+800/+900, beyond ±35000 ±1800) | missing | S | [O:Humanity System] |
+| 5 | Humanity HUD: faction icon with level shown as stars (hero) or crosses (bandit), always on screen | partial (status line shows HERO L2 / BANDIT L1, no icon) | S | [O:Humanity System] |
+| 6 | ✅ Kill message to the killer: "<victim> killed by <killer> using <weapon> from <m>" | missing | S | [G:joenilan .../server_playerDied.sqf] |
+| 7 | House rules from the official wiki: need hero/bandit level N for house level N, one house per level across both factions, no building within 150 m of towns | partial (level gate, one per level and L(n-1) first done; 150 m from towns missing) | S | [O:Base Building] |
 | 8 | Sleeping in your house restores blood, less each time | missing | S-M | [O:Sleeping] [F:en/Blood] |
 | 9 | Big jerry can: craft from 4 jerry cans + old rope (keeps fuel), 80 L | missing | S | [O:Finding Fuel] |
 | 10 | Drain fuel from vehicles into an empty jerry can | missing | S | [O:Finding Fuel] |
-| 11 | Hatchet and pickaxe can break while harvesting (1.7) | missing | S | [W:wikigg] [O:Mining Materials] |
+| 11 | ✅ Hatchet and pickaxe can break while harvesting (1.7) | missing | S | [W:wikigg] [O:Mining Materials] |
 | 12 | Harvest 15 wood piles per hatchet use (W stops), rocks only at mine sites with a pickaxe | partial (shovel cuts firewood) | S-M | [O:Mining Materials] |
 | 13 | Zombies can knock you unconscious below 9000 blood | missing | S | [F:ru/Нечисть] |
 | 14 | Surrender action (drop weapons, hands on head) and tie up a surrendered/unconscious player with old rope; untie, try to untie yourself (90% with knife) | missing | M | [J:294] |
