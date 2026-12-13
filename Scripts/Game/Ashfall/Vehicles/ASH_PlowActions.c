@@ -56,3 +56,59 @@ class ASH_RemovePlowAction : ScriptedUserAction
 		ASH_BuggyPlowComponent.GiveMaterial(pUserEntity, 1);
 	}
 }
+
+class ASH_AttachPlatesAction : ScriptedUserAction
+{
+	override bool CanBeShownScript(IEntity user)
+	{
+		ASH_BuggyPlowComponent armor = ASH_BuggyPlowComponent.FindFor(GetOwner());
+		return armor && armor.CanTakePlates() && !armor.HasPlates();
+	}
+
+	override bool CanBePerformedScript(IEntity user)
+	{
+		ASH_BuggyPlowComponent armor = ASH_BuggyPlowComponent.FindFor(GetOwner());
+		array<IEntity> found = {};
+		if (ASH_BuggyPlowComponent.FindMaterial(user, found) < armor.GetPlatesCost())
+		{
+			SetCannotPerformReason(string.Format("Needs %1 Reinforcing Material", armor.GetPlatesCost()));
+			return false;
+		}
+
+		return true;
+	}
+
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		if (!Replication.IsServer())
+			return;
+
+		ASH_BuggyPlowComponent armor = ASH_BuggyPlowComponent.FindFor(pOwnerEntity);
+		if (!armor || armor.HasPlates() || !ASH_BuggyPlowComponent.ConsumeMaterial(pUserEntity, armor.GetPlatesCost()))
+			return;
+
+		armor.SetPlates_S(true);
+	}
+}
+
+class ASH_RemovePlatesAction : ScriptedUserAction
+{
+	override bool CanBeShownScript(IEntity user)
+	{
+		ASH_BuggyPlowComponent armor = ASH_BuggyPlowComponent.FindFor(GetOwner());
+		return armor && armor.HasPlates();
+	}
+
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		if (!Replication.IsServer())
+			return;
+
+		ASH_BuggyPlowComponent armor = ASH_BuggyPlowComponent.FindFor(pOwnerEntity);
+		if (!armor || !armor.HasPlates())
+			return;
+
+		armor.SetPlates_S(false);
+		ASH_BuggyPlowComponent.GiveMaterial(pUserEntity, 1);
+	}
+}

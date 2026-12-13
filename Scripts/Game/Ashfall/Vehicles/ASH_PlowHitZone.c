@@ -7,7 +7,17 @@ modded class SCR_VehicleHitZone
 			return damage;
 
 		ASH_BuggyPlowComponent plow = ASH_BuggyPlowComponent.FindFor(GetOwner());
-		if (!plow || !plow.HasPlow())
+		if (!plow)
+			return damage;
+
+		if (plow.HasPlates())
+		{
+			EHitZoneGroup group = GetHitZoneGroup();
+			if (group == EVehicleHitZoneGroup.ENGINE || group == EVehicleHitZoneGroup.DRIVE_TRAIN || group == EVehicleHitZoneGroup.FUEL_TANKS)
+				damage *= plow.GetEngineDamageScale();
+		}
+
+		if (!plow.HasPlow())
 			return damage;
 
 		if (SCR_WheelHitZone.Cast(this))
