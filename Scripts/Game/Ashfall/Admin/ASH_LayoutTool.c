@@ -112,6 +112,13 @@ class ASH_LayoutTool
 		}
 	}
 
+	static void Anchor(vector origin, float yaw)
+	{
+		s_vOrigin = origin;
+		s_fYaw = yaw;
+		s_bAnchored = true;
+	}
+
 	static string View(IEntity character, array<string> args)
 	{
 		if (args.Count() > 1 && args[1] == "off")

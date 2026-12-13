@@ -618,8 +618,12 @@ class ASH_AdminActions
 		vector forward = transform[2];
 		forward[1] = 0;
 		forward.Normalize();
-		if (!houses.PlaceHouse(character, prefab, character.GetOrigin() + forward * 12, forward.ToYaw() + 180, 0, true))
+		vector position = character.GetOrigin() + forward * 12;
+		if (!houses.PlaceHouse(character, prefab, position, forward.ToYaw() + 180, 0, true))
 			return Fail("Could not place the house");
+
+		position[1] = character.GetWorld().GetSurfaceY(position[0], position[2]);
+		ASH_LayoutTool.Anchor(position, forward.ToYaw() + 180);
 
 		return Ok("House placed 12 m ahead");
 	}
