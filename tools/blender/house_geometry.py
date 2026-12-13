@@ -863,13 +863,40 @@ def yard(b, d, rounded):
 
 
 def house(b, d):
+    import house_cottage
     if d["style"] == "hero":
         hero_shell(b, d)
         hero_details(b, d)
-    else:
+    elif d["style"] == "bandit":
         bandit_shell(b, d)
         bandit_details(b, d)
-    yard(b, d, d["style"] == "bandit")
+    elif d["style"] == "cottage":
+        house_cottage.cottage(b, d)
+    elif d["style"] == "aframe":
+        house_cottage.aframe(b, d)
+    yard(b, d, d.get("gate_rounded", d["style"] == "bandit"))
+
+
+def hedgehog_ring(d):
+    if "hedgehogs" in d:
+        return d["hedgehogs"]
+    x0, x1, y0, y1 = d["yard"]
+    gx0, gx1 = d["gate"]
+    r = rng("ring", d["name"])
+    out = []
+    m = 1.0
+    for x in [x0 - m + i * (x1 - x0 + 2 * m) / 5 for i in range(6)]:
+        out.append([round(x, 2), round(y0 - m, 2), r.randrange(0, 90)])
+        if not (gx0 - 1.6 < x < gx1 + 1.6):
+            out.append([round(x, 2), round(y1 + m, 2), r.randrange(0, 90)])
+    for y in [y0 + i * (y1 - y0) / 4 for i in range(1, 4)]:
+        out.append([round(x0 - m, 2), round(y, 2), r.randrange(0, 90)])
+        out.append([round(x1 + m, 2), round(y, 2), r.randrange(0, 90)])
+    return out
+
+
+def gate_rounded(d):
+    return d.get("gate_rounded", d["style"] == "bandit")
 
 
 def foundation(b, d):
@@ -877,7 +904,7 @@ def foundation(b, d):
 
 
 def gate_for(d):
-    return lambda b, dd: gate_leaf(b, dd, dd["style"] == "bandit")
+    return lambda b, dd: gate_leaf(b, dd, gate_rounded(dd))
 
 
 def foundation_colliders(d):
@@ -941,6 +968,20 @@ def gate_colliders(d):
     return [("UBX_Leaf", lambda b: b.box((w / 2, -0.02, 0.68), (w, 0.08, 1.25), "x"))]
 
 
+def house_colliders(d):
+    if d["style"] in ("cottage", "aframe"):
+        import house_cottage
+        return house_cottage.colliders(d) + fence_colliders(d)
+    return colliders(d)
+
+
+def all_furniture_colliders(d):
+    if d["style"] in ("cottage", "aframe"):
+        import house_cottage
+        return house_cottage.furniture_colliders(d)
+    return furniture_colliders(d)
+
+
 def furniture_colliders(d):
     t = d["wall_thick"]
     wi, di = d["width"] / 2 - t, d["depth"] / 2 - t
@@ -980,6 +1021,11 @@ def colliders(d):
     out.append(("UBX_WallFrontTop", lambda b: b.box((W / 2 - (u0 + u1) / 2, D / 2 - t / 2, f + (dh + H) / 2), (u1 - u0, t, H - dh), "x")))
     oh = d["overhang"]
     out.append(("UBX_Roof", lambda b: b.box((0, 0, f + H + 0.1), (W + 2 * oh, D + 2 * oh, 0.2), "x")))
+    return out + fence_colliders(d)
+
+
+def fence_colliders(d):
+    out = []
     x0, x1, y0, y1 = d["yard"]
     gx0, gx1 = d["gate"]
     h = 1.3

@@ -70,7 +70,7 @@ def collider(collection, name, usage, key, fn):
 def boxes(collection, items, key):
     for name, fn in items:
         collider(collection, name, "Building", key, fn)
-        collider(collection, name.replace("UBX_", "UBX_FG_"), "BuildingFireView", key, fn)
+        collider(collection, name.replace("UBX_", "UBX_FG_").replace("UCX_", "UCX_FG_"), "BuildingFireView", key, fn)
 
 
 def new_collection(name):
@@ -83,12 +83,15 @@ def house_collection(key, d):
     name = "ASH_House_" + d["prefab"]
     collection = new_collection(name)
     mesh_object(collection, d["prefab"] + "_LOD0", geometry.house, d)
-    wall_key = "metal" if d["style"] == "hero" else "concrete"
-    items = geometry.colliders(d)
-    boxes(collection, [i for i in items if i[0].startswith("UBX_Wall")], wall_key)
-    boxes(collection, [i for i in items if i[0].startswith("UBX_Roof")], "metal" if d["style"] == "hero" else "wood")
-    boxes(collection, [i for i in items if i[0].startswith("UBX_Fence")], "wood")
-    boxes(collection, geometry.furniture_colliders(d), "wood")
+    wall_key = d.get("wall_collider", "metal" if d["style"] == "hero" else "concrete")
+    roof_key = d.get("roof_collider", "metal" if d["style"] == "hero" else "wood")
+    items = geometry.house_colliders(d)
+    fence = [i for i in items if "Fence" in i[0]]
+    roof = [i for i in items if "Roof" in i[0]]
+    boxes(collection, [i for i in items if i not in fence and i not in roof], wall_key)
+    boxes(collection, roof, roof_key)
+    boxes(collection, fence, "wood")
+    boxes(collection, geometry.all_furniture_colliders(d), "wood")
     return name, collection
 
 
@@ -124,6 +127,9 @@ def main():
     for key, d in DIMENSIONS.items():
         if only and key not in only:
             continue
+        if d.get("own_foundation"):
+            name = f"ASH_House_{d['prefab']}_Foundation"
+            jobs.append((name, part_collection(name, geometry.foundation, d, geometry.foundation_colliders(d), "concrete")))
         jobs.append(house_collection(key, d))
         jobs.append((f"ASH_House_{d['prefab']}_Door", part_collection(f"ASH_House_{d['prefab']}_Door", geometry.door_leaf, d, geometry.door_colliders(d), "metal")))
         jobs.append((f"ASH_House_{d['prefab']}_Gate", part_collection(f"ASH_House_{d['prefab']}_Gate", geometry.gate_for(d), d, geometry.gate_colliders(d), "wood")))

@@ -121,26 +121,26 @@ def main(kind, out, only):
     build("house", geometry.house, d)
     build("foundation", geometry.foundation, d)
     door = build("door", geometry.door_leaf, d)
-    door.location = (geometry.wall_x(d, d["door_u"] + d["door_w"]) + 0.01, d["depth"] / 2 + 0.0, d["floor"])
+    door.location = (geometry.wall_x(d, d["door_u"] + d["door_w"]) + 0.01, d["depth"] / 2 - d.get("wall_thick", 0.1) / 2, d["floor"])
     door.rotation_euler = (0, 0, math.radians(100))
-    gate = build("gate", lambda b, dd: geometry.gate_leaf(b, dd, d["style"] == "bandit"), d)
+    gate = build("gate", geometry.gate_for(d), d)
     gate.location = (d["gate"][0] + 0.02, d["yard"][3] + 0.04, 0.0)
     gate.rotation_euler = (0, 0, math.radians(-80))
-    for i, (x, y, yaw) in enumerate(HEDGEHOGS.get(kind, HEDGEHOGS["hero_l1"])):
+    for i, (x, y, yaw) in enumerate(geometry.hedgehog_ring(d)):
         build(f"hh{i}", geometry.hedgehog_grounded, d, (x, y, 0), math.radians(yaw))
-    if d["style"] == "hero":
+    if False:
         for i, (x, y, z, yaw, roll) in enumerate(ROOF.get(kind, [])):
             build(f"rh{i}", geometry.hedgehog_grounded, d, (x, y, d["floor"] + d["wall_h"] + 0.09), math.radians(yaw))
     build("person", person, d, (d["gate"][0] - 0.3, d["yard"][3] + 0.6, 0))
     out.mkdir(parents=True, exist_ok=True)
     views = {
-        "wiki": ((3.5, 12.5, 6.5), (0.0, 0.0, 1.2), 30),
+        "wiki": ((4.5, 15.0, 7.5), (0.0, 0.0, 1.8), 30),
         "front": ((0.3, 11.0, 1.75), (0.0, 0.0, 1.4), 32),
         "side": ((12.0, 1.0, 3.0), (0.0, 0.0, 1.2), 30),
         "back": ((6.0, -10.5, 5.0), (0.0, 0.0, 1.0), 30),
         "top": ((0.0, 2.0, 18.0), (0.0, 0.0, 0.0), 30),
-        "interior": ((0.88 if d["style"] == "hero" else -0.575, 1.75, 1.75), (0.0, -1.6, 0.8), 14),
-        "close": ((2.6, 6.0, 1.7), (0.4, 1.5, 1.4), 28),
+        "interior": (((geometry.wall_x(d, d["door_u"] + d["door_w"] / 2)), d["depth"] / 2 - 0.3, d["floor"] + 1.6), (0.0, -d["depth"] / 2, d["floor"] + 0.8), 14),
+        "close": ((3.2, d["yard"][3] + 2.2, 1.7), (geometry.wall_x(d, d["door_u"]), d["depth"] / 2, 1.6), 26),
     }
     for name, (eye, look, lens) in views.items():
         if only and name not in only:
