@@ -287,6 +287,38 @@ class ASH_LayoutTool
 		return string.Format("Bones %1/%2 written", found, names.Count());
 	}
 
+	static string Fit(string part)
+	{
+		if (!s_Showcase)
+			return "Spawn a showcase vehicle first";
+
+		ASH_BuggyPlowComponent fittings = ASH_BuggyPlowComponent.FindFor(s_Showcase);
+		if (!fittings)
+			return "Showcase takes no plows";
+
+		part.ToLower();
+		switch (part)
+		{
+			case "ram":
+				fittings.SetPlow_S(ASH_EPlowType.RAM);
+				break;
+			case "dozer":
+				fittings.SetPlow_S(ASH_EPlowType.DOZER);
+				break;
+			case "none":
+				fittings.SetPlow_S(ASH_EPlowType.NONE);
+				fittings.SetPlates_S(false);
+				break;
+			case "plates":
+				fittings.SetPlates_S(!fittings.HasPlates());
+				break;
+			default:
+				return "Use ram, dozer, plates or none";
+		}
+
+		return "Fitted " + part;
+	}
+
 	static string Seat(IEntity character, int index)
 	{
 		if (!character)

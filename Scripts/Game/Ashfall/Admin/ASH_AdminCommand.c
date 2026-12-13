@@ -158,6 +158,11 @@ class ASH_AdminCommand : ScrServerCommand
 					return Err("Usage: #ash showcase <vehicle name>");
 
 				return Ok(ASH_LayoutTool.Showcase(ASH_AdminActions.GetCharacter(issuerId), args[1]));
+			case "fit":
+				if (args.Count() < 2)
+					return Err("Usage: #ash fit ram|dozer|plates|none");
+
+				return Ok(ASH_LayoutTool.Fit(args[1]));
 			case "seat":
 			{
 				int seat;
