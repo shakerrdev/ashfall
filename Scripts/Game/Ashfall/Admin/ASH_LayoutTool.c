@@ -206,7 +206,19 @@ class ASH_LayoutTool
 			return "Can't load " + match.m_sPrefab;
 
 		if (s_Showcase)
+		{
+			CompartmentAccessComponent access = CompartmentAccessComponent.Cast(character.FindComponent(CompartmentAccessComponent));
+			if (access && access.IsInCompartment())
+			{
+				vector exit[4];
+				character.GetWorldTransform(exit);
+				exit[3] = exit[3] + exit[0] * 2.5;
+				access.GetOutVehicle_NoDoor(exit, false, false, true);
+				return "Got you out of the vehicle, run showcase again";
+			}
+
 			SCR_EntityHelper.DeleteEntityAndChildren(s_Showcase);
+		}
 
 		vector transform[4];
 		character.GetWorldTransform(transform);
