@@ -13,7 +13,7 @@ MatPBRMulti {
  BCR_2 "{C5EEAF752073C75C}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_BCR.edds"
  NMO_2 "{FD3614E7F90495C2}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_NMO.edds"
  MaskSharpness_2 3
- MaskOffset_2 0.82
+ MaskOffset_2 0.3
  Mask_2 "{8FA1F0FA3228E55D}Assets/_SharedData/DetailMask/ST_Rust_01_Mask1.edds"
  MaskUVScale_2 0.5
  Roughness_2 2

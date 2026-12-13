@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.55 0.55 0.55 1
+ Color_1 0.16 0.15 0.14 1
  BCR_1 "{90D434717C26D063}Assets/_SharedData/Roof/ST_TarPaper_BCR.edds"
  NMO_1 "{A80C8FE3A55182FD}Assets/_SharedData/Roof/ST_TarPaper_NMO.edds"
  UVTransform_1 MatUVTransform "{E8FA92C50D76077D}" {

@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.3 0.29 0.27 1
+ Color_1 0.46 0.45 0.42 1
  BCR_1 "{2483ECDD78B9260E}Assets/_SharedData/Concrete/ST_Concrete_Rough_01_BCR.edds"
  NMO_1 "{1C5B574FA1CE7490}Assets/_SharedData/Concrete/ST_Concrete_Rough_01_NMO.edds"
  UVTransform_1 MatUVTransform "{C82D88CA13A9F9E8}" {
@@ -9,11 +9,11 @@ MatPBRMulti {
  Roughness_1 2.2
  Metalness_1 0
  Enabled_2 1
- Color_2 0.1 0.095 0.085 1
+ Color_2 0.2 0.19 0.17 1
  BCR_2 "{1624A684A875CD76}Assets/_SharedData/Concrete/ST_Concrete_Bare_01_BCR.edds"
  NMO_2 "{2EFC1D1671029FE8}Assets/_SharedData/Concrete/ST_Concrete_Bare_01_NMO.edds"
  MaskSharpness_2 1.2
- MaskOffset_2 0.45
+ MaskOffset_2 0.4
  Mask_2 "{A074608E879A25CB}Assets/_SharedData/DetailMask/ST_Dirt_01_Mask1.edds"
  MaskUVScale_2 0.5
  Roughness_2 2

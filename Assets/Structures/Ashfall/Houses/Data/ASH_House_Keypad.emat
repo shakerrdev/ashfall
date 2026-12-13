@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.62 0.62 0.6 1
+ Color_1 0.45 0.45 0.43 1
  BCR_1 "{5F54C1714DAA5E23}Assets/_SharedData/Plastic/ST_Plastic_Fine01_1m_BCR.edds"
  NMO_1 "{678C7AE394DD0CBD}Assets/_SharedData/Plastic/ST_Plastic_Fine01_1m_NMO.edds"
  UVTransform_1 MatUVTransform "{147E232A8BB327CE}" {
