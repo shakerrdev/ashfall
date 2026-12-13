@@ -23,7 +23,7 @@ PREVIEW_COLORS = {
     "Frame": (0.33, 0.17, 0.08, 1),
 }
 
-__all__ = ["body", "plow_ram", "plow_ram_blade", "plow_dozer", "reinforcing_material", "wheel_preview", "PREVIEW_COLORS"]
+__all__ = ["body", "engine_plates", "plow_ram", "plow_ram_blade", "plow_dozer", "reinforcing_material", "wheel_preview", "PREVIEW_COLORS"]
 
 
 def _engine(b, d):
@@ -55,6 +55,50 @@ def _engine(b, d):
     b.lathe((0.17, y0 + 0.24, z0 + 0.3), (0, 1, 0), [(0.0, 0), (0.05, 0), (0.05, 0.1), (0.0, 0.1)], "Canister", 12)
     for s in (-1, 1):
         b.box((s * 0.24, y0 + 0.05, d["rail_z"] - 0.02), (0.1, 0.12, 0.08), "Wood")
+
+
+def _radiator(b, d):
+    y = d["engine_y"] + 0.5
+    rz = d["rail_z"]
+    b.box((0, y, rz + 0.25), (0.56, 0.08, 0.4), "Engine")
+    for i in range(9):
+        b.box((-0.24 + i * 0.06, y + 0.045, rz + 0.25), (0.012, 0.01, 0.36), "Canister")
+    b.lathe((0.18, y - 0.02, rz + 0.48), (0, 0, 1), [(0.0, 0), (0.03, 0), (0.03, 0.05), (0.0, 0.05)], "Canister", 10)
+    b.bent([(0, y - 0.04, rz + 0.36), (0, y - 0.25, rz + 0.36), (0, d["engine_y"] + 0.3, d["rail_z"] + 0.3)], 0.025, "SeatDark", 0.08, 8)
+    for s in (-1, 1):
+        b.tube((s * 0.28, y, rz + 0.04), (s * d["front_half"], y, rz + 0.02), 0.015, "Engine", 6)
+
+
+def engine_plates(b, d):
+    rz = d["rail_z"]
+    fx = d["front_half"] + 0.035
+    cowl = d["cowl_y"]
+    front = d["frame_front_y"]
+    cz = d["cowl_z"]
+    top = d["cowl_z"]
+    for s in (-1, 1):
+        outline = [(cowl + 0.02, rz - 0.04), (front - 0.04, rz - 0.02), (front - 0.04, top + 0.02), (cowl + 0.1, cz), (cowl + 0.02, cz)]
+        b.prism(outline, s * fx - 0.006, s * fx + 0.006, "Plow")
+        for k in range(7):
+            y = cowl + 0.08 + k * (front - cowl - 0.2) / 6
+            z_top = cz + (top - cz) * (y - cowl) / (front - cowl)
+            b.disc((s * (fx + 0.008), y, z_top - 0.04), (1, 0, 0), 0.012, 0.006, "Engine", 6)
+            b.disc((s * (fx + 0.008), y, rz + 0.01), (1, 0, 0), 0.012, 0.006, "Engine", 6)
+        b.box((s * (fx + 0.008), (cowl + front) / 2 + 0.12, (rz + top) / 2 + 0.02), (0.006, 0.32, 0.22), "Frame")
+        for k in range(4):
+            y = d["engine_y"] - 0.15 + k * 0.1
+            b.box((s * (fx + 0.004), y, (rz + top) / 2 + 0.12), (0.01, 0.05, 0.03), "Engine")
+    hood = [Vector((-fx - 0.01, cowl, cz + 0.004)), Vector((fx + 0.01, cowl, cz + 0.004)), Vector((fx + 0.01, front, top + 0.03)), Vector((-fx - 0.01, front, top + 0.03))]
+    b.hexa([tuple(c) for c in hood] + [tuple(c + Vector((0, 0, 0.012))) for c in hood], "FrameGrey")
+    for k in range(3):
+        y = d["engine_y"] - 0.2 + k * 0.18
+        z = cz + (top - cz) * (y - cowl) / (front - cowl) + 0.018
+        b.box((0, y, z), (0.36, 0.05, 0.012), "Engine")
+    patch_y = (cowl + front) / 2 - 0.3
+    b.box((0.2, patch_y, cz + (top - cz) * (patch_y - cowl) / (front - cowl) + 0.02), (0.3, 0.26, 0.006), "Plow")
+    b.box((0, front - 0.02, (rz + top) / 2 + 0.03), (2 * fx, 0.012, top - rz - 0.1), "Plow")
+    for k in range(5):
+        b.box((0, front - 0.012, rz + 0.1 + k * 0.08), (2 * fx - 0.16, 0.008, 0.025), "Engine")
 
 
 def _seat_frames(b, d):
@@ -162,16 +206,12 @@ def _front(b, d):
             b.disc((x, d["front_y"] + 0.03, z), (0, 1, 0), 0.016, 0.012, "FrameGrey", 8)
 
     for s in (-1, 1):
-        panel = [(cowl, rz - 0.04), (cowl_end, rz - 0.04), (cowl_end, cz - 0.06), (cowl + 0.08, cz), (cowl, cz)]
-        b.prism(panel, s * (fx + 0.035) - 0.006, s * (fx + 0.035) + 0.006, "Plow")
-        for i in range(5):
-            y = cowl + 0.08 + i * (cowl_end - cowl - 0.16) / 4
-            b.disc((s * (fx + 0.045), y, cz - 0.08), (1, 0, 0), 0.012, 0.006, "Engine", 6)
-            b.disc((s * (fx + 0.045), y, rz + 0.02), (1, 0, 0), 0.012, 0.006, "Engine", 6)
-    hood = [(-fx - 0.04, cowl, cz + 0.004), (fx + 0.04, cowl, cz + 0.004), (fx + 0.04, cowl_end + 0.03, cz - 0.05), (-fx - 0.04, cowl_end + 0.03, cz - 0.05)]
-    corners = [Vector(p) for p in hood]
-    b.hexa([tuple(c) for c in corners] + [tuple(c + Vector((0, 0, 0.012))) for c in corners], "FrameGrey")
-    b.box((0, cowl + 0.01, (rz + cz) / 2), (2 * fx + 0.06, 0.012, cz - rz), "Plow")
+        b.tube((s * fx, cowl + 0.06, cz + 0.02), (s * fx, cowl_end, top + 0.05), 0.025, "FrameGrey", 8)
+        b.tube((s * fx, cowl + 0.08, rz + 0.04), (s * fx, cowl_end, rz + 0.02), 0.03, "FrameGrey", 8)
+        b.tube((s * fx, cowl + 0.3, rz + 0.04), (s * fx, cowl_end, top + 0.04), 0.018, "FrameGrey", 6)
+    b.tube((-fx, cowl_end, rz + 0.02), (fx, cowl_end, rz + 0.02), 0.024, "FrameGrey", 8)
+    b.box((0, cowl + 0.01, cz - 0.2), (2 * fx, 0.012, 0.16), "Plow")
+    _radiator(b, d)
     gauge_plate = temp_object("dash", lambda c: c.box((-d["seat_x"], cowl - 0.02, cz - 0.12), (0.42, 0.03, 0.14), "Engine"))
     bevel(gauge_plate, 0.01, 2, 40)
     b.absorb(bake(gauge_plate))

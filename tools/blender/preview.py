@@ -13,7 +13,7 @@ from mesh_kit import Builder
 
 VIEWS = {
     "praga": (Vector((0, -1.2, 1.4)), [("front", 35, 2.2, 9), ("side", 90, 1.2, 10), ("rear", 215, 3.0, 10), ("top", 140, 8, 6), ("front_low", 10, 0.6, 6), ("cab", 60, 1.2, 4)]),
-    "origins": (Vector((0, 0.0, 0.7)), [("front", 35, 1.6, 6), ("side", 90, 0.8, 6.5), ("rear", 215, 2.0, 6), ("top", 140, 5, 4), ("front_low", 10, 0.5, 4.5), ("side_left", 270, 0.8, 6.5)]),
+    "origins": (Vector((0, 0.0, 0.7)), [("front", 35, 1.6, 6), ("side", 90, 0.8, 6.5), ("rear", 215, 2.0, 6), ("top", 140, 5, 4), ("front_low", 10, 0.5, 4.5), ("side_left", 270, 0.8, 6.5), ("ram", 28, 0.9, 4.8)]),
     "buggy": (Vector((0, 0.1, 0.7)), [("front", 35, 1.6, 6), ("side", 90, 0.8, 6.5), ("rear", 215, 2.0, 6), ("top", 140, 5, 4), ("ram", 28, 0.9, 4.8), ("front_low", 10, 0.5, 4.5), ("cockpit", 160, 1.8, 2.6)]),
 }
 
@@ -38,10 +38,12 @@ def render(kind, out, only=None):
             import buggy_geometry as geometry
             d = json.loads((HERE / "buggy_dimensions.json").read_text())
         parts = [geometry.body, geometry.wheel_preview]
-        if kind.endswith("_ram"):
+        if "_ram" in kind:
             parts.append(geometry.plow_ram)
         elif kind.endswith("_dozer"):
             parts.append(geometry.plow_dozer)
+        if "_plates" in kind:
+            parts.append(geometry.engine_plates)
     scene = bpy.context.scene
     for i, fn in enumerate(parts):
         obj = bpy.data.objects.new(f"part{i}", bpy.data.meshes.new(f"part{i}"))
