@@ -58,11 +58,14 @@ MATERIALS = {
 DIMENSIONS = json.loads((pathlib.Path(__file__).resolve().parent / DIMENSIONS_FILE).read_text())
 
 SHIFTED_BONES = [
-    "driver_idle", "driver_getin", "codriver_idle", "codriver_getin",
-    "v_steering_wheel", "v_gearshift", "v_handbrake", "v_handbrake_pos",
+    "driver_idle", "driver_getin", "codriver_idle", "codriver_getin", "v_handbrake_pos",
+    "v_door_l01", "v_door_r01", "v_light_switch", "v_light_switch_signal", "v_starter_switch", "v_light_hazard_switch",
+]
+
+CONTROL_BONES = [
+    "v_steering_wheel", "v_gearshift", "v_handbrake",
     "v_pedal_throttle", "v_pedal_brake", "v_pedal_clutch",
     "v_dashboard_rpm", "v_dashboard_speed", "v_dashboard_fuel", "v_dashboard_coolant_temp",
-    "v_door_l01", "v_door_r01", "v_light_switch", "v_light_switch_signal", "v_starter_switch", "v_light_hazard_switch",
 ]
 
 SAMPLE_MATERIALS = {
@@ -181,6 +184,32 @@ def build_wheel():
     return collection
 
 
+def parents(obj):
+    while obj.parent is not None:
+        obj = obj.parent
+        yield obj
+
+
+def move_cabin(objects, controls, interior, original_body, delta):
+    from EnfusionBlenderTools.core import skeleton_utils
+    body = objects["v_body"]
+    move = Matrix.Translation(delta)
+    cabin_world = move @ original_body
+    cabin = skeleton_utils.create_bone_empty("v_cabin", world_of(body).inverted() @ cabin_world)
+    for collection in body.users_collection:
+        collection.objects.link(cabin)
+    cabin.parent = body
+    cabin.matrix_parent_inverse = Matrix.Identity(4)
+    for bone in controls:
+        if bone.parent is body:
+            local = skeleton_utils.get_bone_bind_pose(bone)
+            bone.parent = cabin
+            bone.matrix_parent_inverse = Matrix.Identity(4)
+            skeleton_utils.set_bone_bind_pose(bone, local)
+    interior.data.transform(interior.matrix_world.inverted() @ move @ interior.matrix_world)
+    print("CABIN", tuple(round(v, 3) for v in delta), [bone.name for bone in controls if bone.parent is cabin])
+
+
 def depth(obj):
     return 0 if obj.parent is None else 1 + depth(obj.parent)
 
@@ -295,12 +324,13 @@ def main():
 
     keep_interior_controls(objects["interior_LOD0"])
     shift = DIMENSIONS.get("bone_shift_y", 0.0)
-    if shift:
-        move = Matrix.Translation((0.0, shift, 0.0))
-        interior = objects["interior_LOD0"]
-        interior.data.transform(interior.matrix_world.inverted() @ move @ interior.matrix_world)
+    interior = objects["interior_LOD0"]
+    controls = [objects[name] for name in CONTROL_BONES if name in objects]
+    original_driver = world_of(objects["driver_idle"]).translation.copy()
+    original_body = world_of(objects["v_body"])
     targets = {}
     if shift:
+        move = Matrix.Translation((0.0, shift, 0.0))
         for name in SHIFTED_BONES:
             if name in objects:
                 targets[name] = move @ world_of(objects[name])
@@ -313,7 +343,11 @@ def main():
         place(objects[name], targets[name])
 
     replace_collider(objects["UTM_FG_Body_01"], lambda cb: geometry.body(cb, DIMENSIONS))
-    scale_objects([obj for obj in bpy.data.objects])
+    fixed = set(controls) | {interior}
+    scale_objects([obj for obj in bpy.data.objects if obj not in fixed and not any(p in fixed for p in parents(obj))])
+    if shift:
+        move_cabin(objects, controls, interior, original_body, world_of(objects["driver_idle"]).translation - original_driver)
+
     collection = bpy.data.collections.new(NAME)
     bpy.context.scene.collection.children.link(collection)
     for obj in list(bpy.data.objects):

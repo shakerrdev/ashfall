@@ -124,7 +124,7 @@ def engine_plates(b, d):
 
 def _seat_frames(b, d):
     for s in (-1, 1):
-        bucket_seat(b, s * d["seat_x"], d["seat_y"], d["floor_z"] + 0.1)
+        bucket_seat(b, s * d["seat_x"], d["seat_y"] + 0.07, d["floor_z"] + 0.075)
 
 
 def _rack(b, d):
