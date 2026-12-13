@@ -24,10 +24,12 @@ else:
 REPO = pathlib.Path(__file__).resolve().parents[2]
 SOURCE = REPO / "tools" / "blender" / "SampleCar_01.fbx"
 TARGET = REPO / "Assets" / "Vehicles" / "Wheeled" / "ASH_ScrapBuggy" / f"{NAME}.fbx"
-PLOWS = {
-    "Ram": (geometry.plow_ram, geometry.plow_ram_blade),
-    "Dozer": (geometry.plow_dozer, None),
+PARTS = {
+    "PlowRam": (geometry.plow_ram, geometry.plow_ram_blade, True),
+    "PlowDozer": (geometry.plow_dozer, None, True),
 }
+if hasattr(geometry, "engine_plates"):
+    PARTS["EnginePlates"] = (geometry.engine_plates, None, False)
 FIRE_GEO_MATERIAL = "Metal_3mm_EDB153DC99889624"
 ITEM_TARGET = REPO / "Assets" / "Items" / "Misc" / "ReinforcingMaterial" / "ASH_ReinforcingMaterial.fbx"
 
@@ -141,24 +143,24 @@ def collider_from(name, usage, mat, verts, hull):
     return obj
 
 
-def build_plow(name, builder_fn, blade_fn, vehicle_material):
+def build_part(name, builder_fn, blade_fn, ahead_only, vehicle_material):
     d = DIMENSIONS
-    collection = bpy.data.collections.new(f"{NAME}_Plow{name}")
+    collection = bpy.data.collections.new(f"{NAME}_{name}")
     bpy.context.scene.collection.children.link(collection)
-    mesh = bpy.data.objects.new(f"Plow{name}_LOD0", bpy.data.meshes.new(f"Plow{name}_LOD0"))
+    mesh = bpy.data.objects.new(f"{name}_LOD0", bpy.data.meshes.new(f"{name}_LOD0"))
     collection.objects.link(mesh)
     b = Builder()
     builder_fn(b, d)
     b.finish(mesh, lambda n: material("ASH_ScrapBuggy_" + n), bone=None)
     blade = Builder()
     (blade_fn or builder_fn)(blade, d)
-    verts = [v.co.copy() for v in blade.bm.verts if v.co.y > d["front_y"] + 0.08]
+    verts = [v.co.copy() for v in blade.bm.verts if not ahead_only or v.co.y > d["front_y"] + 0.08]
     blade.bm.free()
-    collection.objects.link(collider_from(f"UCX_Plow{name}_01", "Vehicle", vehicle_material, verts, True))
+    collection.objects.link(collider_from(f"UCX_{name}_01", "Vehicle", vehicle_material, verts, True))
     fire_material = bpy.data.materials.get(FIRE_GEO_MATERIAL) or bpy.data.materials.new(FIRE_GEO_MATERIAL)
     fire = Builder()
     (blade_fn or builder_fn)(fire, d)
-    fire_obj = bpy.data.objects.new(f"UTM_FG_Plow{name}", bpy.data.meshes.new(f"UTM_FG_Plow{name}"))
+    fire_obj = bpy.data.objects.new(f"UTM_FG_{name}", bpy.data.meshes.new(f"UTM_FG_{name}"))
     fire_obj["usage"] = "FireGeo"
     fire_obj.data.materials.append(fire_material)
     for face in fire.bm.faces:
@@ -251,10 +253,10 @@ def main():
         print("XOB", xob.resource_name)
 
     vehicle_material = objects["UBX_MainCol_01"].data.materials[0]
-    for name, (builder_fn, blade_fn) in PLOWS.items():
-        plow_collection = build_plow(name, builder_fn, blade_fn, vehicle_material)
-        target = TARGET.with_name(f"{NAME}_Plow{name}.fbx")
-        result = fbx_io.export_collection(target, plow_collection, settings)
+    for name, (builder_fn, blade_fn, ahead_only) in PARTS.items():
+        part_collection = build_part(name, builder_fn, blade_fn, ahead_only, vehicle_material)
+        target = TARGET.with_name(f"{NAME}_{name}.fbx")
+        result = fbx_io.export_collection(target, part_collection, settings)
         for xob in result.xob_resources:
             print("XOB", xob.resource_name)
 

@@ -11,6 +11,7 @@ PLOW_GUIDS = {
     "ASH_ScrapBuggy": {"Ram": "3B9D52A0C71E46F1", "Dozer": "3B9D52A0C71E46F2"},
     "ASH_ScrapBuggyOrigins": {"Ram": "3B9D52A0C71E46F3", "Dozer": "3B9D52A0C71E46F4"},
 }
+PLATES_GUID = "3B9D52A0C71E46F5"
 ORIGINS_BASE = REPO / "Prefabs/Vehicles/Ashfall/ASH_ScrapBuggyOrigins_Base.et"
 ORIGINS = REPO / "Prefabs/Vehicles/Ashfall/ASH_ScrapBuggyOrigins.et"
 ORIGINS_BASE_GUID = "5C2E8B1D7A4F3961"
@@ -136,6 +137,31 @@ SLOT = """    RegisteringComponentSlotInfo Plow {
     }
 """
 
+PLATES_SLOT = """    RegisteringComponentSlotInfo Plates {
+     MergePhysics 1
+    }
+"""
+
+PLATES_ACTIONS = """    ASH_AttachPlatesAction "{4E1C7A2B9D3F506A}" {
+     ParentContextList {
+      "plow"
+     }
+     UIInfo UIInfo "{4E1C7A2B9D3F506B}" {
+      Name "Weld plates over the engine"
+     }
+     Duration 8
+    }
+    ASH_RemovePlatesAction "{4E1C7A2B9D3F506C}" {
+     ParentContextList {
+      "plow"
+     }
+     UIInfo UIInfo "{4E1C7A2B9D3F506D}" {
+      Name "Cut off engine plates"
+     }
+     Duration 6
+    }
+"""
+
 
 def xob_resource(fbx_path):
     meta = fbx_path.with_suffix(".xob.meta")
@@ -195,6 +221,15 @@ def main():
     origins = text.replace(CLASSIC_XOB, origins_xob)
     origins = origins.replace(prefabs["Ram"], origins_plows["Ram"]).replace(prefabs["Dozer"], origins_plows["Dozer"])
     origins = origins.replace("      Offset 0 0.6 2.05\n", "      Offset 0 0.6 1.8\n")
+    plates_xob = xob_resource(assets / "ASH_ScrapBuggyOrigins_EnginePlates.fbx")
+    if not plates_xob:
+        sys.exit("missing xob for the engine plates")
+    plates_path = PARTS / "ASH_ScrapBuggyOrigins_EnginePlates.et"
+    write(plates_path, PLOW_PART.format(id=PLATES_GUID[:-1] + "A", xob=plates_xob, rb=PLATES_GUID[:-1] + "B", hi=PLATES_GUID[:-1] + "C"), PLATES_GUID)
+    plates_ref = "{" + PLATES_GUID + "}" + plates_path.relative_to(REPO).as_posix()
+    origins = origins.replace('   m_sDozerPrefab "' + origins_plows["Dozer"] + '"\n', '   m_sDozerPrefab "' + origins_plows["Dozer"] + '"\n   m_sPlatesPrefab "' + plates_ref + '"\n')
+    origins = origins.replace("   Slots {\n" + SLOT, "   Slots {\n" + SLOT + PLATES_SLOT, 1)
+    origins = origins.replace("    ASH_RemovePlowAction ", PLATES_ACTIONS + "    ASH_RemovePlowAction ", 1)
     write(ORIGINS_BASE, origins, ORIGINS_BASE_GUID)
     base_ref = "{" + ORIGINS_BASE_GUID + "}" + ORIGINS_BASE.relative_to(REPO).as_posix()
     write(ORIGINS, 'Vehicle : "' + base_ref + '" {\n ID "' + ORIGINS_GUID[:-1] + 'A"\n}\n', ORIGINS_GUID)
