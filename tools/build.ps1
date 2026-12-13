@@ -87,6 +87,17 @@ if (Test-Path $focusRequest) {
     $shell.AppActivate('Arma Reforger') | Out-Null
     exit 0
 }
+function Test-WorkbenchApi {
+    $client = New-Object System.Net.Sockets.TcpClient
+    try {
+        $client.Connect('127.0.0.1', 5775)
+        return $true
+    } catch {
+        return $false
+    } finally {
+        $client.Close()
+    }
+}
 $blenderRequest = Join-Path $work 'blender-request'
 if (Test-Path $blenderRequest) {
     $request = (Get-Content $blenderRequest -Raw).Trim() -split '\s+'
@@ -95,7 +106,27 @@ if (Test-Path $blenderRequest) {
     $script = Join-Path $repo $request[0]
     $log = Join-Path $work 'blender.txt'
     $ErrorActionPreference = 'Continue'
-    & cmd /c "`"$(Join-Path $blender.FullName 'blender.exe')`" --background --python `"$script`" -- $($request[1..($request.Length)] -join ' ') > `"$log`" 2>&1"
+    Get-Process -Name 'blender' -ErrorAction SilentlyContinue | Stop-Process -Force
+    if (-not (Test-WorkbenchApi)) {
+        & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'workbench-netapi.ps1')
+        $deadline = (Get-Date).AddSeconds(180)
+        while (-not (Test-WorkbenchApi) -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 2 }
+    }
+    $arguments = "--background --python `"$script`" -- $($request[1..($request.Length)] -join ' ')"
+    $process = Start-Process -FilePath (Join-Path $blender.FullName 'blender.exe') -ArgumentList $arguments -RedirectStandardOutput $log -RedirectStandardError "$log.err" -PassThru -WindowStyle Hidden
+    $deadline = (Get-Date).AddMinutes(15)
+    while (-not $process.HasExited) {
+        if ((Get-Date) -gt $deadline -or -not (Get-Process | Where-Object { $_.Name -match 'ArmaReforgerWorkbench' })) {
+            Start-Sleep -Seconds 20
+            if (-not $process.HasExited) {
+                $process | Stop-Process -Force
+                Add-Content -Path $log -Value 'status: FAIL (Blender stopped: timeout or Workbench closed)'
+            }
+            break
+        }
+        Start-Sleep -Seconds 2
+    }
+    if (Test-Path "$log.err") { Get-Content "$log.err" | Add-Content -Path $log; Remove-Item "$log.err" -Force }
     $ErrorActionPreference = 'Stop'
     exit 0
 }
