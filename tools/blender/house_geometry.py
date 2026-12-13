@@ -108,7 +108,7 @@ class Wall:
         b.box(tuple(c), (abs(u1 - u0), abs(w1 - w0), abs(v1 - v0)), material, rot=m)
 
 
-def corrugated(b, wall, u0, u1, v0, v1, w, pitch, amp, material, rows=None, material_at=None, phase=0.0, flip=False, seg=6):
+def corrugated(b, wall, u0, u1, v0, v1, w, pitch, amp, material, rows=None, material_at=None, phase=0.0, flip=False, seg=5):
     steps = max(2, int(round((u1 - u0) / pitch * seg)))
     rows = rows or [v0, v1]
     grid = []
@@ -253,8 +253,7 @@ def hero_shell(b, d):
     for name, wall in walls(d).items():
         holes = openings(name, d)
         for u0, u1, v0, v1 in wall_pieces(wall.length, H, holes):
-            rws = [v for v in rows if v0 < v < v1]
-            rws = [v0] + rws + [v1]
+            rws = [v0] + ([v for v in rows if v0 < v < v1] if name == "front" else []) + [v1]
 
             def mat(u, v, name=name):
                 if name == "front" and ragged(u, v, patch, 1.3):
@@ -303,6 +302,7 @@ def interior_floor(b, d):
     w, dp = d["width"] / 2 - t, d["depth"] / 2 - t
     f = d["floor"]
     r = rng("floor", d["name"])
+    b.box((0, 0, f + 0.004), (2 * w, 2 * dp, 0.008), "Ceiling")
     x = -w
     while x < w - 0.01:
         pw = min(r.uniform(0.12, 0.17), w - x)
@@ -489,7 +489,7 @@ def hero_details(b, d):
     chair(b, -wi + 0.45, di - 0.5, floor, math.radians(160))
     bulb(b, 0.0, -0.1, f + H - 0.02, 0.45)
     poster = inner(d)["left"]
-    poster.box(b, 1.15, 1.75, 1.0, 1.85, 0.003, 0.006, "Poster")
+    poster.box(b, 1.15, 1.75, 1.0, 1.85, 0.012, 0.016, "Poster")
 
 
 def blocks(b, wall, u0, u1, v0, v1, w, r, bw=0.39, bh=0.19, gap=0.012):
