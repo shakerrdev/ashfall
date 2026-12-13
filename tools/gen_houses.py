@@ -1,4 +1,5 @@
 import hashlib
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,10 +54,20 @@ P = {
     "roof_green": ("GenericEntity", "@ASH_P_RoofGreen"),
     "roof_rust": ("GenericEntity", "@ASH_P_RoofRust"),
     "blocker": ("ASH_InvisibleWall", ""),
+    "model_herol1": ("GenericEntity", "@ASH_P_HeroL1"),
+    "model_banditl1": ("GenericEntity", "@ASH_P_BanditL1"),
+    "model_hedgehog": ("GenericEntity", "@ASH_P_Hedgehog"),
+    "door_herol1": ("GenericEntity", "@ASH_P_HeroL1_Door"),
+    "door_banditl1": ("GenericEntity", "@ASH_P_BanditL1_Door"),
+    "gate_herol1": ("GenericEntity", "@ASH_P_HeroL1_Gate"),
+    "gate_banditl1": ("GenericEntity", "@ASH_P_BanditL1_Gate"),
 }
 
+MODELS = "Assets/Structures/Ashfall/Houses"
+DIMENSIONS = json.loads((ROOT / "tools" / "blender" / "house_dimensions.json").read_text())
+
 LENGTHS = {"tin_green": 3.06, "fence1_2": 2.06, "fence3_2": 2.01, "green2": 2.04, "green4": 4.07, "plank2": 2.06, "plank4": 4.06, "tin3": 3.06, "rust3": 3.06}
-GATES = {"gate_rust", "gate_plank5", "gate_rust_big", "gate_green4", "fence1_gate", "fence3_gate"}
+GATES = {"gate_rust", "gate_plank5", "gate_rust_big", "gate_green4", "fence1_gate", "fence3_gate", "gate_herol1", "gate_banditl1"}
 WALLS = {"tin_green", "fence1_2", "fence3_2", "fence1_gate", "fence3_gate", "green2", "green4", "plank2", "plank4", "tin3", "rust3", "gate_rust", "gate_plank5", "gate_rust_big", "gate_green4", "door_weathered", "door_plain"}
 
 FLOOR_TOP = 0.24
@@ -114,6 +125,87 @@ PART_PREFABS = {
         "@ConcretePanel_01|{441B9CBC8CA7AAD9}Assets/Structures/Walls/Metal/TinWall_01_rusty/Data/Tinwall_01_rusty.emat",
     ),
 }
+
+
+def xob(name):
+    meta = ROOT / MODELS / f"{name}.xob.meta"
+    guid = meta.read_text().split('"{', 1)[1].split("}", 1)[0]
+    return f"{{{guid}}}{MODELS}/{name}.xob"
+
+
+def static_model(name):
+    return (
+        "GenericEntity",
+        None,
+        [
+            " components {",
+            f'  MeshObject "{{{hex_id(name, "mesh")}}}" {{',
+            f'   Object "{xob(name)}"',
+            "  }",
+            f'  RigidBody "{{{hex_id(name, "body")}}}" {{',
+            '   ResponseIndex "Normal"',
+            "   ModelGeometry 1",
+            "   Static 1",
+            "  }",
+            " }",
+        ],
+    )
+
+
+SOUND_POINTS = {
+    "metal": ("{558CC8BEFB887198}", "{558CC8BEFBB47DED}", "{558CC8BEFA53F2D2}", "{558CC8BEFA77BF8F}"),
+    "wood": ("{565EC4872D55E276}", "{565EC4872D55E27C}", "{565EC4872D55E261}", "{565EC4872D55E266}"),
+}
+
+
+def door_part(name, base, width, height):
+    x = width / 2
+    ids = SOUND_POINTS["metal" if base == METAL_DOOR else "wood"]
+    return (
+        "GenericEntity",
+        base,
+        [
+            " components {",
+            '  DoorComponent "{221C667A9F7D4B69}" {',
+            "   SoundPoints {",
+        ]
+        + [
+            line
+            for sound_id, event in zip(ids, (None, "SOUND_OPEN_FINISH", "SOUND_CLOSE_START", "SOUND_CLOSE_FINISH"))
+            for line in [f'    SoundPointEventInfo "{sound_id}" {{', f"     Offset {x * 1.6:g} {height * 0.55:g} 0"] + ([f"     Event {event}"] if event else []) + ["    }"]
+        ]
+        + [
+            "   }",
+            "  }",
+            '  MeshObject "{309366462BDAFB24}" {',
+            f'   Object "{xob(name)}"',
+            "  }",
+            '  ActionsManagerComponent "{F32B667C3C823800}" {',
+            "   ActionContexts {",
+            '    UserActionContext "{50888D37F529F720}" {',
+            '     Position PointInfo "{50888D37F0EB77E0}" {',
+            f"      Offset {width * 0.8:g} {min(1.1, height * 0.6):g} 0",
+            "     }",
+            "    }",
+            "   }",
+            "  }",
+            " }",
+        ],
+    )
+
+
+METAL_DOOR = "{72A74605EEEF1A8D}Prefabs/Structures/BuildingParts/Doors/Door_Metal_01_RIGHT_EXT_COV_B.et"
+WOODEN_DOOR = "{F11BBC07A36F3C43}Prefabs/Structures/BuildingParts/Doors/Door_Shed_02_EXT_COV_base.et"
+
+
+def model_part_prefabs():
+    parts = {"ASH_P_Hedgehog": static_model("ASH_Hedgehog")}
+    for d in DIMENSIONS.values():
+        p = d["prefab"]
+        parts[f"ASH_P_{p}"] = static_model(f"ASH_House_{p}")
+        parts[f"ASH_P_{p}_Door"] = door_part(f"ASH_House_{p}_Door", METAL_DOOR if d["style"] == "hero" else WOODEN_DOOR, d["door_w"], d["door_h"])
+        parts[f"ASH_P_{p}_Gate"] = door_part(f"ASH_House_{p}_Gate", WOODEN_DOOR, d["gate"][1] - d["gate"][0], 1.3)
+    return parts
 
 
 def hex_id(*parts):
@@ -257,9 +349,54 @@ def bandit_l1():
     return parts
 
 
+def model_parts(d):
+    p = d["prefab"].lower()
+    x0, x1, y0, y1 = d["yard"]
+    gx0, gx1 = d["gate"]
+    half_w = d["width"] / 2
+    u1 = d["door_u"] + d["door_w"]
+    hinge_x = half_w - u1 + 0.01
+    parts = [
+        piece(f"model_{p}", 0, 0, 0, 0, 0, 2),
+        piece(f"door_{p}", round(hinge_x, 3), d["floor"] + 0.01, round(d["depth"] / 2 - d["wall_thick"] / 2, 3), 0, 0, 2),
+        piece(f"gate_{p}", round(gx0 + 0.02, 3), 0, round(y1 + 0.04, 3), 0, 0, 2),
+    ]
+    for x, y, yaw in d["hedgehogs"]:
+        parts.append(piece("model_hedgehog", x, 0, y, yaw, 0, 2))
+    roof = d["floor"] + d["wall_h"] + 0.06 + d["roof_slope"] * 0.5
+    for x, y, yaw in d["roof_hedgehogs"]:
+        parts.append(piece("model_hedgehog", x, round(roof, 3), y, yaw, 0, 2))
+    gap = (gx0, gx1)
+    for a, b in ((x0, gap[0]), (gap[1], x1)):
+        parts.append(dict(piece("blocker", round((a + b) / 2, 3), 1.6, y1, 0, 0, 2), size=(round(b - a, 3), 3.2, 0.5)))
+    parts.append(dict(piece("blocker", round((x0 + x1) / 2, 3), 1.6, y0, 0, 0, 2), size=(round(x1 - x0 + 0.5, 3), 3.2, 0.5)))
+    for x in (x0, x1):
+        parts.append(dict(piece("blocker", x, 1.6, round((y0 + y1) / 2, 3), 90, 0, 2), size=(round(y1 - y0 + 0.5, 3), 3.2, 0.5)))
+    return parts
+
+
+def model_house(key, kind):
+    d = DIMENSIONS[key]
+    x0, x1, y0, y1 = d["yard"]
+    door_mid = d["width"] / 2 - d["door_u"] - d["door_w"] / 2
+    return {
+        "name": f"ASH_House_{d['prefab']}",
+        "type": kind,
+        "parts": lambda d=d: model_parts(d),
+        "root_xob": xob("ASH_House_Foundation"),
+        "yard_half": (max(-x0, x1) + 0.8, max(-y0, y1) + 0.8),
+        "contexts": [
+            ("ash_gate", (round((d["gate"][0] + d["gate"][1]) / 2, 3), 1.3, y1 + 0.5), 2.5),
+            ("ash_house", (round(door_mid, 3), 1.3, d["depth"] / 2 + 0.5), 2.5),
+        ],
+    }
+
+
 HOUSES = [
-    {"name": "ASH_House_HeroL1", "type": "HeroL1", "parts": hero_l1},
-    {"name": "ASH_House_BanditL1", "type": "BanditL1", "parts": bandit_l1},
+    model_house("hero_l1", "HeroL1"),
+    model_house("bandit_l1", "BanditL1"),
+    {"name": "ASH_House_HeroL1Kit", "type": "HeroL1", "parts": hero_l1},
+    {"name": "ASH_House_BanditL1Kit", "type": "BanditL1", "parts": bandit_l1},
 ]
 
 
@@ -357,7 +494,7 @@ def root(owner, house, stage, stages, fenced):
         f' ID "{hex_id(owner, "root")}"',
         " components {",
         f'  MeshObject "{{{hex_id(owner, "mesh")}}}" {{',
-        f'   Object "{SLAB_XOB}"',
+        f'   Object "{house.get("root_xob") or SLAB_XOB}"',
         "   ClutterOccluder 1",
         "  }",
         f'  RigidBody "{{{hex_id(owner, "body")}}}" {{',
@@ -378,13 +515,15 @@ def root(owner, house, stage, stages, fenced):
     if next_stage:
         lines.append(f'   m_sNextStage "{next_stage}"')
     if fenced:
-        lines.append(f"   m_vYardHalfSize {FENCE_X + 0.8:g} 0 {FENCE_Z + 0.8:g}")
+        hx, hz = house.get("yard_half", (FENCE_X + 0.8, FENCE_Z + 0.8))
+        lines.append(f"   m_vYardHalfSize {hx:g} 0 {hz:g}")
     lines += [
         "  }",
         f'  ActionsManagerComponent "{{{hex_id(owner, "actions")}}}" {{',
         "   ActionContexts {",
     ]
-    for name, (x, y, z), radius in CONTEXTS:
+    contexts = house.get("contexts", CONTEXTS)
+    for name, (x, y, z), radius in contexts:
         lines += [
             f'    UserActionContext "{{{hex_id(owner, "context", name)}}}" {{',
             f'     ContextName "{name}"',
@@ -397,7 +536,7 @@ def root(owner, house, stage, stages, fenced):
     lines += ["   }", "   additionalActions {"]
     for cls, label in ACTIONS:
         lines += [f'    {cls} "{{{hex_id(owner, cls)}}}" {{', "     ParentContextList {"]
-        lines += [f'      "{name}"' for name, _, _ in CONTEXTS]
+        lines += [f'      "{name}"' for name, _, _ in contexts]
         lines += [
             "     }",
             f'     UIInfo UIInfo "{{{hex_id(owner, cls, "ui")}}}" {{',
@@ -458,10 +597,11 @@ def guid_for_part(name):
 def write_parts():
     folder = OUT / "Parts"
     folder.mkdir(exist_ok=True)
-    for name, (cls, base, extra) in PART_PREFABS.items():
+    for name, (cls, base, extra) in {**PART_PREFABS, **model_part_prefabs()}.items():
         if isinstance(extra, str):
             extra = material_swap(*extra[1:].split("|"))
-        lines = [f'{cls} : "{base}" {{', f' ID "{hex_id(name, "root")}"'] + extra + [" placement none", "}"]
+        head = f'{cls} : "{base}" {{' if base else f"{cls} {{"
+        lines = [head, f' ID "{hex_id(name, "root")}"'] + extra + [" placement none", "}"]
         (folder / f"{name}.et").write_text("\n".join(lines) + "\n", newline="\n")
         meta_path = folder / f"{name}.et.meta"
         if not meta_path.exists():

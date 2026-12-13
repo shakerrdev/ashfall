@@ -2,7 +2,7 @@ GenericEntity {
  ID "735355397B02FFE1"
  components {
   MeshObject "{CE437BFA7FA3CA32}" {
-   Object "{C7E179853641985E}Assets/Props/Industrial/ConcretePanel_01/ConcretePanel_01_V1.xob"
+   Object "{E6444FD97EB38B8E}Assets/Structures/Ashfall/Houses/ASH_House_Foundation.xob"
    ClutterOccluder 1
   }
   RigidBody "{CE27CBE6427D265B}" {
@@ -26,14 +26,14 @@ GenericEntity {
     UserActionContext "{A751029441CC45AB}" {
      ContextName "ash_gate"
      Position PointInfo "{F3255B48C465ED93}" {
-      Offset 0 1.3 5
+      Offset 0.88 1.3 4.1
      }
      Radius 2.5
     }
     UserActionContext "{786121A6FA6B6AB7}" {
      ContextName "ash_house"
      Position PointInfo "{DE608E009999A854}" {
-      Offset 0 1.3 2.535
+      Offset 0.88 1.3 2.05
      }
      Radius 2.5
     }
@@ -94,47 +94,5 @@ GenericEntity {
  }
  Flags 0x80403 0
  {
-  GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
-   ID "5B00D20BD7E6D1D0"
-   components {
-    MeshObject "{5872F0EB7FA40561}" {
-     ClutterOccluder 1
-    }
-    Hierarchy "{10BDAEB4C8B5BE92}" {
-     Enabled 1
-    }
-   }
-   coords -1.93 0.13 0
-   placement none
-   angleY 90
-  }
-  GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
-   ID "CF18F26B6FEFE01B"
-   components {
-    MeshObject "{5872F0EB7FA40561}" {
-     ClutterOccluder 1
-    }
-    Hierarchy "{6FF4C51E96C63150}" {
-     Enabled 1
-    }
-   }
-   coords 0 0.13 0
-   placement none
-   angleY 90
-  }
-  GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
-   ID "99F28D9EFB1A6D87"
-   components {
-    MeshObject "{5872F0EB7FA40561}" {
-     ClutterOccluder 1
-    }
-    Hierarchy "{2AAB9CB8E5BEF299}" {
-     Enabled 1
-    }
-   }
-   coords 1.93 0.13 0
-   placement none
-   angleY 90
-  }
  }
 }

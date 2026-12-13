@@ -1,0 +1,14 @@
+GenericEntity {
+ ID "2C109D42566B7B01"
+ components {
+  MeshObject "{5945EF0166E60E2A}" {
+   Object "{C1BC8ED5C40489C3}Assets/Structures/Ashfall/Houses/ASH_Hedgehog.xob"
+  }
+  RigidBody "{080DBB43422ABAE9}" {
+   ResponseIndex "Normal"
+   ModelGeometry 1
+   Static 1
+  }
+ }
+ placement none
+}
