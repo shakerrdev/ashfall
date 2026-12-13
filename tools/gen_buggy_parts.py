@@ -242,7 +242,7 @@ def main():
     origins_plows = plow_parts(assets, "ASH_ScrapBuggyOrigins")
     origins = text.replace(CLASSIC_XOB, origins_xob)
     origins = origins.replace(prefabs["Ram"], origins_plows["Ram"]).replace(prefabs["Dozer"], origins_plows["Dozer"])
-    origins = origins.replace("      Offset 0 0.6 2.05\n", "      Offset 0 0.6 1.8\n")
+    origins = origins.replace("      Offset 0 0.6 2.05\n", "      Offset 0 0.7 2.1\n")
     plates_xob = xob_resource(assets / "ASH_ScrapBuggyOrigins_EnginePlates.fbx")
     if not plates_xob:
         sys.exit("missing xob for the engine plates")
