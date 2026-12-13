@@ -9,6 +9,7 @@ from mathutils import Matrix
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from mesh_kit import Builder
+from ebt_export import export
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 VARIANT = ARGS[0] if ARGS else "classic"
 
@@ -248,23 +249,17 @@ def main():
         global_scale=1.0,
         validation_level=None,
     )
-    result = fbx_io.export_collection(TARGET, collection, settings)
-    for xob in result.xob_resources:
-        print("XOB", xob.resource_name)
+    export(TARGET, collection, settings)
 
     vehicle_material = objects["UBX_MainCol_01"].data.materials[0]
     for name, (builder_fn, blade_fn, ahead_only) in PARTS.items():
         part_collection = build_part(name, builder_fn, blade_fn, ahead_only, vehicle_material)
         target = TARGET.with_name(f"{NAME}_{name}.fbx")
-        result = fbx_io.export_collection(target, part_collection, settings)
-        for xob in result.xob_resources:
-            print("XOB", xob.resource_name)
+        export(target, part_collection, settings)
 
     if VARIANT != "origins":
         ITEM_TARGET.parent.mkdir(parents=True, exist_ok=True)
-        result = fbx_io.export_collection(ITEM_TARGET, build_item(vehicle_material), settings)
-        for xob in result.xob_resources:
-            print("XOB", xob.resource_name)
+        export(ITEM_TARGET, build_item(vehicle_material), settings)
 
 
 try:

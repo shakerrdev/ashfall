@@ -9,6 +9,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from mesh_kit import Builder
 import praga_geometry as geometry
+from ebt_export import export
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 REFERENCE = REPO / "tools" / "blender" / "uh1h_bones.txt"
@@ -266,9 +267,7 @@ def main():
             global_scale=1.0,
             validation_level=None,
         )
-        result = fbx_io.export_collection(TARGET, collection, settings)
-        for xob in result.xob_resources:
-            print("XOB", xob.resource_name)
+        export(TARGET, collection, settings)
         hub = Vector(d["rotor_hub"])
         tail = Vector(d["tail_rotor"])
         rotors = [
@@ -281,8 +280,7 @@ def main():
             ])),
         ]
         for path, rotor_collection in rotors:
-            for xob in fbx_io.export_collection(path, rotor_collection, settings).xob_resources:
-                print("XOB", xob.resource_name)
+            export(path, rotor_collection, settings)
 
     bpy.ops.wm.save_as_mainfile(filepath=str(REPO / "work" / "ASH_PragaCopter.blend"))
 
