@@ -26,14 +26,14 @@ GenericEntity {
     UserActionContext "{44C090A975064148}" {
      ContextName "ash_gate"
      Position PointInfo "{BC5711EB3A97DE25}" {
-      Offset -0.025 1.3 5.3
+      Offset 0.425 1.3 5.3
      }
      Radius 2.5
     }
     UserActionContext "{FC169374FA03F941}" {
      ContextName "ash_house"
      Position PointInfo "{76061DC38A0B7185}" {
-      Offset -0.025 1.3 3.3
+      Offset 0.425 1.3 3.3
      }
      Radius 2.5
     }
@@ -110,7 +110,7 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -0.49 0.25 2.74
+   coords -0.04 0.25 2.74
   }
   GenericEntity : "{487DDD4B682B2112}Prefabs/Structures/Ashfall/Parts/ASH_P_BanditL2_Gate.et" {
    ID "12DFBECD342D3918"
@@ -119,7 +119,7 @@ GenericEntity {
      Enabled 1
     }
    }
-   coords -0.705 0 4.84
+   coords -0.255 0 4.84
   }
   GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
    ID "EB9D383E31249589"
@@ -283,17 +283,17 @@ GenericEntity {
   }
   ASH_InvisibleWall {
    ID "A87F9FBB591074FB"
-   coords -2.762 1.6 4.8
+   coords -2.538 1.6 4.8
    placement none
    angleY 0
-   m_vSize 4.075 3.2 0.5
+   m_vSize 4.525 3.2 0.5
   }
   ASH_InvisibleWall {
    ID "0BE85B1E618C1929"
-   coords 2.737 1.6 4.8
+   coords 2.962 1.6 4.8
    placement none
    angleY 0
-   m_vSize 4.125 3.2 0.5
+   m_vSize 3.675 3.2 0.5
   }
   ASH_InvisibleWall {
    ID "C3E348073B6B3C7F"

@@ -26,14 +26,14 @@ GenericEntity {
     UserActionContext "{097CE2969A334BCC}" {
      ContextName "ash_gate"
      Position PointInfo "{4ADC97F67E13A96F}" {
-      Offset -0.025 1.3 5.3
+      Offset 0.425 1.3 5.3
      }
      Radius 2.5
     }
     UserActionContext "{4339199D74B2CECF}" {
      ContextName "ash_house"
      Position PointInfo "{D7F31F71F7BF63BB}" {
-      Offset -0.025 1.3 3.3
+      Offset 0.425 1.3 3.3
      }
      Radius 2.5
     }
