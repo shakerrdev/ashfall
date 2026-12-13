@@ -225,7 +225,8 @@ class Builder:
             for i in range(start, min(end, len(assigned))):
                 assigned[i] = name
         for i, name in enumerate(assigned):
-            groups.setdefault(name, []).append(i)
+            if name:
+                groups.setdefault(name, []).append(i)
         for name, indices in groups.items():
             obj.vertex_groups.new(name=name).add(indices, 1.0, "REPLACE")
 

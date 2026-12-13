@@ -17,5 +17,10 @@
   "plow_y": 2.05,
   "plow_width": 1.9,
   "plow_height": 0.72,
-  "plow_depth": 0.32
+  "plow_depth": 0.32,
+  "ram_nose_y": 2.72,
+  "ram_wing_y": 1.96,
+  "ram_width": 1.9,
+  "ram_height": 0.78,
+  "ram_lean": 0.16
 }

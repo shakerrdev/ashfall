@@ -13,7 +13,7 @@ from mesh_kit import Builder
 
 VIEWS = {
     "praga": (Vector((0, -1.2, 1.4)), [("front", 35, 2.2, 9), ("side", 90, 1.2, 10), ("rear", 215, 3.0, 10), ("top", 140, 8, 6), ("front_low", 10, 0.6, 6), ("cab", 60, 1.2, 4)]),
-    "buggy": (Vector((0, 0.1, 0.7)), [("front", 35, 1.6, 6), ("side", 90, 0.8, 6.5), ("rear", 215, 2.0, 6), ("top", 140, 5, 4), ("front_low", 10, 0.5, 4.5), ("cockpit", 160, 1.8, 2.6)]),
+    "buggy": (Vector((0, 0.1, 0.7)), [("front", 35, 1.6, 6), ("side", 90, 0.8, 6.5), ("rear", 215, 2.0, 6), ("top", 140, 5, 4), ("ram", 28, 0.9, 4.8), ("front_low", 10, 0.5, 4.5), ("cockpit", 160, 1.8, 2.6)]),
 }
 
 POV = {
@@ -32,6 +32,10 @@ def render(kind, out, only=None):
         import buggy_geometry as geometry
         d = json.loads((HERE / "buggy_dimensions.json").read_text())
         parts = [geometry.body, geometry.wheel_preview]
+        if kind == "buggy_ram":
+            parts.append(geometry.plow_ram)
+        elif kind == "buggy_dozer":
+            parts.append(geometry.plow_dozer)
     scene = bpy.context.scene
     for i, fn in enumerate(parts):
         obj = bpy.data.objects.new(f"part{i}", bpy.data.meshes.new(f"part{i}"))
@@ -81,7 +85,7 @@ def render(kind, out, only=None):
     cam.data.lens = 32
     scene.collection.objects.link(cam)
     scene.camera = cam
-    target, views = VIEWS[kind]
+    target, views = VIEWS[kind.split("_")[0]]
     out.mkdir(parents=True, exist_ok=True)
     for name, angle, height, dist in views:
         if only and name not in only:
@@ -92,7 +96,7 @@ def render(kind, out, only=None):
         scene.render.filepath = str(out / f"{name}.png")
         bpy.ops.render.render(write_still=True)
     if not only or "pov" in only:
-        eye, look = POV[kind]
+        eye, look = POV[kind.split("_")[0]]
         cam.data.lens = 18
         cam.location = eye
         cam.rotation_euler = (look - eye).to_track_quat("-Z", "Y").to_euler()

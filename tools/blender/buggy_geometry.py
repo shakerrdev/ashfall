@@ -46,7 +46,7 @@ def bucket_seat(b, x, y, z):
         b.tube((x + dx, y - 0.15, z - 0.02), (x + dx, y - 0.15, z - 0.1), 0.015, "Engine", 6)
 
 
-def plow(b, d):
+def plow_dozer(b, d):
     y0 = d["plow_y"]
     w = d["plow_width"] / 2
     h = d["plow_height"]
@@ -84,6 +84,95 @@ def plow(b, d):
     for i in range(10):
         x = -w + 0.12 + i * (2 * w - 0.24) / 9
         b.disc((x, curve[6][0] + 0.004, curve[6][1]), (0, 1, 0.3), 0.012, 0.01, "Engine", 6)
+
+
+def _plate(b, bottom_a, bottom_b, top_a, top_b, thickness, material):
+    a0, b0, a1, b1 = (Vector(p) for p in (bottom_a, bottom_b, top_a, top_b))
+    along = b0 - a0
+    up = a1 - a0
+    normal = along.cross(up).normalized()
+    if normal.y < 0:
+        normal = -normal
+    back = -normal * thickness
+    bottom = [a0, b0, b0 + back, a0 + back]
+    top = [a1, b1, b1 + back, a1 + back]
+    area = sum(bottom[i].x * bottom[(i + 1) % 4].y - bottom[(i + 1) % 4].x * bottom[i].y for i in range(4))
+    if area < 0:
+        bottom = [bottom[0], bottom[3], bottom[2], bottom[1]]
+        top = [top[0], top[3], top[2], top[1]]
+    b.hexa([tuple(v) for v in bottom + top], material)
+
+
+def ram_outline(d):
+    nose_y = d["ram_nose_y"]
+    wing_y = d["ram_wing_y"]
+    w = d["ram_width"] / 2
+    h = d["ram_height"]
+    lean = d["ram_lean"]
+    z0 = 0.08
+    cup = 0.04
+    points = []
+    for i in range(5):
+        t = i / 4
+        x = w * t
+        y = nose_y + (wing_y - nose_y) * t - cup * math.sin(math.pi * t)
+        points.append((x, y))
+    return points, z0, h, lean
+
+
+def plow_ram_blade(b, d):
+    points, z0, h, lean = ram_outline(d)
+    t = 0.022
+    for s in (-1, 1):
+        for (x0, y0), (x1, y1) in zip(points, points[1:]):
+            _plate(b, (s * x0, y0, z0), (s * x1, y1, z0), (s * x0, y0 - lean, z0 + h), (s * x1, y1 - lean, z0 + h), t, "Plow")
+
+
+def plow_ram(b, d):
+    points, z0, h, lean = ram_outline(d)
+    nose_y = points[0][1]
+    plow_ram_blade(b, d)
+    b.hexa([(-0.03, nose_y + 0.03, z0 - 0.01), (0.03, nose_y + 0.03, z0 - 0.01), (0.03, nose_y - 0.06, z0 - 0.01), (-0.03, nose_y - 0.06, z0 - 0.01),
+            (-0.03, nose_y + 0.03 - lean, z0 + h + 0.02), (0.03, nose_y + 0.03 - lean, z0 + h + 0.02), (0.03, nose_y - 0.06 - lean, z0 + h + 0.02), (-0.03, nose_y - 0.06 - lean, z0 + h + 0.02)], "Engine")
+    for i, f in enumerate((0.2, 0.45, 0.7)):
+        z = z0 + h * f
+        base = Vector((0, nose_y + 0.03 - lean * f, z))
+        length = 0.2 if i != 1 else 0.26
+        b.lathe(base, (0, 1, 0), [(0.035, 0), (0.03, length * 0.3), (0.008, length), (0.0, length + 0.005)], "Engine", 8)
+    for s in (-1, 1):
+        for k, ((x0, y0), (x1, y1)) in enumerate(zip(points, points[1:])):
+            for f in (0.35, 0.7):
+                z = z0 + h * f
+                pa = Vector((s * x1, y1 - lean * f, z))
+                pb = Vector((s * x0, y0 - lean * f, z))
+                tangent = (pa - pb).normalized()
+                normal = Vector((-tangent.y, tangent.x, 0)) * (1 if s > 0 else -1)
+                if normal.y < 0:
+                    normal = -normal
+                mid = (pa + pb) / 2
+                if k in (1, 3) and f == 0.35:
+                    b.lathe(mid + normal * 0.005, normal, [(0.025, 0), (0.02, 0.05), (0.004, 0.13), (0.0, 0.135)], "Engine", 6)
+            x, y = points[k + 1]
+            top = Vector((s * x, y - lean * 0.9 - 0.03, z0 + h * 0.9))
+            bottom = Vector((s * x, y - 0.03, z0 + 0.02))
+            b.prism([(bottom.y, bottom.z), (bottom.y - 0.16, bottom.z + 0.05), (top.y - 0.12, top.z - 0.05), (top.y, top.z)], s * x - 0.01, s * x + 0.01, "Plow")
+        top_path = [(s * x, y - lean - 0.012, z0 + h + 0.012) for x, y in points]
+        b.path(top_path, 0.018, "Frame", 8)
+        bottom_path = [(s * x, y + 0.004, z0 + 0.01) for x, y in points]
+        b.path(bottom_path, 0.02, "Engine", 8)
+        ox, oy = points[-1]
+        b.prism([(oy - 0.01, z0), (oy - 0.01 - lean, z0 + h), (oy - 0.25, z0 + h * 0.8), (oy - 0.2, z0 + 0.1)], s * ox - 0.006, s * ox + 0.006, "Plow")
+        for f in (0.3, 0.62):
+            strip = [(s * x, y + 0.012 - lean * f, z0 + h * f) for x, y in points]
+            b.path(strip, 0.012, "Plow", 6)
+    rail_z = d["rail_z"]
+    fy = d["front_y"]
+    mount_y = points[2][1] - lean * 0.35 - 0.06
+    for x in (-0.45, 0.45):
+        b.tube((x, fy + 0.03, rail_z), (x * 0.95, mount_y, z0 + h * 0.35), 0.04, "Frame", 10)
+        b.tube((x, fy + 0.03, rail_z + 0.05), (x * 0.55, points[1][1] - lean * 0.75 - 0.06, z0 + h * 0.75), 0.028, "Frame", 10)
+        b.box((x, fy + 0.04, rail_z), (0.12, 0.025, 0.13), "Engine")
+    b.tube((-0.43, mount_y + 0.02, z0 + h * 0.35), (0.43, mount_y + 0.02, z0 + h * 0.35), 0.03, "Frame", 10)
 
 
 def wheel_preview(b, d):
@@ -180,4 +269,20 @@ def body(b, d):
     for s in (-1, 1):
         b.disc((s * 0.2, fy - 0.1, rz + 0.12), (0, 1, 0), 0.05, 0.06, "Lens", 12, "Engine")
 
-    plow(b, d)
+    for x in (-0.45, 0.45):
+        b.box((x, fy + 0.01, rz), (0.14, 0.03, 0.16), "Engine")
+        for z in (rz - 0.045, rz + 0.045):
+            b.disc((x, fy + 0.03, z), (0, 1, 0), 0.016, 0.012, "Frame", 8)
+
+
+def reinforcing_material(b, d=None):
+    plates = [((0.0, 0.0), 0.0, 0.0), ((0.02, -0.015), 0.01, 4.0), ((-0.015, 0.01), 0.02, -6.0)]
+    for i, ((dx, dy), dz, angle) in enumerate(plates):
+        rot = Matrix.Rotation(math.radians(angle), 3, "Z")
+        b.box((dx, dy, 0.006 + i * 0.011), (0.56, 0.36, 0.009), "Plow", rot=rot)
+        for sx, sy in ((-0.24, -0.14), (0.24, -0.14), (-0.24, 0.14), (0.24, 0.14)):
+            p = rot @ Vector((sx, sy, 0))
+            b.disc((dx + p.x, dy + p.y, 0.012 + i * 0.011), (0, 0, 1), 0.012, 0.004, "Engine", 8)
+    for x in (-0.16, 0.16):
+        b.path([(x, -0.19, 0.0), (x, -0.19, 0.04), (x, 0.0, 0.043), (x, 0.19, 0.04), (x, 0.19, 0.0), (x, 0.0, -0.004), (x, -0.19, 0.0)], 0.004, "Engine", 5)
+    b.box((0.0, 0.0, 0.045), (0.08, 0.04, 0.012), "Engine")

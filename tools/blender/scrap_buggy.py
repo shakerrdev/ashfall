@@ -13,6 +13,12 @@ import buggy_geometry as geometry
 REPO = pathlib.Path(__file__).resolve().parents[2]
 SOURCE = REPO / "tools" / "blender" / "SampleCar_01.fbx"
 TARGET = REPO / "Assets" / "Vehicles" / "Wheeled" / "ASH_ScrapBuggy" / "ASH_ScrapBuggy.fbx"
+PLOWS = {
+    "Ram": (geometry.plow_ram, geometry.plow_ram_blade),
+    "Dozer": (geometry.plow_dozer, None),
+}
+FIRE_GEO_MATERIAL = "Metal_3mm_EDB153DC99889624"
+ITEM_TARGET = REPO / "Assets" / "Items" / "Misc" / "ReinforcingMaterial" / "ASH_ReinforcingMaterial.fbx"
 
 MATERIALS = {
     "Frame": "{E4F6CF88518CFBFB}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Frame.emat",
@@ -98,6 +104,64 @@ def replace_collider(obj, builder_fn):
     bm.free()
 
 
+def collider_from(name, usage, mat, verts, hull):
+    obj = bpy.data.objects.new(name, bpy.data.meshes.new(name))
+    obj["usage"] = usage
+    obj.data.materials.append(mat)
+    bm = bmesh.new()
+    points = [bm.verts.new(v) for v in verts]
+    if hull:
+        result = bmesh.ops.convex_hull(bm, input=points)
+        bmesh.ops.delete(bm, geom=[g for g in result["geom_interior"] + result["geom_unused"] if isinstance(g, bmesh.types.BMVert)], context="VERTS")
+    bm.to_mesh(obj.data)
+    bm.free()
+    return obj
+
+
+def build_plow(name, builder_fn, blade_fn, vehicle_material):
+    d = DIMENSIONS
+    collection = bpy.data.collections.new(f"ASH_ScrapBuggy_Plow{name}")
+    bpy.context.scene.collection.children.link(collection)
+    mesh = bpy.data.objects.new(f"Plow{name}_LOD0", bpy.data.meshes.new(f"Plow{name}_LOD0"))
+    collection.objects.link(mesh)
+    b = Builder()
+    builder_fn(b, d)
+    b.finish(mesh, lambda n: material("ASH_ScrapBuggy_" + n), bone=None)
+    blade = Builder()
+    (blade_fn or builder_fn)(blade, d)
+    verts = [v.co.copy() for v in blade.bm.verts if v.co.y > d["front_y"] + 0.08]
+    blade.bm.free()
+    collection.objects.link(collider_from(f"UCX_Plow{name}_01", "Vehicle", vehicle_material, verts, True))
+    fire_material = bpy.data.materials.get(FIRE_GEO_MATERIAL) or bpy.data.materials.new(FIRE_GEO_MATERIAL)
+    fire = Builder()
+    (blade_fn or builder_fn)(fire, d)
+    fire_obj = bpy.data.objects.new(f"UTM_FG_Plow{name}", bpy.data.meshes.new(f"UTM_FG_Plow{name}"))
+    fire_obj["usage"] = "FireGeo"
+    fire_obj.data.materials.append(fire_material)
+    for face in fire.bm.faces:
+        face.material_index = 0
+    fire.bm.to_mesh(fire_obj.data)
+    fire.bm.free()
+    collection.objects.link(fire_obj)
+    return collection
+
+
+def build_item(collider_material):
+    collection = bpy.data.collections.new("ASH_ReinforcingMaterial")
+    bpy.context.scene.collection.children.link(collection)
+    mesh = bpy.data.objects.new("ReinforcingMaterial_LOD0", bpy.data.meshes.new("ReinforcingMaterial_LOD0"))
+    collection.objects.link(mesh)
+    b = Builder()
+    geometry.reinforcing_material(b)
+    b.finish(mesh, lambda n: material("ASH_ScrapBuggy_" + n), bone=None)
+    box = Builder()
+    box.box((0.0, 0.0, 0.025), (0.6, 0.42, 0.05), "Frame")
+    verts = [v.co.copy() for v in box.bm.verts]
+    box.bm.free()
+    collection.objects.link(collider_from("UBX_ReinforcingMaterial", "ItemFireView", collider_material, verts, True))
+    return collection
+
+
 def main():
     import addon_utils
     addon_utils.enable("EnfusionBlenderTools", default_set=True)
@@ -128,16 +192,6 @@ def main():
     keep_interior_controls(objects["interior_LOD0"])
 
     replace_collider(objects["UTM_FG_Body_01"], lambda cb: geometry.body(cb, DIMENSIONS))
-    plow = bpy.data.objects.new("UBX_Plow", bpy.data.meshes.new("UBX_Plow"))
-    bpy.context.scene.collection.objects.link(plow)
-    plow["usage"] = "Vehicle"
-    plow.data.materials.append(objects["UBX_MainCol_01"].data.materials[0])
-    pb = Builder()
-    d = DIMENSIONS
-    pb.box((0, d["plow_y"] + 0.1, 0.07 + d["plow_height"] / 2), (d["plow_width"], 0.35, d["plow_height"]), "Frame")
-    pb.bm.to_mesh(plow.data)
-    pb.bm.free()
-
     collection = bpy.data.collections.new("ASH_ScrapBuggy")
     bpy.context.scene.collection.children.link(collection)
     for obj in list(bpy.data.objects):
@@ -156,6 +210,19 @@ def main():
         validation_level=None,
     )
     result = fbx_io.export_collection(TARGET, collection, settings)
+    for xob in result.xob_resources:
+        print("XOB", xob.resource_name)
+
+    vehicle_material = objects["UBX_MainCol_01"].data.materials[0]
+    for name, (builder_fn, blade_fn) in PLOWS.items():
+        plow_collection = build_plow(name, builder_fn, blade_fn, vehicle_material)
+        target = TARGET.with_name(f"ASH_ScrapBuggy_Plow{name}.fbx")
+        result = fbx_io.export_collection(target, plow_collection, settings)
+        for xob in result.xob_resources:
+            print("XOB", xob.resource_name)
+
+    ITEM_TARGET.parent.mkdir(parents=True, exist_ok=True)
+    result = fbx_io.export_collection(ITEM_TARGET, build_item(vehicle_material), settings)
     for xob in result.xob_resources:
         print("XOB", xob.resource_name)
 
