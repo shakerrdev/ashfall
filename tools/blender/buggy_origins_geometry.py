@@ -3,7 +3,7 @@ import math
 from mathutils import Matrix, Vector
 
 from mesh_kit import bake, bevel, temp_object
-from buggy_geometry import bucket_seat, plow_dozer, plow_ram, plow_ram_blade, reinforcing_material, wheel_preview
+from buggy_geometry import bucket_seat, plow_dozer, plow_ram, plow_ram_blade, reinforcing_material
 
 PREVIEW_COLORS = {
     "FrameGrey": (0.42, 0.38, 0.32, 1),
@@ -23,7 +23,7 @@ PREVIEW_COLORS = {
     "Frame": (0.33, 0.17, 0.08, 1),
 }
 
-__all__ = ["body", "engine_plates", "plow_ram", "plow_ram_blade", "plow_dozer", "reinforcing_material", "wheel_preview", "PREVIEW_COLORS"]
+__all__ = ["body", "engine_plates", "offroad_wheel", "plow_ram", "plow_ram_blade", "plow_dozer", "reinforcing_material", "wheel_preview", "PREVIEW_COLORS"]
 
 
 def _engine(b, d):
@@ -281,3 +281,42 @@ def body(b, d):
         b.bent([(s * rx, y - 0.15, rz), (x * 0.85, y - 0.15, 0.32), (x * 0.85, y + 0.15, 0.32), (s * rx, y + 0.15, rz)], 0.02, "Engine", 0.05, 8)
     sx, sy, sz = d["steering"]
     b.tube((sx, cowl - 0.02, cz - 0.12), (sx, sy + 0.06, sz - 0.03), 0.022, "Engine", 8)
+
+
+def offroad_wheel(b, d):
+    r = d["wheel_radius"]
+    w = d["wheel_width"]
+    axis = (1, 0, 0)
+    b.lathe((0, 0, 0), axis, [(0.6 * r, 0.035), (0.86 * r, 0.0), (r - 0.03, 0.012), (r - 0.03, w - 0.012), (0.86 * r, w), (0.6 * r, w - 0.035)], "Tire", 32)
+    blocks = 22
+    for i in range(blocks):
+        a = 2 * math.pi * i / blocks
+        rot = Matrix.Rotation(a, 3, "X")
+        for k, (x0, x1) in enumerate(((0.01, w * 0.48), (w * 0.52, w - 0.01))):
+            shift = (0.5 * math.pi / blocks) if k else 0.0
+            rk = Matrix.Rotation(a + shift, 3, "X")
+            center = rk @ Vector(((x0 + x1) / 2, 0, r - 0.017))
+            b.box(tuple(center), (x1 - x0, 2 * math.pi * r / blocks * 0.55, 0.036), "Tire", rot=rk)
+    b.lathe((0.0, 0, 0), axis, [(0.6 * r, 0.035), (0.58 * r, 0.05), (0.2 * r, 0.06), (0.0, 0.06)], "Canister", 24)
+    b.lathe((-0.005, 0, 0), axis, [(0.0, 0.0), (0.1 * r, 0.0), (0.12 * r, 0.03), (0.0, 0.03)], "Canister", 12)
+    for i in range(6):
+        a = 2 * math.pi * i / 6
+        p = Matrix.Rotation(a, 3, "X") @ Vector((0.045, 0, 0.3 * r))
+        b.disc(tuple(p), axis, 0.015, 0.02, "Engine", 6)
+    for i in range(8):
+        a = 2 * math.pi * (i + 0.5) / 8
+        p = Matrix.Rotation(a, 3, "X") @ Vector((0.05, 0, 0.45 * r))
+        b.disc(tuple(p), axis, 0.03, 0.012, "Engine", 10)
+
+
+def wheel_preview(b, d):
+    import bmesh
+    for side in (-1, 1):
+        for y in (d["wheel_front_y"], d["wheel_rear_y"]):
+            before = set(b.bm.verts)
+            offroad_wheel(b, d)
+            new = [v for v in b.bm.verts if v not in before]
+            matrix = Matrix.Translation((side * d["wheel_x"], y, d["wheel_radius"]))
+            if side > 0:
+                matrix = matrix @ Matrix.Rotation(math.pi, 4, "Z")
+            bmesh.ops.transform(b.bm, matrix=matrix, verts=new)

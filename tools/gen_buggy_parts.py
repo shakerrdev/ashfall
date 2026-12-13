@@ -1,3 +1,4 @@
+import json
 import pathlib
 import re
 import sys
@@ -12,6 +13,27 @@ PLOW_GUIDS = {
     "ASH_ScrapBuggyOrigins": {"Ram": "3B9D52A0C71E46F3", "Dozer": "3B9D52A0C71E46F4"},
 }
 PLATES_GUID = "3B9D52A0C71E46F5"
+WHEEL_GUID = "3B9D52A0C71E46F6"
+SAMPLE_WHEEL = "{02CBBCB9922CA006}Prefabs/Vehicles/Wheeled/SampleCar_01/VehParts/SampleCar_01_wheel.et"
+WHEEL_PART = """GenericEntity : "{{8DB4EEC64B2C8A08}}Prefabs/Vehicles/Core/VehicleWheel_base.et" {{
+ ID "{id}"
+ components {{
+  MeshObject "{{4B42E716914465B9}}" {{
+   Object "{xob}"
+  }}
+  SCR_DamageManagerComponent "{{3EBB276D48AFFF41}}" {{
+   "Additional hit zones" {{
+    SCR_WheelHitZone Wheel : "{{47C1960CC52E85C0}}Prefabs/Vehicles/Core/Configs/HitZones/Wheel_Offroad.conf" {{
+     HZDefault 1
+     m_pDestructionHandler SCR_DestructionBaseHandler "{{5E48F99DF73EEE8C}}" {{
+      m_bAllowHideWreck 0
+     }}
+    }}
+   }}
+  }}
+ }}
+}}
+"""
 ORIGINS_BASE = REPO / "Prefabs/Vehicles/Ashfall/ASH_ScrapBuggyOrigins_Base.et"
 ORIGINS = REPO / "Prefabs/Vehicles/Ashfall/ASH_ScrapBuggyOrigins.et"
 ORIGINS_BASE_GUID = "5C2E8B1D7A4F3961"
@@ -229,6 +251,14 @@ def main():
     plates_ref = "{" + PLATES_GUID + "}" + plates_path.relative_to(REPO).as_posix()
     origins = origins.replace('   m_sDozerPrefab "' + origins_plows["Dozer"] + '"\n', '   m_sDozerPrefab "' + origins_plows["Dozer"] + '"\n   m_sPlatesPrefab "' + plates_ref + '"\n')
     origins = origins.replace("   Slots {\n" + SLOT, "   Slots {\n" + SLOT + PLATES_SLOT, 1)
+    wheel_xob = xob_resource(assets / "ASH_ScrapBuggyOrigins_Wheel.fbx")
+    if wheel_xob:
+        wheel_path = PARTS / "ASH_ScrapBuggyOrigins_Wheel.et"
+        write(wheel_path, WHEEL_PART.format(id=WHEEL_GUID[:-1] + "A", xob=wheel_xob), WHEEL_GUID)
+        origins = origins.replace(SAMPLE_WHEEL, "{" + WHEEL_GUID + "}" + wheel_path.relative_to(REPO).as_posix())
+        dims = json.loads((REPO / "tools/blender/buggy_origins_dimensions.json").read_text())
+        radius = round(dims["wheel_radius"] * dims.get("scale", 1.0), 3)
+        origins = origins.replace("       Radius 0.32\n", f"       Radius {radius}\n")
     origins = origins.replace("    ASH_RemovePlowAction ", PLATES_ACTIONS + "    ASH_RemovePlowAction ", 1)
     write(ORIGINS_BASE, origins, ORIGINS_BASE_GUID)
     base_ref = "{" + ORIGINS_BASE_GUID + "}" + ORIGINS_BASE.relative_to(REPO).as_posix()

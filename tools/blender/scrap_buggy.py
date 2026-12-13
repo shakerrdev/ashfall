@@ -31,6 +31,8 @@ PARTS = {
 }
 if hasattr(geometry, "engine_plates"):
     PARTS["EnginePlates"] = (geometry.engine_plates, None, False)
+WHEEL_COLLIDER_MATERIAL = "Rubber_tire_4mm_min_C2BF4F9689827271"
+WHEEL_FIRE_MATERIALS = ["Rubber_tire_4mm_min_C2BF4F9689827271", "Metal_5mm_1950188BB10D20EA"]
 FIRE_GEO_MATERIAL = "Metal_3mm_EDB153DC99889624"
 ITEM_TARGET = REPO / "Assets" / "Items" / "Misc" / "ReinforcingMaterial" / "ASH_ReinforcingMaterial.fbx"
 
@@ -131,6 +133,54 @@ def replace_collider(obj, builder_fn):
     bm.free()
 
 
+def scale_matrix():
+    return Matrix.Scale(DIMENSIONS.get("scale", 1.0), 4)
+
+
+def scale_objects(objects):
+    scale = scale_matrix()
+    if DIMENSIONS.get("scale", 1.0) == 1.0:
+        return
+    worlds = {obj: world_of(obj) for obj in objects if obj.type == "EMPTY"}
+    for obj in objects:
+        if obj.type == "MESH":
+            obj.data.transform(obj.matrix_world.inverted() @ scale @ obj.matrix_world)
+    for obj in sorted(worlds, key=depth):
+        matrix = worlds[obj].copy()
+        matrix.translation = scale @ matrix.translation
+        place(obj, matrix)
+
+
+def build_wheel():
+    d = DIMENSIONS
+    collection = bpy.data.collections.new(f"{NAME}_Wheel")
+    bpy.context.scene.collection.children.link(collection)
+    mesh = bpy.data.objects.new("Wheel_LOD0", bpy.data.meshes.new("Wheel_LOD0"))
+    collection.objects.link(mesh)
+    b = Builder()
+    geometry.offroad_wheel(b, d)
+    b.finish(mesh, lambda n: material("ASH_ScrapBuggy_" + n), bone=None)
+    hull = Builder()
+    hull.lathe((0, 0, 0), (1, 0, 0), [(d["wheel_radius"], 0.0), (d["wheel_radius"], d["wheel_width"])], "Tire", 16, False, True, True)
+    verts = [v.co.copy() for v in hull.bm.verts]
+    hull.bm.free()
+    rubber = bpy.data.materials.get(WHEEL_COLLIDER_MATERIAL) or bpy.data.materials.new(WHEEL_COLLIDER_MATERIAL)
+    collider = collider_from("UCL_VC_wheel00", "VehicleComplex", rubber, verts, True)
+    collection.objects.link(collider)
+    fire = Builder()
+    fire.lathe((0, 0, 0), (1, 0, 0), [(0.3 * d["wheel_radius"], 0.0), (d["wheel_radius"], 0.02), (d["wheel_radius"], d["wheel_width"] - 0.02), (0.3 * d["wheel_radius"], d["wheel_width"])], "Tire", 16, False, True, True)
+    fire_obj = bpy.data.objects.new("UTM_FG_Wheel", bpy.data.meshes.new("UTM_FG_Wheel"))
+    fire_obj["usage"] = "FireGeo"
+    fire_obj.data.materials.append(rubber)
+    for face in fire.bm.faces:
+        face.material_index = 0
+    fire.bm.to_mesh(fire_obj.data)
+    fire.bm.free()
+    collection.objects.link(fire_obj)
+    scale_objects(list(collection.objects))
+    return collection
+
+
 def depth(obj):
     return 0 if obj.parent is None else 1 + depth(obj.parent)
 
@@ -196,6 +246,7 @@ def build_part(name, builder_fn, blade_fn, ahead_only, vehicle_material):
     fire.bm.to_mesh(fire_obj.data)
     fire.bm.free()
     collection.objects.link(fire_obj)
+    scale_objects(list(collection.objects))
     return collection
 
 
@@ -262,6 +313,7 @@ def main():
         place(objects[name], targets[name])
 
     replace_collider(objects["UTM_FG_Body_01"], lambda cb: geometry.body(cb, DIMENSIONS))
+    scale_objects([obj for obj in bpy.data.objects])
     collection = bpy.data.collections.new(NAME)
     bpy.context.scene.collection.children.link(collection)
     for obj in list(bpy.data.objects):
@@ -286,6 +338,9 @@ def main():
         part_collection = build_part(name, builder_fn, blade_fn, ahead_only, vehicle_material)
         target = TARGET.with_name(f"{NAME}_{name}.fbx")
         export(target, part_collection, settings)
+
+    if hasattr(geometry, "offroad_wheel"):
+        export(TARGET.with_name(f"{NAME}_Wheel.fbx"), build_wheel(), settings)
 
     if VARIANT != "origins":
         ITEM_TARGET.parent.mkdir(parents=True, exist_ok=True)
