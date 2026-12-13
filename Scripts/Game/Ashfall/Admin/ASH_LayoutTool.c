@@ -219,7 +219,7 @@ class ASH_LayoutTool
 
 		s_vOrigin = position;
 		s_fYaw = forward.ToYaw() + 90;
-		s_bAnchored = distance >= 12;
+		s_bAnchored = true;
 
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;
