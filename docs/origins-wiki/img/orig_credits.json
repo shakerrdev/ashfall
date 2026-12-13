@@ -1,0 +1,947 @@
+{
+ "orig_en_dayzoriginsheroes": {
+  "lang": "en",
+  "file": "Dayzoriginsheroes.jpg",
+  "w": 1100,
+  "h": 196,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/f/fb/Dayzoriginsheroes.jpg/revision/latest/scale-to-width-down/1280?cb=20130507210330"
+ },
+ "orig_en_dayzoriginsfemaleheroes": {
+  "lang": "en",
+  "file": "Dayzoriginsfemaleheroes.jpg",
+  "w": 1100,
+  "h": 386,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/d4/Dayzoriginsfemaleheroes.jpg/revision/latest/scale-to-width-down/1280?cb=20130507210435"
+ },
+ "orig_en_dayzhouseslevel1": {
+  "lang": "en",
+  "file": "Dayzhouseslevel1.jpg",
+  "w": 1100,
+  "h": 361,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/2/27/Dayzhouseslevel1.jpg/revision/latest/scale-to-width-down/1280?cb=20130618134119"
+ },
+ "orig_en_dayzoriginsbandits": {
+  "lang": "en",
+  "file": "Dayzoriginsbandits.jpg",
+  "w": 1100,
+  "h": 261,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/f/f0/Dayzoriginsbandits.jpg/revision/latest/scale-to-width-down/1280?cb=20130507210546"
+ },
+ "orig_en_dayzhousesbanditlevel3": {
+  "lang": "en",
+  "file": "Dayzhousesbanditlevel3.jpg",
+  "w": 1100,
+  "h": 897,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/4/47/Dayzhousesbanditlevel3.jpg/revision/latest?cb=20130618141331"
+ },
+ "orig_en_dayzhouseslevel2": {
+  "lang": "en",
+  "file": "Dayzhouseslevel2.jpg",
+  "w": 1100,
+  "h": 446,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/0/03/Dayzhouseslevel2.jpg/revision/latest/scale-to-width-down/1280?cb=20130618134137"
+ },
+ "orig_en_dayzoriginsfemalebandits": {
+  "lang": "en",
+  "file": "Dayzoriginsfemalebandits.jpg",
+  "w": 1100,
+  "h": 391,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/8/89/Dayzoriginsfemalebandits.jpg/revision/latest/scale-to-width-down/1280?cb=20130507210810"
+ },
+ "orig_en_dayzhouseslevel3": {
+  "lang": "en",
+  "file": "Dayzhouseslevel3.jpg",
+  "w": 1100,
+  "h": 420,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/5/5b/Dayzhouseslevel3.jpg/revision/latest/scale-to-width-down/1280?cb=20130618134151"
+ },
+ "orig_en_camping_tent": {
+  "lang": "en",
+  "file": "Camping_tent.jpg",
+  "w": 309,
+  "h": 139,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/1/1d/Camping_tent.jpg/revision/latest?cb=20130628194914"
+ },
+ "orig_en_dr_ivan": {
+  "lang": "en",
+  "file": "Dr_ivan.jpg",
+  "w": 300,
+  "h": 168,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/b0/Dr_ivan.jpg/revision/latest?cb=20140810114210"
+ },
+ "orig_en_dayzhousesherolevel3": {
+  "lang": "en",
+  "file": "Dayzhousesherolevel3.jpg",
+  "w": 1100,
+  "h": 790,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/1/19/Dayzhousesherolevel3.jpg/revision/latest?cb=20130618141406"
+ },
+ "orig_en_novi_dvor": {
+  "lang": "en",
+  "file": "Novi_Dvor.jpg",
+  "w": 970,
+  "h": 804,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/c/cd/Novi_Dvor.png/revision/latest?cb=20130628201650"
+ },
+ "orig_en_nestedhouse": {
+  "lang": "en",
+  "file": "NestedHouse.jpg",
+  "w": 1100,
+  "h": 820,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/0/0c/NestedHouse.jpg/revision/latest/scale-to-width-down/1280?cb=20140122022821"
+ },
+ "orig_en_electronest_materials": {
+  "lang": "en",
+  "file": "Electronest_Materials.jpg",
+  "w": 1100,
+  "h": 287,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/9/9f/Electronest_Materials.jpg/revision/latest/scale-to-width-down/1280?cb=20140320015415"
+ },
+ "orig_en_stronghold": {
+  "lang": "en",
+  "file": "Stronghold.jpg",
+  "w": 1100,
+  "h": 619,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/5/50/Stronghold.jpg/revision/latest?cb=20140730052843"
+ },
+ "orig_en_timber": {
+  "lang": "en",
+  "file": "Timber.jpg",
+  "w": 1100,
+  "h": 393,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/71/Timber.png/revision/latest/scale-to-width-down/1280?cb=20140421142023"
+ },
+ "orig_en_nestedbuildings": {
+  "lang": "en",
+  "file": "NestedBuildings.jpg",
+  "w": 604,
+  "h": 450,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/e/e4/NestedBuildings.jpg/revision/latest?cb=20150115021950"
+ },
+ "orig_en_reinforced_mud_dirt_fence": {
+  "lang": "en",
+  "file": "Reinforced_Mud_Dirt_Fence.jpg",
+  "w": 811,
+  "h": 567,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/a/a4/Reinforced_Mud_Dirt_Fence.png/revision/latest?cb=20141213113729"
+ },
+ "orig_en_wt3": {
+  "lang": "en",
+  "file": "WT3.jpg",
+  "w": 953,
+  "h": 719,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/9/93/WT3.png/revision/latest?cb=20141213073904"
+ },
+ "orig_en_watchtower": {
+  "lang": "en",
+  "file": "Watchtower.jpg",
+  "w": 408,
+  "h": 718,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/8/85/Watchtower.png/revision/latest?cb=20141213073903"
+ },
+ "orig_en_wooden_fence": {
+  "lang": "en",
+  "file": "Wooden_Fence.jpg",
+  "w": 758,
+  "h": 722,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/6/6f/Wooden_Fence.png/revision/latest?cb=20141213113729"
+ },
+ "orig_en_wt1": {
+  "lang": "en",
+  "file": "WT1.jpg",
+  "w": 946,
+  "h": 618,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/6/60/WT1.png/revision/latest?cb=20141213073904"
+ },
+ "orig_en_dirt_fence": {
+  "lang": "en",
+  "file": "Dirt_Fence.jpg",
+  "w": 1009,
+  "h": 689,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/71/Dirt_Fence.png/revision/latest?cb=20141213114730"
+ },
+ "orig_en_reinforced_fence": {
+  "lang": "en",
+  "file": "Reinforced_Fence.jpg",
+  "w": 687,
+  "h": 668,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/9/91/Reinforced_Fence.png/revision/latest?cb=20141213113729"
+ },
+ "orig_en_nestlevel1": {
+  "lang": "en",
+  "file": "NestLevel1.jpg",
+  "w": 383,
+  "h": 325,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/b3/NestLevel1.png/revision/latest?cb=20150115043350"
+ },
+ "orig_en_ivanslab001": {
+  "lang": "en",
+  "file": "IvansLab001.jpg",
+  "w": 896,
+  "h": 374,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/7f/IvansLab001.jpg/revision/latest?cb=20150115095921"
+ },
+ "orig_en_nestlevel2": {
+  "lang": "en",
+  "file": "NestLevel2.jpg",
+  "w": 581,
+  "h": 327,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/74/NestLevel2.png/revision/latest?cb=20150115044838"
+ },
+ "orig_en_level4house": {
+  "lang": "en",
+  "file": "Level4House.jpg",
+  "w": 741,
+  "h": 417,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/1/15/Level4House.jpg/revision/latest?cb=20150115062610"
+ },
+ "orig_en_ivanslab004": {
+  "lang": "en",
+  "file": "IvansLab004.jpg",
+  "w": 900,
+  "h": 380,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/d6/IvansLab004.jpg/revision/latest?cb=20150115095921"
+ },
+ "orig_en_sectorbmap": {
+  "lang": "en",
+  "file": "SectorBMap.jpg",
+  "w": 905,
+  "h": 725,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/6/68/SectorBMap.jpg/revision/latest?cb=20150115095156"
+ },
+ "orig_en_tavianamap": {
+  "lang": "en",
+  "file": "TavianaMap.jpg",
+  "w": 961,
+  "h": 953,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/e/e3/TavianaMap.jpg/revision/latest?cb=20150115094707"
+ },
+ "orig_en_nestlevel3": {
+  "lang": "en",
+  "file": "NestLevel3.jpg",
+  "w": 993,
+  "h": 367,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/6/6a/NestLevel3.png/revision/latest?cb=20150115045508"
+ },
+ "orig_en_upgradedwall": {
+  "lang": "en",
+  "file": "UpgradedWall.jpg",
+  "w": 420,
+  "h": 417,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/1/1b/UpgradedWall.jpg/revision/latest?cb=20150115120011"
+ },
+ "orig_en_ivanslab003": {
+  "lang": "en",
+  "file": "IvansLab003.jpg",
+  "w": 900,
+  "h": 380,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/c/c3/IvansLab003.jpg/revision/latest?cb=20150115095921"
+ },
+ "orig_en_ivanslab002": {
+  "lang": "en",
+  "file": "IvansLab002.jpg",
+  "w": 900,
+  "h": 380,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/c/c4/IvansLab002.jpg/revision/latest?cb=20150115100015"
+ },
+ "orig_en_tankerguy": {
+  "lang": "en",
+  "file": "TankerGuy.jpg",
+  "w": 1100,
+  "h": 755,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/9/96/TankerGuy.jpg/revision/latest/scale-to-width-down/1280?cb=20150115114351"
+ },
+ "orig_en_gate": {
+  "lang": "en",
+  "file": "Gate.jpg",
+  "w": 604,
+  "h": 381,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/74/Gate.jpg/revision/latest?cb=20150115120224"
+ },
+ "orig_en_tankermap": {
+  "lang": "en",
+  "file": "TankerMap.jpg",
+  "w": 1024,
+  "h": 623,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/b0/TankerMap.jpg/revision/latest?cb=20150115114305"
+ },
+ "orig_en_tavianaterrainmap": {
+  "lang": "en",
+  "file": "TavianaTerrainMap.jpg",
+  "w": 918,
+  "h": 919,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/f/f4/TavianaTerrainMap.jpg/revision/latest?cb=20150115113223"
+ },
+ "orig_en_howtotanker": {
+  "lang": "en",
+  "file": "HowToTanker.jpg",
+  "w": 1100,
+  "h": 619,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/a/a8/HowToTanker.jpg/revision/latest/scale-to-width-down/1280?cb=20150115114519"
+ },
+ "orig_en_dayz_origins_sector_b_patrol_map": {
+  "lang": "en",
+  "file": "Dayz_Origins_Sector_B_Patrol_Map.jpg",
+  "w": 800,
+  "h": 755,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/9/95/Dayz_Origins_Sector_B_Patrol_Map.png/revision/latest?cb=20150601215809"
+ },
+ "orig_en_storageboxbuilt": {
+  "lang": "en",
+  "file": "Storageboxbuilt.jpg",
+  "w": 1100,
+  "h": 446,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/f/f6/Storageboxbuilt.jpg/revision/latest/scale-to-width-down/1280?cb=20150115193521"
+ },
+ "orig_en_wt4": {
+  "lang": "en",
+  "file": "WT4.jpg",
+  "w": 985,
+  "h": 647,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/f/f6/WT4.jpg/revision/latest?cb=20150620075017"
+ },
+ "orig_en_wt2": {
+  "lang": "en",
+  "file": "WT2.jpg",
+  "w": 995,
+  "h": 756,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/9/97/WT2.jpg/revision/latest?cb=20150620075257"
+ },
+ "orig_en_mayor_george_origins": {
+  "lang": "en",
+  "file": "Mayor_George_Origins.jpg",
+  "w": 537,
+  "h": 885,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/2/20/Mayor_George_Origins.jpg/revision/latest?cb=20150905062341"
+ },
+ "orig_en_gateupgrade": {
+  "lang": "en",
+  "file": "GateUpgrade.jpg",
+  "w": 1100,
+  "h": 619,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/b7/GateUpgrade.jpg/revision/latest/scale-to-width-down/1280?cb=20150115120552"
+ },
+ "orig_en_safe": {
+  "lang": "en",
+  "file": "Safe.jpg",
+  "w": 1100,
+  "h": 820,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/1/11/Safe.jpg/revision/latest/scale-to-width-down/1280?cb=20150115194144"
+ },
+ "orig_en_excavator": {
+  "lang": "en",
+  "file": "Excavator.jpg",
+  "w": 1100,
+  "h": 664,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/c/ce/Excavator.jpg/revision/latest/scale-to-width-down/1280?cb=20150929184455"
+ },
+ "orig_en_vehicle_customization_1": {
+  "lang": "en",
+  "file": "Vehicle_customization_1.jpg",
+  "w": 1100,
+  "h": 279,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/c/cf/Vehicle_customization_1.jpg/revision/latest/scale-to-width-down/1280?cb=20140511145932"
+ },
+ "orig_en_garage_large": {
+  "lang": "en",
+  "file": "Garage-Large.jpg",
+  "w": 672,
+  "h": 443,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/4/44/Garage-Large.png/revision/latest?cb=20190629120246"
+ },
+ "orig_en_praga_helicopter": {
+  "lang": "en",
+  "file": "Praga_Helicopter.jpg",
+  "w": 800,
+  "h": 321,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/b8/Praga_Helicopter.jpg/revision/latest?cb=20140104174149"
+ },
+ "orig_en_rig": {
+  "lang": "en",
+  "file": "Rig.jpg",
+  "w": 802,
+  "h": 670,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/8/8c/Rig.jpg/revision/latest?cb=20130620152220"
+ },
+ "orig_en_full_1359024208_salvationcity": {
+  "lang": "en",
+  "file": "Full_1359024208_salvationcity.jpg",
+  "w": 622,
+  "h": 242,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/d5/Full_1359024208_salvationcity.jpg/revision/latest?cb=20130620130205"
+ },
+ "orig_en_dmr": {
+  "lang": "en",
+  "file": "DMR.jpg",
+  "w": 200,
+  "h": 100,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/8/84/DMR.png/revision/latest?cb=20131001082410"
+ },
+ "orig_en_small_garage": {
+  "lang": "en",
+  "file": "Small_Garage.jpg",
+  "w": 1100,
+  "h": 547,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/9/9d/Small_Garage.jpg/revision/latest/scale-to-width-down/1280?cb=20151011122910"
+ },
+ "orig_en_scrap_apc": {
+  "lang": "en",
+  "file": "Scrap_Apc.jpg",
+  "w": 1100,
+  "h": 659,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/4/44/Scrap_Apc.png/revision/latest/scale-to-width-down/1280?cb=20130629105718"
+ },
+ "orig_en_origins_tribes": {
+  "lang": "en",
+  "file": "Origins_tribes.jpg",
+  "w": 600,
+  "h": 480,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/da/Origins_tribes.jpg/revision/latest?cb=20140730052832"
+ },
+ "orig_en_seven": {
+  "lang": "en",
+  "file": "Seven.jpg",
+  "w": 1100,
+  "h": 639,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/f/fe/Seven.png/revision/latest/scale-to-width-down/1280?cb=20150115112747"
+ },
+ "orig_en_atv": {
+  "lang": "en",
+  "file": "ATV.jpg",
+  "w": 800,
+  "h": 600,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/6/6b/ATV.jpeg/revision/latest?cb=20150330151554"
+ },
+ "orig_en_byelov": {
+  "lang": "en",
+  "file": "Byelov.jpg",
+  "w": 900,
+  "h": 483,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/c/c2/Byelov.png/revision/latest?cb=20150115112138"
+ },
+ "orig_en_sabinabank": {
+  "lang": "en",
+  "file": "SabinaBank.jpg",
+  "w": 1100,
+  "h": 619,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/bc/SabinaBank.jpg/revision/latest/scale-to-width-down/1280?cb=20150115195541"
+ },
+ "orig_en_etanosvk": {
+  "lang": "en",
+  "file": "Etanosvk.jpg",
+  "w": 900,
+  "h": 483,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/c/c5/Etanosvk.png/revision/latest?cb=20150115110840"
+ },
+ "orig_en_kameni": {
+  "lang": "en",
+  "file": "Kameni.jpg",
+  "w": 1100,
+  "h": 605,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/b6/Kameni.jpg/revision/latest/scale-to-width-down/1280?cb=20150115110528"
+ },
+ "orig_en_mitrovice": {
+  "lang": "en",
+  "file": "Mitrovice.jpg",
+  "w": 1100,
+  "h": 480,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/3/38/Mitrovice.jpg/revision/latest/scale-to-width-down/1280?cb=20150115105114"
+ },
+ "orig_en_ak_74": {
+  "lang": "en",
+  "file": "AK-74.jpg",
+  "w": 800,
+  "h": 598,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/71/AK-74.jpg/revision/latest?cb=20150527165814"
+ },
+ "orig_en_ak_107": {
+  "lang": "en",
+  "file": "AK-107.jpg",
+  "w": 800,
+  "h": 330,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/3/30/AK-107.jpg/revision/latest?cb=20150527234542"
+ },
+ "orig_en_scrap_buggy": {
+  "lang": "en",
+  "file": "Scrap_Buggy.jpg",
+  "w": 250,
+  "h": 153,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/3/3e/Scrap_Buggy.jpg/revision/latest?cb=20150501005602"
+ },
+ "orig_en_weapon_akm": {
+  "lang": "en",
+  "file": "Weapon_AKM.jpg",
+  "w": 512,
+  "h": 256,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/a/a5/Weapon_AKM.png/revision/latest?cb=20150528162337"
+ },
+ "orig_en_polonez_78": {
+  "lang": "en",
+  "file": "Polonez_78.jpg",
+  "w": 1100,
+  "h": 728,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/f/fa/Polonez_78.jpg/revision/latest/scale-to-width-down/1280?cb=20150929185319"
+ },
+ "orig_en_tavilander": {
+  "lang": "en",
+  "file": "Tavilander.jpg",
+  "w": 1100,
+  "h": 619,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/9/99/Tavilander.jpg/revision/latest/scale-to-width-down/1280?cb=20150531061233"
+ },
+ "orig_en_m1911": {
+  "lang": "en",
+  "file": "M1911.jpg",
+  "w": 550,
+  "h": 360,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/1/1c/M1911.jpg/revision/latest?cb=20150527155554"
+ },
+ "orig_en_tavilander_spray_painted": {
+  "lang": "en",
+  "file": "Tavilander_spray_painted.jpg",
+  "w": 1100,
+  "h": 619,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/8/8b/Tavilander_spray_painted.jpg/revision/latest/scale-to-width-down/1280?cb=20150531064353"
+ },
+ "orig_en_ford_transit_mg": {
+  "lang": "en",
+  "file": "Ford_Transit_MG.jpg",
+  "w": 1016,
+  "h": 584,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/4/49/Ford_Transit_MG.jpg/revision/latest?cb=20150929184538"
+ },
+ "orig_en_ka60c": {
+  "lang": "en",
+  "file": "Ka60C.jpg",
+  "w": 1100,
+  "h": 565,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/d8/Ka60C.jpg/revision/latest/scale-to-width-down/1280?cb=20150929184753"
+ },
+ "orig_en_hc3_merlin": {
+  "lang": "en",
+  "file": "HC3_Merlin.jpg",
+  "w": 1100,
+  "h": 575,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/d8/HC3_Merlin.jpg/revision/latest/scale-to-width-down/1280?cb=20150929184702"
+ },
+ "orig_en_nautilus": {
+  "lang": "en",
+  "file": "Nautilus.jpg",
+  "w": 1100,
+  "h": 661,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/2/2a/Nautilus.jpg/revision/latest/scale-to-width-down/1280?cb=20150929185158"
+ },
+ "orig_en_hmmwv_us": {
+  "lang": "en",
+  "file": "HMMWV_US.jpg",
+  "w": 1100,
+  "h": 610,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/df/HMMWV_US.jpg/revision/latest?cb=20150929184733"
+ },
+ "orig_en_m1008_cucv": {
+  "lang": "en",
+  "file": "M1008_CUCV.jpg",
+  "w": 987,
+  "h": 570,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/4/41/M1008_CUCV.jpg/revision/latest?cb=20150929184853"
+ },
+ "orig_en_flying_fortress": {
+  "lang": "en",
+  "file": "Flying_Fortress.jpg",
+  "w": 1100,
+  "h": 556,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/c/c4/Flying_Fortress.jpg/revision/latest/scale-to-width-down/1280?cb=20150929184523"
+ },
+ "orig_en_gatling_capri_69": {
+  "lang": "en",
+  "file": "Gatling_Capri_69.jpg",
+  "w": 1100,
+  "h": 755,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/0/0e/Gatling_Capri_69.jpg/revision/latest/scale-to-width-down/1280?cb=20150929184631"
+ },
+ "orig_en_raft": {
+  "lang": "en",
+  "file": "Raft.jpg",
+  "w": 1100,
+  "h": 662,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/1/10/Raft.jpg/revision/latest/scale-to-width-down/1280?cb=20150929185359"
+ },
+ "orig_en_mi_171sh": {
+  "lang": "en",
+  "file": "Mi-171Sh.jpg",
+  "w": 1100,
+  "h": 589,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/4/42/Mi-171Sh.jpg/revision/latest/scale-to-width-down/1280?cb=20150929185110"
+ },
+ "orig_en_small_raft": {
+  "lang": "en",
+  "file": "Small_Raft.jpg",
+  "w": 1049,
+  "h": 846,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/d2/Small_Raft.jpg/revision/latest?cb=20150929185612"
+ },
+ "orig_en_mh6j": {
+  "lang": "en",
+  "file": "MH6J.jpg",
+  "w": 1100,
+  "h": 599,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/b4/MH6J.jpg/revision/latest?cb=20150929185034"
+ },
+ "orig_en_scrap_bus": {
+  "lang": "en",
+  "file": "Scrap_Bus.jpg",
+  "w": 1100,
+  "h": 555,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/f/fc/Scrap_Bus.jpg/revision/latest/scale-to-width-down/1280?cb=20150929185549"
+ },
+ "orig_en_uh_1h": {
+  "lang": "en",
+  "file": "UH-1H.jpg",
+  "w": 1100,
+  "h": 549,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/bd/UH-1H.jpg/revision/latest/scale-to-width-down/1280?cb=20150929185753"
+ },
+ "orig_en_uni_copter": {
+  "lang": "en",
+  "file": "Uni_Copter.jpg",
+  "w": 1100,
+  "h": 766,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/9/9a/Uni_Copter.jpg/revision/latest/scale-to-width-down/1280?cb=20150929185817"
+ },
+ "orig_en_scrap_ferry": {
+  "lang": "en",
+  "file": "Scrap_Ferry.jpg",
+  "w": 1100,
+  "h": 613,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/6/6c/Scrap_Ferry.jpg/revision/latest/scale-to-width-down/1280?cb=20150929185520"
+ },
+ "orig_en_bathmobile": {
+  "lang": "en",
+  "file": "Bathmobile.jpg",
+  "w": 1100,
+  "h": 583,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/4/4a/Bathmobile.jpg/revision/latest?cb=20151009170010"
+ },
+ "orig_en_lada_2105": {
+  "lang": "en",
+  "file": "Lada_2105.jpg",
+  "w": 1100,
+  "h": 608,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/f/fc/Lada_2105.jpg/revision/latest/scale-to-width-down/1280?cb=20151011135631"
+ },
+ "orig_en_offroad_mg": {
+  "lang": "en",
+  "file": "Offroad_MG.jpg",
+  "w": 1100,
+  "h": 565,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/6/68/Offroad_MG.jpg/revision/latest/scale-to-width-down/1280?cb=20151011172952"
+ },
+ "orig_en_v3s": {
+  "lang": "en",
+  "file": "V3S.jpg",
+  "w": 1100,
+  "h": 602,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/4/40/V3S.jpg/revision/latest/scale-to-width-down/1280?cb=20150929190000"
+ },
+ "orig_en_bimmer_m3": {
+  "lang": "en",
+  "file": "Bimmer_M3.jpg",
+  "w": 799,
+  "h": 494,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/5/56/Bimmer_M3.jpg/revision/latest?cb=20151009170226"
+ },
+ "orig_en_pickup_pk": {
+  "lang": "en",
+  "file": "Pickup_PK.jpg",
+  "w": 896,
+  "h": 485,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/c/c7/Pickup_PK.jpg/revision/latest?cb=20151011173703"
+ },
+ "orig_en_ural_civil": {
+  "lang": "en",
+  "file": "Ural_Civil.jpg",
+  "w": 1100,
+  "h": 587,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/a/a1/Ural_Civil.jpg/revision/latest/scale-to-width-down/1280?cb=20150929185925"
+ },
+ "orig_en_utility_truck": {
+  "lang": "en",
+  "file": "Utility_Truck.jpg",
+  "w": 1100,
+  "h": 624,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/a/a1/Utility_Truck.jpg/revision/latest/scale-to-width-down/1280?cb=20150929185949"
+ },
+ "orig_en_cementmixer": {
+  "lang": "en",
+  "file": "Cementmixer.jpg",
+  "w": 64,
+  "h": 64,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/b1/Cementmixer.png/revision/latest?cb=20130623194208"
+ },
+ "orig_en_blueprints": {
+  "lang": "en",
+  "file": "Blueprints.jpg",
+  "w": 64,
+  "h": 64,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/e/e3/Blueprints.png/revision/latest?cb=20130623194117"
+ },
+ "orig_en_cinderblock_1": {
+  "lang": "en",
+  "file": "Cinderblock_(1).jpg",
+  "w": 64,
+  "h": 64,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/d0/Cinderblock_%281%29.png/revision/latest?cb=20130623194250"
+ },
+ "orig_en_firetruck": {
+  "lang": "en",
+  "file": "Firetruck.jpg",
+  "w": 970,
+  "h": 418,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/c/ca/Firetruck.png/revision/latest?cb=20221118231616"
+ },
+ "orig_en_cement_bag": {
+  "lang": "en",
+  "file": "Cement_bag.jpg",
+  "w": 64,
+  "h": 64,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/df/Cement_bag.png/revision/latest?cb=20130623194140"
+ },
+ "orig_en_racetrack": {
+  "lang": "en",
+  "file": "Racetrack.jpg",
+  "w": 881,
+  "h": 335,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/7a/Racetrack.jpg/revision/latest?cb=20160504153613"
+ },
+ "orig_en_circuits": {
+  "lang": "en",
+  "file": "Circuits.jpg",
+  "w": 1100,
+  "h": 448,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/4/4a/Circuits.jpg/revision/latest?cb=20181003113958"
+ },
+ "orig_en_circuits_location": {
+  "lang": "en",
+  "file": "Circuits_Location.jpg",
+  "w": 706,
+  "h": 711,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/76/Circuits_Location.jpg/revision/latest?cb=20181003114134"
+ },
+ "orig_en_item_battery_ui": {
+  "lang": "en",
+  "file": "Item_battery_ui.jpg",
+  "w": 64,
+  "h": 64,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/6/64/Item_battery_ui.png/revision/latest?cb=20130623194348"
+ },
+ "orig_en_reinforced_wood": {
+  "lang": "en",
+  "file": "Reinforced_wood.jpg",
+  "w": 64,
+  "h": 64,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/3/30/Reinforced_wood.png/revision/latest?cb=20130623194517"
+ },
+ "orig_en_etool": {
+  "lang": "en",
+  "file": "Etool.jpg",
+  "w": 64,
+  "h": 64,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/a/a1/Etool.png/revision/latest?cb=20130623194326"
+ },
+ "orig_en_toolkit": {
+  "lang": "en",
+  "file": "Toolkit.jpg",
+  "w": 64,
+  "h": 64,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/a/a7/Toolkit.png/revision/latest?cb=20130623194601"
+ },
+ "orig_en_limestone": {
+  "lang": "en",
+  "file": "Limestone.jpg",
+  "w": 64,
+  "h": 64,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/4/4e/Limestone.png/revision/latest?cb=20130623194406"
+ },
+ "orig_en_item_pin_ui": {
+  "lang": "en",
+  "file": "Item_pin_ui.jpg",
+  "w": 64,
+  "h": 64,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/3/30/Item_pin_ui.png/revision/latest?cb=20130623194426"
+ },
+ "orig_en_rock": {
+  "lang": "en",
+  "file": "Rock.jpg",
+  "w": 64,
+  "h": 64,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/0/0b/Rock.png/revision/latest?cb=20130623194536"
+ },
+ "orig_en_refinedmaterial": {
+  "lang": "en",
+  "file": "RefinedMaterial_.jpg",
+  "w": 64,
+  "h": 64,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/9/94/RefinedMaterial_.png/revision/latest?cb=20130623194449"
+ },
+ "orig_en_g17": {
+  "lang": "en",
+  "file": "G17.jpg",
+  "w": 200,
+  "h": 200,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/2/22/G17.png/revision/latest?cb=20131001080736"
+ },
+ "orig_en_dayzorigins03": {
+  "lang": "en",
+  "file": "Dayzorigins03.jpg",
+  "w": 800,
+  "h": 450,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/77/Dayzorigins03.jpg/revision/latest?cb=20130701192027"
+ },
+ "orig_en_dayzorigins02": {
+  "lang": "en",
+  "file": "Dayzorigins02.jpg",
+  "w": 800,
+  "h": 450,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/b1/Dayzorigins02.jpg/revision/latest?cb=20130701191717"
+ },
+ "orig_en_dayzorigins05": {
+  "lang": "en",
+  "file": "Dayzorigins05.jpg",
+  "w": 800,
+  "h": 450,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/b3/Dayzorigins05.jpg/revision/latest?cb=20130701191939"
+ },
+ "orig_en_dayzorigins04": {
+  "lang": "en",
+  "file": "Dayzorigins04.jpg",
+  "w": 800,
+  "h": 450,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/79/Dayzorigins04.jpg/revision/latest?cb=20130701191650"
+ },
+ "orig_en_woodpile": {
+  "lang": "en",
+  "file": "Woodpile.jpg",
+  "w": 64,
+  "h": 64,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/0/03/Woodpile.png/revision/latest?cb=20130623194621"
+ },
+ "orig_en_origins17sc2": {
+  "lang": "en",
+  "file": "Origins17sc2.jpg",
+  "w": 800,
+  "h": 537,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/4/4e/Origins17sc2.jpg/revision/latest?cb=20130811202115"
+ },
+ "orig_en_makarov_pm": {
+  "lang": "en",
+  "file": "Makarov_PM.jpg",
+  "w": 200,
+  "h": 200,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/8/8a/Makarov_PM.png/revision/latest?cb=20131001080359"
+ },
+ "orig_en_m9": {
+  "lang": "en",
+  "file": "M9.jpg",
+  "w": 200,
+  "h": 200,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/5/58/M9.png/revision/latest?cb=20131001081520"
+ },
+ "orig_en_crane00": {
+  "lang": "en",
+  "file": "Crane00.jpg",
+  "w": 128,
+  "h": 128,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/3/39/Crane00.png/revision/latest?cb=20150115022245"
+ },
+ "orig_en_pdw": {
+  "lang": "en",
+  "file": "PDW.jpg",
+  "w": 550,
+  "h": 390,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/74/PDW.jpg/revision/latest?cb=20150527161525"
+ },
+ "orig_en_dayz_origins_wiki_banner": {
+  "lang": "en",
+  "file": "Dayz_Origins_Wiki_Banner.jpg",
+  "w": 604,
+  "h": 314,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/bc/Dayz_Origins_Wiki_Banner.png/revision/latest?cb=20150531060242"
+ },
+ "orig_en_revolver": {
+  "lang": "en",
+  "file": "Revolver.jpg",
+  "w": 512,
+  "h": 512,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/6/6d/Revolver.png/revision/latest?cb=20150527162756"
+ },
+ "orig_en_sa_61": {
+  "lang": "en",
+  "file": "Sa-61.jpg",
+  "w": 800,
+  "h": 598,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/74/Sa-61.jpg/revision/latest?cb=20150527163931"
+ },
+ "orig_en_lootpile": {
+  "lang": "en",
+  "file": "Lootpile.jpg",
+  "w": 1100,
+  "h": 818,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/2/24/Lootpile.jpg/revision/latest?cb=20151127034611"
+ },
+ "orig_en_danger_from_the_mountain": {
+  "lang": "en",
+  "file": "Danger_from_the_mountain.jpg",
+  "w": 1100,
+  "h": 619,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/79/Danger_from_the_mountain.jpg/revision/latest/scale-to-width-down/1280?cb=20151202110738"
+ },
+ "orig_ru_equip_ori_motor_samolet_ca": {
+  "lang": "ru",
+  "file": "Equip_ori_motor_samolet_ca.jpg",
+  "w": 256,
+  "h": 256,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/bf/Equip_ori_motor_samolet_ca.png/revision/latest?cb=20170323001554&path-prefix=ru"
+ },
+ "orig_ru_equip_avionics_ca": {
+  "lang": "ru",
+  "file": "Equip_avionics_ca.jpg",
+  "w": 256,
+  "h": 256,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/d1/Equip_avionics_ca.png/revision/latest?cb=20170323002200&path-prefix=ru"
+ },
+ "orig_en_dayz_origins_1_8_3_level_3_house_thumbnail": {
+  "lang": "en",
+  "file": "Dayz_Origins_1.8.3_-_Level_3_House_Thumbnail.jpg",
+  "w": 1100,
+  "h": 619,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/d9/Dayz_Origins_1.8.3_-_Level_3_House_Thumbnail.png/revision/latest?cb=20210313213655"
+ },
+ "orig_de_hero_level_3_house": {
+  "lang": "de",
+  "file": "Hero-Level-3-House.jpg",
+  "w": 752,
+  "h": 415,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/f/ff/Hero-Level-3-House.png/revision/latest?cb=20140901205515&path-prefix=de"
+ },
+ "orig_ru_house1": {
+  "lang": "ru",
+  "file": "House1.jpg",
+  "w": 750,
+  "h": 600,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/2/2f/House1.jpg/revision/latest?cb=20150129192917&path-prefix=ru"
+ },
+ "orig_ru_camel": {
+  "lang": "ru",
+  "file": "Camel.jpg",
+  "w": 1100,
+  "h": 880,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/9/9d/Camel.jpg/revision/latest?cb=20170322205250&path-prefix=ru"
+ },
+ "orig_de_taviana_origins": {
+  "lang": "de",
+  "file": "Taviana_origins.jpg",
+  "w": 1100,
+  "h": 1100,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/c/c4/Taviana_origins.jpg/revision/latest/scale-to-width-down/1280?cb=20140526160122&path-prefix=de"
+ }
+}
