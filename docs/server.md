@@ -78,6 +78,7 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "vehiclesMaxFuel": 0.25,
  "humanityHelpReward": 20,
  "survivalDrainRate": 1,
+ "toolBreakChance": 0.03,
  "survivalFoodMinutes": 90,
  "survivalWaterMinutes": 60,
  "survivalInfectedBloodLossPerSecond": 3,

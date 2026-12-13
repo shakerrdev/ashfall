@@ -94,7 +94,10 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 			LightFire(user);
 
 		if (m_bCutsWood)
+		{
 			CutWood(user);
+			MaybeBreakTool(user, item);
+		}
 
 		if (m_bPlacesStash)
 		{
@@ -236,6 +239,20 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 
 		s_bTreeFound = true;
 		return false;
+	}
+
+	protected void MaybeBreakTool(IEntity user, IEntity item)
+	{
+		if (!item || Math.RandomFloat01() >= ASH_ServerSettings.GetFloat("toolBreakChance", 0.03))
+			return;
+
+		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(user.FindComponent(SCR_InventoryStorageManagerComponent));
+		if (!storage || !storage.TryDeleteItem(item))
+			return;
+
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user));
+		if (stats)
+			stats.ShowMessage("Tool broke", "Your tool snapped. Find another one.");
 	}
 
 	protected void CutWood(IEntity user)
