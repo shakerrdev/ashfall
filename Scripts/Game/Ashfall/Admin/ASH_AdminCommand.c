@@ -144,7 +144,7 @@ class ASH_AdminCommand : ScrServerCommand
 
 				ResourceName housePrefab = ASH_AdminActions.HousePrefabByName(houseAction);
 				if (housePrefab.IsEmpty())
-					return Err("Usage: #ash house <hero|herof|bandit|banditf|herok|banditk|village|clear|remove [player]>");
+					return Err("Usage: #ash house <hero|herof|bandit|banditf|herok|banditk|herol2|banditl2|herol3|banditl3 (+s for foundation)|village|clear|remove [player]>");
 
 				return ToCmdResult(ASH_AdminActions.PlaceHouseInFront(issuerId, housePrefab));
 			case "horde":
@@ -231,7 +231,7 @@ class ASH_AdminCommand : ScrServerCommand
 		text += "#ash set <food|water|blood|temp|wet> <value> [player]\n";
 		text += "#ash rate <x> | pause | time <hour> | weather <clear|cloudy|overcast|rainy|dynamic>\n";
 		text += "#ash tp <x> <z> [player] | goto <player> | bring <player>\n";
-		text += "#ash spawn <prefab> [count] | loot [clear|debug] | humanity <amount> [player] | zombies [count|clear|toggle] | vehicles | crash [player] | horde [player] | house <hero|herof|bandit|banditf|herok|banditk|village|clear|remove [player]> | say <message> | who | healall | beach [player] | kit [player] | strip [player] | debug";
+		text += "#ash spawn <prefab> [count] | loot [clear|debug] | humanity <amount> [player] | zombies [count|clear|toggle] | vehicles | crash [player] | horde [player] | house <hero|herof|bandit|banditf|herok|banditk|herol2|banditl2|herol3|banditl3 (+s for foundation)|village|clear|remove [player]> | say <message> | who | healall | beach [player] | kit [player] | strip [player] | debug";
 		return Ok(text);
 	}
 

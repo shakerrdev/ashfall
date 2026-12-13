@@ -599,6 +599,22 @@ class ASH_AdminActions
 				return "{179B457B49C8EC0F}Prefabs/Structures/Ashfall/ASH_House_HeroL1Kit.et";
 			case "banditk":
 				return "{B6075586AF7A973A}Prefabs/Structures/Ashfall/ASH_House_BanditL1Kit.et";
+			case "herol2":
+				return "{FDAC7517E1BB3B50}Prefabs/Structures/Ashfall/ASH_House_HeroL2.et";
+			case "herol2s":
+				return "{04B61AF473D659A8}Prefabs/Structures/Ashfall/ASH_House_HeroL2_S1.et";
+			case "banditl2":
+				return "{A9E23B31324D4AA0}Prefabs/Structures/Ashfall/ASH_House_BanditL2.et";
+			case "banditl2s":
+				return "{3C404AEC1FF870B6}Prefabs/Structures/Ashfall/ASH_House_BanditL2_S1.et";
+			case "herol3":
+				return "{AD7201923F222248}Prefabs/Structures/Ashfall/ASH_House_HeroL3.et";
+			case "herol3s":
+				return "{6D952A308859FA2E}Prefabs/Structures/Ashfall/ASH_House_HeroL3_S1.et";
+			case "banditl3":
+				return "{880B52D050C2D820}Prefabs/Structures/Ashfall/ASH_House_BanditL3.et";
+			case "banditl3s":
+				return "{C0493AD912D8851C}Prefabs/Structures/Ashfall/ASH_House_BanditL3_S1.et";
 			case "village":
 				return "{3E1F6B0507F1BDA4}Prefabs/Structures/Ashfall/ASH_House_Large.et";
 		}

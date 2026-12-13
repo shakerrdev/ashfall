@@ -60,7 +60,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 	protected static const float STATS_INTERVAL = 0.25;
 	protected static const ref array<string> TAB_NAMES = {"PLAYER", "TELEPORT", "ITEMS", "WORLD"};
 	protected static const ref array<int> SPAWN_AMOUNTS = {1, 5, 10, 20};
-	protected static const ref array<string> HOUSE_LABELS = {"Hero L1 foundation", "Hero L1 finished", "Bandit L1 foundation", "Bandit L1 finished", "Hero L1 kitbash", "Bandit L1 kitbash", "Village house"};
+	protected static const ref array<string> HOUSE_LABELS = {"Hero L1 foundation", "Hero L1 finished", "Bandit L1 foundation", "Bandit L1 finished", "Hero L1 kitbash", "Bandit L1 kitbash", "Hero L2", "Bandit L2", "Hero L3", "Bandit L3", "Village house"};
 	protected static const ref array<ResourceName> HOUSE_PREFABS = {
 		"{6C78C4ABA01F9E8A}Prefabs/Structures/Ashfall/ASH_House_HeroL1_S1.et",
 		"{2C5E92046A9E5B9D}Prefabs/Structures/Ashfall/ASH_House_HeroL1.et",
@@ -68,6 +68,10 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		"{744ADD4EF39C7F43}Prefabs/Structures/Ashfall/ASH_House_BanditL1.et",
 		"{179B457B49C8EC0F}Prefabs/Structures/Ashfall/ASH_House_HeroL1Kit.et",
 		"{B6075586AF7A973A}Prefabs/Structures/Ashfall/ASH_House_BanditL1Kit.et",
+		"{FDAC7517E1BB3B50}Prefabs/Structures/Ashfall/ASH_House_HeroL2.et",
+		"{A9E23B31324D4AA0}Prefabs/Structures/Ashfall/ASH_House_BanditL2.et",
+		"{AD7201923F222248}Prefabs/Structures/Ashfall/ASH_House_HeroL3.et",
+		"{880B52D050C2D820}Prefabs/Structures/Ashfall/ASH_House_BanditL3.et",
 		"{3E1F6B0507F1BDA4}Prefabs/Structures/Ashfall/ASH_House_Large.et"
 	};
 	protected static const ref array<ResourceName> HOUSE_PREVIEWS = {
@@ -77,9 +81,13 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		"{744ADD4EF39C7F43}Prefabs/Structures/Ashfall/ASH_House_BanditL1.et",
 		"{179B457B49C8EC0F}Prefabs/Structures/Ashfall/ASH_House_HeroL1Kit.et",
 		"{B6075586AF7A973A}Prefabs/Structures/Ashfall/ASH_House_BanditL1Kit.et",
+		"{FDAC7517E1BB3B50}Prefabs/Structures/Ashfall/ASH_House_HeroL2.et",
+		"{A9E23B31324D4AA0}Prefabs/Structures/Ashfall/ASH_House_BanditL2.et",
+		"{AD7201923F222248}Prefabs/Structures/Ashfall/ASH_House_HeroL3.et",
+		"{880B52D050C2D820}Prefabs/Structures/Ashfall/ASH_House_BanditL3.et",
 		"{3E1F6B0507F1BDA4}Prefabs/Structures/Ashfall/ASH_House_Large.et"
 	};
-	protected static const ref array<float> HOUSE_RADII = {8, 8, 8, 8, 8, 8, 10};
+	protected static const ref array<float> HOUSE_RADII = {8, 8, 8, 8, 8, 8, 9, 9, 10, 10, 10};
 
 	protected static ASH_EDevTab s_eTab;
 	protected static int s_iTargetId;
@@ -656,7 +664,7 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		row = AddRow();
 		foreach (int houseIndex, string houseLabel : HOUSE_LABELS)
 		{
-			if (houseIndex == 4)
+			if (houseIndex == 4 || houseIndex == 6 || houseIndex == 10)
 				row = AddRow();
 
 			AddButton(row, houseLabel, ASH_DevButton.Local("house", houseIndex));
