@@ -4,55 +4,51 @@ MetaFileClass {
   FBXResourceClass PC {
    ExportSkinning 1
    MaterialAssigns {
-    MaterialAssignClass "{6B18E82B2EE011AA}" {
-     SourceMaterial "ASH_ScrapBuggy_Tire"
-     AssignedMaterial "{E13F7A2AFA10ECE5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Tire.emat"
-    }
-    MaterialAssignClass "{6B18E82B2EE01110}" {
-     SourceMaterial "ASH_ScrapBuggy_Seat"
-     AssignedMaterial "{9C85FE8CBFD04C89}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Seat.emat"
-    }
-    MaterialAssignClass "{6B18E82B2EE0110B}" {
-     SourceMaterial "SampleCar_01_undercarriage"
-     AssignedMaterial "{090526960161DB8E}Assets/Vehicles/Wheeled/SampleCar_01/Data/SampleCar_01_undercarriage.emat"
-    }
-    MaterialAssignClass "{6B18E82B2EE01127}" {
-     SourceMaterial "ASH_ScrapBuggy_Frame"
-     AssignedMaterial "{E4F6CF88518CFBFB}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Frame.emat"
-    }
-    MaterialAssignClass "{6B19396C6C132222}" {
-     SourceMaterial "ASH_ScrapBuggy_Plow"
-     AssignedMaterial "{D88E034CC67ADB57}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Plow.emat"
-    }
-    MaterialAssignClass "{6B19396C6C132218}" {
-     SourceMaterial "ASH_ScrapBuggy_SeatDark"
-     AssignedMaterial "{587CFFF8A7789F20}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_SeatDark.emat"
-    }
-    MaterialAssignClass "{6B18E82B2EE0128E}" {
-     SourceMaterial "SampleCar_01_interior_01"
-     AssignedMaterial "{F5900904E0856A51}Assets/Vehicles/Wheeled/SampleCar_01/Data/SampleCar_01_interior_01.emat"
-    }
-    MaterialAssignClass "{6B18E82B2EE012AC}" {
-     SourceMaterial "ASH_ScrapBuggy_Engine"
-     AssignedMaterial "{1424BEDD079357AB}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Engine.emat"
-    }
-    MaterialAssignClass "{6B18E82B2EE0124C}" {
-     SourceMaterial "ASH_ScrapBuggy_Lens"
-     AssignedMaterial "{AA1280DF2B5CD7C5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Lens.emat"
-    }
-    MaterialAssignClass "{6B18E82B2EE01210}" {
-     SourceMaterial "ASH_ScrapBuggy_Floor"
-     AssignedMaterial "{DC9E1A38CEDC85E2}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Floor.emat"
-    }
-    MaterialAssignClass "{6B19396C6C13210E}" {
+    MaterialAssignClass "{6B1A26AFDDCF2CDF}" {
      SourceMaterial "ASH_ScrapBuggy_Crate"
      AssignedMaterial "{09FD984B823D49F3}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Crate.emat"
     }
-    MaterialAssignClass "{6B19396C6C13229C}" {
+    MaterialAssignClass "{6B1A26AFDDCF2C9D}" {
+     SourceMaterial "ASH_ScrapBuggy_SeatDark"
+     AssignedMaterial "{587CFFF8A7789F20}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_SeatDark.emat"
+    }
+    MaterialAssignClass "{6B1A26AFDDCF2CB5}" {
+     SourceMaterial "ASH_ScrapBuggy_Engine"
+     AssignedMaterial "{1424BEDD079357AB}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Engine.emat"
+    }
+    MaterialAssignClass "{6B1A26AFDDCF2CAE}" {
+     SourceMaterial "ASH_ScrapBuggy_Tire"
+     AssignedMaterial "{E13F7A2AFA10ECE5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Tire.emat"
+    }
+    MaterialAssignClass "{6B1A26AFDDCF2C47}" {
+     SourceMaterial "SampleCar_01_undercarriage"
+     AssignedMaterial "{090526960161DB8E}Assets/Vehicles/Wheeled/SampleCar_01/Data/SampleCar_01_undercarriage.emat"
+    }
+    MaterialAssignClass "{6B1A26AFDDCF2C63}" {
+     SourceMaterial "ASH_ScrapBuggy_Floor"
+     AssignedMaterial "{DC9E1A38CEDC85E2}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Floor.emat"
+    }
+    MaterialAssignClass "{6B1A26AFDDCF2C1C}" {
+     SourceMaterial "ASH_ScrapBuggy_Lens"
+     AssignedMaterial "{AA1280DF2B5CD7C5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Lens.emat"
+    }
+    MaterialAssignClass "{6B1A26AFDDCF2C39}" {
+     SourceMaterial "SampleCar_01_interior_01"
+     AssignedMaterial "{F5900904E0856A51}Assets/Vehicles/Wheeled/SampleCar_01/Data/SampleCar_01_interior_01.emat"
+    }
+    MaterialAssignClass "{6B1A26AFDDCF2DD8}" {
      SourceMaterial "ASH_ScrapBuggy_Red"
      AssignedMaterial "{AE1E5ACBE7CED274}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Red.emat"
     }
-    MaterialAssignClass "{6B19396C6C1322A4}" {
+    MaterialAssignClass "{6B1A26AFDDCF2DF8}" {
+     SourceMaterial "ASH_ScrapBuggy_Frame"
+     AssignedMaterial "{E4F6CF88518CFBFB}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Frame.emat"
+    }
+    MaterialAssignClass "{6B1A26AFDDCF2D9C}" {
+     SourceMaterial "ASH_ScrapBuggy_Seat"
+     AssignedMaterial "{9C85FE8CBFD04C89}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Seat.emat"
+    }
+    MaterialAssignClass "{6B1A26AFDDCF2DBE}" {
      SourceMaterial "ASH_ScrapBuggy_Gauge"
      AssignedMaterial "{FA4DA60FB56222F5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Gauge.emat"
     }
@@ -67,14 +63,6 @@ MetaFileClass {
    }
    GeometryParams {
     GeometryParam UBX_MainCol_01 {
-     LayerPreset "Vehicle"
-     SurfaceProperties {
-      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UBX_Plow {
      LayerPreset "Vehicle"
      SurfaceProperties {
       "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"

@@ -56,6 +56,10 @@ MetaFileClass {
      SourceMaterial "ASH_PragaCopter_CabDark"
      AssignedMaterial "{30CE9F39DF48E634}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_CabDark.emat"
     }
+    MaterialAssignClass "{6B1A26AF3E91EBC6}" {
+     SourceMaterial "ASH_PragaCopter_Rubber"
+     AssignedMaterial "{7865CA0DF320C8F8}Assets/Vehicles/Helicopters/ASH_PragaCopter/Data/ASH_PragaCopter_Rubber.emat"
+    }
    }
    MeshParams {
     MeshParam body {
@@ -138,14 +142,6 @@ MetaFileClass {
      LayerPreset "Vehicle"
      SurfaceProperties {
       "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UTM_FG_Body {
-     LayerPreset "FireGeo"
-     SurfaceProperties {
-      "{EDB153DC99889624}Common/Materials/Game/Metal/metal_3mm.gamemat"
      }
      Mass 0
      Margin 0
