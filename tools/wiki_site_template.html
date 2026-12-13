@@ -101,6 +101,12 @@ dialog p{color:#ddd;font-size:14px;margin:0;padding:8px 12px}dialog button{posit
 .vid .th span{position:absolute;left:8px;bottom:6px;font:600 11px Inter,sans-serif;color:#cfd6c9;letter-spacing:.04em}
 .vid .t{padding:8px 10px;font-size:14px;font-weight:600;line-height:1.35}
 .vid:hover .t{color:var(--acc)}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.ogrid figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px}
+.ogrid figcaption{font-size:12px;color:var(--mute);padding:5px 3px 1px;overflow-wrap:anywhere}
+.thumb.fit{object-fit:contain;background:light-dark(#e9ece4,#0e120f)}
+.viz-origs{padding:12px 14px}
+.ogrid .src{white-space:normal;overflow-wrap:anywhere;margin:3px 0 0}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--bar);color:var(--barink);font-size:12px;padding:5px 8px;border-radius:6px;display:none;max-width:260px}
 .viz [data-tip]{cursor:default}
 </style>
@@ -174,6 +180,7 @@ function viz(v){
  else if(v.kind==='grouped')body=vizGrouped(v);
  else if(v.kind==='matrix')body=vizMatrix(v);
  else if(v.kind==='videos')body=vizVideos(v);
+ else if(v.kind==='origs')body=`<div class="ogrid">${v.items.map(([n,c,src])=>`<figure>${img(n,c+' (original Origins picture)').replace('class="thumb"','class="thumb fit"')}<figcaption>${esc(c)} ${tags(esc(src))}</figcaption></figure>`).join('')}</div>`;
  else if(v.kind==='steps')body=`<ol class="steps">${v.items.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ol>`;
  else if(v.kind==='timeline')body=`<ol class="tl">${v.items.map(([a,d,b])=>`<li><b>${esc(a)}</b>${d?`<small>${esc(d)}</small>`:''}<div>${esc(b)}</div></li>`).join('')}</ol>`;
  return `<section class="viz viz-${v.kind}"><h3>${esc(v.title)}</h3>${body}${v.note?`<div class="note">${tags(esc(v.note))}</div>`:''}</section>`;

@@ -130,6 +130,57 @@ def roadmap_counts():
     return counts
 
 
+ORIG = {
+    "README": [["top", "From the original mod", ["dayz_origins_wiki_banner", "origins17sc2"]]],
+    "overview": [["top", "Origins in pictures", ["full_1359024208_salvationcity", "dayzorigins02", "dayzorigins03", "dayzorigins04", "dayzorigins05"]]],
+    "humanity": [["## Skins", "Hero and bandit skins", ["dayzoriginsheroes", "dayzoriginsfemaleheroes", "dayzoriginsbandits", "dayzoriginsfemalebandits"]]],
+    "building": [
+        ["## Tools and materials", "Tools and materials", ["cementmixer", "cement_bag", "cinderblock_1", "limestone", "rock", "woodpile", "timber", "reinforced_wood", "refinedmaterial", "blueprints", "etool", "toolkit", "crane00", "excavator", "safe", "item_pin_ui", "item_battery_ui", "circuits", "circuits_location"]],
+        ["## Houses", "The original houses", ["dayzhouseslevel1", "dayzhouseslevel2", "dayzhouseslevel3", "dayzhousesherolevel3", "dayzhousesbanditlevel3", "de:hero_level_3_house", "dayz_origins_1_8_3_level_3_house_thumbnail", "level4house", "ru:house1"]],
+        ["## Garages", "Garages", ["small_garage", "garage_large"]],
+        ["## Nested houses", "Electro nests", ["nestedhouse", "nestedbuildings", "nestlevel1", "nestlevel2", "nestlevel3", "electronest_materials"]],
+        ["## Stronghold", "Strongholds", ["stronghold", "origins_tribes"]],
+        ["## Watchtowers", "Watchtowers", ["watchtower", "wt1", "wt2", "wt3", "wt4"]],
+        ["## Fortifications", "Fences and gates", ["wooden_fence", "reinforced_fence", "dirt_fence", "reinforced_mud_dirt_fence", "gate", "gateupgrade", "upgradedwall"]],
+        ["## Deployables", "Tent and storage", ["camping_tent", "storageboxbuilt"]],
+    ],
+    "survival": [["## Loot", "Loot", ["lootpile"]]],
+    "vehicles": [
+        ["## Vehicle features", "Survivor-made vehicles and paint", ["vehicle_customization_1", "tavilander_spray_painted"]],
+        ["## Full vehicle table", "Vehicles", ["atv", "bathmobile", "bimmer_m3", "firetruck", "ford_transit_mg", "gatling_capri_69", "hmmwv_us", "lada_2105", "m1008_cucv", "offroad_mg", "pickup_pk", "polonez_78", "scrap_buggy", "scrap_apc", "scrap_bus", "tavilander", "ural_civil", "utility_truck", "v3s"]],
+        ["## Full vehicle table", "Helicopters", ["flying_fortress", "hc3_merlin", "ka60c", "mh6j", "mi_171sh", "praga_helicopter", "uh_1h", "uni_copter"]],
+        ["## Full vehicle table", "Boats", ["nautilus", "raft", "small_raft", "scrap_ferry"]],
+        ["## Russian wiki: more vehicles", "Planes and plane parts", ["ru:camel", "ru:equip_avionics_ca", "ru:equip_ori_motor_samolet_ca"]],
+    ],
+    "weapons": [["end", "Weapons", ["ak_74", "ak_107", "weapon_akm", "dmr", "makarov_pm", "m9", "g17", "m1911", "revolver", "pdw", "sa_61"]]],
+    "world": [
+        ["## Map", "Taviana", ["tavianamap", "tavianaterrainmap", "de:taviana_origins"]],
+        ["## Spawn selection", "Spawn towns", ["mitrovice", "byelov", "kameni", "etanosvk", "seven"]],
+        ["## Salvation City", "Salvation City and Sector B", ["sectorbmap", "dayz_origins_sector_b_patrol_map"]],
+        ["## Doctor Ivan", "Dr. Ivan and his lab", ["dr_ivan", "ivanslab001", "ivanslab002", "ivanslab003", "ivanslab004"]],
+        ["## Missions", "Mission", ["danger_from_the_mountain"]],
+        ["## Other places", "Places", ["novi_dvor", "racetrack", "sabinabank"]],
+        ["## The Tanker Exchange", "The Tanker Exchange", ["tankerguy", "tankermap", "howtotanker", "rig"]],
+        ["## Lore of Sector B", "Mayor George", ["mayor_george_origins"]],
+    ],
+}
+
+
+def orig_visuals(page_id):
+    credits = json.loads((WIKI / "img" / "orig_credits.json").read_text(encoding="utf-8"))
+    out = []
+    for at, title, names in ORIG.get(page_id, []):
+        items = []
+        for n in names:
+            lang, slug = n.split(":") if ":" in n else ("en", n)
+            key = f"orig_{lang}_{slug}"
+            c = credits[key]
+            caption = c["file"].rsplit(".", 1)[0].replace("_", " ")
+            items.append([key, caption, f"[F:{lang}/File:{c['file']}]"])
+        out.append({"at": at, "kind": "origs", "title": title, "items": items, "note": "Original DayZ Origins pictures from the fandom wiki; click to enlarge."})
+    return out
+
+
 def visuals():
     road = roadmap_counts()
     return {
@@ -209,7 +260,7 @@ def main():
     for page_id, title, path in PAGES:
         page = {"id": page_id, "title": title, "md": (DOCS / path).read_text(encoding="utf-8")}
         page.update(EXTRAS.get(page_id, {}))
-        page["visuals"] = visuals().get(page_id, [])
+        page["visuals"] = orig_visuals(page_id) + visuals().get(page_id, [])
         pages.append(page)
     data = json.dumps(pages, ensure_ascii=False).replace("</", "<\\/")
     template = (ROOT / "tools" / "wiki_site_template.html").read_text(encoding="utf-8")
