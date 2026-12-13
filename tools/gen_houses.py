@@ -134,7 +134,7 @@ def xob(name):
     return f"{{{guid}}}{MODELS}/{name}.xob"
 
 
-def static_model(name):
+def static_model(name, occluder=False):
     return (
         "GenericEntity",
         None,
@@ -142,6 +142,9 @@ def static_model(name):
             " components {",
             f'  MeshObject "{{{hex_id(name, "mesh")}}}" {{',
             f'   Object "{xob(name)}"',
+        ]
+        + (["   ClutterOccluder 1"] if occluder else [])
+        + [
             "  }",
             f'  RigidBody "{{{hex_id(name, "body")}}}" {{',
             '   ResponseIndex "Normal"',
@@ -203,7 +206,7 @@ def model_part_prefabs():
     parts = {"ASH_P_Hedgehog": static_model("ASH_Hedgehog")}
     for d in DIMENSIONS.values():
         p = d["prefab"]
-        parts[f"ASH_P_{p}"] = static_model(f"ASH_House_{p}")
+        parts[f"ASH_P_{p}"] = static_model(f"ASH_House_{p}", True)
         parts[f"ASH_P_{p}_Door"] = door_part(f"ASH_House_{p}_Door", METAL_DOOR if d["style"] == "hero" else WOODEN_DOOR, d["door_w"], d["door_h"])
         parts[f"ASH_P_{p}_Gate"] = door_part(f"ASH_House_{p}_Gate", WOODEN_DOOR, d["gate"][1] - d["gate"][0], 1.3)
     return parts

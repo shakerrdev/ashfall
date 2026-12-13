@@ -3,6 +3,7 @@ GenericEntity {
  components {
   MeshObject "{43484FE6AD87AAD6}" {
    Object "{8F6D5F78D37555C4}Assets/Structures/Ashfall/Houses/ASH_House_BanditL1.xob"
+   ClutterOccluder 1
   }
   RigidBody "{5DC12C8317A28339}" {
    ResponseIndex "Normal"
