@@ -1,0 +1,21 @@
+MatPBRMulti {
+ Color_1 0.3 0.31 0.3 1
+ BCR_1 "{2483ECDD78B9260E}Assets/_SharedData/Concrete/ST_Concrete_Rough_01_BCR.edds"
+ NMO_1 "{1C5B574FA1CE7490}Assets/_SharedData/Concrete/ST_Concrete_Rough_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{C9C9B6BDE2F3A8A6}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_1 2
+ Metalness_1 0
+ Enabled_2 1
+ Color_2 0.1 0.1 0.08 1
+ BCR_2 "{1624A684A875CD76}Assets/_SharedData/Concrete/ST_Concrete_Bare_01_BCR.edds"
+ NMO_2 "{2EFC1D1671029FE8}Assets/_SharedData/Concrete/ST_Concrete_Bare_01_NMO.edds"
+ MaskSharpness_2 1.4
+ MaskOffset_2 0.4
+ Mask_2 "{FC2938952113721E}Assets/_SharedData/DetailMask/ST_Leaks_03_Mask1.edds"
+ MaskUVScale_2 0.5
+ Roughness_2 2
+ Metalness_2 0.1
+}

@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{3F05CA4CC3CF6517}Assets/Structures/Ashfall/Houses/Data/ASH_House_Gutter.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -23,6 +23,7 @@ T = {
     "fabric": ("{794A8F488BA2687E}Assets/_SharedData/Fabric/ST_Fabric_Rough01_1m_BCR.edds", "{419234DA52D53AE0}Assets/_SharedData/Fabric/ST_Fabric_Rough01_1m_NMO.edds"),
     "plaster": ("{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds", "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"),
     "plastic": ("{5F54C1714DAA5E23}Assets/_SharedData/Plastic/ST_Plastic_Fine01_1m_BCR.edds", "{678C7AE394DD0CBD}Assets/_SharedData/Plastic/ST_Plastic_Fine01_1m_NMO.edds"),
+    "bricks": ("{EB2D99D39E874CE7}Assets/_SharedData/Brick/ST_Bricks_Rough_01_BCR.edds", "{D3F5224147F01E79}Assets/_SharedData/Brick/ST_Bricks_Rough_01_NMO.edds"),
     "plastic_wrinkle": ("{AA5CBBA49E90B60B}Assets/_SharedData/Plastic/ST_PlasticCanvas_01_BCR.edds", "{F9AA69A6CF613C5F}Assets/_SharedData/Plastic/ST_PlasticWrinkle_01_NMO.edds"),
 }
 
@@ -84,6 +85,20 @@ SPEC = {
     "Keypad": [("plastic", (0.45, 0.45, 0.43), 1.4, 0.0, 1.0)],
     "Keys": [("plastic", (0.22, 0.27, 0.32), 1.4, 0.0, 1.0)],
     "Screen": [("plastic", (0.35, 0.45, 0.3), 0.6, 0.0, 1.0)],
+    "BrickWall": [("bricks", (0.55, 0.42, 0.38), 2.2, 0.0, 1.0), ("concrete_bare", (0.12, 0.1, 0.08), "dirt", 1.2, 0.35)],
+    "Whitewash": [("plaster", (0.62, 0.6, 0.56), 2.2, 0.0, 1.0), ("concrete_bare", (0.25, 0.22, 0.18), "leaks2", 1.4, 0.35)],
+    "Plaster": [("plaster", (0.38, 0.36, 0.33), 2.2, 0.0, 1.0), ("concrete_bare", (0.15, 0.13, 0.11), "dirt", 1.2, 0.4)],
+    "Stone": [("concrete_rough", (0.32, 0.29, 0.22), 2.2, 0.0, 1.0), ("concrete_bare", (0.12, 0.11, 0.08), "dirt", 1.2, 0.45)],
+    "RoofGrey": [("concrete_rough", (0.3, 0.31, 0.3), 2.0, 0.0, 1.0), ("concrete_bare", (0.1, 0.1, 0.08), "leaks", 1.4, 0.4)],
+    "RoofRust": [("rust", (0.35, 0.22, 0.14), 1.8, 0.3, 1.0)],
+    "TinRed": [("paint", (0.25, 0.02, 0.012), 1.5, 0.2, 1.0), ("rust", (0.3, 0.18, 0.1), "rust", 2.0, 0.35)],
+    "TinOrange": [("paint", (0.42, 0.14, 0.02), 1.5, 0.2, 1.0), ("rust", (0.3, 0.18, 0.1), "rust2", 2.0, 0.4)],
+    "TinYellowBoard": [("wood_rough", (0.55, 0.42, 0.06), 2.0, 0.0, 1.0), ("wood_rough", (0.2, 0.17, 0.13), "paint_peel", 1.5, 0.4)],
+    "TinLightBlue": [("paint", (0.2, 0.38, 0.5), 1.5, 0.2, 1.0), ("rust", (0.3, 0.18, 0.1), "leaks", 1.5, 0.35)],
+    "WoodGreen": [("wood_rough", (0.025, 0.08, 0.035), 2.0, 0.0, 1.0), ("wood_rough", (0.15, 0.13, 0.1), "paint_peel", 1.5, 0.3)],
+    "FloorTile": [("concrete_bare", (0.3, 0.1, 0.04), 1.6, 0.0, 1.0)],
+    "Tire": [("plastic", (0.02, 0.02, 0.02), 2.2, 0.0, 1.0)],
+    "Gutter": [("paint", (0.12, 0.22, 0.17), 1.4, 0.3, 1.0), ("rust", (0.3, 0.18, 0.1), "leaks2", 1.6, 0.3)],
 }
 
 

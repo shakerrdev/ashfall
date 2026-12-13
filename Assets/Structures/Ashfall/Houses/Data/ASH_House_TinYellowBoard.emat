@@ -1,0 +1,21 @@
+MatPBRMulti {
+ Color_1 0.55 0.42 0.06 1
+ BCR_1 "{12F7DB7333E60620}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_BCR.edds"
+ NMO_1 "{6E8CE1807D694599}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{E503719425587B4D}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_1 2
+ Metalness_1 0
+ Enabled_2 1
+ Color_2 0.2 0.17 0.13 1
+ BCR_2 "{12F7DB7333E60620}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_BCR.edds"
+ NMO_2 "{6E8CE1807D694599}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_NMO.edds"
+ MaskSharpness_2 1.5
+ MaskOffset_2 0.4
+ Mask_2 "{37524A19D6A23FC6}Assets/_SharedData/DetailMask/ST_Paint_peeling_02_Mask1.edds"
+ MaskUVScale_2 0.5
+ Roughness_2 2
+ Metalness_2 0.1
+}

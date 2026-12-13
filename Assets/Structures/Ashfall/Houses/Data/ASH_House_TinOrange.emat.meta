@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{D953FA9B676144D5}Assets/Structures/Ashfall/Houses/Data/ASH_House_TinOrange.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{7AB3FCEE3D5C647B}Assets/Structures/Ashfall/Houses/Data/ASH_House_BrickWall.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

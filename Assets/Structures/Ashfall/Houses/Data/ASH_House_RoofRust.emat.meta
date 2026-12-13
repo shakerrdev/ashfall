@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{16E8C928E79F89C1}Assets/Structures/Ashfall/Houses/Data/ASH_House_RoofRust.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{5ED6919D38416D74}Assets/Structures/Ashfall/Houses/Data/ASH_House_FloorTile.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

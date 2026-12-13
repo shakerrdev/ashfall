@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{56E5611DBFA061D6}Assets/Structures/Ashfall/Houses/Data/ASH_House_Plaster.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

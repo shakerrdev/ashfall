@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{9A2DD2902D35E7B1}Assets/Structures/Ashfall/Houses/Data/ASH_House_Tire.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

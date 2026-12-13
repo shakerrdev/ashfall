@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{BF70C350CCED9AAA}Assets/Structures/Ashfall/Houses/Data/ASH_House_Whitewash.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
