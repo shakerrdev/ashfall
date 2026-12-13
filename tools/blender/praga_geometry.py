@@ -183,7 +183,7 @@ def cab_details(b, d):
         cushion = temp_object("cushion", lambda c, x=x: c.box((x, seat_y + 0.02, floor + 0.43), (0.5, 0.52, 0.12), "Seat"))
         bevel(cushion, 0.04, 3, 40)
         b.absorb(bake(cushion))
-        backrest = temp_object("backrest", lambda c, x=x: c.box((x, seat_y - 0.27, floor + 0.85), (0.5, 0.12, 0.72), "Seat", tilt_x=-12))
+        backrest = temp_object("backrest", lambda c, x=x: c.box((x, seat_y - 0.27, floor + 0.85), (0.5, 0.12, 0.72), "Seat", tilt_x=10))
         bevel(backrest, 0.05, 3, 40)
         b.absorb(bake(backrest))
 

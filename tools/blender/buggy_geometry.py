@@ -27,7 +27,7 @@ def bucket_seat(b, x, y, z):
         bolster = temp_object("bolster", lambda c, s=s: c.box((x + s * 0.2, y + 0.06, z + 0.11), (0.08, 0.42, 0.12), "Seat"))
         bevel(bolster, 0.035, 3, 40)
         b.absorb(bake(bolster))
-    tilt = Matrix.Rotation(math.radians(-14), 3, "X")
+    tilt = Matrix.Rotation(math.radians(12), 3, "X")
     back_center = Vector((x, y - 0.22, z + 0.48))
     backrest = temp_object("backrest", lambda c: c.box(tuple(back_center), (0.44, 0.1, 0.72), "Seat", rot=tilt))
     bevel(backrest, 0.045, 3, 40)
