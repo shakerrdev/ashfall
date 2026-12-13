@@ -5,14 +5,25 @@ import traceback
 
 import bmesh
 import bpy
+from mathutils import Matrix
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from mesh_kit import Builder
-import buggy_geometry as geometry
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+VARIANT = ARGS[0] if ARGS else "classic"
+
+if VARIANT == "origins":
+    import buggy_origins_geometry as geometry
+    NAME = "ASH_ScrapBuggyOrigins"
+    DIMENSIONS_FILE = "buggy_origins_dimensions.json"
+else:
+    import buggy_geometry as geometry
+    NAME = "ASH_ScrapBuggy"
+    DIMENSIONS_FILE = "buggy_dimensions.json"
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 SOURCE = REPO / "tools" / "blender" / "SampleCar_01.fbx"
-TARGET = REPO / "Assets" / "Vehicles" / "Wheeled" / "ASH_ScrapBuggy" / "ASH_ScrapBuggy.fbx"
+TARGET = REPO / "Assets" / "Vehicles" / "Wheeled" / "ASH_ScrapBuggy" / f"{NAME}.fbx"
 PLOWS = {
     "Ram": (geometry.plow_ram, geometry.plow_ram_blade),
     "Dozer": (geometry.plow_dozer, None),
@@ -33,9 +44,21 @@ MATERIALS = {
     "Crate": "{09FD984B823D49F3}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Crate.emat",
     "Gauge": "{FA4DA60FB56222F5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Gauge.emat",
     "Red": "{AE1E5ACBE7CED274}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Red.emat",
+    "FrameGrey": "{7A824EEEC9F040E5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_FrameGrey.emat",
+    "Barrel": "{89A1B81C9FCB5540}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Barrel.emat",
+    "Wood": "{20CAD21AC13930FD}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Wood.emat",
+    "Canister": "{8DA0B29DBAB07317}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Canister.emat",
 }
 
-DIMENSIONS = json.loads((pathlib.Path(__file__).resolve().parent / "buggy_dimensions.json").read_text())
+DIMENSIONS = json.loads((pathlib.Path(__file__).resolve().parent / DIMENSIONS_FILE).read_text())
+
+SHIFTED_BONES = [
+    "driver_idle", "driver_getin", "codriver_idle", "codriver_getin",
+    "v_steering_wheel", "v_gearshift", "v_handbrake", "v_handbrake_pos",
+    "v_pedal_throttle", "v_pedal_brake", "v_pedal_clutch",
+    "v_dashboard_rpm", "v_dashboard_speed", "v_dashboard_fuel", "v_dashboard_coolant_temp",
+    "v_door_l01", "v_door_r01", "v_light_switch", "v_light_switch_signal", "v_starter_switch", "v_light_hazard_switch",
+]
 
 SAMPLE_MATERIALS = {
     "SampleCar_01_interior_01": "{F5900904E0856A51}Assets/Vehicles/Wheeled/SampleCar_01/Data/SampleCar_01_interior_01.emat",
@@ -120,7 +143,7 @@ def collider_from(name, usage, mat, verts, hull):
 
 def build_plow(name, builder_fn, blade_fn, vehicle_material):
     d = DIMENSIONS
-    collection = bpy.data.collections.new(f"ASH_ScrapBuggy_Plow{name}")
+    collection = bpy.data.collections.new(f"{NAME}_Plow{name}")
     bpy.context.scene.collection.children.link(collection)
     mesh = bpy.data.objects.new(f"Plow{name}_LOD0", bpy.data.meshes.new(f"Plow{name}_LOD0"))
     collection.objects.link(mesh)
@@ -190,9 +213,23 @@ def main():
     b.finish(body, lambda name: material("ASH_ScrapBuggy_" + name))
 
     keep_interior_controls(objects["interior_LOD0"])
+    shift = DIMENSIONS.get("bone_shift_y", 0.0)
+    if shift:
+        move = Matrix.Translation((0.0, shift, 0.0))
+        interior = objects["interior_LOD0"]
+        interior.data.transform(interior.matrix_world.inverted() @ move @ interior.matrix_world)
+        for name in SHIFTED_BONES:
+            if name in objects:
+                obj = objects[name]
+                obj.matrix_world = move @ obj.matrix_world
+    for name, position in DIMENSIONS.get("bone_positions", {}).items():
+        if name in objects:
+            matrix = objects[name].matrix_world.copy()
+            matrix.translation = position
+            objects[name].matrix_world = matrix
 
     replace_collider(objects["UTM_FG_Body_01"], lambda cb: geometry.body(cb, DIMENSIONS))
-    collection = bpy.data.collections.new("ASH_ScrapBuggy")
+    collection = bpy.data.collections.new(NAME)
     bpy.context.scene.collection.children.link(collection)
     for obj in list(bpy.data.objects):
         for c in list(obj.users_collection):
@@ -200,7 +237,7 @@ def main():
         collection.objects.link(obj)
 
     TARGET.parent.mkdir(parents=True, exist_ok=True)
-    bpy.ops.wm.save_as_mainfile(filepath=str(REPO / "work" / "ASH_ScrapBuggy.blend"))
+    bpy.ops.wm.save_as_mainfile(filepath=str(REPO / "work" / f"{NAME}.blend"))
 
     settings = fbx_io.FBXExportSettings(
         export_as_single_simple_collider=False,
@@ -216,15 +253,16 @@ def main():
     vehicle_material = objects["UBX_MainCol_01"].data.materials[0]
     for name, (builder_fn, blade_fn) in PLOWS.items():
         plow_collection = build_plow(name, builder_fn, blade_fn, vehicle_material)
-        target = TARGET.with_name(f"ASH_ScrapBuggy_Plow{name}.fbx")
+        target = TARGET.with_name(f"{NAME}_Plow{name}.fbx")
         result = fbx_io.export_collection(target, plow_collection, settings)
         for xob in result.xob_resources:
             print("XOB", xob.resource_name)
 
-    ITEM_TARGET.parent.mkdir(parents=True, exist_ok=True)
-    result = fbx_io.export_collection(ITEM_TARGET, build_item(vehicle_material), settings)
-    for xob in result.xob_resources:
-        print("XOB", xob.resource_name)
+    if VARIANT != "origins":
+        ITEM_TARGET.parent.mkdir(parents=True, exist_ok=True)
+        result = fbx_io.export_collection(ITEM_TARGET, build_item(vehicle_material), settings)
+        for xob in result.xob_resources:
+            print("XOB", xob.resource_name)
 
 
 try:

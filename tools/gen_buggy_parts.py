@@ -7,7 +7,15 @@ BASE = REPO / "Prefabs/Vehicles/Ashfall/ASH_ScrapBuggy_Base.et"
 PARTS = REPO / "Prefabs/Vehicles/Ashfall/Parts"
 ITEM = REPO / "Prefabs/Items/Misc/ReinforcingMaterial/ASH_ReinforcingMaterial.et"
 
-PLOW_GUIDS = {"Ram": "3B9D52A0C71E46F1", "Dozer": "3B9D52A0C71E46F2"}
+PLOW_GUIDS = {
+    "ASH_ScrapBuggy": {"Ram": "3B9D52A0C71E46F1", "Dozer": "3B9D52A0C71E46F2"},
+    "ASH_ScrapBuggyOrigins": {"Ram": "3B9D52A0C71E46F3", "Dozer": "3B9D52A0C71E46F4"},
+}
+ORIGINS_BASE = REPO / "Prefabs/Vehicles/Ashfall/ASH_ScrapBuggyOrigins_Base.et"
+ORIGINS = REPO / "Prefabs/Vehicles/Ashfall/ASH_ScrapBuggyOrigins.et"
+ORIGINS_BASE_GUID = "5C2E8B1D7A4F3961"
+ORIGINS_GUID = "5C2E8B1D7A4F3962"
+CLASSIC_XOB = "{00DA7C1A12326F55}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/ASH_ScrapBuggy.xob"
 ITEM_GUID = "6F0B2C9E4A7D1835"
 
 META = """MetaFileClass {{
@@ -145,18 +153,22 @@ def write(path, text, guid=None):
         path.with_name(path.name + ".meta").write_text(META.format(guid=guid, path=rel), newline="\n")
 
 
+def plow_parts(assets, name):
+    prefabs = {}
+    for plow, guid in PLOW_GUIDS[name].items():
+        xob = xob_resource(assets / f"{name}_Plow{plow}.fbx")
+        if not xob:
+            sys.exit(f"missing xob for {name}_Plow{plow}, export the buggy first")
+        path = PARTS / f"{name}_Plow{plow}.et"
+        write(path, PLOW_PART.format(id=guid[:-1] + "A", xob=xob, rb=guid[:-1] + "B", hi=guid[:-1] + "C"), guid)
+        prefabs[plow] = "{" + guid + "}" + path.relative_to(REPO).as_posix()
+        print(prefabs[plow])
+    return prefabs
+
+
 def main():
     assets = REPO / "Assets/Vehicles/Wheeled/ASH_ScrapBuggy"
-    prefabs = {}
-    for name, guid in PLOW_GUIDS.items():
-        xob = xob_resource(assets / f"ASH_ScrapBuggy_Plow{name}.fbx")
-        if not xob:
-            sys.exit(f"missing xob for Plow{name}, export the buggy first")
-        path = PARTS / f"ASH_ScrapBuggy_Plow{name}.et"
-        part_id = guid[:-1] + "A"
-        write(path, PLOW_PART.format(id=part_id, xob=xob, rb=guid[:-1] + "B", hi=guid[:-1] + "C"), guid)
-        prefabs[name] = "{" + guid + "}" + path.relative_to(REPO).as_posix()
-        print(prefabs[name])
+    prefabs = plow_parts(assets, "ASH_ScrapBuggy")
 
     item_xob = xob_resource(REPO / "Assets/Items/Misc/ReinforcingMaterial/ASH_ReinforcingMaterial.fbx")
     if not item_xob:
@@ -174,6 +186,19 @@ def main():
     if "RegisteringComponentSlotInfo Plow" not in text:
         text = text.replace("   Slots {\n    EntitySlotInfo ShadowAO", "   Slots {\n" + SLOT + "    EntitySlotInfo ShadowAO", 1)
     BASE.write_text(text, newline="\n")
+
+    origins_xob = xob_resource(assets / "ASH_ScrapBuggyOrigins.fbx")
+    if not origins_xob:
+        print("origins buggy not exported yet, skipping it")
+        return
+    origins_plows = plow_parts(assets, "ASH_ScrapBuggyOrigins")
+    origins = text.replace(CLASSIC_XOB, origins_xob)
+    origins = origins.replace(prefabs["Ram"], origins_plows["Ram"]).replace(prefabs["Dozer"], origins_plows["Dozer"])
+    origins = origins.replace("      Offset 0 0.6 2.05\n", "      Offset 0 0.6 1.8\n")
+    write(ORIGINS_BASE, origins, ORIGINS_BASE_GUID)
+    base_ref = "{" + ORIGINS_BASE_GUID + "}" + ORIGINS_BASE.relative_to(REPO).as_posix()
+    write(ORIGINS, 'Vehicle : "' + base_ref + '" {\n ID "' + ORIGINS_GUID[:-1] + 'A"\n}\n', ORIGINS_GUID)
+    print("{" + ORIGINS_GUID + "}" + ORIGINS.relative_to(REPO).as_posix())
 
 
 if __name__ == "__main__":
