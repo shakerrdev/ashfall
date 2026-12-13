@@ -53,26 +53,31 @@ if ($Pull) {
     if (Get-Command git -ErrorAction SilentlyContinue) {
         $safe = "safe.directory=$($repo -replace '\\', '/')"
         git -c $safe -C $repo fetch --quiet
-        $backup = Join-Path $env:TEMP 'ashfall-generated-backup'
-        $generated = @(git -c $safe -C $repo status --porcelain --untracked-files=all -- Assets | ForEach-Object { $_.Substring(3).Trim('"') } | Where-Object { $_ -match '\.(xob|txo|fbx)(\.meta)?$' })
-        foreach ($path in $generated) {
-            $target = Join-Path $backup $path
-            New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null
-            Copy-Item -Path (Join-Path $repo $path) -Destination $target -Force
-        }
-        if (git -c $safe -C $repo status --porcelain) {
-            git -c $safe -C $repo stash push --include-untracked --quiet -m "dev-loop autostash $(Get-Date -Format s)"
-            Write-Host 'Local changes were stashed (git stash list)'
-        }
-        git -c $safe -C $repo merge --ff-only --quiet '@{u}'
-        foreach ($path in $generated) {
-            Copy-Item -Path (Join-Path $backup $path) -Destination (Join-Path $repo $path) -Force
-        }
-        if ($generated.Count) {
-            Write-Host "Kept $($generated.Count) generated model files"
-        }
-        if ($LASTEXITCODE -ne 0) {
-            Write-Host 'Local commits differ from GitHub, building the files as they are'
+        $incoming = @(git -c $safe -C $repo diff --name-only HEAD '@{u}')
+        if ($incoming.Count) {
+            $conflicts = @()
+            foreach ($line in @(git -c $safe -C $repo status --porcelain --untracked-files=all)) {
+                $code = $line.Substring(0, 2)
+                $path = $line.Substring(3).Trim('"')
+                if ($incoming -notcontains $path) { continue }
+                if ($path -match '\.(xob|txo|fbx)(\.meta)?$') {
+                    if ($code -eq '??') {
+                        Remove-Item -Path (Join-Path $repo $path) -Force
+                    } else {
+                        git -c $safe -C $repo checkout --quiet -- $path
+                    }
+                } else {
+                    $conflicts += $path
+                }
+            }
+            if ($conflicts.Count) {
+                git -c $safe -C $repo stash push --include-untracked --quiet -m "dev-loop autostash $(Get-Date -Format s)" -- $conflicts
+                Write-Host "Stashed local changes to $($conflicts.Count) files that GitHub also changed (git stash list)"
+            }
+            git -c $safe -C $repo merge --ff-only --quiet '@{u}'
+            if ($LASTEXITCODE -ne 0) {
+                Write-Host 'Local commits differ from GitHub, building the files as they are'
+            }
         }
     } else {
         Write-Host 'git not found, building the files as they are'
