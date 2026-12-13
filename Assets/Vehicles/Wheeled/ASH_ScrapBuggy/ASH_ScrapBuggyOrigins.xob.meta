@@ -28,9 +28,9 @@ MetaFileClass {
      SourceMaterial "ASH_ScrapBuggy_FrameGrey"
      AssignedMaterial "{7A824EEEC9F040E5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_FrameGrey.emat"
     }
-    MaterialAssignClass "{6B1A26AF0404714C}" {
-     SourceMaterial "SampleCar_01_undercarriage"
-     AssignedMaterial "{090526960161DB8E}Assets/Vehicles/Wheeled/SampleCar_01/Data/SampleCar_01_undercarriage.emat"
+    MaterialAssignClass "{6B1A26AF040473A4}" {
+     SourceMaterial "ASH_ScrapBuggy_Seat"
+     AssignedMaterial "{9C85FE8CBFD04C89}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Seat.emat"
     }
     MaterialAssignClass "{6B1A26AF0404711A}" {
      SourceMaterial "ASH_ScrapBuggy_Red"
@@ -64,17 +64,11 @@ MetaFileClass {
      SourceMaterial "ASH_ScrapBuggy_Floor"
      AssignedMaterial "{DC9E1A38CEDC85E2}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Floor.emat"
     }
-    MaterialAssignClass "{6B1A26AF040473A4}" {
-     SourceMaterial "ASH_ScrapBuggy_Seat"
-     AssignedMaterial "{9C85FE8CBFD04C89}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Seat.emat"
-    }
    }
    MeshParams {
     MeshParam body {
     }
     MeshParam interior {
-    }
-    MeshParam undercarriage {
     }
    }
    GeometryParams {
