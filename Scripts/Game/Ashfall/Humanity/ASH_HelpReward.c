@@ -22,6 +22,6 @@ class ASH_HelpReward
 			return;
 
 		s_mLastReward.Set(key, now);
-		stats.AddHumanity(ASH_ServerSettings.GetInt("humanityHelpReward", 250));
+		stats.AddHumanity(ASH_ServerSettings.GetInt("humanityHelpReward", 20));
 	}
 }

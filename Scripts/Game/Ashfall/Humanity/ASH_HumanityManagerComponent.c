@@ -4,11 +4,13 @@ class ASH_HumanityManagerComponentClass : SCR_BaseGameModeComponentClass
 
 class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 {
-	[Attribute("-2000", desc: "Humanity change for killing a survivor or hero", category: "Humanity")]
-	protected int m_iMurderPenalty;
-
-	[Attribute("500", desc: "Humanity change for killing a bandit", category: "Humanity")]
-	protected int m_iBanditKillReward;
+	static const ref array<int> HERO_KILLS_SURVIVOR = {-200, -500, -1000, -1700};
+	static const ref array<int> BANDIT_KILLS_SURVIVOR = {-200, -100, 0, 100};
+	static const ref array<int> BANDIT_KILLS_BANDIT_PER_LEVEL = {-600, -400, -200, 0};
+	static const ref array<int> HERO_DEATH = {-200, -500, -800, -900};
+	static const ref array<int> BANDIT_DEATH = {300, 600, 800, 900};
+	static const int EXTREME_HUMANITY = 35000;
+	static const int EXTREME_DEATH = 1800;
 
 	[Attribute("100", desc: "Humanity gained per minute alive while not a bandit, up to the start value", category: "Humanity")]
 	protected int m_iRecoveryPerMinute;
@@ -19,8 +21,6 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 	{
 		super.OnGameModeStart();
 
-		m_iMurderPenalty = ASH_ServerSettings.GetInt("humanityMurderPenalty", m_iMurderPenalty);
-		m_iBanditKillReward = ASH_ServerSettings.GetInt("humanityBanditKillReward", m_iBanditKillReward);
 		ASH_SurvivalGlobals.s_fRateMultiplier = ASH_ServerSettings.GetFloat("survivalDrainRate", ASH_SurvivalGlobals.s_fRateMultiplier);
 		if (!Replication.IsServer())
 			return;
@@ -219,34 +219,158 @@ class ASH_HumanityManagerComponent : SCR_BaseGameModeComponent
 		int killerId = instigatorContextData.GetKillerPlayerID();
 
 		ASH_PlayerStatsComponent deadStats = ASH_PlayerStatsComponent.Find(victimId);
+		int victimHumanity;
 		if (deadStats)
+		{
+			victimHumanity = deadStats.GetHumanity();
 			deadStats.NotifyDeath();
+			int deathChange = DeathHumanity(victimHumanity);
+			if (deathChange != 0)
+				deadStats.AddHumanity(deathChange);
+		}
 
 		if (victimId <= 0 || killerId <= 0 || victimId == killerId)
 			return;
 
-		ASH_PlayerStatsComponent victim = ASH_PlayerStatsComponent.Find(victimId);
 		ASH_PlayerStatsComponent killer = ASH_PlayerStatsComponent.Find(killerId);
-		if (!victim || !killer)
+		if (!deadStats || !killer)
 			return;
 
 		string kind = "murder";
-		if (victim.IsBandit())
+		if (ASH_PlayerStatsComponent.BanditLevelOf(victimHumanity) > 0)
 		{
 			kind = "bandit kill";
 			killer.AddBanditKill();
-			killer.AddHumanity(m_iBanditKillReward);
 		}
 		else
 		{
 			killer.AddMurder();
-			killer.AddHumanity(m_iMurderPenalty);
 		}
+
+		killer.AddHumanity(KillHumanity(killer.GetHumanity(), victimHumanity));
 
 		PlayerManager playerManager = GetGame().GetPlayerManager();
 		Print(string.Format("[Ashfall] %1 killed %2 (%3), humanity now %4", playerManager.GetPlayerName(killerId), playerManager.GetPlayerName(victimId), kind, killer.GetHumanity()), LogLevel.NORMAL);
 
+		if (ASH_ServerSettings.GetBool("announceKills", true))
+			AnnounceKill(playerManager.GetPlayerName(victimId), playerManager.GetPlayerName(killerId), instigatorContextData.GetKillerEntity(), instigatorContextData.GetVictimEntity());
+
 		StoreRecord(killerId);
+	}
+
+	protected void AnnounceKill(string victimName, string killerName, IEntity killerEntity, IEntity victimEntity)
+	{
+		string text = string.Format("%1 killed by %2", victimName, killerName);
+		string weapon = GetWeaponName(killerEntity);
+		if (!weapon.IsEmpty())
+			text += " using " + weapon;
+
+		if (killerEntity && victimEntity)
+			text += string.Format(" from %1 m", Math.Round(vector.Distance(killerEntity.GetOrigin(), victimEntity.GetOrigin())));
+
+		Print("[Ashfall] " + text, LogLevel.NORMAL);
+		array<int> ids = {};
+		GetGame().GetPlayerManager().GetPlayers(ids);
+		foreach (int id : ids)
+		{
+			ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(id);
+			if (stats)
+				stats.ShowMessage("Kill", text);
+		}
+	}
+
+	protected string GetWeaponName(IEntity killerEntity)
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(killerEntity);
+		if (!character || !character.GetCharacterController())
+			return string.Empty;
+
+		BaseWeaponManagerComponent weapons = character.GetCharacterController().GetWeaponManagerComponent();
+		if (!weapons)
+			return string.Empty;
+
+		BaseWeaponComponent weapon = weapons.GetCurrentWeapon();
+		if (!weapon)
+			return string.Empty;
+
+		UIInfo info = weapon.GetUIInfo();
+		if (info)
+		{
+			string name = WidgetManager.Translate(info.GetName());
+			if (!name.IsEmpty() && !name.StartsWith("#"))
+				return name;
+		}
+
+		EntityPrefabData prefab = weapon.GetOwner().GetPrefabData();
+		if (!prefab)
+			return string.Empty;
+
+		string path = prefab.GetPrefabName();
+		int slash = path.LastIndexOf("/");
+		path = path.Substring(slash + 1, path.Length() - slash - 1);
+		path.Replace(".et", "");
+		path.Replace("Rifle_", "");
+		path.Replace("Handgun_", "");
+		return path;
+	}
+
+	static int KillHumanity(int killerHumanity, int victimHumanity)
+	{
+		int victimHero = ASH_PlayerStatsComponent.HeroLevelOf(victimHumanity);
+		int victimBandit = ASH_PlayerStatsComponent.BanditLevelOf(victimHumanity);
+		int killerHero = ASH_PlayerStatsComponent.HeroLevelOf(killerHumanity);
+		int killerBandit = ASH_PlayerStatsComponent.BanditLevelOf(killerHumanity);
+
+		if (victimHero > 0)
+			return -500 * victimHero;
+
+		if (killerBandit > 0)
+		{
+			if (victimBandit == 0)
+				return BANDIT_KILLS_SURVIVOR[killerBandit - 1];
+
+			if (killerBandit == 4)
+			{
+				if (victimBandit == 1)
+					return -200;
+
+				return 0;
+			}
+
+			return BANDIT_KILLS_BANDIT_PER_LEVEL[killerBandit - 1] * victimBandit;
+		}
+
+		if (killerHero > 0)
+		{
+			if (victimBandit > 0)
+				return 300 * victimBandit;
+
+			return HERO_KILLS_SURVIVOR[killerHero - 1];
+		}
+
+		if (victimBandit > 0)
+			return 400 * victimBandit;
+
+		return -500;
+	}
+
+	static int DeathHumanity(int humanity)
+	{
+		if (humanity > EXTREME_HUMANITY)
+			return -EXTREME_DEATH;
+
+		if (humanity < -EXTREME_HUMANITY)
+			return EXTREME_DEATH;
+
+		int heroLevel = ASH_PlayerStatsComponent.HeroLevelOf(humanity);
+		if (heroLevel > 0)
+			return HERO_DEATH[heroLevel - 1];
+
+		int banditLevel = ASH_PlayerStatsComponent.BanditLevelOf(humanity);
+		if (banditLevel > 0)
+			return BANDIT_DEATH[banditLevel - 1];
+
+		return 0;
 	}
 
 	protected void Recover()

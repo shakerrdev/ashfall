@@ -39,8 +39,10 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 
 - [ ] F7 shows humanity, kills and time alive
 - [ ] Death shows a summary, respawn shows a welcome tip
-- [ ] `#ash humanity -5000` makes you a bandit (HUD tag), respawn gives two spare pistol magazines
-- [ ] `#ash humanity 5000` makes you a hero, respawn gives extra supplies
+- [ ] `#ash humanity -5000` makes you a bandit level 1 (HUD tag BANDIT L1), `-7000` level 2, respawn gives two spare pistol magazines
+- [ ] `#ash humanity 3000` makes you a hero level 1 (HERO L1), `7000` level 2, respawn gives extra supplies
+- [ ] Killing 15 zombies as a survivor gives +300 humanity; dying as a hero L1 costs 200
+- [ ] Killing another player shows "<victim> killed by <killer> using <weapon> from <n> m" to everyone
 
 ## Vehicles
 
