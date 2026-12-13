@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.72 0.7 0.66 1
+ Color_1 0.45 0.43 0.39 1
  BCR_1 "{13363D128E99F591}Assets/_SharedData/Wood/ST_Plywood_03_BCR.edds"
  NMO_1 "{2BEE868057EEA70F}Assets/_SharedData/Wood/ST_Plywood_03_NMO.edds"
  UVTransform_1 MatUVTransform "{D1EF7A2F4E9B94A0}" {
@@ -9,7 +9,7 @@ MatPBRMulti {
  Roughness_1 2.2
  Metalness_1 0
  Enabled_2 1
- Color_2 0.35 0.33 0.3 1
+ Color_2 0.14 0.13 0.11 1
  BCR_2 "{1AA12E733F4CD6D9}Assets/_SharedData/Wood/ST_WoodPlain_Mid_01_BCR.edds"
  NMO_2 "{227995E1E63B8447}Assets/_SharedData/Wood/ST_WoodPlain_Mid_01_NMO.edds"
  MaskSharpness_2 1.3

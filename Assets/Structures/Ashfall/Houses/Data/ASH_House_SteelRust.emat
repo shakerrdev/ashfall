@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.5 0.42 0.37 1
+ Color_1 0.2 0.13 0.09 1
  BCR_1 "{C5EEAF752073C75C}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_BCR.edds"
  NMO_1 "{FD3614E7F90495C2}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_NMO.edds"
  UVTransform_1 MatUVTransform "{6201ECF01CB886F2}" {
@@ -9,7 +9,7 @@ MatPBRMulti {
  Roughness_1 2
  Metalness_1 0.3
  Enabled_2 1
- Color_2 0.25 0.24 0.23 1
+ Color_2 0.06 0.055 0.05 1
  BCR_2 "{FA742FE6A11B2766}Assets/_SharedData/Metal/ST_Steel_Base_01_BCR.edds"
  NMO_2 "{C2AC9474786C75F8}Assets/_SharedData/Metal/ST_Steel_Base_01_NMO.edds"
  MaskSharpness_2 1.2

@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.62 0.52 0.42 1
+ Color_1 0.36 0.26 0.18 1
  BCR_1 "{F6E3C973E0AF3334}Assets/_SharedData/Wood/ST_Wood_Bark_01_BCR.edds"
  NMO_1 "{CE3B72E139D861AA}Assets/_SharedData/Wood/ST_Wood_Bark_01_NMO.edds"
  UVTransform_1 MatUVTransform "{29B901C09C5C23E5}" {
