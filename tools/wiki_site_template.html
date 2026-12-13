@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DayZ Origins wiki</title>
+<meta name="claude:search" content="A fan-style wiki about the Arma 2 mod DayZ Origins: humanity levels, house building, survival, vehicles, weapons, world and lore, with infoboxes, captioned house renders, image galleries and a source tag on every fact. Left page list, full-text search, contents box per page, click an image to enlarge it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dfe3d8,#101410);--panel:light-dark(#ffffff,#1b211c);--bar:#26332a;--barink:#e9eee2;--ink:light-dark(#1a1f1b,#e4e8df);--mute:light-dark(#5b6659,#9aa696);--line:light-dark(#d2d8cb,#2f3a31);--acc:light-dark(#a3241a,#ec6a5c);--tag:light-dark(#eaeee5,#252e27);--box:light-dark(#f3f5ef,#161b17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Narrow",Inter,sans-serif;line-height:1.1}
+a{color:var(--acc)}code{overflow-wrap:anywhere;font-size:.92em}img{max-width:100%;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--bar);color:var(--barink);border-bottom:4px solid var(--acc)}
+header .in{max-width:1320px;margin:0 auto;padding:12px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header .logo{font:700 28px/1 "Archivo Narrow",sans-serif;color:var(--barink);text-decoration:none;flex:1 1 auto}
+header .logo span{color:#ec6a5c}
+header input{flex:0 1 340px;font:16px Inter,sans-serif;padding:10px 14px;border-radius:8px;border:1px solid #4f6152;background:#121812;color:#e9eee2;min-height:44px}
+</style>
+<header><div class="in"><a class="logo" href="#README">DayZ <span>Origins</span> wiki</a><input id="q" type="search" placeholder="Search the wiki" aria-label="Search the wiki"></div></header>
+<style>
+.wrap{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;padding:20px 16px 80px}
+nav ul{list-style:none;padding:0;margin:0;position:sticky;top:16px}
+nav li a{display:flex;align-items:center;color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:8px;min-height:44px;font-weight:600}
+nav li a:hover{background:var(--panel)}nav li a[aria-current]{background:var(--acc);color:#fff}
+nav .note{font-size:13px;color:var(--mute);padding:12px}
+main{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px clamp(16px,3vw,36px) 40px}
+.crumb{font-size:13px;color:var(--mute);margin-top:14px}
+main h1{font-size:clamp(32px,5vw,46px);margin:.2em 0 .4em;border-bottom:1px solid var(--line);padding-bottom:.25em}
+main h2{font-size:26px;margin:1.6em 0 .5em;border-bottom:1px solid var(--line);padding-bottom:.2em;clear:both}
+main h3{font-size:20px;margin:1.3em 0 .4em}
+main p,main li{max-width:78ch}
+.tw{overflow-x:auto;margin:1em 0;clear:both}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--tag);font-weight:600}
+.src{display:inline-block;font-size:12px;line-height:1.4;padding:1px 7px;margin:1px 2px;border-radius:99px;background:var(--tag);color:var(--mute);text-decoration:none;white-space:nowrap}
+a.src:hover{color:var(--acc)}
+</style>
+<style>
+.ib{float:right;width:310px;margin:6px 0 16px 24px;border:1px solid var(--line);background:var(--box);border-radius:8px;overflow:hidden;font-size:14px}
+.ib h4{margin:0;padding:10px 12px;background:var(--bar);color:var(--barink);font:700 19px/1.2 "Archivo Narrow",sans-serif;text-align:center}
+.ib figure{margin:0}.ib figcaption{font-size:12px;color:var(--mute);padding:6px 10px;text-align:center}
+.ib dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr)}
+.ib dt,.ib dd{margin:0;padding:7px 10px;border-top:1px solid var(--line)}.ib dt{font-weight:600;background:var(--tag)}
+.fig{float:right;clear:right;width:300px;margin:6px 0 14px 22px;border:1px solid var(--line);background:var(--box);border-radius:8px;padding:6px}
+.fig .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px}
+.fig figcaption,.gal figcaption{font-size:12px;color:var(--mute);padding:6px 4px 2px}
+.thumb{cursor:zoom-in;border-radius:4px;aspect-ratio:16/10;object-fit:cover;width:100%;background:var(--tag)}
+.gal{clear:both;margin:1.5em 0}.gal .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.gal figure{margin:0;background:var(--box);border:1px solid var(--line);border-radius:8px;padding:5px}
+.toc{display:inline-block;border:1px solid var(--line);background:var(--box);border-radius:8px;padding:10px 18px;margin:8px 0 12px;font-size:14px;max-width:100%}
+.toc b{display:block;margin-bottom:4px}.toc ol{margin:0;padding-left:20px}.toc a{text-decoration:none}
+.scale{clear:both;margin:14px 0 22px}.scale .bar{display:flex;height:46px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.scale .bar div{display:flex;align-items:center;justify-content:center;color:#fff;font:600 13px/1.1 Inter,sans-serif;text-align:center;padding:2px}
+.scale .ticks{display:flex;font-size:12px;color:var(--mute)}.scale .ticks div{text-align:center}
+.hits{list-style:none;padding:0}.hits li{padding:12px 0;border-bottom:1px solid var(--line)}
+.hits .pg{font-size:13px}mark{background:light-dark(#f6d9a8,#6b4a12);color:inherit}
+dialog{border:0;padding:0;background:#000;max-width:min(1100px,96vw);border-radius:8px}
+dialog::backdrop{background:#000c}dialog img{max-height:82vh;width:auto;margin:auto}
+dialog p{color:#ddd;font-size:14px;margin:0;padding:8px 12px}dialog button{position:absolute;top:6px;right:6px;min-width:44px;min-height:44px;font-size:20px;border:0;border-radius:8px;background:#000a;color:#fff;cursor:pointer}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav ul{position:static;display:flex;flex-wrap:wrap;gap:4px}nav .note{display:none}.ib,.fig{float:none;width:100%;margin:10px 0}}
+</style>
+<div class="wrap">
+<nav aria-label="Wiki pages"><ul id="toc"></ul><p class="note">Collected 13 Dec 2026 from the official Origins wiki, fandom (en, de, ru), the Japanese atwiki, wiki.gg, guides and the 1.7.1 server source. House pictures are Ashfall renders.</p></nav>
+<main id="page"><p>Loading…</p></main>
+</div>
+<dialog id="lb"><button id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+{
+const pages=JSON.parse(document.getElementById('data').textContent);
+const byId=Object.fromEntries(pages.map(p=>[p.id,p]));
+const nav=document.getElementById('toc'),main=document.getElementById('page'),q=document.getElementById('q');
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+nav.innerHTML=pages.map(p=>`<li><a href="#${p.id}" data-id="${p.id}">${p.title}</a></li>`).join('');
+const fixed={wikigg:'https://dayz.wiki.gg/wiki/Mod:DayZ_Origins','steam-de':'https://steamcommunity.com/sharedfiles/filedetails/?id=1235535258','survival-sandbox':'https://www.survival-sandbox.de/dayz-origins-bau-anleitungen/','salvation-faq':'https://dayzorigins.wordpress.com/','pcgamer-1.0':'https://www.pcgamer.com/dayz-origins-a-new-arma-2-zombie-survival-mod-inspired-by-dayz','pcgamer-1.5':'https://www.pcgamer.com/dayz-origins-mod-1-5-update-customisable-vehicles-player-built-camps-and-more','pcgamer-1.7.7':'https://www.pcgamer.com/dayz-origins-mod-update-1-7-7-adds-new-i-am-legend-inspired-area-and-er-ghosts',mp1st:'https://mp1st.com/news/dayz-origins-a-new-arm-ii-mod-based-on-dayz',gamestar:'https://www.gamestar.de/artikel/dayz-origins-das-bessere-dayz,3010056.html',atwiki:'https://w.atwiki.jp/arma2dayz/pages/233.html',joenilan:'https://github.com/joenilan/DayZOrigins',majorpain:'https://github.com/MajorPainage/Origins','joenilan-o':'https://github.com/joenilan/Origins'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function srcUrl(k,ref){
+ const r=ref.trim();
+ if(k==='F'){const m=r.match(/^(en|de|ru)\/(.+)$/);if(!m||m[2].includes('&lt;'))return '';return 'https://dayz-origins.fandom.com/'+(m[1]==='en'?'':m[1]+'/')+'wiki/'+encodeURIComponent(m[2].replace(/ /g,'_')).replace(/%2F/g,'/')}
+ if(k==='O'){if(r.includes('&lt;'))return '';return 'https://wiki.originsmod.info/index.php?title='+encodeURIComponent(r.replace(/&amp;/g,'&').replace(/ /g,'_'))}
+ if(k==='J'){if(/^\d+$/.test(r))return 'https://w.atwiki.jp/arma2dayz/pages/'+r+'.html';return fixed[r]||''}
+ if(k==='V'){const m=r.match(/^([\w-]{11})(?:@([\d.]+))?/);return m?'https://www.youtube.com/watch?v='+m[1]+(m[2]?'&t='+Math.floor(m[2])+'s':''):''}
+ return fixed[r.split(/\s/)[0]]||'';
+}
+const tags=h=>h.replace(/\[([FOJGWSNV]):([^\]\n<]{1,80})\]/g,(a,k,ref)=>{const u=srcUrl(k,ref);return u?`<a class="src" href="${u}">${k}:${ref}</a>`:`<a class="src" href="#sources">${k}:${ref}</a>`});
+const img=(n,cap)=>`<img class="thumb" src="img/${n}.jpg" alt="${esc(cap)}" data-cap="${esc(cap)}" loading="lazy">`;
+const label=n=>n.replace(/_/g,' ').replace(/\b(l\d)\b/,m=>m.toUpperCase()).replace(/^\w/,c=>c.toUpperCase());
+function infobox(b){
+ return `<aside class="ib"><h4>${esc(b.title)}</h4>${b.image?`<figure>${img(b.image,b.caption||'')}<figcaption>${esc(b.caption||'')}</figcaption></figure>`:''}<dl>${b.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${tags(esc(r[1]))}</dd>`).join('')}</dl></aside>`;
+}
+function scale(){
+ const bands=[['Bandit 4','#4a0d0a',10],['Bandit 3','#6e1610',10],['Bandit 2','#962018',8.5],['Bandit 1','#bf3a2a',8.5],['Survivor','#6b7568',6],['Hero 1','#7f7a2c',6],['Hero 2','#a3901f',8.5],['Hero 3','#c4a51a',10],['Hero 4','#d9b400',10]];
+ const ticks=['-35000','-25000','-15000','-6500','2000','2900','6500','15000','25000','35000'];
+ const tot=bands.reduce((s,b)=>s+b[2],0);
+ return `<div class="scale"><div class="bar">${bands.map(b=>`<div style="background:${b[1]};width:${b[2]/tot*100}%">${b[0]}</div>`).join('')}</div><div class="ticks">${ticks.map((t,i)=>`<div style="width:${i===0||i===ticks.length-1?(bands[0][2]/tot*50):((bands[i-1][2]+bands[i][2])/tot*50)}%">${t}</div>`).join('')}</div><figcaption style="font-size:12px;color:var(--mute)">Humanity bands, not to scale. Start 2500. [O:Humanity System]</figcaption></div>`;
+}
+function render(p){
+ let h=marked.parse(p.md,{gfm:true});
+ h=h.replace(/<code>[\s\S]*?<\/code>/g,m=>m.replace(/\[/g,'&#91;'));
+ h=tags(h);
+ h=h.replace(/href="(?:\.\.\/)?(?:origins-wiki\/|references\/)?([\w-]+)\.md(#[\w-]+)?"/g,(m,f)=>byId[f]?`href="#${f}"`:m);
+ h=h.replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,'</table></div>');
+ const first=h.indexOf('</h1>');
+ let top='';
+ if(p.infobox)top+=infobox(p.infobox);
+ if(p.scale)top+=tags(scale());
+ h=first>=0?h.slice(0,first+5)+top+h.slice(first+5):top+h;
+ for(const [head,ims,cap] of p.figures||[]){
+  const key=head.replace(/^#+\s*/,'');
+  const re=new RegExp('(<h[23][^>]*>'+key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[\\s\\S]*?</h[23]>)');
+  h=h.replace(re,`$1<figure class="fig"><div class="row">${ims.map(n=>img(n,cap)).join('')}</div><figcaption>${esc(cap)}</figcaption></figure>`);
+ }
+ if(p.gallery)h+=`<section class="gal"><h2>${esc(p.gallery_title||'Gallery')}</h2><div class="grid">${p.gallery.map(n=>`<figure>${img(n,label(n)+'. Ashfall render')}<figcaption>${esc(label(n))}</figcaption></figure>`).join('')}</div></section>`;
+ return h;
+}
+function addToc(){
+ const hs=[...main.querySelectorAll('h2')];
+ if(hs.length<4)return;
+ hs.forEach((x,i)=>x.id='s'+i);
+ const box=document.createElement('div');box.className='toc';
+ box.innerHTML='<b>Contents</b><ol>'+hs.map((x,i)=>`<li><a href="#s${i}" data-s="${i}">${esc(x.textContent)}</a></li>`).join('')+'</ol>';
+ const h1=main.querySelector('h1');
+ let after=h1;while(after&&after.nextElementSibling&&/^(ASIDE|DIV|FIGURE)$/.test(after.nextElementSibling.tagName)&&!after.nextElementSibling.classList.contains('tw'))after=after.nextElementSibling;
+ const firstP=main.querySelector('h1 ~ p');
+ (firstP||after||main.firstChild).after(box);
+}
+function show(id){
+ const p=byId[id]||pages[0];
+ for(const a of nav.querySelectorAll('a'))a.toggleAttribute('aria-current',a.dataset.id===p.id);
+ main.innerHTML=`<div class="crumb">DayZ Origins wiki › ${esc(p.title)}</div>`+render(p);
+ if(!main.querySelector('h1'))main.querySelector('.crumb').insertAdjacentHTML('afterend',`<h1>${esc(p.title)}</h1>`);
+ addToc();
+ document.title=p.title+' · DayZ Origins wiki';
+ scrollTo(0,0);
+}
+function search(term){
+ const t=term.trim().toLowerCase();
+ if(t.length<2){show(location.hash.slice(1));return}
+ const hits=[];
+ for(const p of pages)for(const line of p.md.split('\n'))if(line.toLowerCase().includes(t))hits.push({p,line});
+ const re=new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+ main.innerHTML=`<h1>Search results for “${esc(term)}”</h1><p>${hits.length} lines found.</p><ul class="hits">`+hits.slice(0,300).map(h=>`<li><div class="pg"><a href="#${h.p.id}">${esc(h.p.title)}</a></div>${esc(h.line.replace(/^[#\-|\s]+/,'')).replace(re,m=>'<mark>'+m+'</mark>')}</li>`).join('')+'</ul>';
+}
+main.addEventListener('click',e=>{
+ const s=e.target.closest('a[data-s]');if(s){e.preventDefault();document.getElementById('s'+s.dataset.s).scrollIntoView();return}
+ const t=e.target.closest('img.thumb');if(!t)return;
+ lbi.src=t.src;lbi.alt=t.alt;lbc.textContent=t.dataset.cap;try{lb.showModal()}catch(x){}
+});
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+q.addEventListener('input',()=>search(q.value));
+addEventListener('hashchange',()=>{if(/^s\d+$/.test(location.hash.slice(1)))return;q.value='';show(location.hash.slice(1))});
+show(location.hash.slice(1));
+}
+</script>
+</body></html>
