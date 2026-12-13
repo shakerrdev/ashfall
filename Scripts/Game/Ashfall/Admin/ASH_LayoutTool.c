@@ -179,7 +179,7 @@ class ASH_LayoutTool
 		return "View " + name;
 	}
 
-	static string Showcase(IEntity character, string name)
+	static string Showcase(IEntity character, string name, float distance = 12)
 	{
 		if (!character)
 			return "No character";
@@ -214,12 +214,12 @@ class ASH_LayoutTool
 		forward[1] = 0;
 		forward.Normalize();
 		BaseWorld world = character.GetWorld();
-		vector position = character.GetOrigin() + forward * 12;
+		vector position = character.GetOrigin() + forward * distance;
 		position[1] = world.GetSurfaceY(position[0], position[2]);
 
 		s_vOrigin = position;
 		s_fYaw = forward.ToYaw() + 90;
-		s_bAnchored = true;
+		s_bAnchored = distance >= 12;
 
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;

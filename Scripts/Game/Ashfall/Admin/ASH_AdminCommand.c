@@ -155,7 +155,10 @@ class ASH_AdminCommand : ScrServerCommand
 				return Ok(ASH_LayoutTool.View(ASH_AdminActions.GetCharacter(issuerId), args));
 			case "showcase":
 				if (args.Count() < 2)
-					return Err("Usage: #ash showcase <vehicle name>");
+					return Err("Usage: #ash showcase <vehicle name> [distance]");
+
+				if (args.Count() > 2)
+					return Ok(ASH_LayoutTool.Showcase(ASH_AdminActions.GetCharacter(issuerId), args[1], args[2].ToFloat()));
 
 				return Ok(ASH_LayoutTool.Showcase(ASH_AdminActions.GetCharacter(issuerId), args[1]));
 			case "fit":
