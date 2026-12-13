@@ -595,6 +595,10 @@ class ASH_AdminActions
 				return "{85337636900820D7}Prefabs/Structures/Ashfall/ASH_House_BanditL1_S1.et";
 			case "banditf":
 				return "{744ADD4EF39C7F43}Prefabs/Structures/Ashfall/ASH_House_BanditL1.et";
+			case "herok":
+				return "{179B457B49C8EC0F}Prefabs/Structures/Ashfall/ASH_House_HeroL1Kit.et";
+			case "banditk":
+				return "{B6075586AF7A973A}Prefabs/Structures/Ashfall/ASH_House_BanditL1Kit.et";
 			case "village":
 				return "{3E1F6B0507F1BDA4}Prefabs/Structures/Ashfall/ASH_House_Large.et";
 		}
