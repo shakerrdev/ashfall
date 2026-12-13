@@ -271,5 +271,5 @@ try:
     main()
     print("status: OK")
 except Exception:
-    traceback.print_exc()
+    traceback.print_exc(file=sys.stdout)
     print("status: FAIL")
