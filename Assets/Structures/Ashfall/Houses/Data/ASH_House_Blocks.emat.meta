@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{C589E5A9C97D5F7E}Assets/Structures/Ashfall/Houses/Data/ASH_House_Blocks.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

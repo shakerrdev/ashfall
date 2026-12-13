@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{3C133627979CE469}Assets/Structures/Ashfall/Houses/Data/ASH_House_FlagRed.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

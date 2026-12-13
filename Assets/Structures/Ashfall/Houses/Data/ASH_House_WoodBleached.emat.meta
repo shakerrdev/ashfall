@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{EAC4EDD1677A8316}Assets/Structures/Ashfall/Houses/Data/ASH_House_WoodBleached.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

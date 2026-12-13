@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{FCF838668F74C112}Assets/Structures/Ashfall/Houses/Data/ASH_House_Postcard.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

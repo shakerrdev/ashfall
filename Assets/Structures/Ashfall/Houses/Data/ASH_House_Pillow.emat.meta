@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{DA145B42AC1F1C27}Assets/Structures/Ashfall/Houses/Data/ASH_House_Pillow.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

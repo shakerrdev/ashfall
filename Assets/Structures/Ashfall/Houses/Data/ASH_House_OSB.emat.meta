@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{4688DE0FD6B1E8AE}Assets/Structures/Ashfall/Houses/Data/ASH_House_OSB.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

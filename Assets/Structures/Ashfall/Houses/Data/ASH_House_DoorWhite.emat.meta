@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{5B32B45CD9227AAD}Assets/Structures/Ashfall/Houses/Data/ASH_House_DoorWhite.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

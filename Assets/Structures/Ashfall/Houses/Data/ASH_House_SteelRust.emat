@@ -1,0 +1,21 @@
+MatPBRMulti {
+ Color_1 0.5 0.42 0.37 1
+ BCR_1 "{C5EEAF752073C75C}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_BCR.edds"
+ NMO_1 "{FD3614E7F90495C2}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_NMO.edds"
+ UVTransform_1 MatUVTransform "{6201ECF01CB886F2}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_1 2
+ Metalness_1 0.3
+ Enabled_2 1
+ Color_2 0.25 0.24 0.23 1
+ BCR_2 "{FA742FE6A11B2766}Assets/_SharedData/Metal/ST_Steel_Base_01_BCR.edds"
+ NMO_2 "{C2AC9474786C75F8}Assets/_SharedData/Metal/ST_Steel_Base_01_NMO.edds"
+ MaskSharpness_2 1.2
+ MaskOffset_2 0.5
+ Mask_2 "{441DC3A3D68D971E}Assets/_SharedData/DetailMask/ST_Metal_Peel_01_Mask1.edds"
+ MaskUVScale_2 0.5
+ Roughness_2 2
+ Metalness_2 0.1
+}

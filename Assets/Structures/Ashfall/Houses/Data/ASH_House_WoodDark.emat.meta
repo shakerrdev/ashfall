@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{0B473CB1346322A2}Assets/Structures/Ashfall/Houses/Data/ASH_House_WoodDark.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

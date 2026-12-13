@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{E8FB2653BE064023}Assets/Structures/Ashfall/Houses/Data/ASH_House_Cable.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

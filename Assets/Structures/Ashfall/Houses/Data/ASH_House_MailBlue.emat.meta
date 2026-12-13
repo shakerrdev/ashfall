@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{091CB53C15EB4E86}Assets/Structures/Ashfall/Houses/Data/ASH_House_MailBlue.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

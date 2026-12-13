@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{DFD1815AE61A2653}Assets/Structures/Ashfall/Houses/Data/ASH_House_WoodFurniture.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

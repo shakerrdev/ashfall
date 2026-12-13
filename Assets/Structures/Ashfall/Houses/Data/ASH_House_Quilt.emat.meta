@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{D90694402643A936}Assets/Structures/Ashfall/Houses/Data/ASH_House_Quilt.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

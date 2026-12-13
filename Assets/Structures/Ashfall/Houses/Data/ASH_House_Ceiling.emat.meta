@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{E327B2C70F09378A}Assets/Structures/Ashfall/Houses/Data/ASH_House_Ceiling.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

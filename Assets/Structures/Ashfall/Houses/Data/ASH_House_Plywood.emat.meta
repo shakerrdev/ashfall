@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{06D4363C6F09C836}Assets/Structures/Ashfall/Houses/Data/ASH_House_Plywood.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

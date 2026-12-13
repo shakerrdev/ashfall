@@ -1,0 +1,31 @@
+MatPBRMulti {
+ Color_1 0.74 0.72 0.67 1
+ BCR_1 "{BB440784A103CB06}Assets/_SharedData/Metal/ST_MetalPaint_Coated_1m_BCR.edds"
+ NMO_1 "{839CBC1678749998}Assets/_SharedData/Metal/ST_MetalPaint_Coated_1m_NMO.edds"
+ UVTransform_1 MatUVTransform "{8E9B701C5F0AB017}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_1 1.5
+ Metalness_1 0.2
+ Enabled_2 1
+ Color_2 0.45 0.25 0.14 1
+ BCR_2 "{C5EEAF752073C75C}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_BCR.edds"
+ NMO_2 "{FD3614E7F90495C2}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_NMO.edds"
+ MaskSharpness_2 2.2
+ MaskOffset_2 0.48
+ Mask_2 "{A585D759C4C68372}Assets/_SharedData/DetailMask/ST_Rust_02_Mask1.edds"
+ MaskUVScale_2 0.5
+ Roughness_2 2
+ Metalness_2 0.1
+ Enabled_3 1
+ Color_3 0.4 0.24 0.14 1
+ BCR_3 "{C5EEAF752073C75C}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_BCR.edds"
+ NMO_3 "{FD3614E7F90495C2}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_NMO.edds"
+ MaskSharpness_3 1.4
+ MaskOffset_3 0.5
+ Mask_3 "{68CF530039E6EFAD}Assets/_SharedData/DetailMask/ST_Leaks_02_Mask1.edds"
+ MaskUVScale_3 0.5
+ Roughness_3 2
+ Metalness_3 0.1
+}

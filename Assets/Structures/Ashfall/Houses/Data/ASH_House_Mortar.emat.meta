@@ -1,0 +1,13 @@
+MetaFileClass {
+ Name "{2E28A8D55168A0F1}Assets/Structures/Ashfall/Houses/Data/ASH_House_Mortar.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
