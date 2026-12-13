@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.42 0.37 0.3 1.0
+ BCR_1 "{16DE4E86EFB365EA}Assets/_SharedData/Metal/ST_Lighthouse_PaintedMetal_Rusted_BCR.edds" 
+ NMO_1 "{E612484F08A45E18}Assets/_SharedData/Metal/ST_Lighthouse_PaintedMetal_Rusted_NMO.edds" 
+ UVTransform_1 MatUVTransform "{4CF980011800277B}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_1 1.6
+}
