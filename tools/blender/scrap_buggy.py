@@ -137,7 +137,7 @@ def collider_from(name, usage, mat, verts, hull):
     points = [bm.verts.new(v) for v in verts]
     if hull:
         result = bmesh.ops.convex_hull(bm, input=points)
-        bmesh.ops.delete(bm, geom=[g for g in result["geom_interior"] + result["geom_unused"] if isinstance(g, bmesh.types.BMVert)], context="VERTS")
+        bmesh.ops.delete(bm, geom=list({g for g in result["geom_interior"] + result["geom_unused"] if isinstance(g, bmesh.types.BMVert)}), context="VERTS")
     bm.to_mesh(obj.data)
     bm.free()
     return obj
