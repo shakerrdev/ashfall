@@ -62,13 +62,17 @@ P = {
     "gate_herol1": ("GenericEntity", "@ASH_P_HeroL1_Gate"),
     "gate_banditl1": ("GenericEntity", "@ASH_P_BanditL1_Gate"),
 }
+for _p in ("HeroL2", "BanditL2", "HeroL3", "BanditL3"):
+    P[f"model_{_p.lower()}"] = ("GenericEntity", f"@ASH_P_{_p}")
+    P[f"door_{_p.lower()}"] = ("GenericEntity", f"@ASH_P_{_p}_Door")
+    P[f"gate_{_p.lower()}"] = ("GenericEntity", f"@ASH_P_{_p}_Gate")
 
 MODELS = "Assets/Structures/Ashfall/Houses"
-INHERITED_HIERARCHY = {"door_herol1", "door_banditl1", "gate_herol1", "gate_banditl1"}
+INHERITED_HIERARCHY = {f"{kind}_{p}" for kind in ("door", "gate") for p in ("herol1", "banditl1", "herol2", "banditl2", "herol3", "banditl3")}
 DIMENSIONS = json.loads((ROOT / "tools" / "blender" / "house_dimensions.json").read_text())
 
 LENGTHS = {"tin_green": 3.06, "fence1_2": 2.06, "fence3_2": 2.01, "green2": 2.04, "green4": 4.07, "plank2": 2.06, "plank4": 4.06, "tin3": 3.06, "rust3": 3.06}
-GATES = {"gate_rust", "gate_plank5", "gate_rust_big", "gate_green4", "fence1_gate", "fence3_gate", "gate_herol1", "gate_banditl1"}
+GATES = {"gate_rust", "gate_plank5", "gate_rust_big", "gate_green4", "fence1_gate", "fence3_gate", "gate_herol1", "gate_banditl1", "gate_herol2", "gate_banditl2", "gate_herol3", "gate_banditl3"}
 WALLS = {"tin_green", "fence1_2", "fence3_2", "fence1_gate", "fence3_gate", "green2", "green4", "plank2", "plank4", "tin3", "rust3", "gate_rust", "gate_plank5", "gate_rust_big", "gate_green4", "door_weathered", "door_plain"}
 
 FLOOR_TOP = 0.24
@@ -207,7 +211,7 @@ def model_part_prefabs():
     for d in DIMENSIONS.values():
         p = d["prefab"]
         parts[f"ASH_P_{p}"] = static_model(f"ASH_House_{p}", True)
-        parts[f"ASH_P_{p}_Door"] = door_part(f"ASH_House_{p}_Door", METAL_DOOR if d["style"] == "hero" else WOODEN_DOOR, d["door_w"], d["door_h"])
+        parts[f"ASH_P_{p}_Door"] = door_part(f"ASH_House_{p}_Door", WOODEN_DOOR if d["style"] in ("bandit", "aframe") else METAL_DOOR, d["door_w"], d["door_h"])
         parts[f"ASH_P_{p}_Gate"] = door_part(f"ASH_House_{p}_Gate", WOODEN_DOOR, d["gate"][1] - d["gate"][0], 1.3)
     return parts
 
@@ -367,8 +371,8 @@ def model_parts(d):
     ]
     for x, y, yaw in d["hedgehogs"]:
         parts.append(piece("model_hedgehog", x, 0, y, yaw, 0, 2))
-    roof = d["floor"] + d["wall_h"] + 0.06 + d["roof_slope"] * 0.5
-    for x, y, yaw in d["roof_hedgehogs"]:
+    roof = d["floor"] + d["wall_h"] + 0.06 + d.get("roof_slope", 0.0) * 0.5
+    for x, y, yaw in d.get("roof_hedgehogs", []):
         parts.append(piece("model_hedgehog", x, round(roof, 3), y, yaw, 0, 2))
     gap = (gx0, gx1)
     for a, b in ((x0, gap[0]), (gap[1], x1)):
@@ -387,7 +391,7 @@ def model_house(key, kind):
         "name": f"ASH_House_{d['prefab']}",
         "type": kind,
         "parts": lambda d=d: model_parts(d),
-        "root_xob": xob("ASH_House_Foundation"),
+        "root_xob": xob(f"ASH_House_{d['prefab']}_Foundation" if d.get("own_foundation") else "ASH_House_Foundation"),
         "yard_half": (max(-x0, x1) + 0.8, max(-y0, y1) + 0.8),
         "contexts": [
             ("ash_gate", (round((d["gate"][0] + d["gate"][1]) / 2, 3), 1.3, y1 + 0.5), 2.5),
@@ -399,6 +403,10 @@ def model_house(key, kind):
 HOUSES = [
     model_house("hero_l1", "HeroL1"),
     model_house("bandit_l1", "BanditL1"),
+    model_house("hero_l2", "HeroL2"),
+    model_house("bandit_l2", "BanditL2"),
+    model_house("hero_l3", "HeroL3"),
+    model_house("bandit_l3", "BanditL3"),
     {"name": "ASH_House_HeroL1Kit", "type": "HeroL1", "parts": hero_l1},
     {"name": "ASH_House_BanditL1Kit", "type": "BanditL1", "parts": bandit_l1},
 ]
