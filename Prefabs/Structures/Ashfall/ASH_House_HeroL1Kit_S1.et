@@ -105,7 +105,6 @@ GenericEntity {
     }
    }
    coords -1.93 0.13 0
-   placement none
    angleY 90
   }
   GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
@@ -119,7 +118,6 @@ GenericEntity {
     }
    }
    coords 0 0.13 0
-   placement none
    angleY 90
   }
   GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
@@ -133,7 +131,6 @@ GenericEntity {
     }
    }
    coords 1.93 0.13 0
-   placement none
    angleY 90
   }
  }

@@ -64,6 +64,7 @@ P = {
 }
 
 MODELS = "Assets/Structures/Ashfall/Houses"
+INHERITED_HIERARCHY = {"door_herol1", "door_banditl1", "gate_herol1", "gate_banditl1"}
 DIMENSIONS = json.loads((ROOT / "tools" / "blender" / "house_dimensions.json").read_text())
 
 LENGTHS = {"tin_green": 3.06, "fence1_2": 2.06, "fence3_2": 2.01, "green2": 2.04, "green4": 4.07, "plank2": 2.06, "plank4": 4.06, "tin3": 3.06, "rust3": 3.06}
@@ -452,7 +453,13 @@ def child(owner, index, part):
             "     CanClimbOver 0",
             "    }",
         ]
-    if cls != "StaticModelEntity":
+    if part["kind"] in INHERITED_HIERARCHY:
+        lines += [
+            '    Hierarchy "{7642683606C70747}" {',
+            "     Enabled 1",
+            "    }",
+        ]
+    elif cls != "StaticModelEntity":
         lines += [
             f'    Hierarchy "{{{hex_id(owner, "hierarchy", index)}}}" {{',
             "     Enabled 1",
@@ -461,8 +468,9 @@ def child(owner, index, part):
     lines += [
         "   }",
         f'   coords {part["x"]:g} {part["y"]:g} {part["z"]:g}',
-        "   placement none",
     ]
+    if cls != "GenericEntity":
+        lines.append("   placement none")
     if part["pitch"]:
         lines.append(f'   angleX {part["pitch"]:g}')
     if part["yaw"]:
@@ -601,7 +609,8 @@ def write_parts():
         if isinstance(extra, str):
             extra = material_swap(*extra[1:].split("|"))
         head = f'{cls} : "{base}" {{' if base else f"{cls} {{"
-        lines = [head, f' ID "{hex_id(name, "root")}"'] + extra + [" placement none", "}"]
+        tail = [] if cls == "GenericEntity" else [" placement none"]
+        lines = [head, f' ID "{hex_id(name, "root")}"'] + extra + tail + ["}"]
         (folder / f"{name}.et").write_text("\n".join(lines) + "\n", newline="\n")
         meta_path = folder / f"{name}.et.meta"
         if not meta_path.exists():

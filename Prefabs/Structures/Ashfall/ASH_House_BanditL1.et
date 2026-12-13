@@ -102,27 +102,24 @@ GenericEntity {
     }
    }
    coords 0 0 0
-   placement none
   }
   GenericEntity : "{6C796F0A4431B396}Prefabs/Structures/Ashfall/Parts/ASH_P_BanditL1_Door.et" {
    ID "2DE24ABBA95D680A"
    components {
-    Hierarchy "{36FB4745C184BBD2}" {
+    Hierarchy "{7642683606C70747}" {
      Enabled 1
     }
    }
    coords -1.04 0.25 1.5
-   placement none
   }
   GenericEntity : "{F03D93349D0119D0}Prefabs/Structures/Ashfall/Parts/ASH_P_BanditL1_Gate.et" {
    ID "2E20F81DCEE0590F"
    components {
-    Hierarchy "{0C0B9FC60BF76209}" {
+    Hierarchy "{7642683606C70747}" {
      Enabled 1
     }
    }
    coords -1.255 0 3.64
-   placement none
   }
   GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
    ID "A245519B7AA8A82F"
@@ -132,7 +129,6 @@ GenericEntity {
     }
    }
    coords -4.9 0 3.1
-   placement none
    angleY 35
   }
   GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
@@ -143,7 +139,6 @@ GenericEntity {
     }
    }
    coords -4.85 0 0.1
-   placement none
    angleY 80
   }
   GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
@@ -154,7 +149,6 @@ GenericEntity {
     }
    }
    coords -4.9 0 -3
-   placement none
    angleY 25
   }
   GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
@@ -165,7 +159,6 @@ GenericEntity {
     }
    }
    coords -1.5 0 -4.2
-   placement none
    angleY 55
   }
   GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
@@ -176,7 +169,6 @@ GenericEntity {
     }
    }
    coords 1.4 0 -4.15
-   placement none
    angleY 15
   }
   GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
@@ -187,7 +179,6 @@ GenericEntity {
     }
    }
    coords 4.9 0 -3.2
-   placement none
    angleY 70
   }
   GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
@@ -198,7 +189,6 @@ GenericEntity {
     }
    }
    coords 4.9 0 0
-   placement none
    angleY 40
   }
   GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
@@ -209,7 +199,6 @@ GenericEntity {
     }
    }
    coords 4.95 0 3.3
-   placement none
    angleY 10
   }
   GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
@@ -220,7 +209,6 @@ GenericEntity {
     }
    }
    coords 2.6 0 4.65
-   placement none
    angleY 65
   }
   GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
@@ -231,7 +219,6 @@ GenericEntity {
     }
    }
    coords -3 0 4.7
-   placement none
    angleY 20
   }
   GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
@@ -242,7 +229,6 @@ GenericEntity {
     }
    }
    coords -0.5 0 4.8
-   placement none
    angleY 45
   }
   ASH_InvisibleWall {

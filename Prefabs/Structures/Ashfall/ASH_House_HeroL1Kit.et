@@ -105,7 +105,6 @@ GenericEntity {
     }
    }
    coords -1.93 0.13 0
-   placement none
    angleY 90
   }
   GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
@@ -119,7 +118,6 @@ GenericEntity {
     }
    }
    coords 0 0.13 0
-   placement none
    angleY 90
   }
   GenericEntity : "{C1B7AB00FF7C1424}Prefabs/Props/Industrial/ConcretePanel_01_A.et" {
@@ -133,7 +131,6 @@ GenericEntity {
     }
    }
    coords 1.93 0.13 0
-   placement none
    angleY 90
   }
   SCR_DestructibleEntity : "{683B96065DC66AA6}Prefabs/Structures/Ashfall/Parts/ASH_P_TinGreen.et" {
@@ -302,7 +299,6 @@ GenericEntity {
     }
    }
    coords 1.53 0.24 1.53
-   placement none
   }
   GenericEntity : "{BCB9A6D9774D4744}Prefabs/Structures/Ashfall/Parts/ASH_P_RoofGreen.et" {
    ID "E7F2A16B35A7176D"
@@ -312,7 +308,6 @@ GenericEntity {
     }
    }
    coords -1.93 2.83 0
-   placement none
    angleY 90
   }
   GenericEntity : "{BCB9A6D9774D4744}Prefabs/Structures/Ashfall/Parts/ASH_P_RoofGreen.et" {
@@ -323,7 +318,6 @@ GenericEntity {
     }
    }
    coords 0 2.83 0
-   placement none
    angleY 90
   }
   GenericEntity : "{BCB9A6D9774D4744}Prefabs/Structures/Ashfall/Parts/ASH_P_RoofGreen.et" {
@@ -334,7 +328,6 @@ GenericEntity {
     }
    }
    coords 1.93 2.83 0
-   placement none
    angleY 90
   }
   SCR_DestructibleEntity : "{F73B3CF3E29A1ED8}Prefabs/Structures/Walls/Wooden/WoodenFence_03/WoodenFence_03_2m.et" {
@@ -833,7 +826,6 @@ GenericEntity {
     }
    }
    coords -1.9 0.24 -0.75
-   placement none
   }
   GenericEntity : "{0164749D6EAA4518}Prefabs/Props/Furniture/Bed_01.et" {
    ID "7D8A704FC18249BC"
@@ -843,7 +835,6 @@ GenericEntity {
     }
    }
    coords -0.6 0.24 -0.75
-   placement none
   }
   GenericEntity : "{934C28C99D732BDD}Prefabs/Props/Furniture/CabinetMetal_01_olive_V1.et" {
    ID "4668466C82CFEE7B"
@@ -853,7 +844,6 @@ GenericEntity {
     }
    }
    coords 2.15 0.24 -0.9
-   placement none
    angleY -90
   }
   GenericEntity : "{CFFEB23FBEA00322}Prefabs/Props/Military/Sandbags/Sandbag_01_short_burlap.et" {
@@ -864,7 +854,6 @@ GenericEntity {
     }
    }
    coords -1.6 0 2.5
-   placement none
   }
   GenericEntity : "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et" {
    ID "722040A79A897692"
@@ -874,7 +863,6 @@ GenericEntity {
     }
    }
    coords -3.4 0 2.6
-   placement none
    angleY 90
   }
   GenericEntity : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et" {
@@ -885,7 +873,6 @@ GenericEntity {
     }
    }
    coords -3.4 0.83 2.6
-   placement none
    angleY 10
   }
   GenericEntity : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
@@ -896,7 +883,6 @@ GenericEntity {
     }
    }
    coords 3.7 0 -3.6
-   placement none
   }
   GenericEntity : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
    ID "71EDD667467A7342"
@@ -906,7 +892,6 @@ GenericEntity {
     }
    }
    coords 3.7 0 -2.9
-   placement none
    angleY 40
   }
   GenericEntity : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
@@ -917,7 +902,6 @@ GenericEntity {
     }
    }
    coords -3.6 0 -3.4
-   placement none
    angleY 15
   }
  }
