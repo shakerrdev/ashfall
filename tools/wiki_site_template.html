@@ -63,11 +63,52 @@ dialog::backdrop{background:#000c}dialog img{max-height:82vh;width:auto;margin:a
 dialog p{color:#ddd;font-size:14px;margin:0;padding:8px 12px}dialog button{position:absolute;top:6px;right:6px;min-width:44px;min-height:44px;font-size:20px;border:0;border-radius:8px;background:#000a;color:#fff;cursor:pointer}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav ul{position:static;display:flex;flex-wrap:wrap;gap:4px}nav .note{display:none}.ib,.fig{float:none;width:100%;margin:10px 0}}
 </style>
+<style>
+.viz{clear:both;margin:18px 0 24px;border:1px solid var(--line);background:var(--box);border-radius:10px;padding:14px 16px}
+.viz h3{margin:0 0 10px;font-size:19px}
+.viz .note{font-size:12px;color:var(--mute);margin-top:10px}
+.viz{--pos:light-dark(#257de0,#338ced);--neg:light-dark(#f47230,#e76624);--mid:light-dark(#efefef,#383838);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--grid:light-dark(#e7e7e7,#303030);--axis:light-dark(#c2c2c2,#474747)}
+.hb{display:grid;grid-template-columns:minmax(90px,max-content) minmax(0,1fr);gap:4px 10px;align-items:center;font-size:13px}
+.hb .lab{text-align:right;color:var(--ink)}
+.hb .trk{position:relative;height:22px}
+.hb .trk .zero{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--axis)}
+.hb .b{position:absolute;top:3px;height:16px;border-radius:0 4px 4px 0}
+.hb .b.n{border-radius:4px 0 0 4px}
+.hb .v{position:absolute;top:2px;font-size:12px;color:var(--mute);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);margin:0 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.gb .grp{display:flex;flex-direction:column;gap:2px}
+.gb .grp .b{position:relative;top:0;height:9px}
+.gb .trk{height:auto;padding:3px 0}
+.gb .row2{position:relative;height:10px}
+.hm{border-collapse:separate;border-spacing:2px;font-size:12px;width:auto}
+.hm th,.hm td{border:0;padding:6px 8px;text-align:center;white-space:nowrap}
+.hm th{background:none;color:var(--mute);font-weight:600}
+.hm td{border-radius:4px;font-variant-numeric:tabular-nums;color:light-dark(#191919,#efefef)}
+.hm td.k{color:#fff}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:st}
+.steps li{position:relative;border:1px solid var(--line);border-radius:8px;padding:10px 12px 10px 44px;background:var(--panel);font-size:14px;line-height:1.45;max-width:none}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font:700 13px/24px Inter,sans-serif;text-align:center}
+.steps b{display:block;font-family:"Archivo Narrow",sans-serif;font-size:17px}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--axis)}
+.tl li{position:relative;margin:0 0 12px;padding-left:6px;max-width:none}
+.tl li::before{content:"";position:absolute;left:-26px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--acc);border:2px solid var(--box)}
+.tl b{font-family:"Archivo Narrow",sans-serif;font-size:18px;margin-right:8px}.tl small{color:var(--mute)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.vid{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.vid .th{position:relative;aspect-ratio:16/9;background:#141a15 linear-gradient(135deg,#26332a,#0e120f);display:flex;align-items:center;justify-content:center}
+.vid .th svg{width:56px;height:40px}
+.vid .th span{position:absolute;left:8px;bottom:6px;font:600 11px Inter,sans-serif;color:#cfd6c9;letter-spacing:.04em}
+.vid .t{padding:8px 10px;font-size:14px;font-weight:600;line-height:1.35}
+.vid:hover .t{color:var(--acc)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--bar);color:var(--barink);font-size:12px;padding:5px 8px;border-radius:6px;display:none;max-width:260px}
+.viz [data-tip]{cursor:default}
+</style>
 <div class="wrap">
 <nav aria-label="Wiki pages"><ul id="toc"></ul><p class="note">Collected 13 Dec 2026 from the official Origins wiki, fandom (en, de, ru), the Japanese atwiki, wiki.gg, guides and the 1.7.1 server source. House pictures are Ashfall renders.</p></nav>
 <main id="page"><p>Loading…</p></main>
 </div>
-<dialog id="lb"><button id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+<div id="tip" role="tooltip"></div><dialog id="lb"><button id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
 <script id="data" type="application/json">__DATA__</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script>
@@ -99,6 +140,64 @@ function scale(){
  const tot=bands.reduce((s,b)=>s+b[2],0);
  return `<div class="scale"><div class="bar">${bands.map(b=>`<div style="background:${b[1]};width:${b[2]/tot*100}%">${b[0]}</div>`).join('')}</div><div class="ticks">${ticks.map((t,i)=>`<div style="width:${i===0||i===ticks.length-1?(bands[0][2]/tot*50):((bands[i-1][2]+bands[i][2])/tot*50)}%">${t}</div>`).join('')}</div><figcaption style="font-size:12px;color:var(--mute)">Humanity bands, not to scale. Start 2500. [O:Humanity System]</figcaption></div>`;
 }
+
+const fmt=v=>(v>0?'+':'')+Number(v).toLocaleString('en-US');
+const num=v=>Number(v).toLocaleString('en-US');
+function vizBars(v){
+ const vals=v.items.map(i=>i[1]),hasNeg=vals.some(x=>x<0),hasPos=vals.some(x=>x>0);
+ const max=v.max||Math.max(...vals.map(Math.abs))||1;
+ const zero=hasNeg&&hasPos?50:(hasNeg?92:0);
+ const sign=hasNeg;
+ return `<div class="hb">${v.items.map(([l,x])=>{const w=Math.abs(x)/max*(hasNeg&&hasPos?40:84);const neg=x<0;
+  const left=neg?zero-w:zero;const tip=`${l}: ${sign?fmt(x):num(x)} ${v.unit||''}`;
+  const vl=neg?`right:${100-left+1}%`:`left:${left+w+1}%`;
+  return `<div class="lab">${esc(l)}</div><div class="trk" data-tip="${esc(tip)}">${hasNeg&&hasPos?`<div class="zero" style="left:${zero}%"></div>`:''}<div class="b${neg?' n':''}" style="left:${left}%;width:${Math.max(w,.4)}%;background:var(${neg?'--neg':'--pos'})"></div><div class="v" style="${vl}">${sign?fmt(x):num(x)}${v.unit&&v.unit.length<4?' '+esc(v.unit):''}</div></div>`}).join('')}</div>`;
+}
+function vizGrouped(v){
+ const max=Math.max(...v.rows.flatMap(r=>r[1]))||1;
+ const leg=`<div class="legend">${v.series.map((n,i)=>`<span><i style="background:var(--s${i+1})"></i>${esc(n)}</span>`).join('')}</div>`;
+ return leg+`<div class="hb gb">${v.rows.map(([l,xs])=>`<div class="lab">${esc(l)}</div><div class="trk">${xs.map((x,i)=>`<div class="row2" data-tip="${esc(l+', '+v.series[i]+': '+num(x))}"><div class="b" style="left:0;width:${x/max*84}%;background:var(--s${i+1})"></div><div class="v" style="left:${x/max*84+1}%;top:-3px;font-size:11px">${x?num(x):''}</div></div>`).join('')}</div>`).join('')}</div>`;
+}
+function vizMatrix(v){
+ const max=Math.max(...v.rows.flatMap(r=>r[1].map(Math.abs)))||1;
+ const cell=x=>{const t=Math.abs(x)/max,c=x<0?'var(--neg)':'var(--pos)';const pct=Math.round(15+t*85);
+  return `<td class="${t>.55?'k':''}" style="background:color-mix(in oklab,${x===0?'var(--mid)':c} ${x===0?100:pct}%,var(--mid))" data-tip="${esc(fmt(x))}">${x===0?'0':fmt(x)}</td>`};
+ return `<div class="tw"><table class="hm"><thead><tr><th>${esc(v.rowlabel)} ↓ / ${esc(v.collabel)} →</th>${v.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${v.rows.map(([l,xs])=>`<tr><th>${esc(l)}</th>${xs.map((x,i)=>cell(x).replace('data-tip="',`data-tip="${esc(l)} kills ${esc(v.cols[i])}: `)).join('')}</tr>`).join('')}</tbody></table></div><div class="legend" style="margin-top:8px"><span><i style="background:var(--neg)"></i>loses humanity</span><span><i style="background:var(--mid);border:1px solid var(--axis)"></i>no change</span><span><i style="background:var(--pos)"></i>gains humanity</span></div>`;
+}
+const play='<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2 0 34 0 34 0S12.8 0 7.5 1.7a8.6 8.6 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.6 8.6 0 0 0 6 6C12.8 48 34 48 34 48s21.2 0 26.5-1.7a8.6 8.6 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#c4302b"/><path d="M27 34l18-10-18-10z" fill="#fff"/></svg>';
+function vizVideos(v){
+ return `<div class="vids">${v.items.map(([id,t])=>`<a class="vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener"><div class="th">${play}<span>YOUTUBE</span></div><div class="t">${esc(t)}</div></a>`).join('')}</div>`;
+}
+function viz(v){
+ let body='';
+ if(v.kind==='bars')body=vizBars(v);
+ else if(v.kind==='grouped')body=vizGrouped(v);
+ else if(v.kind==='matrix')body=vizMatrix(v);
+ else if(v.kind==='videos')body=vizVideos(v);
+ else if(v.kind==='steps')body=`<ol class="steps">${v.items.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ol>`;
+ else if(v.kind==='timeline')body=`<ol class="tl">${v.items.map(([a,d,b])=>`<li><b>${esc(a)}</b>${d?`<small>${esc(d)}</small>`:''}<div>${esc(b)}</div></li>`).join('')}</ol>`;
+ return `<section class="viz viz-${v.kind}"><h3>${esc(v.title)}</h3>${body}${v.note?`<div class="note">${tags(esc(v.note))}</div>`:''}</section>`;
+}
+function placeViz(h,p){
+ const top=[],end=[];
+ for(const v of p.visuals||[]){
+  const html=viz(v);
+  if(v.at==='top')top.push(html);
+  else if(v.at==='end')end.push(html);
+  else{
+   const key=v.at.replace(/^#+\s*/,'').replace(/&/g,'&amp;');
+   const i=h.search(new RegExp('<h2[^>]*>'+key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+   if(i<0){end.push(html);continue}
+   const next=h.slice(i+4).search(/<h2[\s>]/);
+   const at=next<0?h.length:i+4+next;
+   h=h.slice(0,at)+html+h.slice(at);
+  }
+ }
+ if(top.length){const j=h.search(/<h2[\s>]/);h=j<0?h+top.join(''):h.slice(0,j)+top.join('')+h.slice(j)}
+ return h+end.join('');
+}
+const tip=document.getElementById('tip');
+document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.viz [data-tip]');if(!t){tip.style.display='none';return}tip.textContent=t.dataset.tip;tip.style.display='block';const r=tip.getBoundingClientRect();tip.style.left=Math.min(e.clientX+14,innerWidth-r.width-8)+'px';tip.style.top=(e.clientY+16)+'px'});
 function render(p){
  let h=marked.parse(p.md,{gfm:true});
  h=h.replace(/<code>[\s\S]*?<\/code>/g,m=>m.replace(/\[/g,'&#91;'));
@@ -115,6 +214,7 @@ function render(p){
   const re=new RegExp('(<h[23][^>]*>'+key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[\\s\\S]*?</h[23]>)');
   h=h.replace(re,`$1<figure class="fig"><div class="row">${ims.map(n=>img(n,cap)).join('')}</div><figcaption>${esc(cap)}</figcaption></figure>`);
  }
+ h=placeViz(h,p);
  if(p.gallery)h+=`<section class="gal"><h2>${esc(p.gallery_title||'Gallery')}</h2><div class="grid">${p.gallery.map(n=>`<figure>${img(n,label(n)+'. Ashfall render')}<figcaption>${esc(label(n))}</figcaption></figure>`).join('')}</div></section>`;
  return h;
 }
