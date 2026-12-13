@@ -5,8 +5,11 @@ class ASH_PlayerStatsComponentClass : ScriptComponentClass
 class ASH_PlayerStatsComponent : ScriptComponent
 {
 	static const int HUMANITY_START = 2500;
-	static const int HUMANITY_BANDIT = -2000;
-	static const int HUMANITY_HERO = 5000;
+	static const ref array<int> HERO_LEVELS = {2900, 6500, 15000, 25000};
+	static const ref array<int> BANDIT_LEVELS = {2000, -6500, -15000, -25000};
+	static const ref array<int> ZOMBIE_HUMANITY_HERO = {20, 15, 8, 3, 0};
+	static const ref array<int> ZOMBIE_HUMANITY_BANDIT = {20, 5, 5, 5, 0};
+	static const int ZOMBIE_HUMANITY_BATCH = 15;
 
 	[RplProp()]
 	protected int m_iHumanity = HUMANITY_START;
@@ -101,21 +104,55 @@ class ASH_PlayerStatsComponent : ScriptComponent
 
 	bool IsBandit()
 	{
-		return m_iHumanity <= HUMANITY_BANDIT;
+		return GetBanditLevel() > 0;
 	}
 
 	bool IsHero()
 	{
-		return m_iHumanity >= HUMANITY_HERO;
+		return GetHeroLevel() > 0;
+	}
+
+	int GetHeroLevel()
+	{
+		return HeroLevelOf(m_iHumanity);
+	}
+
+	int GetBanditLevel()
+	{
+		return BanditLevelOf(m_iHumanity);
+	}
+
+	static int HeroLevelOf(int humanity)
+	{
+		int level;
+		foreach (int threshold : HERO_LEVELS)
+		{
+			if (humanity >= threshold)
+				level++;
+		}
+
+		return level;
+	}
+
+	static int BanditLevelOf(int humanity)
+	{
+		int level;
+		foreach (int threshold : BANDIT_LEVELS)
+		{
+			if (humanity < threshold)
+				level++;
+		}
+
+		return level;
 	}
 
 	string GetStanding()
 	{
 		if (IsBandit())
-			return "Bandit";
+			return string.Format("Bandit L%1", GetBanditLevel());
 
 		if (IsHero())
-			return "Hero";
+			return string.Format("Hero L%1", GetHeroLevel());
 
 		return "Survivor";
 	}
@@ -163,6 +200,9 @@ class ASH_PlayerStatsComponent : ScriptComponent
 		else if (IsHero())
 			text = "You are known for protecting survivors. You heal faster and start with more supplies.";
 
+		if (GetHeroLevel() > 1 || GetBanditLevel() > 1)
+			text = "Your level unlocks bigger houses.";
+
 		ShowMessage("You are now a " + after, text);
 	}
 
@@ -178,6 +218,15 @@ class ASH_PlayerStatsComponent : ScriptComponent
 	{
 		m_iZombieKills++;
 		Replication.BumpMe();
+		if (m_iZombieKills % ZOMBIE_HUMANITY_BATCH == 0)
+		{
+			int perKill = ZOMBIE_HUMANITY_HERO[GetHeroLevel()];
+			if (IsBandit())
+				perKill = ZOMBIE_HUMANITY_BANDIT[GetBanditLevel()];
+
+			if (perKill > 0)
+				AddHumanity(perKill * ZOMBIE_HUMANITY_BATCH);
+		}
 	}
 
 	void AddMurder()
