@@ -1,0 +1,36 @@
+GenericEntity : "{72A74605EEEF1A8D}Prefabs/Structures/BuildingParts/Doors/Door_Metal_01_RIGHT_EXT_COV_B.et" {
+ ID "AECEDEDEA08C5EB7"
+ components {
+  DoorComponent "{221C667A9F7D4B69}" {
+   SoundPoints {
+    SoundPointEventInfo "{558CC8BEFB887198}" {
+     Offset 0.8 1.1275 0
+    }
+    SoundPointEventInfo "{558CC8BEFBB47DED}" {
+     Offset 0.8 1.1275 0
+     Event SOUND_OPEN_FINISH
+    }
+    SoundPointEventInfo "{558CC8BEFA53F2D2}" {
+     Offset 0.8 1.1275 0
+     Event SOUND_CLOSE_START
+    }
+    SoundPointEventInfo "{558CC8BEFA77BF8F}" {
+     Offset 0.8 1.1275 0
+     Event SOUND_CLOSE_FINISH
+    }
+   }
+  }
+  MeshObject "{309366462BDAFB24}" {
+   Object "{15AD7403CC4F30D9}Assets/Structures/Ashfall/Houses/ASH_House_HeroL2_Door.xob"
+  }
+  ActionsManagerComponent "{F32B667C3C823800}" {
+   ActionContexts {
+    UserActionContext "{50888D37F529F720}" {
+     Position PointInfo "{50888D37F0EB77E0}" {
+      Offset 0.8 1.1 0
+     }
+    }
+   }
+  }
+ }
+}

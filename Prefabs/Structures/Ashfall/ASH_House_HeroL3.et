@@ -1,0 +1,319 @@
+GenericEntity {
+ ID "CD94F0D9F5AC0BD4"
+ components {
+  MeshObject "{0204A1C1BBE699AD}" {
+   Object "{62E662E172559638}Assets/Structures/Ashfall/Houses/ASH_House_HeroL3_Foundation.xob"
+   ClutterOccluder 1
+  }
+  RigidBody "{1662832F9ECC4E7B}" {
+   ResponseIndex "Normal"
+   ModelGeometry 1
+   Static 1
+  }
+  RplComponent "{5C2488408F249514}" {
+   Enabled 1
+  }
+  Hierarchy "{F8FA9D6EC827CDE1}" {
+  }
+  ASH_HouseLockComponent "{A54057BC739D4E32}" {
+   m_sHouseType "HeroL3"
+   m_iStage 2
+   m_iStageCount 2
+   m_vYardHalfSize 6.6 0 5.5
+  }
+  ActionsManagerComponent "{F0480A8015BD3419}" {
+   ActionContexts {
+    UserActionContext "{44B5EB168F52D329}" {
+     ContextName "ash_gate"
+     Position PointInfo "{DF63644514EE1DFA}" {
+      Offset 0.5 1.3 5.2
+     }
+     Radius 2.5
+    }
+    UserActionContext "{6F221E11E757EF96}" {
+     ContextName "ash_house"
+     Position PointInfo "{E98B35A4D6FDFBEB}" {
+      Offset 0.5 1.3 2.8
+     }
+     Radius 2.5
+    }
+   }
+   additionalActions {
+    ASH_EnterCodeAction "{E8AF3F2171EFF448}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{D2B90AF091CDA326}" {
+      Name "Enter code"
+     }
+     VisibilityRange 4
+    }
+    ASH_ToggleLockAction "{D236EFBB8D4CB0D6}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{0D4C601A473767C3}" {
+      Name "Lock"
+     }
+     VisibilityRange 4
+    }
+    ASH_ShowCodeAction "{7B91BDA8B3C822EE}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{2D39F236D6050387}" {
+      Name "Show code"
+     }
+     VisibilityRange 4
+    }
+    ASH_ChangeCodeAction "{09181E98B6D31342}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{4C05DEA034F2C556}" {
+      Name "Change code"
+     }
+     VisibilityRange 4
+    }
+    ASH_BuildStageAction "{E6697CDEFDDA986A}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{1DDFAAB830592139}" {
+      Name "Build next stage"
+     }
+     VisibilityRange 4
+    }
+   }
+  }
+ }
+ Flags 0x80403 0
+ {
+  GenericEntity : "{257A7B7F2F5C30B4}Prefabs/Structures/Ashfall/Parts/ASH_P_HeroL3.et" {
+   ID "82606262851CD5D5"
+   components {
+    Hierarchy "{E600C58F391B84C2}" {
+     Enabled 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{E09D7794F7DE6077}Prefabs/Structures/Ashfall/Parts/ASH_P_HeroL3_Door.et" {
+   ID "8B974177C90BC806"
+   components {
+    Hierarchy "{7642683606C70747}" {
+     Enabled 1
+    }
+   }
+   coords 0.01 0.36 2.225
+  }
+  GenericEntity : "{FDB9934B682AC611}Prefabs/Structures/Ashfall/Parts/ASH_P_HeroL3_Gate.et" {
+   ID "B55EE7599F50F1A4"
+   components {
+    Hierarchy "{7642683606C70747}" {
+     Enabled 1
+    }
+   }
+   coords -0.18 0 4.74
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "CBBD502C452AFE60"
+   components {
+    Hierarchy "{3970F68260A478BB}" {
+     Enabled 1
+    }
+   }
+   coords -6.8 0 -5.3
+   angleY 74
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "8146EAD75D6171F4"
+   components {
+    Hierarchy "{709E151E5DAEE414}" {
+     Enabled 1
+    }
+   }
+   coords -6.8 0 5.7
+   angleY 22
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "CE3A32F3A1B77A37"
+   components {
+    Hierarchy "{32019DDC7229A791}" {
+     Enabled 1
+    }
+   }
+   coords -4.2 0 -5.3
+   angleY 85
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "7A2007A43E88019C"
+   components {
+    Hierarchy "{B86B051F910B74F8}" {
+     Enabled 1
+    }
+   }
+   coords -4.2 0 5.7
+   angleY 53
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "6A0B99DE1FFE904A"
+   components {
+    Hierarchy "{6CA3E061646DD1E8}" {
+     Enabled 1
+    }
+   }
+   coords -1.6 0 -5.3
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "F074805DB6E4D04A"
+   components {
+    Hierarchy "{801EEEF3005FF913}" {
+     Enabled 1
+    }
+   }
+   coords 1 0 -5.3
+   angleY 18
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "7092CDFCCE02E4F9"
+   components {
+    Hierarchy "{79ED4B91EA2DCB1F}" {
+     Enabled 1
+    }
+   }
+   coords 3.6 0 -5.3
+   angleY 13
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "2EF6BEEC30C32A09"
+   components {
+    Hierarchy "{0A73A95AA062300C}" {
+     Enabled 1
+    }
+   }
+   coords 3.6 0 5.7
+   angleY 10
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "7AE30A833605AF24"
+   components {
+    Hierarchy "{4EC4C15EE9BD3BB4}" {
+     Enabled 1
+    }
+   }
+   coords 6.2 0 -5.3
+   angleY 78
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "0A9E6D8F97BD10BF"
+   components {
+    Hierarchy "{725DF82C140F7A1E}" {
+     Enabled 1
+    }
+   }
+   coords 6.2 0 5.7
+   angleY 83
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "2C29FAEE17456CAA"
+   components {
+    Hierarchy "{D716EF76E3F46515}" {
+     Enabled 1
+    }
+   }
+   coords -6.8 0 -2.05
+   angleY 5
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "6F16F22462349FAA"
+   components {
+    Hierarchy "{A0056EC0823BB6FD}" {
+     Enabled 1
+    }
+   }
+   coords 6.2 0 -2.05
+   angleY 56
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "121E9B895081A9D7"
+   components {
+    Hierarchy "{C2E1599FC6023A69}" {
+     Enabled 1
+    }
+   }
+   coords -6.8 0 0.2
+   angleY 34
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "EFB25A36E39E1709"
+   components {
+    Hierarchy "{CE706C1D9F372052}" {
+     Enabled 1
+    }
+   }
+   coords 6.2 0 0.2
+   angleY 29
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "B76AD572BC8305F7"
+   components {
+    Hierarchy "{64804FC48DAADF0A}" {
+     Enabled 1
+    }
+   }
+   coords -6.8 0 2.45
+   angleY 33
+  }
+  GenericEntity : "{1178152198C0F69B}Prefabs/Structures/Ashfall/Parts/ASH_P_Hedgehog.et" {
+   ID "65B18230CE08C26C"
+   components {
+    Hierarchy "{0D5CEF9577C07B74}" {
+     Enabled 1
+    }
+   }
+   coords 6.2 0 2.45
+   angleY 25
+  }
+  ASH_InvisibleWall {
+   ID "14FF88533862AC9B"
+   coords -3 1.6 4.7
+   placement none
+   angleY 0
+   m_vSize 5.6 3.2 0.5
+  }
+  ASH_InvisibleWall {
+   ID "177FEE3F5CC9A4B4"
+   coords 3.2 1.6 4.7
+   placement none
+   angleY 0
+   m_vSize 4 3.2 0.5
+  }
+  ASH_InvisibleWall {
+   ID "95BFA557E2DC4D7D"
+   coords -0.3 1.6 -4.3
+   placement none
+   angleY 0
+   m_vSize 11.5 3.2 0.5
+  }
+  ASH_InvisibleWall {
+   ID "7D0C58F293FE691A"
+   coords -5.8 1.6 0.2
+   placement none
+   angleY 90
+   m_vSize 9.5 3.2 0.5
+  }
+  ASH_InvisibleWall {
+   ID "B6196D7F2D3C78A3"
+   coords 5.2 1.6 0.2
+   placement none
+   angleY 90
+   m_vSize 9.5 3.2 0.5
+  }
+ }
+}

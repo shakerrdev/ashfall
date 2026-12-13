@@ -1,0 +1,36 @@
+GenericEntity : "{F11BBC07A36F3C43}Prefabs/Structures/BuildingParts/Doors/Door_Shed_02_EXT_COV_base.et" {
+ ID "55BEF570FD9EDE50"
+ components {
+  DoorComponent "{221C667A9F7D4B69}" {
+   SoundPoints {
+    SoundPointEventInfo "{565EC4872D55E276}" {
+     Offset 1.12 0.715 0
+    }
+    SoundPointEventInfo "{565EC4872D55E27C}" {
+     Offset 1.12 0.715 0
+     Event SOUND_OPEN_FINISH
+    }
+    SoundPointEventInfo "{565EC4872D55E261}" {
+     Offset 1.12 0.715 0
+     Event SOUND_CLOSE_START
+    }
+    SoundPointEventInfo "{565EC4872D55E266}" {
+     Offset 1.12 0.715 0
+     Event SOUND_CLOSE_FINISH
+    }
+   }
+  }
+  MeshObject "{309366462BDAFB24}" {
+   Object "{79C6758B9FDE72DC}Assets/Structures/Ashfall/Houses/ASH_House_BanditL3_Gate.xob"
+  }
+  ActionsManagerComponent "{F32B667C3C823800}" {
+   ActionContexts {
+    UserActionContext "{50888D37F529F720}" {
+     Position PointInfo "{50888D37F0EB77E0}" {
+      Offset 1.12 0.78 0
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,14 @@
+GenericEntity {
+ ID "1029DB49AD92B5D3"
+ components {
+  MeshObject "{C2A966346DB7AE69}" {
+   Object "{465D29C542C54980}Assets/Structures/Ashfall/Houses/ASH_House_HeroL2.xob"
+   ClutterOccluder 1
+  }
+  RigidBody "{923F56C04AE97B3B}" {
+   ResponseIndex "Normal"
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

@@ -1,0 +1,14 @@
+GenericEntity {
+ ID "1091D61F2B42D197"
+ components {
+  MeshObject "{2987EEFEEC7D5CF4}" {
+   Object "{65A387B1C2BBC243}Assets/Structures/Ashfall/Houses/ASH_House_BanditL2.xob"
+   ClutterOccluder 1
+  }
+  RigidBody "{8A166FB5398856B0}" {
+   ResponseIndex "Normal"
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

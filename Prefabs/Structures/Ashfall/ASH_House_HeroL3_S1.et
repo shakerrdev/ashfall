@@ -1,0 +1,98 @@
+GenericEntity {
+ ID "85D45750E26D82A9"
+ components {
+  MeshObject "{7DEF877D8D0EDF69}" {
+   Object "{62E662E172559638}Assets/Structures/Ashfall/Houses/ASH_House_HeroL3_Foundation.xob"
+   ClutterOccluder 1
+  }
+  RigidBody "{7900712C9D9C8565}" {
+   ResponseIndex "Normal"
+   ModelGeometry 1
+   Static 1
+  }
+  RplComponent "{8203964BC18F64C1}" {
+   Enabled 1
+  }
+  Hierarchy "{E75927F0DB6A466F}" {
+  }
+  ASH_HouseLockComponent "{D3EB46820092F085}" {
+   m_sHouseType "HeroL3"
+   m_iStage 1
+   m_iStageCount 2
+   m_sNextStage "{AD7201923F222248}Prefabs/Structures/Ashfall/ASH_House_HeroL3.et"
+  }
+  ActionsManagerComponent "{6DA697026A7C5DE2}" {
+   ActionContexts {
+    UserActionContext "{E0F8A75B0E0FC11A}" {
+     ContextName "ash_gate"
+     Position PointInfo "{B8A59DC0BA656925}" {
+      Offset 0.5 1.3 5.2
+     }
+     Radius 2.5
+    }
+    UserActionContext "{F3572F58DDDA3B1B}" {
+     ContextName "ash_house"
+     Position PointInfo "{547C03C86B967363}" {
+      Offset 0.5 1.3 2.8
+     }
+     Radius 2.5
+    }
+   }
+   additionalActions {
+    ASH_EnterCodeAction "{0202205913FF7449}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{5354E04749B29ECE}" {
+      Name "Enter code"
+     }
+     VisibilityRange 4
+    }
+    ASH_ToggleLockAction "{5F8D497335BCDBDE}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{AF3F2E917D174010}" {
+      Name "Lock"
+     }
+     VisibilityRange 4
+    }
+    ASH_ShowCodeAction "{9B9ABC88DB03A1B6}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{7E29C054392002BE}" {
+      Name "Show code"
+     }
+     VisibilityRange 4
+    }
+    ASH_ChangeCodeAction "{D51E7680E13A58DC}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{D55100222B8C3642}" {
+      Name "Change code"
+     }
+     VisibilityRange 4
+    }
+    ASH_BuildStageAction "{0B571C15E3633AEF}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{EFB479E4332500EE}" {
+      Name "Build next stage"
+     }
+     VisibilityRange 4
+    }
+   }
+  }
+ }
+ Flags 0x80403 0
+ {
+ }
+}
