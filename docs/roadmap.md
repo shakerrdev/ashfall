@@ -1,0 +1,75 @@
+# Ashfall roadmap (gap list against Origins)
+
+Built 2026-12-13 by comparing `docs/origins-wiki` with the Ashfall code (`scripts/Game/Ashfall`) and the Tinker Log notes. Status: **has** / **partial** / **missing**. Effort: S (an hour or two, code only), M (a day, may need prefabs or UI), L (several days, models or big systems). Priority: P1 = quick win (S/M effort, big Origins feel), P2 = important but bigger, P3 = later / nice to have. Source tags as in `origins-wiki/sources.md`.
+
+## P1 quick wins
+
+| # | Item | Status | Effort | Source |
+|---|---|---|---|---|
+| 1 | Humanity levels: survivor 2000-2900, hero L1-L4 at 2900/6500/15000/25000, bandit L1-L4 below 2000/-6500/-15000/-25000 (Ashfall: one bandit line at -2000, hero at 5000) | partial | S | [O:Humanity System] [J:294] |
+| 2 | Official kill table by killer/victim faction and level (survivor kills survivor -500, kills bandit +400 x level, hero kills bandit +300 x level, ...) instead of flat -2000/+500 | partial | S | [O:Humanity System] |
+| 3 | Zombie kills give humanity (survivor +20, hero L1 +15, L2 +8, L3 +3, bandit +5, L4 0), applied every 15 kills | missing | S | [O:Humanity System] |
+| 4 | Death changes humanity (hero L1-L4 -200/-500/-800/-900, bandit +300/+600/+800/+900, beyond ±35000 ±1800) | missing | S | [O:Humanity System] |
+| 5 | Humanity HUD: faction icon with level shown as stars (hero) or crosses (bandit), always on screen | partial (F7 monitor only) | S | [O:Humanity System] |
+| 6 | Kill message to the killer: "<victim> killed by <killer> using <weapon> from <m>" | missing | S | [G:joenilan .../server_playerDied.sqf] |
+| 7 | House rules from the official wiki: need hero/bandit level N for house level N, one house per level across both factions, no building within 150 m of towns | partial (one per type, no level gate) | S | [O:Base Building] |
+| 8 | Sleeping in your house restores blood, less each time | missing | S-M | [O:Sleeping] [F:en/Blood] |
+| 9 | Big jerry can: craft from 4 jerry cans + old rope (keeps fuel), 80 L | missing | S | [O:Finding Fuel] |
+| 10 | Drain fuel from vehicles into an empty jerry can | missing | S | [O:Finding Fuel] |
+| 11 | Hatchet and pickaxe can break while harvesting (1.7) | missing | S | [W:wikigg] [O:Mining Materials] |
+| 12 | Harvest 15 wood piles per hatchet use (W stops), rocks only at mine sites with a pickaxe | partial (shovel cuts firewood) | S-M | [O:Mining Materials] |
+| 13 | Zombies can knock you unconscious below 9000 blood | missing | S | [F:ru/Нечисть] |
+| 14 | Surrender action (drop weapons, hands on head) and tie up a surrendered/unconscious player with old rope; untie, try to untie yourself (90% with knife) | missing | M | [J:294] |
+| 15 | Unboiled water / opened cans can poison; activated charcoal cures; boil water at a fire | partial (pond water sickness) | M | [J:400] [O:Finding Fresh Water] |
+| 16 | Houses deleted if not unlocked+locked for 14 days | missing | S | [O:Base Building] |
+
+## P2 core Origins systems
+
+| # | Item | Status | Effort | Source |
+|---|---|---|---|---|
+| 20 | Real house build flow: cement mixer item, blueprints per level, foundation stage, wait for restart, materials per stage into the house inventory, lock stage with 4-6 digit PIN, "Lock House, Close Doors" | partial (kit + build-stage action, no materials) | M-L | [O:Base Building] [S:steam-de] |
+| 21 | Building materials: rocks (mining sites), wood piles, cement bags, reinforcing material (has), cinder blocks, limestone/reinforced wood produced by L2 houses, short/long planks, scrap connectors, metal supports, screws, battery, code lock | partial | M | [O:Crafting Building Supplies] [F:en/Building Supplies] |
+| 22 | House storage capacities L1 500/15/5, L2 500/30/10, L3 500/55/15, L4 580/70/16 | missing | M | [O:Base Building] |
+| 23 | L2/L3 houses in game (modelled, export pending), L3 garage extension (stages 5-8), L4 mansion | partial | L | [F:en/Houses] |
+| 24 | Garages (small after L1, large after L3) that store vehicles | missing | L | [F:en/Garages] |
+| 25 | Fences and gates: wooden, reinforced, dirt fence with firing hole (excavator), upgraded dirt fence, gate with PIN, upgraded gate; green/red silhouette placement | partial (house yard fence only) | M-L | [O:Base Building] [F:en/Fortifications] |
+| 26 | Excavator: build dirt fences/gates, demolish buildings with a wrecking-ball marker | missing | L | [O:Base Building] [S:survival-sandbox] |
+| 27 | Safe (4-6 digit PIN, lock and bury / dig out), storage box (75/20/7), camping tent (sleep, 50/10/5) | partial (stash crate) | M | [O:Placing a Safe/Storage Box] [O:Sleeping] |
+| 28 | Vehicle locks: install locker (battery, code lock, electrical circuit), PIN, lock/unlock; decoder cracks it | missing | M | [O:Locking/Unlocking Vehicles] |
+| 29 | Electrical circuits in hidden crates, radio/walkie-talkie beeps near them | missing | M | [F:en/Electrical Circuit] [J:379] |
+| 30 | Diseases: flu from cold (antibiotics), food poisoning (charcoal), blood infection from unsterile bandaging/transfusion (antiseptic prevents, blood bag with antibiotics cures), zombie virus, Ivan virus; illness tester | partial (one infection) | M-L | [J:400] [O:Healing Wounds & Broken Bones] |
+| 31 | Broken legs with morphine timer and splints (homemade/medical) | partial (vanilla) | M | [O:Healing Wounds & Broken Bones] |
+| 32 | Zombie body actions: cut cloths (rags as bandages), cut zombie, take blood sample | missing | M | [J:302] [O:Healing Wounds & Broken Bones] |
+| 33 | Dr. Ivan / Patient Zero: rare tough zombie in a yellow coat, ~128k blood, drop table (tools, rare blueprints) | missing | M | [O:Dr. Ivan] [F:en/Doctor Ivan] |
+| 34 | Hero/bandit skins per level (all-in-one), female characters, character select (gender, hair) | partial (hero/bandit respawn perks only) | L | [O:Clothing System] [W:wikigg] |
+| 35 | Hunting: cows 6, sheep 4, goats 2, boars, rabbits; gut with knife; cook at fire | missing (no animals on Arland?) | M | [O:Hunting & Looking For Food] |
+| 36 | Rodina fuel truck with hose (620 L) | missing | M | [O:Finding Fuel] |
+| 37 | Painting vehicles (6 colours, 5 cans) and stencils | missing | M | [O:Painting Vehicles] |
+| 38 | Friends system via walkie-talkie (names over heads within 1600 m, map markers) | missing | M | [O:Friends System] |
+| 39 | Carry weight bar: heavy load causes passing out or broken legs | missing | M | [O:New to Origins] |
+| 40 | Medical box (6 medical items), two primary weapons, armour plates (police vest, ceramic/steel/Kevlar -33/-44/-55%) | missing | L | [O:New to Origins] [F:en/Building Supplies] |
+| 41 | Helmets: 95% headshot protection from pistols/SMGs | missing | S-M | [O:Clothing System] |
+
+## P3 bigger content
+
+| # | Item | Status | Effort | Source |
+|---|---|---|---|---|
+| 50 | Salvation City / Sector B: walled AI town, mercenaries, mayor (stronghold/L3 blueprints), loot Urals, DC-3 | missing | L | [F:en/Salvation City] [O:Sector B] |
+| 51 | Dr. Ivan's lab: hidden underground lab with ~15 scientist AI, PDA, antidote | missing | L | [J:392] [F:en/Ivans lab] |
+| 52 | AI missions with PDA tracker (key 7): ambushes, convoys, heli crashes, sieges; reset every restart | missing | L | [F:en/Missions] [O:New to Origins] |
+| 53 | AI helicopter patrols (2 UH-1H) hunting players | missing | M | [J:305] [F:ru/Нечисть] |
+| 54 | Trader / Tanker Exchange: barter only, safe zone, stock refresh every 30 min, gunsmith Igor | missing | L | [F:en/The Tanker Exchange] [J:396] |
+| 55 | Skills: medic and mechanic books, practice up to 100 times, crafted morphine/blood bags/bandages, better repairs | missing | L | [F:ru/Навыки/Умения] |
+| 56 | Electro nests on power pylons with helipad | missing | L | [O:Base Building] [F:en/Nested Houses] |
+| 57 | Stronghold (clan castle, 23 stages, church prayer ±1000 humanity, barracks outfits, well, spawn in base) | missing | L | [S:steam-de] [F:en/Stronghold] |
+| 58 | Watchtowers WT1-WT4 and monuments | missing | L | [F:en/Watchtowers] [F:en/Monuments] |
+| 59 | More survivor-made vehicles: Scrap Bus, Scrap APC, Bathmobile, Nautilus submarine, rafts, Flying Fortress, folded bike/boat | partial (Scrap Buggy, Praga) | L | [F:en/Vehicles] [O:Crafting Bicycles & Boats] |
+| 60 | Mutants/aliens in a dead forest survivor camp, ghosts, The Tomb (King Solibor's sword) | missing | L | [J:304] [J:404] [N:pcgamer-1.7.7] |
+| 61 | Spawn selection with PvP-zone percentages; spawn in base (L4 house/stronghold) | partial (beach spawns) | M | [F:en/Taviana Towns and Cities] [S:steam-de] |
+| 62 | Night zombies kept away by campfires while sleeping (1.5) | missing | M | [W:wikigg] |
+| 63 | Flip overturned vehicles (more players for bigger vehicles), salvage parts from wrecks (1.7) | missing | M | [W:wikigg] |
+| 64 | Day/night: full 24 h cycle every 4 h with matching 4 h restarts | partial (x4 day, x8 night) | S | [O:New to Origins] [W:wikigg] |
+
+## Already matching Origins (for reference)
+
+Survival stats with 12000 blood, food, water, temperature, infection; loot tables; zombies with noise/sight aggro and hordes; humanity start 2500 with recovery below 2500; hero/bandit perks; abandoned damaged vehicles (Origins vehicles start damaged [N:gamestar]); helicopter crash sites; Scrap Buggy with plow; Praga Copter; L1 hero/bandit houses as Blender models with keypad, fence, hedgehogs; house code lock; campfires; canteens and wells; restarts with warnings; persistence.
