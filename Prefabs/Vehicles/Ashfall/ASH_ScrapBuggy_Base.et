@@ -901,6 +901,9 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
+    RegisteringComponentSlotInfo Plow {
+     MergePhysics 1
+    }
     EntitySlotInfo ShadowAO {
      PivotID "v_body"
      Offset 0 -0.1914 0.0203
@@ -942,6 +945,10 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_iWheelIndex 3
     }
    }
+  }
+  ASH_BuggyPlowComponent "{4E1C7A2B9D3F5061}" {
+   m_sRamPrefab "{3B9D52A0C71E46F1}Prefabs/Vehicles/Ashfall/Parts/ASH_ScrapBuggy_PlowRam.et"
+   m_sDozerPrefab "{3B9D52A0C71E46F2}Prefabs/Vehicles/Ashfall/Parts/ASH_ScrapBuggy_PlowDozer.et"
   }
   ActionsManagerComponent "{C97BE5489221AE18}" {
    ActionContexts {
@@ -1148,8 +1155,45 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      }
      Radius 0.15
     }
+    UserActionContext "{4E1C7A2B9D3F5062}" {
+     ContextName "plow"
+     Position PointInfo "{4E1C7A2B9D3F5063}" {
+      Offset 0 0.6 2.05
+     }
+     Radius 1.4
+     Omnidirectional 1
+    }
    }
    additionalActions {
+    ASH_AttachPlowAction "{4E1C7A2B9D3F5064}" {
+     ParentContextList {
+      "plow"
+     }
+     UIInfo UIInfo "{4E1C7A2B9D3F5065}" {
+      Name "Weld on ram plow"
+     }
+     Duration 8
+     m_ePlow RAM
+    }
+    ASH_AttachPlowAction "{4E1C7A2B9D3F5066}" {
+     ParentContextList {
+      "plow"
+     }
+     UIInfo UIInfo "{4E1C7A2B9D3F5067}" {
+      Name "Weld on dozer plow"
+     }
+     Duration 8
+     m_ePlow DOZER
+    }
+    ASH_RemovePlowAction "{4E1C7A2B9D3F5068}" {
+     ParentContextList {
+      "plow"
+     }
+     UIInfo UIInfo "{4E1C7A2B9D3F5069}" {
+      Name "Cut off plow"
+     }
+     Duration 6
+    }
     SCR_PushVehicleAction "{60DA85DB5FFC6E4F}" {
      ParentContextList {
       "hood_repair" "trunk"

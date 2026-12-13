@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "3B9D52A0C71E46FA"
+ components {
+  MeshObject "{3B9D52A0C71E46FA}" {
+   Object "{2FCC041083FE937F}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/ASH_ScrapBuggy_PlowDozer.xob"
+  }
+  RigidBody "{3B9D52A0C71E46FB}" {
+   Mass 120
+   SimState Collision
+   ModelGeometry 1
+  }
+  Hierarchy "{3B9D52A0C71E46FC}" {
+  }
+ }
+}

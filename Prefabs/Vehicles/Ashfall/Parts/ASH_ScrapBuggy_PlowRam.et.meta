@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{3B9D52A0C71E46F1}Prefabs/Vehicles/Ashfall/Parts/ASH_ScrapBuggy_PlowRam.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,28 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "6F0B2C9E4A7D1835"
+ components {
+  InventoryItemComponent "{6F0B2C9E4A7D1836}" {
+   Attributes SCR_ItemAttributeCollection "{6F0B2C9E4A7D1837}" {
+    ItemDisplayName SCR_InventoryUIInfo "{6F0B2C9E4A7D1838}" {
+     Name "Reinforcing Material"
+     Description "A bundle of scrap steel plates. Weld two of them onto a Scrap Buggy to fit a plow that shields its tires."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 56 4 36
+     ItemVolume 3000
+     Weight 8
+    }
+   }
+  }
+  MeshObject "{6F0B2C9E4A7D1839}" {
+   Object "{5622318F66000FAE}Assets/Items/Misc/ReinforcingMaterial/ASH_ReinforcingMaterial.xob"
+  }
+  RigidBody "{6F0B2C9E4A7D183A}" {
+   Mass 8
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+ }
+}
