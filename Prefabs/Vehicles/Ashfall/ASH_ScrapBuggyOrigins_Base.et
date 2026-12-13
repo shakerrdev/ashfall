@@ -777,7 +777,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
        MaxTravelDown 0.08
       }
       Wheel Wheel "{4D8B26DFFE211745}" {
-       Radius 0.32
+       Radius 0.368
        Mass 22
        BrakeTorque 15000
       }
@@ -803,7 +803,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
        MaxTravelDown 0.08
       }
       Wheel Wheel "{4D8B26DF30A4E4D7}" {
-       Radius 0.32
+       Radius 0.368
        Mass 22
        BrakeTorque 15000
       }
@@ -916,7 +916,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     SCR_WheelSlotInfo Wheel_L01 {
      PivotID "v_wheel_l01"
      MergePhysics 1
-     Prefab "{02CBBCB9922CA006}Prefabs/Vehicles/Wheeled/SampleCar_01/VehParts/SampleCar_01_wheel.et"
+     Prefab "{3B9D52A0C71E46F6}Prefabs/Vehicles/Ashfall/Parts/ASH_ScrapBuggyOrigins_Wheel.et"
      DisablePhysicsInteraction 1
      RegisterDamage 1
      m_iWheelIndex 0
@@ -924,7 +924,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     SCR_WheelSlotInfo Wheel_L02 {
      PivotID "v_wheel_l02"
      MergePhysics 1
-     Prefab "{02CBBCB9922CA006}Prefabs/Vehicles/Wheeled/SampleCar_01/VehParts/SampleCar_01_wheel.et"
+     Prefab "{3B9D52A0C71E46F6}Prefabs/Vehicles/Ashfall/Parts/ASH_ScrapBuggyOrigins_Wheel.et"
      DisablePhysicsInteraction 1
      RegisterDamage 1
      m_iWheelIndex 2
@@ -933,7 +933,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      PivotID "v_wheel_r01"
      Angles 0 180 0
      MergePhysics 1
-     Prefab "{02CBBCB9922CA006}Prefabs/Vehicles/Wheeled/SampleCar_01/VehParts/SampleCar_01_wheel.et"
+     Prefab "{3B9D52A0C71E46F6}Prefabs/Vehicles/Ashfall/Parts/ASH_ScrapBuggyOrigins_Wheel.et"
      DisablePhysicsInteraction 1
      RegisterDamage 1
      m_iWheelIndex 1
@@ -942,7 +942,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      PivotID "v_wheel_r02"
      Angles 0 180 0
      MergePhysics 1
-     Prefab "{02CBBCB9922CA006}Prefabs/Vehicles/Wheeled/SampleCar_01/VehParts/SampleCar_01_wheel.et"
+     Prefab "{3B9D52A0C71E46F6}Prefabs/Vehicles/Ashfall/Parts/ASH_ScrapBuggyOrigins_Wheel.et"
      DisablePhysicsInteraction 1
      RegisterDamage 1
      m_iWheelIndex 3
@@ -1162,7 +1162,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     UserActionContext "{4E1C7A2B9D3F5062}" {
      ContextName "plow"
      Position PointInfo "{4E1C7A2B9D3F5063}" {
-      Offset 0 0.6 1.8
+      Offset 0 0.7 2.1
      }
      Radius 1.4
      Omnidirectional 1
