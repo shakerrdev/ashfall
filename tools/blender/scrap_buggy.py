@@ -122,6 +122,55 @@ def keep_interior_controls(obj):
     bm.free()
 
 
+def replace_steering_wheel(obj):
+    import math
+    import numpy
+    from mathutils import Vector
+    names = {g.index: g.name for g in obj.vertex_groups}
+    picked = [v.index for v in obj.data.vertices if v.groups and names.get(max(v.groups, key=lambda g: g.weight).group) == "v_steering_wheel"]
+    if not picked:
+        return
+    points = numpy.array([tuple(obj.matrix_world @ obj.data.vertices[i].co) for i in picked])
+    center = Vector(points.mean(axis=0))
+    _, _, axes = numpy.linalg.svd(points - points.mean(axis=0))
+    normal = Vector(axes[2]).normalized()
+    if normal.y > 0:
+        normal = -normal
+    in_plane = [(Vector(p) - center) - normal * (Vector(p) - center).dot(normal) for p in points]
+    radius = sorted(v.length for v in in_plane)[int(len(in_plane) * 0.95)]
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.verts[i] for i in picked], context="VERTS")
+    bm.to_mesh(obj.data)
+    bm.free()
+
+    up = Vector((0, 0, 1))
+    side = up.cross(normal).normalized()
+    up = normal.cross(side).normalized()
+    ring = radius - 0.012
+    b = Builder()
+    b.lathe(tuple(center), tuple(normal), [(ring + 0.013 * math.cos(t), 0.013 * math.sin(t)) for t in [2 * math.pi * k / 8 for k in range(9)]], "Engine", 28, True, False, False)
+    hub = center - normal * 0.035
+    for angle in (90, 210, 330):
+        a = math.radians(angle)
+        tip = center + (side * math.cos(a) + up * math.sin(a)) * (ring - 0.01)
+        b.tube(tuple(hub + (tip - hub) * 0.15), tuple(tip), 0.009, "Canister", 6)
+    b.disc(tuple(hub), tuple(normal), 0.04, 0.035, "Engine", 14)
+    b.disc(tuple(hub + normal * 0.02), tuple(normal), 0.025, 0.006, "Canister", 12)
+    wheel = bpy.data.objects.new("steering_tmp", bpy.data.meshes.new("steering_tmp"))
+    for collection in obj.users_collection:
+        collection.objects.link(wheel)
+    b.finish(wheel, lambda n: material("ASH_ScrapBuggy_" + n), bone="v_steering_wheel")
+    for modifier in obj.modifiers:
+        if modifier.type == "ARMATURE":
+            copy = wheel.modifiers.new(modifier.name, "ARMATURE")
+            copy.object = modifier.object
+    with bpy.context.temp_override(active_object=obj, selected_editable_objects=[obj, wheel], selected_objects=[obj, wheel]):
+        bpy.ops.object.join()
+    print("STEERING", tuple(round(v, 3) for v in center), round(radius, 3))
+
+
 def replace_collider(obj, builder_fn):
     material_slot = obj.data.materials[0]
     b = Builder()
@@ -323,6 +372,8 @@ def main():
     b.finish(body, lambda name: material("ASH_ScrapBuggy_" + name))
 
     keep_interior_controls(objects["interior_LOD0"])
+    if VARIANT == "origins":
+        replace_steering_wheel(objects["interior_LOD0"])
     shift = DIMENSIONS.get("bone_shift_y", 0.0)
     interior = objects["interior_LOD0"]
     controls = [objects[name] for name in CONTROL_BONES if name in objects]

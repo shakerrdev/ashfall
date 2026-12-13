@@ -29,14 +29,14 @@
     0.856
   ],
   "plow_y": 1.82,
-  "plow_width": 1.9,
-  "plow_height": 0.72,
+  "plow_width": 1.6,
+  "plow_height": 0.6,
   "plow_depth": 0.32,
-  "ram_nose_y": 2.49,
-  "ram_wing_y": 1.73,
-  "ram_width": 1.9,
-  "ram_height": 0.78,
-  "ram_lean": 0.16,
+  "ram_nose_y": 2.3,
+  "ram_wing_y": 1.74,
+  "ram_width": 1.55,
+  "ram_height": 0.6,
+  "ram_lean": 0.22,
   "bone_positions": {
     "v_light_FL": [
       -0.56,
