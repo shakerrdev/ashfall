@@ -320,7 +320,6 @@ def main():
     turret_slot = (
         "    RegisteringComponentSlotInfo Turret {\n"
         f"     Offset {ring[0]} {ring[2]} {ring[1]}\n"
-        "     MergePhysics 1\n"
         f"     Prefab \"{{{turret_guid}}}{turret_rel}\"\n"
         "     DisablePhysicsInteraction 0\n"
         "     RegisterActions 1\n"
