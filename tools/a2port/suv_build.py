@@ -21,6 +21,9 @@ TURRET_RING = ("otocvez", "poklop1", "poklop2", "gunholder")
 GUN_PARTS = ("otochlavensuv",)
 GUN_PROXIES = ("minigun", "minigun_gatling")
 GRIP_ABOVE_FEET = 1.3
+HATCH_RADIUS = 0.535
+HATCH_CUT = (1.8, 2.1)
+HATCH_WALL_UV = (0.5, 0.25)
 BROKEN_SIGHT_EDGE = 0.25
 BROKEN_SIGHT_BEHIND = 0.3
 TURRET_BONES = {"otocvez": "v_turret_01", "gunholder": "v_gunholder", "poklop1": "v_hatch_1", "poklop2": "v_hatch_2"}
@@ -206,7 +209,51 @@ class Port:
         def fill(bm, uv, slots):
             self._add_lod(bm, uv, lod, self.to_vehicle, slots, keep)
 
-        return self._mesh_object(name, fill)
+        obj = self._mesh_object(name, fill)
+        self.cut_hatch(obj)
+        return obj
+
+    def cut_hatch(self, obj):
+        ring = self.memory("osaveze")
+        low, high = HATCH_CUT
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=64, radius1=HATCH_RADIUS, radius2=HATCH_RADIUS, depth=high - low)
+        bmesh.ops.translate(bm, verts=bm.verts, vec=(ring.x, ring.y, (low + high) / 2))
+        uv = bm.loops.layers.uv.new("UVChannel_1")
+        for face in bm.faces:
+            for loop in face.loops:
+                loop[uv].uv = HATCH_WALL_UV
+        cutter = bpy.data.objects.new("hatch_cutter", bpy.data.meshes.new("hatch_cutter"))
+        bm.to_mesh(cutter.data)
+        bm.free()
+        cutter.data.materials.append(bpy.data.materials.get(MATERIALS["body"]) or bpy.data.materials.new(MATERIALS["body"]))
+        scene = bpy.context.scene
+        scene.collection.objects.link(cutter)
+        linked = obj.name not in scene.collection.objects
+        if linked:
+            scene.collection.objects.link(obj)
+        modifier = obj.modifiers.new("hatch", "BOOLEAN")
+        modifier.operation = "DIFFERENCE"
+        modifier.solver = "EXACT"
+        modifier.use_hole_tolerant = True
+        modifier.object = cutter
+        depsgraph = bpy.context.evaluated_depsgraph_get()
+        cut = bpy.data.meshes.new_from_object(obj.evaluated_get(depsgraph))
+        obj.modifiers.remove(modifier)
+        for index in reversed(range(len(cut.materials))):
+            if cut.materials[index] is None:
+                cut.materials.pop(index=index)
+        bm = bmesh.new()
+        bm.from_mesh(cut)
+        bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4], quad_method="BEAUTY", ngon_method="BEAUTY")
+        bm.to_mesh(cut)
+        bm.free()
+        old = obj.data
+        obj.data = cut
+        bpy.data.meshes.remove(old)
+        bpy.data.objects.remove(cutter, do_unlink=True)
+        if linked:
+            scene.collection.objects.unlink(obj)
 
     def _proxy_matrix(self, cols, pos):
         x, y, z = (arma_to_blender(c) for c in cols)
