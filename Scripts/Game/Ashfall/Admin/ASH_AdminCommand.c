@@ -126,6 +126,8 @@ class ASH_AdminCommand : ScrServerCommand
 				return OnTarget(ASH_EAdminAction.KIT, args, 1, issuerId);
 			case "strip":
 				return OnTarget(ASH_EAdminAction.STRIP, args, 1, issuerId);
+			case "airfield":
+				return Airfield(issuerId);
 			case "beach":
 				return OnTarget(ASH_EAdminAction.BEACH, args, 1, issuerId);
 			case "healall":
@@ -268,6 +270,48 @@ class ASH_AdminCommand : ScrServerCommand
 			return Err("Usage: #ash tp <x> <z> [player]");
 
 		return Run(issuerId, ASH_EAdminAction.TELEPORT, ResolveTarget(args, 3, issuerId), args[1].ToFloat(), args[2].ToFloat());
+	}
+
+	protected ScrServerCmdResult Airfield(int issuerId)
+	{
+		vector spot;
+		string place;
+		if (!FindAirfield(spot, place))
+			return Err("No airfield on this map");
+
+		Run(issuerId, ASH_EAdminAction.TELEPORT, issuerId, spot[0], spot[2]);
+		return new ScrServerCmdResult(string.Format("Airfield: %1 at %2 %3", place, spot[0], spot[2]), EServerCmdResultType.OK);
+	}
+
+	static bool FindAirfield(out vector spot, out string place)
+	{
+		SCR_EditableEntityCore core = SCR_EditableEntityCore.Cast(SCR_EditableEntityCore.GetInstance(SCR_EditableEntityCore));
+		if (!core)
+			return false;
+
+		set<SCR_EditableEntityComponent> entities = new set<SCR_EditableEntityComponent>();
+		core.GetAllEntities(entities);
+		foreach (SCR_EditableEntityComponent editable : entities)
+		{
+			if (!editable || editable.GetEntityType() != EEditableEntityType.COMMENT)
+				continue;
+
+			SCR_MapDescriptorComponent descriptor = SCR_MapDescriptorComponent.Cast(editable.GetOwner().FindComponent(SCR_MapDescriptorComponent));
+			if (!descriptor || !descriptor.Item())
+				continue;
+
+			string name = WidgetManager.Translate(descriptor.Item().GetDisplayName());
+			string lower = name;
+			lower.ToLower();
+			if (!lower.Contains("airfield") && !lower.Contains("airport"))
+				continue;
+
+			spot = editable.GetOwner().GetOrigin();
+			place = name;
+			return true;
+		}
+
+		return false;
 	}
 
 	protected ScrServerCmdResult OnOtherPlayer(ASH_EAdminAction action, array<string> args, int issuerId, string usage)
