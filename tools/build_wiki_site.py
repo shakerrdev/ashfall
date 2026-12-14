@@ -150,6 +150,7 @@ ORIG = {
         ["## Full vehicle table", "Vehicles", ["atv", "bathmobile", "bimmer_m3", "firetruck", "ford_transit_mg", "gatling_capri_69", "hmmwv_us", "lada_2105", "m1008_cucv", "offroad_mg", "pickup_pk", "polonez_78", "scrap_buggy", "scrap_apc", "scrap_bus", "tavilander", "ural_civil", "utility_truck", "v3s"]],
         ["## Full vehicle table", "Helicopters", ["flying_fortress", "hc3_merlin", "ka60c", "mh6j", "mi_171sh", "praga_helicopter", "uh_1h", "uni_copter"]],
         ["## Full vehicle table", "Boats", ["nautilus", "raft", "small_raft", "scrap_ferry"]],
+        ["## Every vehicle and its Ashfall status", "More vehicles from the en/de/ru wikis", ["en:suv_special", "ru:suv_mg_original_abovem", "en:vehicle_bus", "ru:scrap_bus_original_above", "en:tractor", "en:pbx", "en:boats", "de:littlebird", "de:hc3_merlin", "de:hc3_merlin_2", "de:hc3_merlin_3", "de:uni_copter", "de:uni_copter2", "ru:gaika_original_abovem", "ru:kamaz_transport_original_above", "ru:maniac_truck_original_above", "ru:excavator_original_above", "ru:hilux1_civil_3_open_ep1_en", "en:pickup", "en:pick_up", "ru:m1008_cucv", "en:uaz_mg", "en:arma_uaz", "en:military_offroad", "en:off_road_tan", "en:lada_decorated", "en:car", "ru:car_white_original_abovem", "en:polonez_78_taxi", "en:motorcycle", "ru:motorcycle_left", "en:old_moto", "en:old_bike", "ru:taviander", "ru:bimmer_m3", "ru:ford_transit_mg_original_abovem", "ru:gatling_capri_69_original_abovem", "ru:hmmwv_us_original_abovem", "ru:ural_civil_original_above", "en:ural", "ru:nautilus", "ru:atv", "ru:bathmobile"]],
         ["## Russian wiki: more vehicles", "Planes and plane parts", ["ru:camel", "ru:equip_avionics_ca", "ru:equip_ori_motor_samolet_ca"]],
     ],
     "weapons": [["end", "Weapons", ["ak_74", "ak_107", "weapon_akm", "dmr", "makarov_pm", "m9", "g17", "m1911", "revolver", "pdw", "sa_61"]]],
@@ -166,12 +167,23 @@ ORIG = {
 }
 
 
+def video_refs():
+    refs = json.loads((WIKI / "img" / "yt_credits.json").read_text(encoding="utf-8"))
+    groups = {}
+    for key, ref in refs.items():
+        groups.setdefault(ref["vehicle"], []).append([key, ref["title"], f"[V:{ref['id']}]"])
+    return [{"at": "## Every vehicle and its Ashfall status", "kind": "origs", "title": f"{vehicle}: video stills", "items": items, "note": "Thumbnails of Origins gameplay videos on YouTube; the tag opens the video."} for vehicle, items in groups.items()]
+
+
 def orig_visuals(page_id):
     credits = json.loads((WIKI / "img" / "orig_credits.json").read_text(encoding="utf-8"))
-    out = []
+    out = video_refs() if page_id == "vehicles" else []
     for at, title, names in ORIG.get(page_id, []):
         items = []
         for n in names:
+            if n.startswith("yt_"):
+                items.append(n)
+                continue
             lang, slug = n.split(":") if ":" in n else ("en", n)
             key = f"orig_{lang}_{slug}"
             c = credits[key]
