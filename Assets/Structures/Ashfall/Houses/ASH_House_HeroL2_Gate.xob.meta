@@ -2,8 +2,43 @@ MetaFileClass {
  Name "{5AC4D2B6DC3E6C7D}Assets/Structures/Ashfall/Houses/ASH_House_HeroL2_Gate.xob"
  Configurations {
   FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B1D61837179ACB4}" {
+     SourceMaterial "ASH_House_WoodGrey"
+     AssignedMaterial "{9F46C621AC15722C}Assets/Structures/Ashfall/Houses/Data/ASH_House_WoodGrey.emat"
+    }
+    MaterialAssignClass "{6B1D61837179AC74}" {
+     SourceMaterial "ASH_House_SteelDark"
+     AssignedMaterial "{839F778E59103684}Assets/Structures/Ashfall/Houses/Data/ASH_House_SteelDark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam HeroL2_Gate {
+    }
+   }
+   GeometryParams {
+    GeometryParam "UBX_FG_Leaf.001" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_Leaf.001" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
    Common TXOCommonClass "{6000B52B65DC7D90}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: None"
+   ApplicationVersion "4.5.17 LTS"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{1752A99AD0A0D0CA}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

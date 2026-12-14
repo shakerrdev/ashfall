@@ -9,5 +9,9 @@ MetaFileClass {
   }
   EMATResourceClass HEADLESS : PC {
   }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
  }
 }

@@ -2,8 +2,47 @@ MetaFileClass {
  Name "{79C6758B9FDE72DC}Assets/Structures/Ashfall/Houses/ASH_House_BanditL3_Gate.xob"
  Configurations {
   FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B1D61828D0842F7}" {
+     SourceMaterial "ASH_House_WoodGrey"
+     AssignedMaterial "{9F46C621AC15722C}Assets/Structures/Ashfall/Houses/Data/ASH_House_WoodGrey.emat"
+    }
+    MaterialAssignClass "{6B1D61828D0842B3}" {
+     SourceMaterial "ASH_House_WoodBleached"
+     AssignedMaterial "{EAC4EDD1677A8316}Assets/Structures/Ashfall/Houses/Data/ASH_House_WoodBleached.emat"
+    }
+    MaterialAssignClass "{6B1D61828D084254}" {
+     SourceMaterial "ASH_House_SteelDark"
+     AssignedMaterial "{839F778E59103684}Assets/Structures/Ashfall/Houses/Data/ASH_House_SteelDark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam BanditL3_Gate {
+    }
+   }
+   GeometryParams {
+    GeometryParam "UBX_FG_Leaf.007" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_Leaf.007" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
    Common TXOCommonClass "{DFECDA6C66E84C75}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: None"
+   ApplicationVersion "4.5.17 LTS"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{832E8FE4B7D32C28}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

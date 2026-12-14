@@ -2,8 +2,491 @@ MetaFileClass {
  Name "{55D2C0895ABF8CF8}Assets/Structures/Ashfall/Houses/ASH_House_BanditL3.xob"
  Configurations {
   FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B1D61828A5BDEEB}" {
+     SourceMaterial "ASH_House_Quilt"
+     AssignedMaterial "{D90694402643A936}Assets/Structures/Ashfall/Houses/Data/ASH_House_Quilt.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5BDEAA}" {
+     SourceMaterial "ASH_House_WoodDark"
+     AssignedMaterial "{0B473CB1346322A2}Assets/Structures/Ashfall/Houses/Data/ASH_House_WoodDark.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5BDE45}" {
+     SourceMaterial "ASH_House_Cable"
+     AssignedMaterial "{E8FB2653BE064023}Assets/Structures/Ashfall/Houses/Data/ASH_House_Cable.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5BDE7E}" {
+     SourceMaterial "ASH_House_Keypad"
+     AssignedMaterial "{56E82B2A7B908720}Assets/Structures/Ashfall/Houses/Data/ASH_House_Keypad.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5BDE19}" {
+     SourceMaterial "ASH_House_SteelDark"
+     AssignedMaterial "{839F778E59103684}Assets/Structures/Ashfall/Houses/Data/ASH_House_SteelDark.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5BDE29}" {
+     SourceMaterial "ASH_House_MailBlue"
+     AssignedMaterial "{091CB53C15EB4E86}Assets/Structures/Ashfall/Houses/Data/ASH_House_MailBlue.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5BDFC8}" {
+     SourceMaterial "ASH_House_Mattress"
+     AssignedMaterial "{566D6A3E50589681}Assets/Structures/Ashfall/Houses/Data/ASH_House_Mattress.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5BDFE9}" {
+     SourceMaterial "ASH_House_Blocks"
+     AssignedMaterial "{C589E5A9C97D5F7E}Assets/Structures/Ashfall/Houses/Data/ASH_House_Blocks.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5BDF8A}" {
+     SourceMaterial "ASH_House_FlagWhite"
+     AssignedMaterial "{B8717D63443D7095}Assets/Structures/Ashfall/Houses/Data/ASH_House_FlagWhite.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5BDFAD}" {
+     SourceMaterial "ASH_House_Concrete"
+     AssignedMaterial "{6FB89D2B47C7D110}Assets/Structures/Ashfall/Houses/Data/ASH_House_Concrete.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5BDF75}" {
+     SourceMaterial "ASH_House_Sack"
+     AssignedMaterial "{30FDBE3CEAA2BCF5}Assets/Structures/Ashfall/Houses/Data/ASH_House_Sack.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5BDF1E}" {
+     SourceMaterial "ASH_House_WoodBleached"
+     AssignedMaterial "{EAC4EDD1677A8316}Assets/Structures/Ashfall/Houses/Data/ASH_House_WoodBleached.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5BDF24}" {
+     SourceMaterial "ASH_House_WoodFurniture"
+     AssignedMaterial "{DFD1815AE61A2653}Assets/Structures/Ashfall/Houses/Data/ASH_House_WoodFurniture.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A20CE}" {
+     SourceMaterial "ASH_House_Mortar"
+     AssignedMaterial "{2E28A8D55168A0F1}Assets/Structures/Ashfall/Houses/Data/ASH_House_Mortar.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A2097}" {
+     SourceMaterial "ASH_House_RoofRust"
+     AssignedMaterial "{16E8C928E79F89C1}Assets/Structures/Ashfall/Houses/Data/ASH_House_RoofRust.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A20A3}" {
+     SourceMaterial "ASH_House_RoofGrey"
+     AssignedMaterial "{F9E2D94DC7DE1767}Assets/Structures/Ashfall/Houses/Data/ASH_House_RoofGrey.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A2070}" {
+     SourceMaterial "ASH_House_Log"
+     AssignedMaterial "{0D531BD03BCA1CA8}Assets/Structures/Ashfall/Houses/Data/ASH_House_Log.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A2004}" {
+     SourceMaterial "ASH_House_Bulb"
+     AssignedMaterial "{6D9681F886AF3C17}Assets/Structures/Ashfall/Houses/Data/ASH_House_Bulb.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A21D6}" {
+     SourceMaterial "ASH_House_WoodGrey"
+     AssignedMaterial "{9F46C621AC15722C}Assets/Structures/Ashfall/Houses/Data/ASH_House_WoodGrey.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A21E9}" {
+     SourceMaterial "ASH_House_Screen"
+     AssignedMaterial "{13747DBBECC3B2FA}Assets/Structures/Ashfall/Houses/Data/ASH_House_Screen.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A21A7}" {
+     SourceMaterial "ASH_House_Ceiling"
+     AssignedMaterial "{E327B2C70F09378A}Assets/Structures/Ashfall/Houses/Data/ASH_House_Ceiling.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A217F}" {
+     SourceMaterial "ASH_House_Stone"
+     AssignedMaterial "{3FEE9B47DD10225A}Assets/Structures/Ashfall/Houses/Data/ASH_House_Stone.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A2138}" {
+     SourceMaterial "ASH_House_WoodYellow"
+     AssignedMaterial "{C34958F2D726ECD4}Assets/Structures/Ashfall/Houses/Data/ASH_House_WoodYellow.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A22F3}" {
+     SourceMaterial "ASH_House_SteelGrey"
+     AssignedMaterial "{708CA3883D44EA55}Assets/Structures/Ashfall/Houses/Data/ASH_House_SteelGrey.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A22B4}" {
+     SourceMaterial "ASH_House_Keys"
+     AssignedMaterial "{0DF7249312470AF0}Assets/Structures/Ashfall/Houses/Data/ASH_House_Keys.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A2273}" {
+     SourceMaterial "ASH_House_WoodFloor"
+     AssignedMaterial "{38C985D82566F854}Assets/Structures/Ashfall/Houses/Data/ASH_House_WoodFloor.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A2234}" {
+     SourceMaterial "ASH_House_Pillow"
+     AssignedMaterial "{DA145B42AC1F1C27}Assets/Structures/Ashfall/Houses/Data/ASH_House_Pillow.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A23F5}" {
+     SourceMaterial "ASH_House_Slot"
+     AssignedMaterial "{288F5BF07BE48383}Assets/Structures/Ashfall/Houses/Data/ASH_House_Slot.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A23A9}" {
+     SourceMaterial "ASH_House_Tire"
+     AssignedMaterial "{9A2DD2902D35E7B1}Assets/Structures/Ashfall/Houses/Data/ASH_House_Tire.emat"
+    }
+    MaterialAssignClass "{6B1D61828A5A2312}" {
+     SourceMaterial "ASH_House_Plaster"
+     AssignedMaterial "{56E5611DBFA061D6}Assets/Structures/Ashfall/Houses/Data/ASH_House_Plaster.emat"
+    }
+   }
+   MeshParams {
+    MeshParam BanditL3 {
+    }
+   }
+   GeometryParams {
+    GeometryParam "UBX_Beds.002" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_Cages.001" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_Chest.002" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FenceBack.003" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FenceFrontL.003" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FenceFrontR.003" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FenceLeft.003" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FenceRight.003" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_Beds.002" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_Cages.001" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_Chest.002" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_FenceBack.003" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_FenceFrontL.003" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_FenceFrontR.003" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_FenceLeft.003" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_FenceRight.003" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_FloorInside.003" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_Mail.003" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_Step.002" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_Table.002" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_WallBack.002" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_WallFrontL.002" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_WallFrontR.002" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_WallFrontTop.002" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_WallLeft.002" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FG_WallRight.002" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_FloorInside.003" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_Mail.003" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_Step.002" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_Table.002" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_WallBack.002" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_WallFrontL.002" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_WallFrontR.002" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_WallFrontTop.002" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_WallLeft.002" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UBX_WallRight.002" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UCX_FG_GableL.002" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UCX_FG_GableR.002" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UCX_FG_RoofBack.002" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UCX_FG_RoofFront.002" {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UCX_GableL.002" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UCX_GableR.002" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UCX_RoofBack.002" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam "UCX_RoofFront.002" {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
    Common TXOCommonClass "{8EFEDEDF3F8C8B83}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: None"
+   ApplicationVersion "4.5.17 LTS"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{EF35C775B454D8A4}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

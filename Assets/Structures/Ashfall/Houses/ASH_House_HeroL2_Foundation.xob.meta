@@ -2,8 +2,39 @@ MetaFileClass {
  Name "{4549ADFEE484652A}Assets/Structures/Ashfall/Houses/ASH_House_HeroL2_Foundation.xob"
  Configurations {
   FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B1D61837C17A11D}" {
+     SourceMaterial "ASH_House_Concrete"
+     AssignedMaterial "{6FB89D2B47C7D110}Assets/Structures/Ashfall/Houses/Data/ASH_House_Concrete.emat"
+    }
+   }
+   MeshParams {
+    MeshParam HeroL2_Foundation {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_FG_Slab {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_Slab {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
    Common TXOCommonClass "{D8D2F52019F2EDD9}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: None"
+   ApplicationVersion "4.5.17 LTS"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{E53285A192F4C5DE}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
