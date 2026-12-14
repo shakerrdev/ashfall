@@ -943,5 +943,320 @@
   "w": 1100,
   "h": 1100,
   "src": "https://static.wikia.nocookie.net/dayz-origins/images/c/c4/Taviana_origins.jpg/revision/latest/scale-to-width-down/1280?cb=20140526160122&path-prefix=de"
+ },
+ "orig_en_arma_uaz": {
+  "lang": "en",
+  "file": "ARMA_UAZ.jpg",
+  "w": 798,
+  "h": 492,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/1/1c/ARMA_UAZ.jpg"
+ },
+ "orig_en_boats": {
+  "lang": "en",
+  "file": "Boats.png",
+  "w": 476,
+  "h": 119,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/a/af/Boats.png"
+ },
+ "orig_en_car": {
+  "lang": "en",
+  "file": "Car.jpg",
+  "w": 1003,
+  "h": 603,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/c/c1/Car.jpg"
+ },
+ "orig_en_lada_decorated": {
+  "lang": "en",
+  "file": "Lada_decorated.jpg",
+  "w": 916,
+  "h": 564,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/e/eb/Lada_decorated.jpg"
+ },
+ "orig_en_military_offroad": {
+  "lang": "en",
+  "file": "Military_Offroad.jpg",
+  "w": 1100,
+  "h": 564,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/0/00/Military_Offroad.jpg"
+ },
+ "orig_en_motorcycle": {
+  "lang": "en",
+  "file": "Motorcycle.jpg",
+  "w": 913,
+  "h": 603,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/0/07/Motorcycle.jpg"
+ },
+ "orig_en_off_road_tan": {
+  "lang": "en",
+  "file": "Off-road_tan.jpg",
+  "w": 1063,
+  "h": 624,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/1/12/Off-road_tan.jpg"
+ },
+ "orig_en_old_moto": {
+  "lang": "en",
+  "file": "Old_Moto.jpg",
+  "w": 646,
+  "h": 455,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/f/f4/Old_Moto.jpg"
+ },
+ "orig_en_old_bike": {
+  "lang": "en",
+  "file": "Old_bike.jpg",
+  "w": 1037,
+  "h": 610,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/f/f9/Old_bike.jpg"
+ },
+ "orig_en_pbx": {
+  "lang": "en",
+  "file": "PBX.jpg",
+  "w": 814,
+  "h": 469,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/9/97/PBX.jpg"
+ },
+ "orig_en_pick_up": {
+  "lang": "en",
+  "file": "Pick-Up.jpg",
+  "w": 1029,
+  "h": 567,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/7b/Pick-Up.jpg"
+ },
+ "orig_en_pickup": {
+  "lang": "en",
+  "file": "Pickup.jpg",
+  "w": 1100,
+  "h": 587,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/71/Pickup.jpg"
+ },
+ "orig_en_polonez_78_taxi": {
+  "lang": "en",
+  "file": "Polonez_78_Taxi.jpg",
+  "w": 1100,
+  "h": 624,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/6/60/Polonez_78_Taxi.jpg"
+ },
+ "orig_en_suv_special": {
+  "lang": "en",
+  "file": "SUV_Special.jpg",
+  "w": 992,
+  "h": 634,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/1/14/SUV_Special.jpg"
+ },
+ "orig_en_tractor": {
+  "lang": "en",
+  "file": "Tractor.jpg",
+  "w": 1100,
+  "h": 744,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/1/1c/Tractor.jpg"
+ },
+ "orig_en_uaz_mg": {
+  "lang": "en",
+  "file": "UAZ_MG.jpg",
+  "w": 828,
+  "h": 564,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/d7/UAZ_MG.jpg"
+ },
+ "orig_en_ural": {
+  "lang": "en",
+  "file": "Ural.png",
+  "w": 300,
+  "h": 189,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/1/14/Ural.png"
+ },
+ "orig_en_vehicle_bus": {
+  "lang": "en",
+  "file": "Vehicle_Bus.png",
+  "w": 300,
+  "h": 163,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/a/a5/Vehicle_Bus.png"
+ },
+ "orig_de_hc3_merlin": {
+  "lang": "de",
+  "file": "HC3_merlin.jpg",
+  "w": 1100,
+  "h": 516,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/0/02/HC3_merlin.jpg"
+ },
+ "orig_de_hc3_merlin_2": {
+  "lang": "de",
+  "file": "Hc3_merlin_2.jpg",
+  "w": 1100,
+  "h": 526,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/0/0b/Hc3_merlin_2.jpg"
+ },
+ "orig_de_hc3_merlin_3": {
+  "lang": "de",
+  "file": "Hc3_merlin_3.png",
+  "w": 1100,
+  "h": 522,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/8/8c/Hc3_merlin_3.png"
+ },
+ "orig_de_littlebird": {
+  "lang": "de",
+  "file": "LittleBird.jpg",
+  "w": 1100,
+  "h": 589,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/6/69/LittleBird.jpg"
+ },
+ "orig_de_uni_copter": {
+  "lang": "de",
+  "file": "Uni-copter.jpg",
+  "w": 1100,
+  "h": 619,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/9/93/Uni-copter.jpg"
+ },
+ "orig_de_uni_copter2": {
+  "lang": "de",
+  "file": "Uni-copter2.jpg",
+  "w": 1100,
+  "h": 480,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/c/cf/Uni-copter2.jpg"
+ },
+ "orig_ru_atv": {
+  "lang": "ru",
+  "file": "ATV.webp",
+  "w": 800,
+  "h": 600,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/8/80/ATV.webp"
+ },
+ "orig_ru_bathmobile": {
+  "lang": "ru",
+  "file": "Bathmobile.webp",
+  "w": 1100,
+  "h": 583,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/b6/Bathmobile.webp"
+ },
+ "orig_ru_bimmer_m3": {
+  "lang": "ru",
+  "file": "Bimmer_M3.webp",
+  "w": 799,
+  "h": 494,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/3/3b/Bimmer_M3.webp"
+ },
+ "orig_ru_car_white_original_abovem": {
+  "lang": "ru",
+  "file": "Car_White_-_original_-_abovem.jpg",
+  "w": 485,
+  "h": 273,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/c/c1/Car_White_-_original_-_abovem.jpg"
+ },
+ "orig_ru_excavator_original_above": {
+  "lang": "ru",
+  "file": "Excavator_-_original_-_above.jpg",
+  "w": 1100,
+  "h": 619,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/d3/Excavator_-_original_-_above.jpg"
+ },
+ "orig_ru_ford_transit_mg_original_abovem": {
+  "lang": "ru",
+  "file": "Ford_Transit_MG_-_original_-_abovem.jpg",
+  "w": 485,
+  "h": 273,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/2/27/Ford_Transit_MG_-_original_-_abovem.jpg"
+ },
+ "orig_ru_gaika_original_abovem": {
+  "lang": "ru",
+  "file": "Gaika_-_original_-_abovem.jpg",
+  "w": 485,
+  "h": 273,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/7/7c/Gaika_-_original_-_abovem.jpg"
+ },
+ "orig_ru_gatling_capri_69_original_abovem": {
+  "lang": "ru",
+  "file": "Gatling_Capri_69_-_original_-_abovem.jpg",
+  "w": 485,
+  "h": 273,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/b/ba/Gatling_Capri_69_-_original_-_abovem.jpg"
+ },
+ "orig_ru_hmmwv_us_original_abovem": {
+  "lang": "ru",
+  "file": "HMMWV_US_-_original_-_abovem.jpg",
+  "w": 485,
+  "h": 273,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/e/e4/HMMWV_US_-_original_-_abovem.jpg"
+ },
+ "orig_ru_hilux1_civil_3_open_ep1_en": {
+  "lang": "ru",
+  "file": "Hilux1_civil_3_open_EP1_en.jpg",
+  "w": 800,
+  "h": 450,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/d7/Hilux1_civil_3_open_EP1_en.jpg"
+ },
+ "orig_ru_kamaz_transport_original_above": {
+  "lang": "ru",
+  "file": "Kamaz_Transport_-_original_-_above.jpg",
+  "w": 1100,
+  "h": 619,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/2/23/Kamaz_Transport_-_original_-_above.jpg"
+ },
+ "orig_ru_m1008_cucv": {
+  "lang": "ru",
+  "file": "M1008_CUCV.webp",
+  "w": 987,
+  "h": 570,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/0/0b/M1008_CUCV.webp"
+ },
+ "orig_ru_maniac_truck_original_above": {
+  "lang": "ru",
+  "file": "Maniac_Truck_-_original_-_above.jpg",
+  "w": 1100,
+  "h": 619,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/5/54/Maniac_Truck_-_original_-_above.jpg"
+ },
+ "orig_ru_motorcycle_left": {
+  "lang": "ru",
+  "file": "Motorcycle_-_left.jpg",
+  "w": 1100,
+  "h": 619,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/9/9e/Motorcycle_-_left.jpg"
+ },
+ "orig_ru_nautilus": {
+  "lang": "ru",
+  "file": "Nautilus.webp",
+  "w": 1100,
+  "h": 661,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/6/69/Nautilus.webp"
+ },
+ "orig_ru_old_moto": {
+  "lang": "ru",
+  "file": "Old_Moto.webp",
+  "w": 646,
+  "h": 455,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/a/a3/Old_Moto.webp"
+ },
+ "orig_ru_old_bike": {
+  "lang": "ru",
+  "file": "Old_bike.webp",
+  "w": 1037,
+  "h": 610,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/e/e7/Old_bike.webp"
+ },
+ "orig_ru_suv_mg_original_abovem": {
+  "lang": "ru",
+  "file": "SUV_MG_-_original_-_abovem.jpg",
+  "w": 485,
+  "h": 273,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/2/26/SUV_MG_-_original_-_abovem.jpg"
+ },
+ "orig_ru_scrap_bus_original_above": {
+  "lang": "ru",
+  "file": "Scrap_Bus_-_original_-_above.jpg",
+  "w": 1100,
+  "h": 619,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/4/49/Scrap_Bus_-_original_-_above.jpg"
+ },
+ "orig_ru_taviander": {
+  "lang": "ru",
+  "file": "Taviander.jpg",
+  "w": 932,
+  "h": 761,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/6/61/Taviander.jpg"
+ },
+ "orig_ru_ural_civil_original_above": {
+  "lang": "ru",
+  "file": "Ural_%28Civil%29_-_original_-_above.jpg",
+  "w": 1100,
+  "h": 619,
+  "src": "https://static.wikia.nocookie.net/dayz-origins/images/d/dd/Ural_%28Civil%29_-_original_-_above.jpg"
  }
 }
