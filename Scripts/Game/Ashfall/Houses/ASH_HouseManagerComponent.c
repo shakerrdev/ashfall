@@ -215,6 +215,32 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		return nearest;
 	}
 
+	protected int m_iTownBuildings;
+
+	bool IsInTown(BaseWorld world, vector position)
+	{
+		float distance = ASH_ServerSettings.GetFloat("houseTownDistance", 150);
+		if (distance <= 0)
+			return false;
+
+		m_iTownBuildings = 0;
+		world.QueryEntitiesBySphere(position, distance, OnTownBuilding, null, EQueryEntitiesFlags.STATIC);
+		return m_iTownBuildings >= ASH_ServerSettings.GetInt("houseTownMinBuildings", 8);
+	}
+
+	protected bool OnTownBuilding(IEntity entity)
+	{
+		EntityPrefabData data = entity.GetPrefabData();
+		if (!data || entity.GetParent())
+			return true;
+
+		string prefab = data.GetPrefabName();
+		if (prefab.Contains("Structures/Houses/") && !prefab.Contains("Ashfall"))
+			m_iTownBuildings++;
+
+		return true;
+	}
+
 	void RemoveAbandoned()
 	{
 		float days = ASH_ServerSettings.GetFloat("houseAbandonDays", 14);
@@ -373,6 +399,14 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 
 		BaseWorld world = user.GetWorld();
 		position[1] = world.GetSurfaceY(position[0], position[2]);
+
+		if (!force && IsInTown(world, position))
+		{
+			if (stats)
+				stats.ShowMessage("Can't build here", string.Format("Too close to a town. Build at least %1 m away from towns and villages.", ASH_ServerSettings.GetFloat("houseTownDistance", 150)));
+
+			return false;
+		}
 
 		string problem;
 		if (!force)
