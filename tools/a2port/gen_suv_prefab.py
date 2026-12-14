@@ -26,6 +26,16 @@ EMISSIVE_SLOTS = [
     "Light_Interior", "Dashboard_Daylights", "Dashboard_Indicator_L", "Dashboard_Indicator_R",
 ]
 WHEEL_SLOTS = ["Wheel_L01", "Wheel_L02", "Wheel_R01", "Wheel_R02"]
+GUN_MOUNT = "{8C68C54F9C50A9AF}Prefabs/Vehicles/Wheeled/M998/VehParts/M1025_gun_mount.et"
+PINTLE = "{E517E6CCC1DF5737}Prefabs/Weapons/HeavyWeapons/HMG_M2HB_pintle_M1025.et"
+BELT_BASE = "{423D78F865E8AF8A}Prefabs/Weapons/Magazines/Box_762x51_M60_500rnd_2Ball_1Tracer.et"
+BELT_ROUNDS = 2000
+ROUNDS_PER_MINUTE = 3000
+TURRET_SOUNDS = [
+    "{D10BFA0E62F81545}Sounds/Weapons/Machineguns/M60D/Weapons_Machineguns_M60D_Shot.acp",
+    "{4928189A8BCB7932}Sounds/Vehicles/Wheeled/M998/Vehicles_M998_Turret.acp",
+    "{9654992A68125DDF}Sounds/Weapons/Machineguns/M60/Weapons_Machineguns_M60_Handling.acp",
+]
 MASS = 2700
 BASE_MASS = 750
 
@@ -89,6 +99,18 @@ def wheel_radius():
     return round(max(math.hypot(p[1] - cy, p[2] - cz) for p in pts), 3)
 
 
+def turret_ring():
+    lods = mlod.read(MODEL)
+    memory = next(l for l in lods if abs(l.resolution - 1e15) < 1e12)
+    weights = memory.selections["osaveze"][0]
+    pts = [memory.points[i] for i, w in enumerate(weights) if w]
+    ground = -min(lods[0].points[i][1] for name in ("wheel_1_1_hide",) for i, w in enumerate(lods[0].selections[name][0]) if w)
+    x = sum(p[0] for p in pts) / len(pts)
+    y = sum(p[1] for p in pts) / len(pts) + ground
+    z = sum(p[2] for p in pts) / len(pts)
+    return round(-x, 3), round(-z, 3), round(y, 3)
+
+
 def main():
     materials = [(name, "{" + g + "}" + f"{ASSETS}/Data/{name}.emat") for name, g in EMATS.items()] + [GUN_EMAT]
     for name, g in EMATS.items():
@@ -120,6 +142,138 @@ def main():
         f"  MeshObject \"{{51DAA09FEFBFC0E7}}\" {{\n   Object \"{OLD_XOB}\"\n  }}\n }}\n}}\n"
     ))
     write(procedural_rel + ".meta", prefab_meta(procedural_guid, procedural_rel))
+
+    belt_rel = "Prefabs/Items/Ammo/M134Belt/ASH_M134Belt.et"
+    belt_guid = guid("belt", "prefab")
+    write(belt_rel, (
+        f"GenericEntity : \"{BELT_BASE}\" {{\n"
+        f" ID \"{belt_guid[:-1]}A\"\n"
+        " components {\n"
+        "  InventoryMagazineComponent \"{51EED12B803954CC}\" {\n"
+        "   Attributes SCR_ItemAttributeCollection \"{51EED12B86960275}\" {\n"
+        "    ItemDisplayName UIInfo \"{51FEE38527BFEA5B}\" {\n"
+        "     Name \"M134 ammo belt\"\n"
+        f"     Description \"{BELT_ROUNDS} rounds of 7.62x51 for the Armored SUV minigun\"\n"
+        "    }\n"
+        "   }\n"
+        "   WeightPerAmmo 0.012\n"
+        "  }\n"
+        "  SCR_MagazineComponent \"{CA6BE4D6B4DAFD69}\" {\n"
+        "   UIInfo MagazineUIInfo \"{57126733AA401586}\" {\n"
+        "    Name \"M134 ammo belt\"\n"
+        "   }\n"
+        f"   MaxAmmo {BELT_ROUNDS}\n"
+        "  }\n"
+        " }\n"
+        "}\n"
+    ))
+    write(belt_rel + ".meta", prefab_meta(belt_guid, belt_rel))
+    belt_ref = "{" + belt_guid + "}" + belt_rel
+
+    gun_rel = f"{ASSETS}/ASH_M134_SUV.xob"
+    gun_xob_guid = guid("m134", "xob")
+    write(gun_rel + ".meta", xob_meta(gun_xob_guid, gun_rel, materials))
+    weapon_rel = "Prefabs/Weapons/HeavyWeapons/ASH_M134_SUV.et"
+    weapon_guid = guid("m134", "prefab")
+    sounds = " ".join(f"\"{s}\"" for s in TURRET_SOUNDS)
+    write(weapon_rel, (
+        f"GenericEntity : \"{PINTLE}\" {{\n"
+        f" ID \"{weapon_guid[:-1]}A\"\n"
+        " components {\n"
+        "  WeaponSoundComponent \"{5A8685198A9AEEDD}\" {\n"
+        "   Filenames {\n"
+        f"    {sounds}\n"
+        "   }\n"
+        "  }\n"
+        "  MeshObject \"{CFBAA4B701F95D69}\" {\n"
+        f"   Object \"{{{gun_xob_guid}}}{gun_rel}\"\n"
+        "  }\n"
+        "  RigidBody \"{506CDB90557DDA8B}\" {\n"
+        "   Mass 40\n"
+        "  }\n"
+        "  TurretComponent \"{6D6D283BE816D8C3}\" {\n"
+        "   TurretSpeed 140 140\n"
+        "  }\n"
+        "  WeaponComponent \"{CFBAA4B706BA66E8}\" {\n"
+        "   components {\n"
+        "    SightsComponent \"{BB23A637957CFFF8}\" {\n"
+        "     SightsPosition PointInfo \"{BB23A63796688E69}\" {\n"
+        "      Offset 0 0 0\n"
+        "     }\n"
+        "    }\n"
+        "    MuzzleComponent \"{50F64C4591CD7AA6}\" {\n"
+        "     components {\n"
+        "      CaseEjectingEffectComponent \"{52D4A6D19FE1F420}\" {\n"
+        "       ParticleEffect \"{EB2E119AC95CF4BD}Particles/Weapon/Smoke_M60.ptc\"\n"
+        "      }\n"
+        "     }\n"
+        "     FireModes {\n"
+        "      BaseFireMode \"{B80A64F4A8EF8333}\" {\n"
+        f"       RoundsPerMinute {ROUNDS_PER_MINUTE}\n"
+        "      }\n"
+        "     }\n"
+        f"     MagazineWell MagazineWellM60D \"{{{guid('m134', 'well')}}}\" {{\n"
+        "     }\n"
+        "     DispersionDiameter 1.2\n"
+        "     DispersionRange 300\n"
+        "     UIInfo MuzzleUIInfo \"{2FBBA72C906C627E}\" {\n"
+        "      m_sCaliber \"#AR-AmmunitionID_762x51mm\"\n"
+        "     }\n"
+        "     ReloadDuration 10\n"
+        f"     MagazineTemplate \"{belt_ref}\"\n"
+        "    }\n"
+        "   }\n"
+        "   UIInfo WeaponUIInfo \"{CC3BA6A2C42F09F4}\" {\n"
+        "    Name \"M134 Minigun\"\n"
+        "    Description \"Six-barrel 7.62 mm minigun of the armored SUV\"\n"
+        "   }\n"
+        "  }\n"
+        " }\n"
+        "}\n"
+    ))
+    write(weapon_rel + ".meta", prefab_meta(weapon_guid, weapon_rel))
+
+    turret_xob_rel = f"{ASSETS}/ASH_ArmoredSUV_Turret.xob"
+    turret_xob_guid = guid("turret", "xob")
+    write(turret_xob_rel + ".meta", xob_meta(turret_xob_guid, turret_xob_rel, materials))
+    turret_rel = f"{PREFABS}/Parts/ASH_ArmoredSUV_Turret.et"
+    turret_guid = guid("turret", "prefab")
+    write(turret_rel, (
+        f"Turret : \"{GUN_MOUNT}\" {{\n"
+        f" ID \"{turret_guid[:-1]}A\"\n"
+        " components {\n"
+        "  MeshObject \"{51ACD09C4E0B7D16}\" {\n"
+        f"   Object \"{{{turret_xob_guid}}}{turret_xob_rel}\"\n"
+        "  }\n"
+        "  TurretControllerComponent \"{51ACD09C61C183E4}\" {\n"
+        "   LimitsHoriz -25 25\n"
+        "   LimitsVert -15 40\n"
+        "  }\n"
+        "  WeaponSlotComponent \"{51ACD09C6BFEEE6A}\" {\n"
+        "   AttachType InventoryStorageSlot \"{0AACE7470E421D82}\" {\n"
+        "    PivotID \"v_gun_possition\"\n"
+        "    Offset 0 0 0\n"
+        "   }\n"
+        f"   WeaponTemplate \"{{{weapon_guid}}}{weapon_rel}\"\n"
+        "  }\n"
+        " }\n"
+        "}\n"
+    ))
+    write(turret_rel + ".meta", prefab_meta(turret_guid, turret_rel))
+    ring = turret_ring()
+    turret_slot = (
+        "    RegisteringComponentSlotInfo Turret {\n"
+        f"     Offset {ring[0]} {ring[2]} {ring[1]}\n"
+        "     MergePhysics 1\n"
+        f"     Prefab \"{{{turret_guid}}}{turret_rel}\"\n"
+        "     DisablePhysicsInteraction 0\n"
+        "     RegisterActions 1\n"
+        "     RegisterDamage 1\n"
+        "     RegisterControllers 1\n"
+        "     RegisterWeapons 1\n"
+        "     RegisterCompartments 1\n"
+        "    }\n"
+    )
 
     radius = wheel_radius()
     ratio = MASS / BASE_MASS
@@ -178,6 +332,7 @@ def main():
         "  SlotManagerComponent \"{55BCE45E438E4CFF}\" {\n"
         "   Slots {\n"
         f"{wheels}"
+        f"{turret_slot}"
         "   }\n"
         "  }\n"
         " }\n"

@@ -17,6 +17,12 @@ MATERIALS = {
 }
 WHEELS = {"L01": "wheel_1_1", "L02": "wheel_1_2", "R01": "wheel_2_1", "R02": "wheel_2_2"}
 SEAT_DROP = 0.15
+TURRET_RING = ("otocvez", "poklop1", "poklop2", "gunholder")
+GUN_PARTS = ("otochlavensuv",)
+GUN_PROXIES = ("minigun", "minigun_gatling")
+GRIP_ABOVE_FEET = 1.3
+DOOR_X = 0.98
+DOOR_Z = 0.8
 GEOMETRY_SKIP = ("damper_land",)
 FIRE_WHEEL_COMPONENTS = ("component01", "component02", "component03", "component04")
 
@@ -80,6 +86,8 @@ class Port:
         self.proxies = read_proxies(self.model.with_name(self.model.name.replace("_mlod.p3d", "_proxies.txt")))
         wheel_points = set().union(*(selected_points(self.lod, f"{w}_hide") for w in WHEELS.values()))
         self.wheel_points = wheel_points
+        self.ring_points = set().union(*(selected_points(self.lod, n) for n in TURRET_RING))
+        self.gun_points = set().union(*(selected_points(self.lod, n) for n in GUN_PARTS))
         self.ground = -min(self.lod.points[i][1] for i in wheel_points)
         self.to_vehicle = Matrix.Translation((0, 0, self.ground)) @ Matrix.Rotation(math.pi, 4, "Z")
 
@@ -141,19 +149,96 @@ class Port:
         lod = self.lod
         wheel_points = self.wheel_points
 
+        moving = wheel_points | self.ring_points | self.gun_points
+
         def keep(fi):
-            return not all(v[0] in wheel_points for v in lod.faces[fi][0])
+            return not all(v[0] in moving for v in lod.faces[fi][0])
 
         def fill(bm, uv, slots):
             self._add_lod(bm, uv, lod, self.to_vehicle, slots, keep)
+
+        return self._mesh_object(name, fill)
+
+    def _proxy_matrix(self, cols, pos):
+        x, y, z = (arma_to_blender(c) for c in cols)
+        rotation = Matrix((x, z, y)).transposed().to_4x4()
+        return Matrix.Translation(arma_to_blender(pos)) @ rotation
+
+    def memory(self, name):
+        lod = self.lod_by_resolution(1e15)
+        pts = [self.point(lod.points[i]) for i in selected_points(lod, name)]
+        return sum(pts, Vector()) / len(pts)
+
+    def turret_frames(self):
+        ring = self.memory("osaveze")
+        gun = self.memory("osahlavne")
+        muzzle = self.memory("muzzle_1")
+        chamber = self.memory("chamber_1")
+        gun_proxy = next(self.point(pos) for proxy, _, pos in self.proxies if proxy == "minigun")
+        grips = []
+        lod = mlod.read(self.model.parent / "data" / "minigun_mlod.p3d")[0]
+        cols, pos = next((c, p) for proxy, c, p in self.proxies if proxy == "minigun")
+        matrix = self.to_vehicle @ self._proxy_matrix(cols, pos)
+        rear = [matrix @ arma_to_blender(p) for p in lod.points if -0.05 < p[2] < 0.05 and 0.15 < p[1] < 0.33]
+        left = [p for p in rear if p.x < gun.x - 0.03]
+        right = [p for p in rear if p.x > gun.x + 0.03]
+        left_grip = sum(left, Vector()) / len(left)
+        right_grip = sum(right, Vector()) / len(right)
+        gunner = next(self.point(pos) for proxy, _, pos in self.proxies if proxy == "gunner")
+        feet = Vector((gunner.x, gunner.y, (left_grip.z + right_grip.z) / 2 - GRIP_ABOVE_FEET))
+        top = max((matrix @ arma_to_blender(p)).z for p in lod.points if p[2] < 0.3)
+        turret = {
+            "v_turret_01": (None, Vector()),
+            "gunner_idle": ("v_turret_01", feet - ring),
+            "v_gun_possition": ("v_turret_01", gun - ring),
+            "gunner_getIn": ("v_turret_01", Vector((-1.9, gunner.y - ring.y, -ring.z))),
+        }
+        weapon = {
+            "w_root": (None, Vector()),
+            "w_turret_vertical": ("w_root", Vector()),
+            "barrel_muzzle": ("w_turret_vertical", muzzle - gun),
+            "barrel_chamber": ("w_turret_vertical", chamber - gun),
+            "w_sight": ("w_turret_vertical", Vector((muzzle.x - gun.x, left_grip.y - gun.y + 0.12, top - gun.z + 0.02))),
+            "v_hand_l_target": ("w_turret_vertical", left_grip - gun),
+            "v_hand_r_target": ("w_turret_vertical", right_grip - gun),
+            "slot_ammoBox": ("w_turret_vertical", Vector((0.22, chamber.y - gun.y, -0.12))),
+            "slot_optics": ("w_turret_vertical", Vector((0.0, left_grip.y - gun.y + 0.12, top - gun.z))),
+        }
+        return ring, gun, turret, weapon
+
+    def turret(self, name="ArmoredSUV_Turret"):
+        lod = self.lod
+        ring, _, _, _ = self.turret_frames()
+        matrix = Matrix.Translation(-ring) @ self.to_vehicle
+        points = self.ring_points
+
+        def keep(fi):
+            return all(v[0] in points for v in lod.faces[fi][0])
+
+        def fill(bm, uv, slots):
+            self._add_lod(bm, uv, lod, matrix, slots, keep)
+
+        return self._mesh_object(name, fill)
+
+    def turret_part_points(self, part):
+        ring, _, _, _ = self.turret_frames()
+        return [self.point(self.lod.points[i]) - ring for i in selected_points(self.lod, part)]
+
+    def weapon(self, name="M134_SUV"):
+        lod = self.lod
+        _, gun, _, _ = self.turret_frames()
+        base = Matrix.Translation(-gun) @ self.to_vehicle
+        points = self.gun_points
+
+        def keep(fi):
+            return all(v[0] in points for v in lod.faces[fi][0])
+
+        def fill(bm, uv, slots):
+            self._add_lod(bm, uv, lod, base, slots, keep)
             for proxy, cols, pos in self.proxies:
-                path = self.model.parent / "data" / f"{proxy}_mlod.p3d"
-                if not path.exists() or proxy == "damagewheel":
-                    continue
-                x, y, z = (arma_to_blender(c) for c in cols)
-                rotation = Matrix((x, z, y)).transposed().to_4x4()
-                local = Matrix.Translation(arma_to_blender(pos)) @ rotation
-                self._add_lod(bm, uv, mlod.read(path)[0], self.to_vehicle @ local, slots)
+                if proxy in GUN_PROXIES:
+                    part = mlod.read(self.model.parent / "data" / f"{proxy}_mlod.p3d")[0]
+                    self._add_lod(bm, uv, part, base @ self._proxy_matrix(cols, pos), slots)
 
         return self._mesh_object(name, fill)
 
@@ -207,14 +292,16 @@ class Port:
             p = result[seat]
             result[getin] = Vector((math.copysign(side, p.x), p.y, 0.0))
         result["v_steering_wheel"] = driver + Vector((0, 0.45, 0.33))
+        rear = result["passengerl_idle"]
+        for side, sign in (("l", -1), ("r", 1)):
+            result[f"v_door_{side}01"] = Vector((sign * DOOR_X, driver.y + 0.75, DOOR_Z))
+            result[f"v_door_{side}02"] = Vector((sign * DOOR_X, rear.y + 0.6, DOOR_Z))
         result["v_light_FL"] = self._centre("l svetlo")
         result["v_light_FR"] = self._centre("p svetlo")
         result["v_light_RL"] = self._centre("zadni svetlo", -1)
         result["v_light_RR"] = self._centre("zadni svetlo", 1)
         tail = min(self.point(p).y for p in self.lod.points)
         result["v_fx_exhaust"] = Vector((0.55, tail + 0.12, 0.32))
-        if "gunner" in seats:
-            result["gunner"] = seats["gunner"]
         return {k: v for k, v in result.items() if v is not None}
 
     def components(self, resolution, skip):

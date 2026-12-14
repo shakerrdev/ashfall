@@ -190,6 +190,76 @@ def build_wheel(port, settings):
     return radius, width
 
 
+ARMOUR_MATERIAL = "Metal_5mm_1950188BB10D20EA"
+
+
+def skeleton(collection, frames, binds):
+    from EnfusionBlenderTools.core import skeleton_utils
+
+    root = bpy.data.objects.new("Armature", None)
+    root.ebt_fbx_type = skeleton_utils.FBX_TYPE_LOCATOR
+    collection.objects.link(root)
+    bones = {}
+    for name, (parent, offset) in frames.items():
+        bone = skeleton_utils.create_bone_empty(name, Matrix.Translation(offset), radius=0.05)
+        collection.objects.link(bone)
+        bone.parent = bones[parent] if parent else root
+        bones[name] = bone
+    bpy.context.view_layer.update()
+    armature = skeleton_utils.build_armature_from_bones(list(bones.values()))
+    for c in list(armature.users_collection):
+        c.objects.unlink(armature)
+    collection.objects.link(armature)
+    for mesh in binds:
+        skeleton_utils.bind_mesh_to_armature(mesh, armature)
+    return bones
+
+
+def skin(obj, bone):
+    for group in list(obj.vertex_groups):
+        obj.vertex_groups.remove(group)
+    obj.vertex_groups.new(name=bone).add(list(range(len(obj.data.vertices))), 1.0, "REPLACE")
+    for slot in obj.material_slots:
+        slot.material = material(slot.material.name)
+
+
+def bone_collider(collection, bones, bone, name, points):
+    armour = bpy.data.materials.get(ARMOUR_MATERIAL) or bpy.data.materials.new(ARMOUR_MATERIAL)
+    obj = sb.collider_from(name, "FireGeo", armour, points, True)
+    collection.objects.link(obj)
+    world = sb.world_of(bones[bone])
+    obj.data.transform(world.inverted())
+    obj.parent = bones[bone]
+    obj.matrix_world = world
+    return obj
+
+
+def build_turret(port, settings):
+    collection = bpy.data.collections.new(f"{NAME}_Turret")
+    bpy.context.scene.collection.children.link(collection)
+    _, _, frames, _ = port.turret_frames()
+    mesh = port.turret("Turret_LOD0")
+    collection.objects.link(mesh)
+    skin(mesh, "v_turret_01")
+    bones = skeleton(collection, frames, [mesh])
+    for part in suv_build.TURRET_RING:
+        bone_collider(collection, bones, "v_turret_01", f"UCX_FG_{part}", port.turret_part_points(part))
+    export(ASSETS / f"{NAME}_Turret.fbx", collection, settings)
+
+
+def build_weapon(port, settings):
+    collection = bpy.data.collections.new("ASH_M134_SUV")
+    bpy.context.scene.collection.children.link(collection)
+    _, _, _, frames = port.turret_frames()
+    mesh = port.weapon("M134_LOD0")
+    collection.objects.link(mesh)
+    skin(mesh, "w_turret_vertical")
+    bones = skeleton(collection, frames, [mesh])
+    points = [v.co.copy() for v in mesh.data.vertices]
+    bone_collider(collection, bones, "w_turret_vertical", "UCX_FG_M134", points)
+    export(ASSETS / "ASH_M134_SUV.fbx", collection, settings)
+
+
 def main():
     import addon_utils
     addon_utils.enable("EnfusionBlenderTools", default_set=True)
@@ -247,6 +317,8 @@ def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
     export(ASSETS / f"{NAME}.fbx", collection, settings)
     build_wheel(port, settings)
+    build_turret(port, settings)
+    build_weapon(port, settings)
     print("WHEEL_RADIUS", round(radius, 3), "WHEEL_WIDTH", round(width, 3), flush=True)
 
 
