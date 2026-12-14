@@ -1,0 +1,75 @@
+{
+  "wheel_front_y": 1.18,
+  "wheel_rear_y": -1.28,
+  "wheel_x": 0.815,
+  "wheel_radius": 0.32,
+  "rail_x": 0.5,
+  "rail_z": 0.36,
+  "front_half": 0.42,
+  "front_y": 1.62,
+  "frame_front_y": 1.5,
+  "rear_y": -1.88,
+  "rear_post_y": -1.55,
+  "roof_front_y": -0.45,
+  "roof_z": 1.45,
+  "cage_half": 0.62,
+  "cowl_y": -0.04,
+  "cowl_end_y": 0.72,
+  "cowl_z": 0.93,
+  "front_top_z": 0.7,
+  "engine_y": 0.62,
+  "seat_y": -0.75,
+  "seat_x": 0.35,
+  "floor_z": 0.34,
+  "barrel_y": -1.27,
+  "bone_shift_y": -0.46,
+  "steering": [
+    -0.33,
+    -0.217,
+    0.856
+  ],
+  "plow_y": 1.82,
+  "plow_width": 1.6,
+  "plow_height": 0.6,
+  "plow_depth": 0.32,
+  "ram_nose_y": 2.3,
+  "ram_wing_y": 1.74,
+  "ram_width": 1.55,
+  "ram_height": 0.6,
+  "ram_lean": 0.22,
+  "bone_positions": {
+    "v_light_FL": [
+      -0.56,
+      -0.41,
+      1.62
+    ],
+    "v_light_FR": [
+      0.56,
+      -0.41,
+      1.62
+    ],
+    "v_light_RL": [
+      -0.45,
+      -1.86,
+      0.48
+    ],
+    "v_light_RR": [
+      0.45,
+      -1.86,
+      0.48
+    ],
+    "v_fx_exhaust": [
+      0.46,
+      -0.6,
+      0.3
+    ]
+  },
+  "scale": 1.15,
+  "wheel_width": 0.22,
+  "tub_rear_y": -1.75,
+  "tub_front_y": -0.05,
+  "tub_half": 0.62,
+  "tub_bottom_z": 0.42,
+  "tub_rim_z": 0.98,
+  "tub_taper": 0.08
+}

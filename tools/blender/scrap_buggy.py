@@ -13,10 +13,15 @@ from ebt_export import export
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 VARIANT = ARGS[0] if ARGS else "classic"
 
+ORIGINS_LIKE = ("origins", "bathmobile")
 if VARIANT == "origins":
     import buggy_origins_geometry as geometry
     NAME = "ASH_ScrapBuggyOrigins"
     DIMENSIONS_FILE = "buggy_origins_dimensions.json"
+elif VARIANT == "bathmobile":
+    import bathmobile_geometry as geometry
+    NAME = "ASH_Bathmobile"
+    DIMENSIONS_FILE = "bathmobile_dimensions.json"
 else:
     import buggy_geometry as geometry
     NAME = "ASH_ScrapBuggy"
@@ -53,6 +58,8 @@ MATERIALS = {
     "Barrel": "{89A1B81C9FCB5540}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Barrel.emat",
     "Wood": "{20CAD21AC13930FD}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Wood.emat",
     "Canister": "{8DA0B29DBAB07317}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Canister.emat",
+    "Bath": "{B47A2E61C05D9F31}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Bath.emat",
+    "BathInside": "{B47A2E61C05D9F32}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_BathInside.emat",
 }
 
 DIMENSIONS = json.loads((pathlib.Path(__file__).resolve().parent / DIMENSIONS_FILE).read_text())
@@ -372,7 +379,7 @@ def main():
     b.finish(body, lambda name: material("ASH_ScrapBuggy_" + name))
 
     keep_interior_controls(objects["interior_LOD0"])
-    if VARIANT == "origins":
+    if VARIANT in ORIGINS_LIKE:
         replace_steering_wheel(objects["interior_LOD0"])
     shift = DIMENSIONS.get("bone_shift_y", 0.0)
     interior = objects["interior_LOD0"]
@@ -427,7 +434,7 @@ def main():
     if hasattr(geometry, "offroad_wheel"):
         export(TARGET.with_name(f"{NAME}_Wheel.fbx"), build_wheel(), settings)
 
-    if VARIANT != "origins":
+    if VARIANT not in ORIGINS_LIKE:
         ITEM_TARGET.parent.mkdir(parents=True, exist_ok=True)
         export(ITEM_TARGET, build_item(vehicle_material), settings)
 

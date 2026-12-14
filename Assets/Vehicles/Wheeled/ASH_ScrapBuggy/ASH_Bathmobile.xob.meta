@@ -1,0 +1,207 @@
+MetaFileClass {
+ Name "{BDD37ABA4628CFA1}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/ASH_Bathmobile.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSkinning 1
+   MaterialAssigns {
+    MaterialAssignClass "{7B1A26AF04047101}" {
+     SourceMaterial "ASH_ScrapBuggy_Bath"
+     AssignedMaterial "{B47A2E61C05D9F31}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Bath.emat"
+    }
+    MaterialAssignClass "{7B1A26AF04047102}" {
+     SourceMaterial "ASH_ScrapBuggy_BathInside"
+     AssignedMaterial "{B47A2E61C05D9F32}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_BathInside.emat"
+    }
+    MaterialAssignClass "{6B1A26AF04047056}" {
+     SourceMaterial "ASH_ScrapBuggy_Crate"
+     AssignedMaterial "{09FD984B823D49F3}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Crate.emat"
+    }
+    MaterialAssignClass "{6B1A26AF0404700C}" {
+     SourceMaterial "ASH_ScrapBuggy_Canister"
+     AssignedMaterial "{8DA0B29DBAB07317}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Canister.emat"
+    }
+    MaterialAssignClass "{6B1A26AF040471D2}" {
+     SourceMaterial "ASH_ScrapBuggy_Wood"
+     AssignedMaterial "{20CAD21AC13930FD}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Wood.emat"
+    }
+    MaterialAssignClass "{6B1A26AF040471F2}" {
+     SourceMaterial "ASH_ScrapBuggy_Gauge"
+     AssignedMaterial "{FA4DA60FB56222F5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Gauge.emat"
+    }
+    MaterialAssignClass "{6B1A26AF04047198}" {
+     SourceMaterial "ASH_ScrapBuggy_Tire"
+     AssignedMaterial "{E13F7A2AFA10ECE5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Tire.emat"
+    }
+    MaterialAssignClass "{6B1A26AF040471BF}" {
+     SourceMaterial "ASH_ScrapBuggy_FrameGrey"
+     AssignedMaterial "{7A824EEEC9F040E5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_FrameGrey.emat"
+    }
+    MaterialAssignClass "{6B1A26AF040473A4}" {
+     SourceMaterial "ASH_ScrapBuggy_Seat"
+     AssignedMaterial "{9C85FE8CBFD04C89}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Seat.emat"
+    }
+    MaterialAssignClass "{6B1A26AF0404711A}" {
+     SourceMaterial "ASH_ScrapBuggy_Red"
+     AssignedMaterial "{AE1E5ACBE7CED274}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Red.emat"
+    }
+    MaterialAssignClass "{6B1A26AF04047126}" {
+     SourceMaterial "ASH_ScrapBuggy_Engine"
+     AssignedMaterial "{1424BEDD079357AB}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Engine.emat"
+    }
+    MaterialAssignClass "{6B1A26AF040472ED}" {
+     SourceMaterial "ASH_ScrapBuggy_Plow"
+     AssignedMaterial "{D88E034CC67ADB57}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Plow.emat"
+    }
+    MaterialAssignClass "{6B1A26AF040472BE}" {
+     SourceMaterial "ASH_ScrapBuggy_Lens"
+     AssignedMaterial "{AA1280DF2B5CD7C5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Lens.emat"
+    }
+    MaterialAssignClass "{6B1A26AF0404724E}" {
+     SourceMaterial "ASH_ScrapBuggy_SeatDark"
+     AssignedMaterial "{587CFFF8A7789F20}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_SeatDark.emat"
+    }
+    MaterialAssignClass "{6B1A26AF0404721E}" {
+     SourceMaterial "SampleCar_01_interior_01"
+     AssignedMaterial "{F5900904E0856A51}Assets/Vehicles/Wheeled/SampleCar_01/Data/SampleCar_01_interior_01.emat"
+    }
+    MaterialAssignClass "{6B1A26AF040473D8}" {
+     SourceMaterial "ASH_ScrapBuggy_Barrel"
+     AssignedMaterial "{89A1B81C9FCB5540}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Barrel.emat"
+    }
+    MaterialAssignClass "{6B1A26AF040473EE}" {
+     SourceMaterial "ASH_ScrapBuggy_Floor"
+     AssignedMaterial "{DC9E1A38CEDC85E2}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Floor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam body {
+    }
+    MeshParam interior {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_MainCol_01 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FG_Battery {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{5D38201F93B9DE65}Common/Materials/Game/VehicleParts/vehicle_battery.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FG_Engine {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{0B9EB7B9C8DCC6A5}Common/Materials/Game/VehicleParts/engine.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FG_FuelTank {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{2E934203697527B6}Common/Materials/Game/VehicleParts/fuel_tank.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FG_Gearbox {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{427C6C77966E41CB}Common/Materials/Game/VehicleParts/differential.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_MainCol_02 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCL_MT_wheel_L01 {
+     LayerPreset "MineTrigger"
+     SurfaceProperties {
+      "{8F1BCCA995D7FA4B}Common/Materials/Game/rubber_tire.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCL_MT_wheel_L02 {
+     LayerPreset "MineTrigger"
+     SurfaceProperties {
+      "{8F1BCCA995D7FA4B}Common/Materials/Game/rubber_tire.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCL_MT_wheel_R01 {
+     LayerPreset "MineTrigger"
+     SurfaceProperties {
+      "{8F1BCCA995D7FA4B}Common/Materials/Game/rubber_tire.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCL_MT_wheel_R02 {
+     LayerPreset "MineTrigger"
+     SurfaceProperties {
+      "{8F1BCCA995D7FA4B}Common/Materials/Game/rubber_tire.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_FG_Body_01 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EDB153DC99889624}Common/Materials/Game/Metal/metal_3mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_FG_undercarriage {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EDB153DC99889624}Common/Materials/Game/Metal/metal_3mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{6B1A26AF04085DE2}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: None"
+   ApplicationVersion "4.5.17 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{6B1A26AF04085D11}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{6B1A26AF04085D33}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{6B1A26AF04085ED3}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{6B1A26AF04085ECB}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{6B1A26AF04085EE9}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+ }
+}

@@ -33,6 +33,7 @@ class ASH_VehicleTable
 		"Ural (Civil 2)|{F66EAD0D2016B6BA}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_covered_CIV_blue.et|TOWN|0.4",
 		"Fuel Truck|{DCAF0585D17B917A}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_tanker_CIV_randomized.et|TOWN|0.3",
 		"Scrap Buggy|{5C2E8B1D7A4F3962}Prefabs/Vehicles/Ashfall/ASH_ScrapBuggyOrigins.et|TOWN|2.5",
+		"Bathmobile|{992EDA3BBE21EE4B}Prefabs/Vehicles/Ashfall/ASH_Bathmobile.et|TOWN|0.4",
 		"Scrap Buggy (Dune)|{92F78B045E29FE07}Prefabs/Vehicles/Ashfall/ASH_ScrapBuggy.et|TOWN|1",
 		"UAZ|{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et|MILITARY|2",
 		"UAZ MG|{0B4DEA8078B78A9B}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_PKM.et|MILITARY|0.4",

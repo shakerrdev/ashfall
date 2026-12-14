@@ -1,0 +1,65 @@
+import hashlib
+import pathlib
+import sys
+
+REPO = pathlib.Path(__file__).resolve().parents[1]
+ASSETS = REPO / "Assets/Vehicles/Wheeled/ASH_ScrapBuggy"
+PREFABS = REPO / "Prefabs/Vehicles/Ashfall"
+BASE = "{5C2E8B1D7A4F3961}Prefabs/Vehicles/Ashfall/ASH_ScrapBuggyOrigins_Base.et"
+TEMPLATE_META = ASSETS / "ASH_ScrapBuggyOrigins.xob.meta"
+ORIGINS_XOB = "{39551ECDD37985A6}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/ASH_ScrapBuggyOrigins.xob"
+MESH_COMPONENT = "51DAA09FEFBFC0E7"
+
+PREFAB_META = """MetaFileClass {{
+ Name "{{{guid}}}{path}"
+ Configurations {{
+  EntityTemplateResourceClass PC {{
+  }}
+  EntityTemplateResourceClass XBOX_ONE : PC {{
+  }}
+  EntityTemplateResourceClass XBOX_SERIES : PC {{
+  }}
+  EntityTemplateResourceClass PS4 : PC {{
+  }}
+  EntityTemplateResourceClass PS5 : PC {{
+  }}
+  EntityTemplateResourceClass HEADLESS : PC {{
+  }}
+ }}
+}}
+"""
+
+
+def guid(*parts):
+    return hashlib.sha1("/".join(("ashfall-vehicle",) + parts).encode()).hexdigest()[:16].upper()
+
+
+def main(name):
+    xob_guid = guid(name, "xob")
+    xob_path = f"Assets/Vehicles/Wheeled/ASH_ScrapBuggy/{name}.xob"
+    meta = ASSETS / f"{name}.xob.meta"
+    if not meta.exists():
+        text = TEMPLATE_META.read_text().replace(ORIGINS_XOB, "{" + xob_guid + "}" + xob_path)
+        meta.write_text(text)
+    else:
+        xob_guid = meta.read_text().split("{", 2)[1].split("}")[0]
+
+    prefab_guid = guid(name, "prefab")
+    rel = f"Prefabs/Vehicles/Ashfall/{name}.et"
+    (REPO / rel).write_text(f"""Vehicle : "{BASE}" {{
+ ID "{prefab_guid[:-1]}A"
+ components {{
+  MeshObject "{{{MESH_COMPONENT}}}" {{
+   Object "{{{xob_guid}}}{xob_path}"
+  }}
+ }}
+}}
+""")
+    prefab_meta = REPO / (rel + ".meta")
+    if not prefab_meta.exists():
+        prefab_meta.write_text(PREFAB_META.format(guid=prefab_guid, path=rel))
+    print("{" + prefab_guid + "}" + rel)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
