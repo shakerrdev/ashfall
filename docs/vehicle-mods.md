@@ -35,3 +35,7 @@ No usable mod found: Ka-60, HC3 Merlin, AN2, fire engine, Lublin truck, PBX, Nau
 | Gatling Capri 69 | modelled on the buggy chassis (`capri_geometry.py`, prefab `ASH_GatlingCapri.et`); needs `scrap_buggy.py capri` export |
 | Bathmobile | modelled on the Origins buggy chassis (`bathmobile_geometry.py`, prefab `ASH_Bathmobile.et`, in the vehicle table); needs `tools/blender/scrap_buggy.py bathmobile` run in Blender with EBT, then a build |
 | Amphicar, Volvo FL290 fire engine, Lublin truck, CUCV, fishing boat, Scrap Bus, Scrap APC, Taviander, Gatling Capri 69, Polonez 78, Pickup PK, Ford Transit MG, Bimmer M3, rafts, Scrap Ferry, Flying Fortress | to do |
+
+## SUV MG / Gunner SUV
+
+The Origins "SUV MG" is the Arma 2 Private Military Company DLC **Armored SUV** (ION, class `ArmoredSUV_PMC`): a 2009 Chevrolet Suburban with a retractable M134 minigun between two gull-wing shields, 5 seats (1 gunner). No Reforger port exists (Workshop searches "armored suv", "pmc suv", "minigun" on 2026-12-14). Plan: own Suburban body (`tools/blender/suv_geometry.py`, first draft) and the M134 turret from WCS Armaments (used the same way by the "M134 Humvee" mod, F6010A39671ED0D5) if its licence allows, else our own turret.
