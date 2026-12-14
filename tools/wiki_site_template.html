@@ -238,9 +238,7 @@ function addToc(){
 }
 function show(id){
  const p=byId[id]||pages[0];
- for(const a of nav.querySelectorAll('a'))a.toggleAttribute('aria-current',a.dataset.id===p.id);
- const grp=p.parent||p.id;
- for(const li of nav.querySelectorAll('li.sub'))li.hidden=li.dataset.parent!==grp;
+ for(const a of nav.querySelectorAll('a'))a.toggleAttribute('aria-current',a.dataset.id===(p.parent||p.id));
  main.innerHTML=`<div class="crumb">DayZ Origins wiki › ${p.parent&&byId[p.parent]?`<a href="#${p.parent}">${esc(byId[p.parent].title)}</a> › `:''}${esc(p.title)}</div>`+render(p);
  if(!main.querySelector('h1'))main.querySelector('.crumb').insertAdjacentHTML('afterend',`<h1>${esc(p.title)}</h1>`);
  addToc();

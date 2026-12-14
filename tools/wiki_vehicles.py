@@ -172,7 +172,18 @@ def build(md, wiki_img):
     _, msecs = sections("\n".join(main_lines))
     keep = [s for s in msecs if any(title_of(s).startswith(g) for g in GENERAL)]
     data = [s for s in msecs if not any(title_of(s).startswith(g) for g in GENERAL) and not title_of(s).startswith("Ashfall:")]
-    intro = head.rstrip() + "\n\nEvery vehicle has its own page: pick one in the table below or in the menu. The raw stat tables from the wikis are on [All vehicle data](vehicles-data.md).\n\n"
+    groups = [
+        ("Cars and pickups", ["suv-mg", "suv", "car", "hatchback", "lada", "volga", "golf", "hilux", "datsun", "pickup-pk", "cucv", "landrover", "uaz", "hmmwv", "offroad", "bimmer", "taviander", "capri", "polonez", "beast", "gaika", "atv"]),
+        ("Survivor-made", ["scrap-buggy", "scrap-bus", "scrap-apc", "bathmobile", "amphicar", "praga", "raft", "scrap-ferry", "flying-fortress", "uni-copter"]),
+        ("Buses, vans and trucks", ["bus", "s1203", "buhanka", "transit", "v3s", "ural", "fire-engine", "trucks", "lublin", "maniac", "excavator", "tractor"]),
+        ("Bikes", ["moto", "bike"]),
+        ("Helicopters and planes", ["uh1h", "mi17", "littlebird", "merlin", "ka60", "an2", "dc3", "planes"]),
+        ("Boats", ["fishing-boat", "pbx", "nautilus"]),
+    ]
+    names = {slug: title for slug, title, *_ in V}
+    toc = "## All vehicle pages\n\n" + "\n".join(f"- **{g}:** " + " · ".join(f"[{names[x]}](v-{x}.md)" for x in xs) for g, xs in groups) + "\n- **Raw data:** [All vehicle data](vehicles-data.md)\n\n"
+    assert sorted(x for _, xs in groups for x in xs) == sorted(names)
+    intro = head.rstrip() + "\n\n" + toc
     main = intro + "\n".join(keep)
     data_md = "# All vehicle data\n\nThe stat tables and notes from the en, de and ru wikis, as collected. Each vehicle's page shows its own lines from here.\n\n" + "\n".join(data) + "\n[Back to all vehicles](vehicles.md)\n"
     return main, data_md, pages
