@@ -1,0 +1,240 @@
+import math
+import pathlib
+import sys
+
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import mlod
+
+MATERIALS = {
+    "body": "ASH_ArmoredSUV_Body",
+    "glass": "ASH_ArmoredSUV_Glass",
+    "gun": "ASH_ScrapBuggy_Gun",
+}
+WHEELS = {"L01": "wheel_1_1", "L02": "wheel_1_2", "R01": "wheel_2_1", "R02": "wheel_2_2"}
+SEAT_DROP = 0.15
+GEOMETRY_SKIP = ("damper_land",)
+FIRE_WHEEL_COMPONENTS = ("component01", "component02", "component03", "component04")
+
+
+def arma_to_blender(p):
+    return Vector((p[0], p[2], p[1]))
+
+
+def read_proxies(path):
+    center = None
+    found = []
+    for line in open(path):
+        if line.startswith("CENTER") and center is None:
+            center = Vector(map(float, line.split()[1:4]))
+        elif line.startswith("PROXY"):
+            name, _, c0, c1, c2, pos = line[6:].strip().split("|")
+            if name.endswith("driver") and any(n == name for n, _, _ in found):
+                break
+            found.append((name, [Vector(map(float, c.split())) for c in (c0, c1, c2)], Vector(map(float, pos.split()))))
+    return [(name.replace("\\", "/").rsplit("/", 1)[-1], cols, pos + center) for name, cols, pos in found]
+
+
+def repair(lod):
+    pts = [Vector(p) for p in lod.points]
+    shortest = {}
+    partners = {}
+    for fv, tex, rv in lod.faces:
+        if not tex:
+            continue
+        idx = [v[0] for v in fv]
+        n = len(idx)
+        for k, vi in enumerate(idx):
+            e = min((pts[vi] - pts[idx[(k + 1) % n]]).length, (pts[vi] - pts[idx[(k - 1) % n]]).length)
+            shortest[vi] = min(shortest.get(vi, 9e9), e)
+            partners.setdefault(vi, set()).update(x for x in idx if x != vi)
+    fixed = []
+    for vi, e in shortest.items():
+        if e < 1.2:
+            continue
+        ys = sorted(pts[x].y for x in partners[vi])
+        if abs(pts[vi].y - ys[len(ys) // 2]) < 1.0:
+            continue
+        near = min(partners[vi], key=lambda x: (pts[x].x - pts[vi].x) ** 2 + (pts[x].z - pts[vi].z) ** 2)
+        p = lod.points[vi]
+        lod.points[vi] = (p[0], pts[near].y, p[2])
+        fixed.append(vi)
+    return fixed
+
+
+def selected_points(lod, name):
+    weights = lod.selections.get(name, (b"", b""))[0]
+    return {i for i, w in enumerate(weights) if w}
+
+
+class Port:
+    def __init__(self, model):
+        self.model = pathlib.Path(model)
+        self.lods = mlod.read(self.model)
+        self.lod = self.lods[0]
+        self.repaired = repair(self.lod)
+        self.proxies = read_proxies(self.model.with_name(self.model.name.replace("_mlod.p3d", "_proxies.txt")))
+        wheel_points = set().union(*(selected_points(self.lod, f"{w}_hide") for w in WHEELS.values()))
+        self.wheel_points = wheel_points
+        self.ground = -min(self.lod.points[i][1] for i in wheel_points)
+        self.to_vehicle = Matrix.Translation((0, 0, self.ground)) @ Matrix.Rotation(math.pi, 4, "Z")
+
+    def point(self, p):
+        return self.to_vehicle @ arma_to_blender(p)
+
+    def lod_by_resolution(self, resolution):
+        return next(l for l in self.lods if abs(l.resolution - resolution) < resolution * 1e-3)
+
+    def _material_key(self, tex, rvmat):
+        tex = tex.lower()
+        if not tex or "flare" in tex or "flash" in rvmat.lower():
+            return None
+        if "glass" in tex:
+            return "glass"
+        if "minigun" in tex or "eotech" in tex:
+            return "gun"
+        return "body"
+
+    def _add_lod(self, bm, uv, lod, matrix, slots, keep_face=lambda fi: True):
+        verts = [bm.verts.new(matrix @ arma_to_blender(p)) for p in lod.points]
+        flip = matrix.to_3x3().determinant() < 0
+        for fi, (fv, tex, rvmat) in enumerate(lod.faces):
+            key = self._material_key(tex, rvmat)
+            if key is None or not keep_face(fi):
+                continue
+            order = list(reversed(fv)) if flip else list(fv)
+            idx = [v[0] for v in order]
+            if len(set(idx)) < 3:
+                continue
+            try:
+                face = bm.faces.new([verts[i] for i in idx])
+            except ValueError:
+                continue
+            face.material_index = slots.index(MATERIALS[key])
+            face.smooth = True
+            for loop, v in zip(face.loops, order):
+                loop[uv].uv = (v[2], 1 - v[3])
+        unused = [v for v in verts if not v.link_faces]
+        bmesh.ops.delete(bm, geom=unused, context="VERTS")
+
+    def _mesh_object(self, name, fill):
+        slots = list(MATERIALS.values())
+        bm = bmesh.new()
+        uv = bm.loops.layers.uv.new("UVChannel_1")
+        fill(bm, uv, slots)
+        mesh = bpy.data.meshes.new(name)
+        bm.to_mesh(mesh)
+        bm.free()
+        for slot in slots:
+            mesh.materials.append(bpy.data.materials.get(slot) or bpy.data.materials.new(slot))
+        used = {p.material_index for p in mesh.polygons}
+        for index in sorted(set(range(len(slots))) - used, reverse=True):
+            mesh.materials.pop(index=index)
+        mesh.shade_smooth()
+        return bpy.data.objects.new(name, mesh)
+
+    def body(self, name="ArmoredSUV_Body"):
+        lod = self.lod
+        wheel_points = self.wheel_points
+
+        def keep(fi):
+            return not all(v[0] in wheel_points for v in lod.faces[fi][0])
+
+        def fill(bm, uv, slots):
+            self._add_lod(bm, uv, lod, self.to_vehicle, slots, keep)
+            for proxy, cols, pos in self.proxies:
+                path = self.model.parent / "data" / f"{proxy}_mlod.p3d"
+                if not path.exists() or proxy == "damagewheel":
+                    continue
+                x, y, z = (arma_to_blender(c) for c in cols)
+                rotation = Matrix((x, z, y)).transposed().to_4x4()
+                local = Matrix.Translation(arma_to_blender(pos)) @ rotation
+                self._add_lod(bm, uv, mlod.read(path)[0], self.to_vehicle @ local, slots)
+
+        return self._mesh_object(name, fill)
+
+    def wheel_frame(self, key):
+        pts = [self.point(self.lod.points[i]) for i in selected_points(self.lod, f"{WHEELS[key]}_hide")]
+        xs = [p.x for p in pts]
+        outer = min(xs) if key.startswith("L") else max(xs)
+        cy = (min(p.y for p in pts) + max(p.y for p in pts)) / 2
+        cz = (min(p.z for p in pts) + max(p.z for p in pts)) / 2
+        radius = max(math.hypot(p.y - cy, p.z - cz) for p in pts)
+        return Vector((outer, cy, cz)), radius, max(xs) - min(xs)
+
+    def wheel(self, name="ArmoredSUV_Wheel"):
+        lod = self.lod
+        points = selected_points(lod, f"{WHEELS['L01']}_hide")
+        origin, radius, width = self.wheel_frame("L01")
+        matrix = Matrix.Translation(-origin) @ self.to_vehicle
+
+        def keep(fi):
+            return all(v[0] in points for v in lod.faces[fi][0])
+
+        def fill(bm, uv, slots):
+            self._add_lod(bm, uv, lod, matrix, slots, keep)
+
+        return self._mesh_object(name, fill), radius, width
+
+    def _centre(self, name, side=0):
+        pts = [self.point(self.lod.points[i]) for i in selected_points(self.lod, name)]
+        if side:
+            pts = [p for p in pts if p.x * side > 0]
+        return sum(pts, Vector()) / len(pts) if pts else None
+
+    def anchors(self):
+        result = {}
+        for key in WHEELS:
+            result[f"v_wheel_{key.lower()}"] = self.wheel_frame(key)[0]
+        seats = {}
+        for proxy, cols, pos in self.proxies:
+            seats.setdefault(proxy, self.point(pos) - Vector((0, 0, SEAT_DROP)))
+        driver = seats["driver"]
+        result["driver_idle"] = driver
+        result["codriver_idle"] = seats["cargo"]
+        result["passengerl_idle"] = seats["cargo02"] if seats["cargo02"].x < 0 else seats["cargo01"]
+        result["passengerr_idle"] = seats["cargo01"] if seats["cargo01"].x > 0 else seats["cargo02"]
+        middle = (result["passengerl_idle"] + result["passengerr_idle"]) / 2
+        result["passengerm_idle"] = middle
+        result["passengerc_idle"] = middle
+        side = max(abs(self.point(p).x) for p in self.lod.points) + 0.7
+        for seat, getin in (("driver_idle", "driver_getin"), ("codriver_idle", "codriver_getin"),
+                            ("passengerl_idle", "passengerl_getin"), ("passengerr_idle", "passengerr_getin")):
+            p = result[seat]
+            result[getin] = Vector((math.copysign(side, p.x), p.y, 0.0))
+        result["v_steering_wheel"] = driver + Vector((0, 0.45, 0.33))
+        result["v_light_FL"] = self._centre("l svetlo")
+        result["v_light_FR"] = self._centre("p svetlo")
+        result["v_light_RL"] = self._centre("zadni svetlo", -1)
+        result["v_light_RR"] = self._centre("zadni svetlo", 1)
+        tail = min(self.point(p).y for p in self.lod.points)
+        result["v_fx_exhaust"] = Vector((0.55, tail + 0.12, 0.32))
+        if "gunner" in seats:
+            result["gunner"] = seats["gunner"]
+        return {k: v for k, v in result.items() if v is not None}
+
+    def components(self, resolution, skip):
+        lod = self.lod_by_resolution(resolution)
+        out = []
+        for name, (weights, _) in sorted(lod.selections.items()):
+            if not name.startswith("component") or name in skip:
+                continue
+            idx = [i for i, w in enumerate(weights) if w]
+            if any(s in other for other, (w2, _) in lod.selections.items() for s in GEOMETRY_SKIP if any(w2[i] for i in idx)):
+                continue
+            out.append((name, [self.point(lod.points[i]) for i in idx]))
+        return out
+
+    def physics(self):
+        return self.components(1e13, ())
+
+    def fire_faces(self):
+        lod = self.lod_by_resolution(6e15)
+        skip = set().union(*(selected_points(lod, c) for c in FIRE_WHEEL_COMPONENTS))
+        verts = [self.point(p) for p in lod.points]
+        faces = [[v[0] for v in fv] for fv, _, _ in lod.faces if not all(v[0] in skip for v in fv)]
+        return verts, faces
