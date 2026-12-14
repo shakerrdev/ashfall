@@ -1,2 +1,8 @@
-MatPBRBasic {
+MatPBRBasicGlass {
+ Sort translucent
+ BlendMode AlphaBlend
+ AlphaMul 0.45
+ SpecularMul 2
+ BCRMap "{7EFEC0D879F9EB5C}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/Data/ASH_ArmoredSUV_Glass_BCR.edds"
+ NMOMap "{46267B4AA08EB9C2}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/Data/ASH_ArmoredSUV_Glass_NMO.edds"
 }
