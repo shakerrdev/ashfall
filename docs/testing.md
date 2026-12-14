@@ -89,3 +89,12 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 - [ ] Charcoal and purification tablets appear in houses and hospitals
 - [ ] Set `houseAbandonDays` to 0.0001, restart: houses not opened since are removed and logged; opening or locking a house resets its timer
 
+## Remaining quick wins (2026-12-14)
+
+- [ ] Status line always shows SURVIVOR, HERO with one * per level, or BANDIT with one x per level
+- [ ] Placing a house inside a town is refused with "Too close to a town"; outside towns it works
+- [ ] "Sleep" shows at a finished house; refused while unlocked; restores blood, less the second time; cooldown message
+- [ ] With an empty jerrycan, the vehicle action reads "Check fuel and siphon into jerrycan" and moves fuel into the can
+- [ ] Chopping gives 3 firewood
+- [ ] `#surrender` hides the weapon and shows SURRENDERED; another player with Old Rope can "Tie up"; tied player can't move; "Untie" and `#struggle` free them
+

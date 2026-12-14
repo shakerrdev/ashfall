@@ -108,6 +108,20 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "zombieKnockoutBloodBelow": 9000,
  "zombieKnockoutChance": 0.15,
  "houseAbandonDays": 14,
+ "houseTownDistance": 150,
+ "houseTownMinBuildings": 8,
+ "houseSleepEnabled": 1,
+ "houseSleepNeedsLock": 1,
+ "houseSleepBlood": 6000,
+ "houseSleepFalloff": 0.6,
+ "houseSleepCooldownMinutes": 30,
+ "fuelSiphonEnabled": 1,
+ "fuelSiphonLitersPerUse": 20,
+ "woodPilesPerChop": 3,
+ "restrainEnabled": 1,
+ "restrainSelfUntieChance": 0.1,
+ "restrainSelfUntieKnifeChance": 0.9,
+ "restrainStruggleSeconds": 30,
  "spawnWithPistol": 1,
  "spawnExtraItems": "",
  "welcomeMessage": "",
@@ -138,6 +152,14 @@ Origins-style diseases can each be turned off or tuned:
 Zombies can knock you out (`zombieKnockout*`): below `zombieKnockoutBloodBelow` blood each hit has a `zombieKnockoutChance` chance. This only works if the game mode allows unconsciousness.
 
 `houseAbandonDays` removes a player house nobody has opened or locked for that many days (checked at start and every hour). 0 keeps houses forever.
+
+### Houses, fuel and restraint
+
+- Houses can't be built where `houseTownMinBuildings` or more town buildings stand within `houseTownDistance` m (0 turns the check off).
+- "Sleep" in a finished house (locked first, unless `houseSleepNeedsLock` is 0) restores `houseSleepBlood`, multiplied by `houseSleepFalloff` for every earlier sleep in the same life, at most once per `houseSleepCooldownMinutes`.
+- With an empty or part-full jerrycan in your inventory, the vehicle's "Check fuel" action also siphons up to `fuelSiphonLitersPerUse` litres into it.
+- Chopping with the camp shovel gives `woodPilesPerChop` firewood.
+- `#surrender` (any player) lowers your weapon and lets others "Tie up" you with an Old Rope; unconscious players can be tied up too. Tied players can't move or use weapons. "Untie" frees them; `#struggle` tries alone every `restrainStruggleSeconds` with `restrainSelfUntieChance` (or `restrainSelfUntieKnifeChance` with a knife or bayonet).
 
 `spawnExtraItems` is a comma-separated list of prefabs every fresh spawn also gets, for example `{13772C903CB5E4F7}Prefabs/Items/Equipment/Maps/Map_Paper_01/PaperMap_01_folded.et`.
 
