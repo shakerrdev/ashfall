@@ -8,7 +8,15 @@
  #include <cstdio>
  #include <cstring>
  #include <cmath>
-@@ -885,6 +886,7 @@
+@@ -832,6 +833,7 @@
+ 		if (r.version > 40){
+ 			pivotsNameObsolete = r.asciiz();
+ 		}
++		if (getenv("PROXYDUMP")) for (int32_t i = 0; i < count; i++) std::fprintf(stderr, "BONE %d|%s|%s\n", i, bones[static_cast<size_t>(i) * 2].c_str(), bones[static_cast<size_t>(i) * 2 + 1].c_str());
+ 	}
+ };
+ 
+@@ -885,6 +887,7 @@
  			tmp.read(r); // виз граница макс
  		}
  		boundingCenter.read(r);
@@ -16,7 +24,41 @@
  		tmp.read(r); // центр геометрии
  		tmp.read(r); // центр масс
  		r.skip(36); // инерция
-@@ -1346,6 +1348,7 @@
+@@ -952,16 +955,16 @@
+ 		if (g_trace) std::printf("[trace]   animclass type=%u @ %zu\n", type, start);
+ 		name = r.asciiz();
+ 		source = r.asciiz();
+-		r.f32(); // мин фаза
+-		r.f32(); // макс фаза
+-		r.f32(); // мин значение
+-		r.f32(); // макс значение
++		float minPhase = r.f32();
++		float maxPhase = r.f32();
++		float minValue = r.f32();
++		float maxValue = r.f32();
+ 		// в v56 после maxValue сразу sourceAddress (проверено по angle1=1.57 у крышки)
+-		r.u32(); // адрес источника
+-		if (type <= ROTATIONZ){
+-			r.skip(8); // углы
+-		} else if (type <= TRANSLATIONZ){
+-			r.skip(8); // смещения
++		uint32_t address = r.u32();
++		if (type <= TRANSLATIONZ){
++			float a0 = r.f32();
++			float a1 = r.f32();
++			if (getenv("PROXYDUMP")) std::fprintf(stderr, "ANIM %s|%u|%s|%f %f|%f %f|%u|%f %f\n", name.c_str(), type, source.c_str(), minPhase, maxPhase, minValue, maxValue, address, a0, a1);
+ 		} else if (type == DIRECT){
+ 			Vec3 a, b;
+ 			a.read(r);
+@@ -1007,6 +1010,7 @@
+ 					Vec3 a, b;
+ 					a.read(r);
+ 					b.read(r);
++					if (l == 0 && getenv("PROXYDUMP")) std::fprintf(stderr, "ANIMAXIS %s|%d|%f %f %f|%f %f %f\n", classes[m].name.c_str(), bone, a.x, a.y, a.z, b.x, b.y, b.z);
+ 				}
+ 			}
+ 		}
+@@ -1346,6 +1350,7 @@
  		resolution = res;
  		proxies = r.readPlainArray<OdolProxy>([](Reader& s) { OdolProxy p; p.read(s); return p; });
  		if (g_trace) std::printf("[trace]   proxies=%zu @ %zu\n", proxies.size(), r.pos);
@@ -24,7 +66,7 @@
  		subSkeletonsToSkeleton = r.readPlainArray<int32_t>([](Reader& s) { return s.i32(); });
  		if (g_trace) std::printf("[trace]   subSkel=%zu @ %zu\n", subSkeletonsToSkeleton.size(), r.pos);
  		// наборы подскелетов в MLOD не уходят, поток только пропускается
-@@ -1474,9 +1477,9 @@
+@@ -1474,9 +1479,9 @@
  		// веса костей на вершину: по 12 байт (i32 + 8 байт)
  		vertexBoneRefRaw = r.readCompressedArray<std::vector<uint8_t>>([](Reader& s) {
  			int32_t n = s.i32();
