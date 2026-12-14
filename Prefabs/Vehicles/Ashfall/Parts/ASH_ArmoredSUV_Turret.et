@@ -1,0 +1,55 @@
+Turret : "{8C68C54F9C50A9AF}Prefabs/Vehicles/Wheeled/M998/VehParts/M1025_gun_mount.et" {
+ ID "07235948B369B17A"
+ components {
+  ASH_SuvTurretComponent "{197822874885FCB4}" {
+   m_vHolderAxis -1 0 0
+   m_fHolderAngle 153.0
+   m_vGunAxis -1 0 0
+   m_aGunSteps {
+    0 0.2 -30.6 0.2 0.62 -20.6 0.62 1 -101.8
+   }
+   m_vHatch1Axis 0 0 -1
+   m_vHatch2Axis 0 0 1
+   m_fHatchAngle 90.0
+   m_vBarrelAxis 0 0 1
+  }
+  ActionsManagerComponent "{51ACD09C7181BA0B}" {
+   additionalActions {
+    ASH_SuvStowGunAction "{1AFA9A21F68576E4}" {
+     ParentContextList {
+      "gunner"
+     }
+     UIInfo UIInfo "{CA8A132BD407D4CC}" {
+      Name "Lower minigun and close hatch"
+     }
+     Duration 1
+     m_bStow 1
+    }
+    ASH_SuvStowGunAction "{C25A6FEF163726F5}" {
+     ParentContextList {
+      "gunner"
+     }
+     UIInfo UIInfo "{34B5C362382A0004}" {
+      Name "Open hatch and raise minigun"
+     }
+     Duration 1
+     m_bStow 0
+    }
+   }
+  }
+  MeshObject "{51ACD09C4E0B7D16}" {
+   Object "{7EC63987B5CB9EFF}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/ASH_ArmoredSUV_Turret.xob"
+  }
+  TurretControllerComponent "{51ACD09C61C183E4}" {
+   LimitsHoriz -25 25
+   LimitsVert -15 40
+  }
+  WeaponSlotComponent "{51ACD09C6BFEEE6A}" {
+   AttachType InventoryStorageSlot "{0AACE7470E421D82}" {
+    PivotID "v_gun_possition"
+    Offset 0 0 0
+   }
+   WeaponTemplate "{E961D27CCC26DA9F}Prefabs/Weapons/HeavyWeapons/ASH_M134_SUV.et"
+  }
+ }
+}

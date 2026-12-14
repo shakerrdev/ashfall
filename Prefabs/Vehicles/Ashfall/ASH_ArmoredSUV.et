@@ -1,8 +1,143 @@
 Vehicle : "{5C2E8B1D7A4F3961}Prefabs/Vehicles/Ashfall/ASH_ScrapBuggyOrigins_Base.et" {
  ID "E7ACD23D1A17367A"
  components {
+  BaseLightManagerComponent "{51E210F17D2534F7}" {
+   EmissiveSurfaceSlots {
+    SCR_EmissiveLightSurfaceSlot Light_Indicator_FL {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Indicator_FR {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Indicator_RL {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Indicator_RR {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Rear_L {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Rear_R {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_LB_L {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_LB_R {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_HB_L {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_HB_R {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Front_L {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Front_R {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Brake_L {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Brake_R {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Reverse_L {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Reverse_R {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Interior {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Dashboard_Daylights {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Dashboard_Indicator_L {
+     Prefab ""
+    }
+    SCR_EmissiveLightSurfaceSlot Dashboard_Indicator_R {
+     Prefab ""
+    }
+   }
+  }
   MeshObject "{51DAA09FEFBFC0E7}" {
-   Object "{50BEFCDCDBA1661B}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/ASH_ArmoredSUV.xob"
+   Object "{AB6C061B35A8B0D4}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/ASH_ArmoredSUV.xob"
+  }
+  RigidBody "{51DAA09FECF52BBF}" {
+   Mass 2700
+  }
+  VehicleWheeledSimulation "{731B26FCA2F19855}" {
+   Simulation Wheeled "{4D8B26DEA5F25978}" {
+    Engine Engine Engine {
+     MaxPower 220
+     MaxTorque 440
+     RpmMaxPower 5200
+     RpmMaxTorque 4000
+    }
+    Axles {
+     Axle "{4D8B26DF957A8E1C}" {
+      Suspension Suspension "{4D8B26DFF8859A7B}" {
+       SpringRate 126
+       CompressionDamper 21600
+       RelaxationDamper 10800
+       MaxTravelUp 0.12
+       MaxTravelDown 0.12
+      }
+      Wheel Wheel "{4D8B26DFFE211745}" {
+       Radius 0.436
+       Mass 30
+       BrakeTorque 30000
+      }
+     }
+     Axle "{4D8B26DF8CF2F3D8}" {
+      Suspension Suspension "{4D8B26DF2B10AE05}" {
+       SpringRate 90
+       CompressionDamper 14400
+       RelaxationDamper 10800
+       MaxTravelUp 0.12
+       MaxTravelDown 0.12
+      }
+      Wheel Wheel "{4D8B26DF30A4E4D7}" {
+       Radius 0.436
+       Mass 30
+       BrakeTorque 30000
+      }
+     }
+    }
+    InertiaOverride 13500 7020 7560
+   }
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    SCR_WheelSlotInfo Wheel_L01 {
+     Prefab "{F76602095CEDE30A}Prefabs/Vehicles/Ashfall/Parts/ASH_ArmoredSUV_Wheel.et"
+    }
+    SCR_WheelSlotInfo Wheel_L02 {
+     Prefab "{F76602095CEDE30A}Prefabs/Vehicles/Ashfall/Parts/ASH_ArmoredSUV_Wheel.et"
+    }
+    SCR_WheelSlotInfo Wheel_R01 {
+     Prefab "{F76602095CEDE30A}Prefabs/Vehicles/Ashfall/Parts/ASH_ArmoredSUV_Wheel.et"
+    }
+    SCR_WheelSlotInfo Wheel_R02 {
+     Prefab "{F76602095CEDE30A}Prefabs/Vehicles/Ashfall/Parts/ASH_ArmoredSUV_Wheel.et"
+    }
+    RegisteringComponentSlotInfo Turret {
+     Offset 0.0 1.949 -1.112
+     MergePhysics 1
+     Prefab "{07235948B369B177}Prefabs/Vehicles/Ashfall/Parts/ASH_ArmoredSUV_Turret.et"
+     DisablePhysicsInteraction 0
+     RegisterActions 1
+     RegisterDamage 1
+     RegisterControllers 1
+     RegisterWeapons 1
+     RegisterCompartments 1
+    }
+   }
   }
  }
 }

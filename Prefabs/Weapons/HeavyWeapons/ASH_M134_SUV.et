@@ -1,0 +1,53 @@
+GenericEntity : "{E517E6CCC1DF5737}Prefabs/Weapons/HeavyWeapons/HMG_M2HB_pintle_M1025.et" {
+ ID "E961D27CCC26DA9A"
+ components {
+  WeaponSoundComponent "{5A8685198A9AEEDD}" {
+   Filenames {
+    "{D10BFA0E62F81545}Sounds/Weapons/Machineguns/M60D/Weapons_Machineguns_M60D_Shot.acp" "{4928189A8BCB7932}Sounds/Vehicles/Wheeled/M998/Vehicles_M998_Turret.acp" "{9654992A68125DDF}Sounds/Weapons/Machineguns/M60/Weapons_Machineguns_M60_Handling.acp"
+   }
+  }
+  MeshObject "{CFBAA4B701F95D69}" {
+   Object "{7B4B551F5D25E6E7}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/ASH_M134_SUV.xob"
+  }
+  RigidBody "{506CDB90557DDA8B}" {
+   Mass 40
+  }
+  TurretComponent "{6D6D283BE816D8C3}" {
+   TurretSpeed 140 140
+  }
+  WeaponComponent "{CFBAA4B706BA66E8}" {
+   components {
+    SightsComponent "{BB23A637957CFFF8}" {
+     SightsPosition PointInfo "{BB23A63796688E69}" {
+      Offset 0 0 0
+     }
+    }
+    MuzzleComponent "{50F64C4591CD7AA6}" {
+     components {
+      CaseEjectingEffectComponent "{52D4A6D19FE1F420}" {
+       ParticleEffect "{EB2E119AC95CF4BD}Particles/Weapon/Smoke_M60.ptc"
+      }
+     }
+     FireModes {
+      BaseFireMode "{B80A64F4A8EF8333}" {
+       RoundsPerMinute 3000
+      }
+     }
+     MagazineWell MagazineWellM60D "{459FB94BBA024818}" {
+     }
+     DispersionDiameter 1.2
+     DispersionRange 300
+     UIInfo MuzzleUIInfo "{2FBBA72C906C627E}" {
+      m_sCaliber "#AR-AmmunitionID_762x51mm"
+     }
+     ReloadDuration 10
+     MagazineTemplate "{A092084EB68872B7}Prefabs/Items/Ammo/M134Belt/ASH_M134Belt.et"
+    }
+   }
+   UIInfo WeaponUIInfo "{CC3BA6A2C42F09F4}" {
+    Name "M134 Minigun"
+    Description "Six-barrel 7.62 mm minigun of the armored SUV"
+   }
+  }
+ }
+}
