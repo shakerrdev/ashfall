@@ -83,6 +83,31 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "survivalWaterMinutes": 60,
  "survivalInfectedBloodLossPerSecond": 3,
  "survivalPondSickChancePerMinute": 0.05,
+ "diseaseFluEnabled": 1,
+ "diseaseFluColdBelow": 34,
+ "diseaseFluChancePerMinuteWhenCold": 0.08,
+ "diseaseFluBloodLossPerSecond": 1,
+ "diseasePoisoningEnabled": 1,
+ "diseasePoisoningHungerMultiplier": 2,
+ "diseasePoisoningThirstMultiplier": 2,
+ "diseasePoisoningBloodLossPerSecond": 0,
+ "diseasePoisoningWearsOffMinutes": 0,
+ "waterBoilingRequired": 1,
+ "waterUnboiledPoisonChance": 0.25,
+ "waterBoilSecondsAtFire": 20,
+ "waterWellNeedsBoiling": 1,
+ "waterFoundCanteensAreSafe": 1,
+ "foodPoisonChanceBakedBeans": 0.03,
+ "foodPoisonChanceCannedPasta": 0.03,
+ "foodPoisonChanceSardines": 0.02,
+ "foodPoisonChanceFieldRation": 0,
+ "foodPoisonChanceArmyCrackers": 0.01,
+ "foodPoisonChanceDriedMeat": 0.02,
+ "foodPoisonChanceSoda": 0.01,
+ "zombieKnockoutEnabled": 1,
+ "zombieKnockoutBloodBelow": 9000,
+ "zombieKnockoutChance": 0.15,
+ "houseAbandonDays": 14,
  "spawnWithPistol": 1,
  "spawnExtraItems": "",
  "welcomeMessage": "",
@@ -100,6 +125,19 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "helicoptersCount": 1
 }
 ```
+
+### Diseases, water and food
+
+Origins-style diseases can each be turned off or tuned:
+
+- **Flu** (`diseaseFlu*`): staying below `diseaseFluColdBelow` degrees gives a `diseaseFluChancePerMinuteWhenCold` chance per minute to catch it. You lose `diseaseFluBloodLossPerSecond` blood and don't heal until you take antibiotics.
+- **Food poisoning** (`diseasePoisoning*`): hunger and thirst drain faster by the two multipliers, plus optional blood loss. Activated charcoal cures it; with `diseasePoisoningWearsOffMinutes` above 0 it also wears off on its own.
+- **Unboiled water**: with `waterBoilingRequired` on, canteens filled at ponds, rivers (and wells, unless `waterWellNeedsBoiling` is 0) hold unboiled water. Each sip has a `waterUnboiledPoisonChance` chance to poison you. Standing at a fire for `waterBoilSecondsAtFire` seconds boils every canteen you carry; purification tablets do it at once. `waterFoundCanteensAreSafe` decides whether canteens found as loot start boiled. Drinking straight from a pond still uses `survivalPondSickChancePerMinute`.
+- **Food**: each Ashfall food or drink has its own `foodPoisonChance<Item>` (0 to 1). Defaults follow the Origins food table: closed cans 1-3%, ration 0%.
+
+Zombies can knock you out (`zombieKnockout*`): below `zombieKnockoutBloodBelow` blood each hit has a `zombieKnockoutChance` chance. This only works if the game mode allows unconsciousness.
+
+`houseAbandonDays` removes a player house nobody has opened or locked for that many days (checked at start and every hour). 0 keeps houses forever.
 
 `spawnExtraItems` is a comma-separated list of prefabs every fresh spawn also gets, for example `{13772C903CB5E4F7}Prefabs/Items/Equipment/Maps/Map_Paper_01/PaperMap_01_folded.et`.
 

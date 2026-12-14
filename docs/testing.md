@@ -75,3 +75,17 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 - [ ] Soldier zombies appear at a crash site when you get within about 180 m
 - [ ] Infected players are noticed from further away
 - [ ] Houses follow the Origins rules: the hero kit needs hero L1 (`#ash humanity 3000`), the bandit kit bandit L1; a second level 1 house of the other faction is refused; L2 needs an L1 house first (dev menu placement ignores the rules)
+
+## Diseases, water, knockouts, abandoned houses (2026-12-14)
+
+- [ ] `settings.json` gets the new `disease*`, `water*`, `foodPoisonChance*`, `zombieKnockout*` and `houseAbandonDays` keys on first start
+- [ ] Cold below 34 C for a few minutes: FLU on the status line, blood drops slowly, no healing; antibiotics cure it
+- [ ] `#ash poison`: POISONED on the status line, food and water drain twice as fast; activated charcoal cures it and is refused when not poisoned
+- [ ] Fill a canteen at a pond or well, drink: sometimes POISONED. Stand at a campfire for 20 s: "Water boiled" hint, drinking is safe
+- [ ] Purification tablets boil all canteens at once and can be used while carrying unboiled water
+- [ ] With `waterBoilingRequired` 0 nothing above poisons; with `diseasePoisoningEnabled` 0 nothing poisons at all
+- [ ] Eating many cans sometimes poisons (raise `foodPoisonChanceBakedBeans` to 1 to check)
+- [ ] Below 9000 blood a zombie hit can knock you out; `zombieKnockoutEnabled` 0 stops it
+- [ ] Charcoal and purification tablets appear in houses and hospitals
+- [ ] Set `houseAbandonDays` to 0.0001, restart: houses not opened since are removed and logged; opening or locking a house resets its timer
+
