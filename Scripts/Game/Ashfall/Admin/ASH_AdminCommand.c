@@ -277,7 +277,7 @@ class ASH_AdminCommand : ScrServerCommand
 		vector spot;
 		string place;
 		if (!FindAirfield(spot, place))
-			return Err("No airfield on this map");
+			return Err("No airfield on this map. Places: " + place);
 
 		Run(issuerId, ASH_EAdminAction.TELEPORT, issuerId, spot[0], spot[2]);
 		return new ScrServerCmdResult(string.Format("Airfield: %1 at %2 %3", place, spot[0], spot[2]), EServerCmdResultType.OK);
@@ -303,8 +303,11 @@ class ASH_AdminCommand : ScrServerCommand
 			string name = WidgetManager.Translate(descriptor.Item().GetDisplayName());
 			string lower = name;
 			lower.ToLower();
-			if (!lower.Contains("airfield") && !lower.Contains("airport"))
+			if (!lower.Contains("air"))
+			{
+				place += name + ", ";
 				continue;
+			}
 
 			spot = editable.GetOwner().GetOrigin();
 			place = name;
