@@ -21,6 +21,8 @@ TURRET_RING = ("otocvez", "poklop1", "poklop2", "gunholder")
 GUN_PARTS = ("otochlavensuv",)
 GUN_PROXIES = ("minigun", "minigun_gatling")
 GRIP_ABOVE_FEET = 1.3
+BROKEN_SIGHT_EDGE = 0.25
+BROKEN_SIGHT_BEHIND = 0.3
 TURRET_BONES = {"otocvez": "v_turret_01", "gunholder": "v_gunholder", "poklop1": "v_hatch_1", "poklop2": "v_hatch_2"}
 STOW = {
     "v_gunholder": ("HideGun_01", "gunholder"),
@@ -137,6 +139,16 @@ class Port:
             return "gun"
         return "body"
 
+    @staticmethod
+    def sight_ok(lod, face):
+        verts, tex, _ = face
+        if "eotech" not in tex.lower():
+            return True
+        pts = [Vector(lod.points[v[0]]) for v in verts]
+        if any(p.z > BROKEN_SIGHT_BEHIND for p in pts):
+            return False
+        return all((pts[i] - pts[i - 1]).length <= BROKEN_SIGHT_EDGE for i in range(len(pts)))
+
     def _add_lod(self, bm, uv, lod, matrix, slots, keep_face=lambda fi: True, group=None):
         deform = bm.verts.layers.deform.verify() if group is not None else None
         verts = [bm.verts.new(matrix @ arma_to_blender(p)) for p in lod.points]
@@ -146,7 +158,7 @@ class Port:
         flip = matrix.to_3x3().determinant() < 0
         for fi, (fv, tex, rvmat) in enumerate(lod.faces):
             key = self._material_key(tex, rvmat)
-            if key is None or not keep_face(fi):
+            if key is None or not keep_face(fi) or not self.sight_ok(lod, lod.faces[fi]):
                 continue
             order = list(reversed(fv)) if flip else list(fv)
             idx = [v[0] for v in order]
