@@ -100,3 +100,7 @@ The turret xob has matching bones:
 The `gunner` context gets two actions, available only to people inside the SUV: "Lower minigun and close hatch" (only when the gunner seat is empty) and "Open hatch and raise minigun". While the hatch is closed or moving, modded `SCR_GetInUserAction` and `SCR_SwitchSeatAction` refuse the turret seat. The barrels spin up while the belt's ammo count drops.
 
 If an axis turns the wrong way in game, flip the attribute on the turret prefab (`m_vHolderAxis`, `m_vHatch1Axis`, ...). No code change is needed.
+
+### Roof hole
+
+The original model never cut a hole: the roof and headliner run straight under the turret ring, and the A2 gunner clipped through them. `Port.cut_hatch()` does an exact boolean of a 0.535 m cylinder through the body at the ring axis (`HATCH_RADIUS`, `HATCH_CUT`). The ring's own inner wall at r = 0.54 m, which runs from just below the headliner to just above the roof, lines the opening. Polygons left by the cut that have more than four corners are triangulated.
