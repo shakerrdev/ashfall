@@ -131,6 +131,18 @@ ITEMS = [
         "mass": 0.05,
     },
     {
+        "id": "OldRope",
+        "folder": "Misc",
+        "name": "Old Rope",
+        "description": "A worn rope. Ties up a surrendered or unconscious survivor.",
+        "only_when_needed": True,
+        "reusable": True,
+        "mesh": "{0DD3F35E0FB3E4C5}Assets/Props/Garbage/Military/Food/GarbageFoodMilitary_01/GarbageFoodMilitaryUS_01.xob",
+        "dimensions": [14, 5, 14],
+        "volume": 400,
+        "mass": 0.4,
+    },
+    {
         "id": "PurificationTablets",
         "folder": "Medicine",
         "name": "Purification Tablets",

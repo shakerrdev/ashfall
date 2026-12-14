@@ -51,6 +51,7 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 			m_fBlinkTimer -= 1;
 
 		bool blinkOn = m_fBlinkTimer < 0.6;
+		ApplyRestraint();
 
 		float blood = m_Survival.GetBlood();
 		SetRow(m_wBlood, "BLOOD " + WholeNumber(blood), GetLevelColor(blood / ASH_SurvivalComponent.BLOOD_UNITS), blood < 3000, blinkOn);
@@ -239,6 +240,11 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 		if (m_Survival.IsPoisoned())
 			parts.Insert("POISONED");
 
+		if (m_Survival.IsRestrained())
+			parts.Insert("TIED UP");
+		else if (m_Survival.IsSurrendered())
+			parts.Insert("SURRENDERED");
+
 		if (m_Survival.GetWetness() > 0.3)
 			parts.Insert("WET");
 
@@ -265,6 +271,30 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 		}
 
 		return text;
+	}
+
+	protected bool m_bAppliedRestrained;
+	protected bool m_bAppliedSurrendered;
+
+	protected void ApplyRestraint()
+	{
+		bool restrained = m_Survival.IsRestrained();
+		bool surrendered = m_Survival.IsSurrendered();
+		if (restrained == m_bAppliedRestrained && surrendered == m_bAppliedSurrendered)
+			return;
+
+		ChimeraCharacter character = ChimeraCharacter.Cast(m_Survival.GetOwner());
+		if (!character || !character.GetCharacterController())
+			return;
+
+		CharacterControllerComponent controller = character.GetCharacterController();
+		controller.SetDisableMovementControls(restrained);
+		controller.SetDisableWeaponControls(restrained || surrendered);
+		if (restrained || surrendered)
+			controller.SelectWeapon(null);
+
+		m_bAppliedRestrained = restrained;
+		m_bAppliedSurrendered = surrendered;
 	}
 
 	protected string StandingBadge(ASH_PlayerStatsComponent stats)

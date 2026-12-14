@@ -9,7 +9,7 @@ TABLES = {
     "RESIDENTIAL": [
         ("Baked Beans", 10), ("Canned Pasta", 10), ("Sardines", 8), ("Soda", 12), ("Canteen US 01", 3),
         ("FieldDressing US 01", 6), ("AspirinBottle", 4), ("Heat Pack", 4), ("Firewood", 4),
-        ("Activated Charcoal", 2), ("Purification Tablets", 2),
+        ("Activated Charcoal", 2), ("Purification Tablets", 2), ("Old Rope", 1),
         ("Flashlight Soviet 01", 4), ("PaperMap 01 folded", 2), ("Compass Adrianov", 2), ("Watch Vostok", 2),
         ("Backpack Kolobok", 1),
         ("Handgun PM", 2, "Magazine 9x18 PM 8rnd Ball"), ("Magazine 9x18 PM 8rnd Ball", 3),
@@ -18,7 +18,7 @@ TABLES = {
     ],
     "INDUSTRIAL": [
         ("Baked Beans", 3), ("Soda", 4), ("Canteen US 01", 2), ("Firewood", 6), ("Wood Saw", 3), ("ETool ALICE", 3),
-        ("Jerrycan 01 item", 4), ("RepairKit 01 wrench", 4), ("Barbed Tape", 2), ("Stash Crate", 1), ("Reinforcing Material", 3),
+        ("Jerrycan 01 item", 4), ("RepairKit 01 wrench", 4), ("Barbed Tape", 2), ("Old Rope", 3), ("Stash Crate", 1), ("Reinforcing Material", 3),
         ("House Kit Small", 1), ("House Kit Medium", 1), ("House Kit Large", 1),
         ("Flashlight Soviet 01", 3), ("Binoculars B8", 1), ("Backpack Veshmeshok", 1),
         ("Shotgun HarrySingleShot (mod)", 3, "AmmoBox ShotgunShells Buckshot (mod)"), ("AmmoBox ShotgunShells Buckshot (mod)", 3),

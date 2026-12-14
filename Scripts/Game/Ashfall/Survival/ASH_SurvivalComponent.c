@@ -246,6 +246,40 @@ class ASH_SurvivalComponent : ScriptComponent
 		return string.Format("You slept and recovered %1 blood. Each sleep this life helps a little less.", Math.Round(blood));
 	}
 
+	bool IsRestrained()
+	{
+		return HasFlag(ASH_ESurvivalFlags.RESTRAINED);
+	}
+
+	bool IsSurrendered()
+	{
+		return HasFlag(ASH_ESurvivalFlags.SURRENDERED);
+	}
+
+	void SetRestrained(bool restrained)
+	{
+		SetFlag(ASH_ESurvivalFlags.RESTRAINED, restrained);
+		if (restrained)
+			SetFlag(ASH_ESurvivalFlags.SURRENDERED, false);
+	}
+
+	protected float m_fNextStruggle;
+
+	bool CanStruggle(float cooldownSeconds)
+	{
+		float now = GetGame().GetWorld().GetWorldTime();
+		if (now < m_fNextStruggle)
+			return false;
+
+		m_fNextStruggle = now + cooldownSeconds * 1000;
+		return true;
+	}
+
+	void SetSurrendered(bool surrendered)
+	{
+		SetFlag(ASH_ESurvivalFlags.SURRENDERED, surrendered);
+	}
+
 	void CurePoison()
 	{
 		SetPoisoned(false);

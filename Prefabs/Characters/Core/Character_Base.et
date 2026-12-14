@@ -27,6 +27,24 @@ SCR_ChimeraCharacter {
      m_sItem "{C8A2FB078F9C46A9}Prefabs/Items/Medicine/Antibiotics/ASH_Antibiotics.et"
      m_bCuresInfection 1
     }
+    ASH_TieUpAction "{6B1E4D2A9C3F5075}" {
+     ParentContextList {
+      "Chest"
+     }
+     UIInfo UIInfo "{6B1E4D2A9C3F5076}" {
+      Name "Tie up"
+     }
+     Duration 5
+    }
+    ASH_UntieAction "{6B1E4D2A9C3F5077}" {
+     ParentContextList {
+      "Chest"
+     }
+     UIInfo UIInfo "{6B1E4D2A9C3F5078}" {
+      Name "Untie"
+     }
+     Duration 4
+    }
    }
   }
  }
