@@ -1,0 +1,39 @@
+--- odol2mlod.cpp
++++ odol2mlod.cpp
+@@ -11,6 +11,7 @@
+ // odol2mlod input.p3d -v        трассировка чтения по секциям
+ 
+ #include <cstdint>
++#include <cstdlib>
+ #include <cstdio>
+ #include <cstring>
+ #include <cmath>
+@@ -885,6 +886,7 @@
+ 			tmp.read(r); // виз граница макс
+ 		}
+ 		boundingCenter.read(r);
++		if (getenv("PROXYDUMP")) std::fprintf(stderr, "CENTER %f %f %f\n", boundingCenter.x, boundingCenter.y, boundingCenter.z);
+ 		tmp.read(r); // центр геометрии
+ 		tmp.read(r); // центр масс
+ 		r.skip(36); // инерция
+@@ -1346,6 +1348,7 @@
+ 		resolution = res;
+ 		proxies = r.readPlainArray<OdolProxy>([](Reader& s) { OdolProxy p; p.read(s); return p; });
+ 		if (g_trace) std::printf("[trace]   proxies=%zu @ %zu\n", proxies.size(), r.pos);
++		if (getenv("PROXYDUMP")) for (const OdolProxy& p : proxies) { const Matrix4& m = p.transformation; std::fprintf(stderr, "PROXY %s|%d|%f %f %f|%f %f %f|%f %f %f|%f %f %f\n", p.proxyModel.c_str(), p.namedSelectionIndex, m.orientation.cols[0].x, m.orientation.cols[0].y, m.orientation.cols[0].z, m.orientation.cols[1].x, m.orientation.cols[1].y, m.orientation.cols[1].z, m.orientation.cols[2].x, m.orientation.cols[2].y, m.orientation.cols[2].z, m.position.x, m.position.y, m.position.z); }
+ 		subSkeletonsToSkeleton = r.readPlainArray<int32_t>([](Reader& s) { return s.i32(); });
+ 		if (g_trace) std::printf("[trace]   subSkel=%zu @ %zu\n", subSkeletonsToSkeleton.size(), r.pos);
+ 		// наборы подскелетов в MLOD не уходят, поток только пропускается
+@@ -1474,9 +1477,9 @@
+ 		// веса костей на вершину: по 12 байт (i32 + 8 байт)
+ 		vertexBoneRefRaw = r.readCompressedArray<std::vector<uint8_t>>([](Reader& s) {
+ 			int32_t n = s.i32();
+-			(void)n;
+-			std::vector<uint8_t> raw(8);
+-			for (int i = 0; i < 8; i++) raw[static_cast<size_t>(i)] = s.u8();
++			std::vector<uint8_t> raw(12);
++			std::memcpy(raw.data(), &n, 4);
++			for (int i = 0; i < 8; i++) raw[static_cast<size_t>(4 + i)] = s.u8();
+ 			return raw;
+ 		}, 12);
+ 		vertexBoneRefHasData = !vertexBoneRefRaw.empty();
