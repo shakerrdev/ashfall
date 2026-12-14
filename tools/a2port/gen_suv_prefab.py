@@ -99,6 +99,56 @@ def wheel_radius():
     return round(max(math.hypot(p[1] - cy, p[2] - cz) for p in pts), 3)
 
 
+def anim_info():
+    classes, axes = {}, {}
+    for line in open(str(MODEL).replace("_mlod.p3d", "_proxies.txt")):
+        if line.startswith("ANIM "):
+            name, _, _, phase, _, _, angles = line[5:].strip().split("|")
+            classes[name] = ([float(x) for x in phase.split()], [float(x) for x in angles.split()])
+        elif line.startswith("ANIMAXIS "):
+            name, _, _, direction = line[9:].strip().split("|")
+            axes.setdefault(name, [float(x) for x in direction.split()])
+    return classes, axes
+
+
+def enfusion_axis(d):
+    return " ".join(f"{round(v, 4) + 0:g}" for v in (-d[0], d[1], -d[2]))
+
+
+def stow_component():
+    classes, axes = anim_info()
+    steps = []
+    for name in ("HideGun_02", "HideGun_03", "HideGun_04"):
+        phase, angles = classes[name]
+        steps += [round(phase[0], 3), round(phase[1], 3), round(math.degrees(angles[1] - angles[0]), 2)]
+    return (
+        f"  ASH_SuvTurretComponent \"{{{guid('turret', 'stow')}}}\" {{\n"
+        f"   m_vHolderAxis {enfusion_axis(axes['HideGun_01'])}\n"
+        f"   m_fHolderAngle {round(math.degrees(classes['HideGun_01'][1][1]), 2)}\n"
+        f"   m_vGunAxis {enfusion_axis(axes['HideGun_02'])}\n"
+        f"   m_aGunSteps {{\n    {' '.join(f'{v:g}' for v in steps)}\n   }}\n"
+        f"   m_vHatch1Axis {enfusion_axis(axes['CloseCover1'])}\n"
+        f"   m_vHatch2Axis {enfusion_axis(axes['CloseCover2'])}\n"
+        f"   m_fHatchAngle {round(math.degrees(classes['CloseCover1'][1][1]), 2)}\n"
+        f"   m_vBarrelAxis {enfusion_axis(axes['MachineGun'])}\n"
+        "  }\n"
+    )
+
+
+def stow_actions():
+    out = ""
+    for index, (stow, name) in enumerate(((1, "Lower minigun and close hatch"), (0, "Open hatch and raise minigun"))):
+        out += (
+            f"    ASH_SuvStowGunAction \"{{{guid('turret', 'action', str(index))}}}\" {{\n"
+            "     ParentContextList {\n      \"gunner\"\n     }\n"
+            f"     UIInfo UIInfo \"{{{guid('turret', 'action-ui', str(index))}}}\" {{\n      Name \"{name}\"\n     }}\n"
+            "     Duration 1\n"
+            f"     m_bStow {stow}\n"
+            "    }\n"
+        )
+    return out
+
+
 def turret_ring():
     lods = mlod.read(MODEL)
     memory = next(l for l in lods if abs(l.resolution - 1e15) < 1e12)
@@ -242,6 +292,12 @@ def main():
         f"Turret : \"{GUN_MOUNT}\" {{\n"
         f" ID \"{turret_guid[:-1]}A\"\n"
         " components {\n"
+        f"{stow_component()}"
+        "  ActionsManagerComponent \"{51ACD09C7181BA0B}\" {\n"
+        "   additionalActions {\n"
+        f"{stow_actions()}"
+        "   }\n"
+        "  }\n"
         "  MeshObject \"{51ACD09C4E0B7D16}\" {\n"
         f"   Object \"{{{turret_xob_guid}}}{turret_xob_rel}\"\n"
         "  }\n"

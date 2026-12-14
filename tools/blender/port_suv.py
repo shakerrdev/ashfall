@@ -215,10 +215,7 @@ def skeleton(collection, frames, binds):
     return bones
 
 
-def skin(obj, bone):
-    for group in list(obj.vertex_groups):
-        obj.vertex_groups.remove(group)
-    obj.vertex_groups.new(name=bone).add(list(range(len(obj.data.vertices))), 1.0, "REPLACE")
+def assign_materials(obj):
     for slot in obj.material_slots:
         slot.material = material(slot.material.name)
 
@@ -240,10 +237,10 @@ def build_turret(port, settings):
     _, _, frames, _ = port.turret_frames()
     mesh = port.turret("Turret_LOD0")
     collection.objects.link(mesh)
-    skin(mesh, "v_turret_01")
+    assign_materials(mesh)
     bones = skeleton(collection, frames, [mesh])
-    for part in suv_build.TURRET_RING:
-        bone_collider(collection, bones, "v_turret_01", f"UCX_FG_{part}", port.turret_part_points(part))
+    for part, bone in suv_build.TURRET_BONES.items():
+        bone_collider(collection, bones, bone, f"UCX_FG_{part}", port.turret_part_points(part))
     export(ASSETS / f"{NAME}_Turret.fbx", collection, settings)
 
 
@@ -253,7 +250,7 @@ def build_weapon(port, settings):
     _, _, _, frames = port.turret_frames()
     mesh = port.weapon("M134_LOD0")
     collection.objects.link(mesh)
-    skin(mesh, "w_turret_vertical")
+    assign_materials(mesh)
     bones = skeleton(collection, frames, [mesh])
     points = [v.co.copy() for v in mesh.data.vertices]
     bone_collider(collection, bones, "w_turret_vertical", "UCX_FG_M134", points)

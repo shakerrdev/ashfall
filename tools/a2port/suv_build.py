@@ -21,6 +21,14 @@ TURRET_RING = ("otocvez", "poklop1", "poklop2", "gunholder")
 GUN_PARTS = ("otochlavensuv",)
 GUN_PROXIES = ("minigun", "minigun_gatling")
 GRIP_ABOVE_FEET = 1.3
+TURRET_BONES = {"otocvez": "v_turret_01", "gunholder": "v_gunholder", "poklop1": "v_hatch_1", "poklop2": "v_hatch_2"}
+STOW = {
+    "v_gunholder": ("HideGun_01", "gunholder"),
+    "v_gun_possition": ("HideGun_02", "otochlavensuv"),
+    "v_hatch_1": ("CloseCover1", "poklop1"),
+    "v_hatch_2": ("CloseCover2", "poklop2"),
+}
+BARREL_ANIM = "MachineGun"
 DOOR_X = 0.98
 DOOR_Z = 0.8
 GEOMETRY_SKIP = ("damper_land",)
@@ -29,6 +37,26 @@ FIRE_WHEEL_COMPONENTS = ("component01", "component02", "component03", "component
 
 def arma_to_blender(p):
     return Vector((p[0], p[2], p[1]))
+
+
+def read_animations(path):
+    center = None
+    classes = {}
+    axes = {}
+    for line in open(path):
+        if line.startswith("CENTER") and center is None:
+            center = Vector(map(float, line.split()[1:4]))
+        elif line.startswith("ANIM "):
+            name, kind, source, phase, value, _, angles = line[5:].strip().split("|")
+            classes[name] = (source, [float(x) for x in phase.split()], [float(x) for x in angles.split()])
+        elif line.startswith("ANIMAXIS "):
+            name, _, point, direction = line[9:].strip().split("|")
+            axes.setdefault(name, (Vector(map(float, point.split())) + center, Vector(map(float, direction.split()))))
+    return classes, axes
+
+
+def to_enfusion(v):
+    return Vector((v.x, v.z, v.y))
 
 
 def read_proxies(path):
@@ -83,7 +111,9 @@ class Port:
         self.lods = mlod.read(self.model)
         self.lod = self.lods[0]
         self.repaired = repair(self.lod)
-        self.proxies = read_proxies(self.model.with_name(self.model.name.replace("_mlod.p3d", "_proxies.txt")))
+        info = self.model.with_name(self.model.name.replace("_mlod.p3d", "_proxies.txt"))
+        self.proxies = read_proxies(info)
+        self.anim_classes, self.anim_axes = read_animations(info)
         wheel_points = set().union(*(selected_points(self.lod, f"{w}_hide") for w in WHEELS.values()))
         self.wheel_points = wheel_points
         self.ring_points = set().union(*(selected_points(self.lod, n) for n in TURRET_RING))
@@ -107,8 +137,12 @@ class Port:
             return "gun"
         return "body"
 
-    def _add_lod(self, bm, uv, lod, matrix, slots, keep_face=lambda fi: True):
+    def _add_lod(self, bm, uv, lod, matrix, slots, keep_face=lambda fi: True, group=None):
+        deform = bm.verts.layers.deform.verify() if group is not None else None
         verts = [bm.verts.new(matrix @ arma_to_blender(p)) for p in lod.points]
+        if group is not None:
+            for i, v in enumerate(verts):
+                v[deform][group(i)] = 1.0
         flip = matrix.to_3x3().determinant() < 0
         for fi, (fv, tex, rvmat) in enumerate(lod.faces):
             key = self._material_key(tex, rvmat)
@@ -129,7 +163,7 @@ class Port:
         unused = [v for v in verts if not v.link_faces]
         bmesh.ops.delete(bm, geom=unused, context="VERTS")
 
-    def _mesh_object(self, name, fill):
+    def _mesh_object(self, name, fill, groups=()):
         slots = list(MATERIALS.values())
         bm = bmesh.new()
         uv = bm.loops.layers.uv.new("UVChannel_1")
@@ -143,7 +177,10 @@ class Port:
         for index in sorted(set(range(len(slots))) - used, reverse=True):
             mesh.materials.pop(index=index)
         mesh.shade_smooth()
-        return bpy.data.objects.new(name, mesh)
+        obj = bpy.data.objects.new(name, mesh)
+        for group in groups:
+            obj.vertex_groups.new(name=group)
+        return obj
 
     def body(self, name="ArmoredSUV_Body"):
         lod = self.lod
@@ -187,10 +224,16 @@ class Port:
         gunner = next(self.point(pos) for proxy, _, pos in self.proxies if proxy == "gunner")
         feet = Vector((gunner.x, gunner.y, (left_grip.z + right_grip.z) / 2 - GRIP_ABOVE_FEET))
         top = max((matrix @ arma_to_blender(p)).z for p in lod.points if p[2] < 0.3)
+        holder = self.point(self.anim_axes["HideGun_01"][0])
+        hatch_1 = self.point(self.anim_axes["CloseCover1"][0])
+        hatch_2 = self.point(self.anim_axes["CloseCover2"][0])
         turret = {
             "v_turret_01": (None, Vector()),
             "gunner_idle": ("v_turret_01", feet - ring),
-            "v_gun_possition": ("v_turret_01", gun - ring),
+            "v_gunholder": ("v_turret_01", holder - ring),
+            "v_gun_possition": ("v_gunholder", gun - holder),
+            "v_hatch_1": ("v_turret_01", hatch_1 - ring),
+            "v_hatch_2": ("v_turret_01", hatch_2 - ring),
             "gunner_getIn": ("v_turret_01", Vector((-1.9, gunner.y - ring.y, -ring.z))),
         }
         weapon = {
@@ -203,6 +246,7 @@ class Port:
             "v_hand_r_target": ("w_turret_vertical", right_grip - gun),
             "slot_ammoBox": ("w_turret_vertical", Vector((0.22, chamber.y - gun.y, -0.12))),
             "slot_optics": ("w_turret_vertical", Vector((0.0, left_grip.y - gun.y + 0.12, top - gun.z))),
+            "w_gatling": ("w_turret_vertical", self.point(self.anim_axes[BARREL_ANIM][0]) - gun),
         }
         return ring, gun, turret, weapon
 
@@ -212,13 +256,19 @@ class Port:
         matrix = Matrix.Translation(-ring) @ self.to_vehicle
         points = self.ring_points
 
+        names = list(TURRET_BONES.values())
+        owner = {}
+        for part, bone in TURRET_BONES.items():
+            for i in selected_points(lod, part):
+                owner[i] = names.index(bone)
+
         def keep(fi):
             return all(v[0] in points for v in lod.faces[fi][0])
 
         def fill(bm, uv, slots):
-            self._add_lod(bm, uv, lod, matrix, slots, keep)
+            self._add_lod(bm, uv, lod, matrix, slots, keep, lambda i: owner.get(i, 0))
 
-        return self._mesh_object(name, fill)
+        return self._mesh_object(name, fill, names)
 
     def turret_part_points(self, part):
         ring, _, _, _ = self.turret_frames()
@@ -234,13 +284,35 @@ class Port:
             return all(v[0] in points for v in lod.faces[fi][0])
 
         def fill(bm, uv, slots):
-            self._add_lod(bm, uv, lod, base, slots, keep)
+            self._add_lod(bm, uv, lod, base, slots, keep, lambda i: 0)
             for proxy, cols, pos in self.proxies:
                 if proxy in GUN_PROXIES:
                     part = mlod.read(self.model.parent / "data" / f"{proxy}_mlod.p3d")[0]
-                    self._add_lod(bm, uv, part, base @ self._proxy_matrix(cols, pos), slots)
+                    group = 1 if proxy == "minigun_gatling" else 0
+                    self._add_lod(bm, uv, part, base @ self._proxy_matrix(cols, pos), slots, group=lambda i, g=group: g)
 
-        return self._mesh_object(name, fill)
+        return self._mesh_object(name, fill, ["w_turret_vertical", "w_gatling"])
+
+    def stow_rig(self):
+        rotation = self.to_vehicle.to_3x3()
+        rig = {}
+        for bone, (anim, _) in STOW.items():
+            axis_b = rotation @ arma_to_blender(self.anim_axes[anim][1])
+            rig[bone] = to_enfusion(axis_b).normalized()
+        steps = []
+        for name in ("HideGun_02", "HideGun_03", "HideGun_04"):
+            _, phase, angles = self.anim_classes[name]
+            steps.append((phase[0], phase[1], math.degrees(angles[1] - angles[0])))
+        return {
+            "holder_axis": rig["v_gunholder"],
+            "holder_angle": math.degrees(self.anim_classes["HideGun_01"][2][1]),
+            "gun_axis": rig["v_gun_possition"],
+            "gun_steps": steps,
+            "hatch_1_axis": rig["v_hatch_1"],
+            "hatch_2_axis": rig["v_hatch_2"],
+            "hatch_angle": math.degrees(self.anim_classes["CloseCover1"][2][1]),
+            "barrel_axis": to_enfusion(rotation @ arma_to_blender(self.anim_axes[BARREL_ANIM][1])).normalized(),
+        }
 
     def wheel_frame(self, key):
         pts = [self.point(self.lod.points[i]) for i in selected_points(self.lod, f"{WHEELS[key]}_hide")]
