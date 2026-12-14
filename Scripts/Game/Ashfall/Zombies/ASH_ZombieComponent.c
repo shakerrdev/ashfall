@@ -376,6 +376,34 @@ class ASH_ZombieComponent : ScriptComponent
 
 		if (Math.RandomFloat01() < m_fInfectChance * s_fInfectScale)
 			survival.SetInfected(true);
+
+		TryKnockOut(ChimeraCharacter.Cast(m_Target), survival);
+	}
+
+	protected void TryKnockOut(ChimeraCharacter target, ASH_SurvivalComponent survival)
+	{
+		if (!target || !ASH_ServerSettings.GetBool("zombieKnockoutEnabled", true))
+			return;
+
+		if (survival.GetBlood() >= ASH_ServerSettings.GetFloat("zombieKnockoutBloodBelow", 9000))
+			return;
+
+		if (Math.RandomFloat01() >= ASH_ServerSettings.GetFloat("zombieKnockoutChance", 0.15))
+			return;
+
+		CharacterControllerComponent controller = target.GetCharacterController();
+		if (!controller || controller.GetLifeState() != ECharacterLifeState.ALIVE)
+			return;
+
+		SCR_CharacterDamageManagerComponent damageManager = SCR_CharacterDamageManagerComponent.Cast(target.GetDamageManager());
+		if (!damageManager)
+			return;
+
+		HitZone resilience = damageManager.GetResilienceHitZone();
+		if (!resilience)
+			return;
+
+		damageManager.ForceUnconsciousness(resilience.GetDamageStateThreshold(ECharacterDamageState.STATE3));
 	}
 
 	protected void HurtLeg(ChimeraCharacter target)
