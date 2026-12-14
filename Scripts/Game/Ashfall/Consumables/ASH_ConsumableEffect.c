@@ -277,6 +277,15 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		if (!IsNearTree(user))
 			return;
 
+		int count = Math.Max(1, ASH_ServerSettings.GetInt("woodPilesPerChop", 3));
+		for (int i = 0; i < count; i++)
+		{
+			GiveFirewood(user);
+		}
+	}
+
+	protected void GiveFirewood(IEntity user)
+	{
 		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(user.FindComponent(SCR_InventoryStorageManagerComponent));
 		if (storage && storage.TrySpawnPrefabToStorage(FIREWOOD_PREFAB))
 			return;
