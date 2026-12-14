@@ -230,6 +230,22 @@ class ASH_SurvivalComponent : ScriptComponent
 		return true;
 	}
 
+	protected int m_iSleeps;
+	protected float m_fNextSleep;
+
+	string Sleep()
+	{
+		float now = GetGame().GetWorld().GetWorldTime();
+		if (now < m_fNextSleep)
+			return string.Format("You can't sleep yet. Try again in %1 min.", Math.Ceil((m_fNextSleep - now) / 60000));
+
+		float blood = ASH_ServerSettings.GetFloat("houseSleepBlood", 6000) * Math.Pow(ASH_ServerSettings.GetFloat("houseSleepFalloff", 0.6), m_iSleeps);
+		m_iSleeps++;
+		m_fNextSleep = now + ASH_ServerSettings.GetFloat("houseSleepCooldownMinutes", 30) * 60000;
+		AddBlood(blood);
+		return string.Format("You slept and recovered %1 blood. Each sleep this life helps a little less.", Math.Round(blood));
+	}
+
 	void CurePoison()
 	{
 		SetPoisoned(false);

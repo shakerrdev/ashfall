@@ -59,6 +59,16 @@ GenericEntity {
      }
      VisibilityRange 4
     }
+    ASH_SleepAction "{D6A0564D39FA1728}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{C0894725E7632D74}" {
+      Name "Sleep"
+     }
+     VisibilityRange 4
+    }
     ASH_ShowCodeAction "{C8DB7B72C419C967}" {
      ParentContextList {
       "ash_gate"

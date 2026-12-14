@@ -174,3 +174,38 @@ modded class SCR_DoorUserAction
 		super.PerformAction(pOwnerEntity, pUserEntity);
 	}
 }
+
+class ASH_SleepAction : ASH_HouseAction
+{
+	override bool CanBeShownScript(IEntity user)
+	{
+		ASH_HouseLockComponent lock = GetLock();
+		return lock && lock.GetNextStage().IsEmpty() && lock.IsAllowed(GetPlayerId(user)) && ASH_ServerSettings.GetBool("houseSleepEnabled", true);
+	}
+
+	override bool CanBePerformedScript(IEntity user)
+	{
+		ASH_HouseLockComponent lock = GetLock();
+		if (lock && !lock.IsLocked() && ASH_ServerSettings.GetBool("houseSleepNeedsLock", true))
+		{
+			SetCannotPerformReason("Lock the house first");
+			return false;
+		}
+
+		return true;
+	}
+
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		if (!Replication.IsServer())
+			return;
+
+		ASH_HouseLockComponent lock = GetLock();
+		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(pUserEntity);
+		if (!lock || !survival || !lock.IsAllowed(GetPlayerId(pUserEntity)))
+			return;
+
+		string result = survival.Sleep();
+		Tell(pUserEntity, "Sleep", result);
+	}
+}

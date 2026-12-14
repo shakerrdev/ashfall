@@ -32,6 +32,15 @@ SCR_DestructibleBuildingEntity : "{6841057AF0A8B904}Prefabs/Structures/Houses/Vi
      }
      VisibilityRange 14
     }
+    ASH_SleepAction "{5EFEE3BA79A63F93}" {
+     ParentContextList {
+      "ash_house"
+     }
+     UIInfo UIInfo "{31C0BD903235CDD8}" {
+      Name "Lock doors"
+     }
+     VisibilityRange 14
+    }
     ASH_ShowCodeAction "{2797230D7ED3C51A}" {
      ParentContextList {
       "ash_house"

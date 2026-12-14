@@ -498,6 +498,7 @@ ACTIONS = [
     ("ASH_ShowCodeAction", "Show code"),
     ("ASH_ChangeCodeAction", "Change code"),
     ("ASH_BuildStageAction", "Build next stage"),
+    ("ASH_SleepAction", "Sleep"),
 ]
 
 CONTEXTS = [
