@@ -9,6 +9,52 @@ Armour parts `front_plow`, `wheel_guards`, `window_guards`, `windshield_guard` e
 Base-game vehicles in the same table: ATV, hatchback, Datsun/Hilux pickups, fishing boat, Ikarus bus, old bike, S1203, Skoda (3 colours), tractor, TT650, UAZ, UH1H, Ural civil, V3S, Volha (+limo), PBX, AN2, car sedan, Lada (3), LandRover, Mi17 (civil + military), MMT bike, old moto, SUV, small boats, towing tractor, VW Golf, AH6X Little Bird, Pickup PK, UAZ MG, Zodiac.
 Spawned vehicles start damaged (`Damage` 0.05 plus random part damage) and must be repaired [N:gamestar].
 
+## Every vehicle and its Ashfall status [G:joenilan sqlfile/dayz_origins.sql] [F:en/Category:Vehicles] [F:ru/Категория:Транспорт]
+
+Spawn counts are `object_spawns` rows in the 1.7.1 server database (fixed spawn points). Classes without a count were added after 1.7.1.
+
+| Vehicle | Arma 2 classes | Spawns (1.7.1) | Ashfall |
+|---|---|---|---|
+| SUV (black) | SUV_Special | 10 | missing: mod SUV pack (5EE8436695761AEB) |
+| SUV MG | later version [F:ru/Для выживания] |  | missing: SUV pack + PKT, or own |
+| Ikarus bus | Ikarus, Ikarus_TK_CIV_EP1 | 13 | missing: Zagorus Bus mod (6AD91AF2678D5971) |
+| Scrap Bus | rth_scrapbus | 14 | missing: own model (on the bus mod) |
+| Scrap APC | rth_ScrapApc | 31 | missing: own model |
+| Scrap Buggy | rth_ScrapBuggy | 24 | done (own model) |
+| Bathmobile | origins_bathmobile | 2 | own model, needs export |
+| Amphicar | rth_amphicar | 15 | missing: own model |
+| Praga Copter green / yellow | rth_copter_green, rth_copter_yellow | 11 | done (own model) |
+| Raft / small raft | rth_raft, rth_raft_small | 29 | missing: own model |
+| Car (Skoda 105, 4 colours) | Skoda, SkodaBlue, SkodaGreen, SkodaRed | 11 | done (S105) |
+| Old hatchback / sedan | car_hatchback, car_sedan | 6 | done (T601) |
+| Lada (incl. LM police, white) | Lada1, Lada1_TK_CIV_EP1, Lada2_TK_CIV_EP1, LadaLM | 14 | done (V2101) |
+| GAZ Volga / Volga limo | Volha_2_TK_CIV_EP1, VolhaLimo_TK_CIV_EP1 | 9 | missing: mod Zagoria 89 GAZ Volga (6ACAF5CE63F8775C) |
+| VW Golf | VWGolf | 4 | missing: mod Golf II (6B0C2F4E9A71D358) |
+| Hilux pickup (open/covered) | hilux1_civil_1_open, hilux1_civil_2_covered, hilux1_civil_3_open_EP1 | 15 | missing: mod Toyota 1983 REVAMPED (5E4C888BB557C51E) |
+| Datsun pickup (open/covered) | datsun1_civil_3_open, datsun1_civil_2_covered | 10 | missing: same Toyota mod or own |
+| Pickup PK | Pickup_PK_DZ | 3 | missing: Toyota mod + PKM |
+| CUCV pickup / M1008 | p85_cucv_pickup, ori_p85_cucv | 9 | missing: own or mod |
+| Land Rover | LandRover_CZ_EP1, LandRover_TK_CIV_EP1 | 3 | missing: mod Phoenix Studios Defender (65EAEC3425A6A613) |
+| UAZ (incl. unarmed, MG) | UAZ_RU, UAZ_Unarmed_TK_EP1, UAZ_Unarmed_TK_CIV_EP1, UAZ_MG_DZ | 21 | done (UAZ) |
+| S1203 van | S1203_TK_CIV_EP1 | 3 | done (S1203) |
+| V3S | V3S_Civ | 5 | done (Ural stand-in) |
+| Ural civil / TK / UN | UralCivil, UralCivil2, Ural_TK_CIV_EP1, Ural_UN_EP1 | 8 | done (Ural) |
+| Volvo FL290 fire engine | ori_vil_volvo_fl290 | 6 | missing: own model |
+| Civilian trucks | ori_vil_truck_civ, ori_vil_truck_civ1, ori_vil_truck_civ2 | 12 | missing: Kamaz mod or own |
+| Lublin truck | ori_vil_lublin_truck | 4 | missing: own |
+| Tractor / towing tractor | tractor, TowingTractor | 9 | missing: mod Belarus MTZ 80 (6AAC73AE3938724D) |
+| ATV | ATV_CZ_EP1, ATV_US_EP1 | 20 | missing: mod ReforgedZ ATV |
+| TT650 / old moto | TT650_Civ, TT650_TK_CIV_EP1, TT650_Gue, TT650_Ins, Old_moto_TK_Civ_EP1 | 23 | missing: mod Africa Twin |
+| Mountain bike / old bike | MMT_Civ, Old_bike_TK_CIV_EP1 | 57 | missing: mod WW2_Bicycle |
+| UH-1H | UH1H_DZ | 7 | done |
+| Mi-17 / Mi-17 civil | Mi17_DZ, Mi17_Civilian_DZ | 11 | done (Mi-8) |
+| AH6X Little Bird | AH6X_DZ | 5 | missing: mod MH-6J |
+| AN-2 | AN2_DZ | 3 | missing: no mod found |
+| DC-3 | DC3 | 1 | missing: mod C47 Dakota |
+| Fishing boat | Fishing_Boat_DZ | 7 | missing: own or boat mod |
+| PBX / Zodiac / small boats | PBX_DZ, Zodiac_DZ, Smallboat_1_DZ, Smallboat_2_DZ | 7 | missing: RHIB mod (WCS) or own |
+| Bimmer M3, Tavilander/Taviander, Ford Transit MG, Polonez 78, Beast, Gaika, Maniac Truck, Excavator, Nautilus, Flying Fortress, Uni Copter, HC3 Merlin, Ka-60, MiG-15, L-39, Sopwith Camel, Yak-42 | later versions [F:en/Vehicles] [F:ru/Транспорт] [F:ru/Летательные аппараты] |  | Gatling Capri modelled; rest missing (see docs/vehicle-mods.md) |
+
 ## Wiki stats [F:en/<page>]
 
 | Vehicle | Seats | Storage | Armed | Reinforceable | Notes |
