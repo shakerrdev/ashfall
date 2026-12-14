@@ -1,0 +1,22 @@
+MetaFileClass {
+ Name "{AB6C061B35A8B0D4}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/ASH_ArmoredSUV.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSkinning 1
+   MaterialAssigns {
+    MaterialAssignClass "{A0DCDB1CEAC321D4}" {
+     SourceMaterial "ASH_ArmoredSUV_Body"
+     AssignedMaterial "{7C3A1E58D24B6F01}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/Data/ASH_ArmoredSUV_Body.emat"
+    }
+    MaterialAssignClass "{FD9B0E4292FD014D}" {
+     SourceMaterial "ASH_ArmoredSUV_Glass"
+     AssignedMaterial "{7C3A1E58D24B6F02}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/Data/ASH_ArmoredSUV_Glass.emat"
+    }
+    MaterialAssignClass "{9EA6199E13AE74AC}" {
+     SourceMaterial "ASH_ScrapBuggy_Gun"
+     AssignedMaterial "{B47A2E61C05D9F38}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Gun.emat"
+    }
+   }
+  }
+ }
+}
