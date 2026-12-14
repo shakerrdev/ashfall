@@ -180,7 +180,7 @@ def main():
     wheel_prefab_guid = guid("wheel", "prefab")
     template = (REPO / f"{PREFABS}/Parts/ASH_ScrapBuggyOrigins_Wheel.et").read_text()
     template = template.replace(template.split('ID "', 1)[1].split('"', 1)[0], wheel_prefab_guid[:-1] + "A", 1)
-    old_object = template.split('Object "', 1)[1].split('"', 1)[0]
+    old_object = template.split('\n   Object "', 1)[1].split('"', 1)[0]
     write(wheel_prefab_rel, template.replace(old_object, "{" + wheel_guid + "}" + wheel_rel))
     write(wheel_prefab_rel + ".meta", prefab_meta(wheel_prefab_guid, wheel_prefab_rel))
     wheel_ref = "{" + wheel_prefab_guid + "}" + wheel_prefab_rel

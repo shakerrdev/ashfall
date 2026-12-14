@@ -1,8 +1,8 @@
 GenericEntity : "{8DB4EEC64B2C8A08}Prefabs/Vehicles/Core/VehicleWheel_base.et" {
  ID "F76602095CEDE30A"
  components {
-  MeshObject "{CD967223B8D4D584}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/ASH_ArmoredSUV_Wheel.xob" {
-   Object "{EEBAD09DEF42AE9E}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/ASH_ScrapBuggyOrigins_Wheel.xob"
+  MeshObject "{4B42E716914465B9}" {
+   Object "{CD967223B8D4D584}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/ASH_ArmoredSUV_Wheel.xob"
   }
   SCR_DamageManagerComponent "{3EBB276D48AFFF41}" {
    "Additional hit zones" {
