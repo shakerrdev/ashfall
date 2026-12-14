@@ -202,7 +202,10 @@ class ASH_SleepAction : ASH_HouseAction
 
 		ASH_HouseLockComponent lock = GetLock();
 		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(pUserEntity);
-		if (!lock || !survival || !lock.IsAllowed(GetPlayerId(pUserEntity)))
+		if (!lock || !survival || !lock.IsAllowed(GetPlayerId(pUserEntity)) || !ASH_ServerSettings.GetBool("houseSleepEnabled", true))
+			return;
+
+		if (!lock.IsLocked() && ASH_ServerSettings.GetBool("houseSleepNeedsLock", true))
 			return;
 
 		string result = survival.Sleep();
