@@ -1,0 +1,68 @@
+MetaFileClass {
+ Name "{1CB23FE5D781CC50}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/ASH_GatlingCapri_Wheel.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B1D6181CFAA67BC}" {
+     SourceMaterial "ASH_ScrapBuggy_Tire"
+     AssignedMaterial "{E13F7A2AFA10ECE5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Tire.emat"
+    }
+    MaterialAssignClass "{6B1D6181CFAA677B}" {
+     SourceMaterial "ASH_ScrapBuggy_Engine"
+     AssignedMaterial "{1424BEDD079357AB}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Engine.emat"
+    }
+    MaterialAssignClass "{6B1D6181CFAA6718}" {
+     SourceMaterial "ASH_ScrapBuggy_Canister"
+     AssignedMaterial "{8DA0B29DBAB07317}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Canister.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Wheel {
+    }
+   }
+   GeometryParams {
+    GeometryParam UCL_VC_wheel00 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{C2BF4F9689827271}Common/Materials/Game/RubberTire/rubber_tire_4mm_min.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_FG_Wheel {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{C2BF4F9689827271}Common/Materials/Game/RubberTire/rubber_tire_4mm_min.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{6B1D6181CFAEFEA7}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: None"
+   ApplicationVersion "4.5.17 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{6B1D6181CFAEFFD1}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{6B1D6181CFAEFFF8}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{6B1D6181CFAEFF96}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{6B1D6181CFAEFFB3}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{6B1D6181CFAEFFAE}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+ }
+}

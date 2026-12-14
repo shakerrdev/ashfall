@@ -12,9 +12,9 @@ MetaFileClass {
      SourceMaterial "ASH_ScrapBuggy_BathInside"
      AssignedMaterial "{B47A2E61C05D9F32}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_BathInside.emat"
     }
-    MaterialAssignClass "{6B1A26AF04047056}" {
-     SourceMaterial "ASH_ScrapBuggy_Crate"
-     AssignedMaterial "{09FD984B823D49F3}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Crate.emat"
+    MaterialAssignClass "{6B1A26AF0404724E}" {
+     SourceMaterial "ASH_ScrapBuggy_SeatDark"
+     AssignedMaterial "{587CFFF8A7789F20}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_SeatDark.emat"
     }
     MaterialAssignClass "{6B1A26AF0404700C}" {
      SourceMaterial "ASH_ScrapBuggy_Canister"
@@ -28,9 +28,9 @@ MetaFileClass {
      SourceMaterial "ASH_ScrapBuggy_Gauge"
      AssignedMaterial "{FA4DA60FB56222F5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Gauge.emat"
     }
-    MaterialAssignClass "{6B1A26AF04047198}" {
-     SourceMaterial "ASH_ScrapBuggy_Tire"
-     AssignedMaterial "{E13F7A2AFA10ECE5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Tire.emat"
+    MaterialAssignClass "{6B1A26AF0404721E}" {
+     SourceMaterial "SampleCar_01_interior_01"
+     AssignedMaterial "{F5900904E0856A51}Assets/Vehicles/Wheeled/SampleCar_01/Data/SampleCar_01_interior_01.emat"
     }
     MaterialAssignClass "{6B1A26AF040471BF}" {
      SourceMaterial "ASH_ScrapBuggy_FrameGrey"
@@ -55,22 +55,6 @@ MetaFileClass {
     MaterialAssignClass "{6B1A26AF040472BE}" {
      SourceMaterial "ASH_ScrapBuggy_Lens"
      AssignedMaterial "{AA1280DF2B5CD7C5}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Lens.emat"
-    }
-    MaterialAssignClass "{6B1A26AF0404724E}" {
-     SourceMaterial "ASH_ScrapBuggy_SeatDark"
-     AssignedMaterial "{587CFFF8A7789F20}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_SeatDark.emat"
-    }
-    MaterialAssignClass "{6B1A26AF0404721E}" {
-     SourceMaterial "SampleCar_01_interior_01"
-     AssignedMaterial "{F5900904E0856A51}Assets/Vehicles/Wheeled/SampleCar_01/Data/SampleCar_01_interior_01.emat"
-    }
-    MaterialAssignClass "{6B1A26AF040473D8}" {
-     SourceMaterial "ASH_ScrapBuggy_Barrel"
-     AssignedMaterial "{89A1B81C9FCB5540}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Barrel.emat"
-    }
-    MaterialAssignClass "{6B1A26AF040473EE}" {
-     SourceMaterial "ASH_ScrapBuggy_Floor"
-     AssignedMaterial "{DC9E1A38CEDC85E2}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Floor.emat"
     }
    }
    MeshParams {
