@@ -22,9 +22,9 @@ header input{flex:0 1 340px;font:16px Inter,sans-serif;padding:10px 14px;border-
 <header><div class="in"><a class="logo" href="#README">DayZ <span>Origins</span> wiki</a><input id="q" type="search" placeholder="Search the wiki" aria-label="Search the wiki"></div></header>
 <style>
 .wrap{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;padding:20px 16px 80px}
-nav ul{list-style:none;padding:0;margin:0;position:sticky;top:16px}
+nav ul{list-style:none;padding:0;margin:0;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
 nav li a{display:flex;align-items:center;color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:8px;min-height:44px;font-weight:600}
-nav li a:hover{background:var(--panel)}nav li a[aria-current]{background:var(--acc);color:#fff}
+nav li a:hover{background:var(--panel)}nav li.sub a{min-height:32px;padding:5px 12px 5px 26px;font-weight:500;font-size:14px}nav li a[aria-current]{background:var(--acc);color:#fff}
 nav .note{font-size:13px;color:var(--mute);padding:12px}
 main{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px clamp(16px,3vw,36px) 40px}
 .crumb{font-size:13px;color:var(--mute);margin-top:14px}
@@ -61,7 +61,7 @@ a.src:hover{color:var(--acc)}
 dialog{border:0;padding:0;background:#000;max-width:min(1100px,96vw);border-radius:8px}
 dialog::backdrop{background:#000c}dialog img{max-height:82vh;width:auto;margin:auto}
 dialog p{color:#ddd;font-size:14px;margin:0;padding:8px 12px}dialog button{position:absolute;top:6px;right:6px;min-width:44px;min-height:44px;font-size:20px;border:0;border-radius:8px;background:#000a;color:#fff;cursor:pointer}
-@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav ul{position:static;display:flex;flex-wrap:wrap;gap:4px}nav .note{display:none}.ib,.fig{float:none;width:100%;margin:10px 0}}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav ul{position:static;display:flex;flex-wrap:wrap;gap:4px}nav li.sub a{padding:5px 10px}nav .note{display:none}.ib,.fig{float:none;width:100%;margin:10px 0}}
 </style>
 <style>
 .viz{clear:both;margin:18px 0 24px;border:1px solid var(--line);background:var(--box);border-radius:10px;padding:14px 16px}
@@ -123,7 +123,7 @@ const pages=JSON.parse(document.getElementById('data').textContent);
 const byId=Object.fromEntries(pages.map(p=>[p.id,p]));
 const nav=document.getElementById('toc'),main=document.getElementById('page'),q=document.getElementById('q');
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
-nav.innerHTML=pages.map(p=>`<li><a href="#${p.id}" data-id="${p.id}">${p.title}</a></li>`).join('');
+nav.innerHTML=pages.map(p=>`<li${p.parent?` class="sub" data-parent="${p.parent}" hidden`:''}><a href="#${p.id}" data-id="${p.id}">${p.title}</a></li>`).join('');
 const fixed={wikigg:'https://dayz.wiki.gg/wiki/Mod:DayZ_Origins','steam-de':'https://steamcommunity.com/sharedfiles/filedetails/?id=1235535258','survival-sandbox':'https://www.survival-sandbox.de/dayz-origins-bau-anleitungen/','salvation-faq':'https://dayzorigins.wordpress.com/','pcgamer-1.0':'https://www.pcgamer.com/dayz-origins-a-new-arma-2-zombie-survival-mod-inspired-by-dayz','pcgamer-1.5':'https://www.pcgamer.com/dayz-origins-mod-1-5-update-customisable-vehicles-player-built-camps-and-more','pcgamer-1.7.7':'https://www.pcgamer.com/dayz-origins-mod-update-1-7-7-adds-new-i-am-legend-inspired-area-and-er-ghosts',mp1st:'https://mp1st.com/news/dayz-origins-a-new-arm-ii-mod-based-on-dayz',gamestar:'https://www.gamestar.de/artikel/dayz-origins-das-bessere-dayz,3010056.html',atwiki:'https://w.atwiki.jp/arma2dayz/pages/233.html',joenilan:'https://github.com/joenilan/DayZOrigins',majorpain:'https://github.com/MajorPainage/Origins','joenilan-o':'https://github.com/joenilan/Origins'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function srcUrl(k,ref){
@@ -239,7 +239,9 @@ function addToc(){
 function show(id){
  const p=byId[id]||pages[0];
  for(const a of nav.querySelectorAll('a'))a.toggleAttribute('aria-current',a.dataset.id===p.id);
- main.innerHTML=`<div class="crumb">DayZ Origins wiki › ${esc(p.title)}</div>`+render(p);
+ const grp=p.parent||p.id;
+ for(const li of nav.querySelectorAll('li.sub'))li.hidden=li.dataset.parent!==grp;
+ main.innerHTML=`<div class="crumb">DayZ Origins wiki › ${p.parent&&byId[p.parent]?`<a href="#${p.parent}">${esc(byId[p.parent].title)}</a> › `:''}${esc(p.title)}</div>`+render(p);
  if(!main.querySelector('h1'))main.querySelector('.crumb').insertAdjacentHTML('afterend',`<h1>${esc(p.title)}</h1>`);
  addToc();
  document.title=p.title+' · DayZ Origins wiki';

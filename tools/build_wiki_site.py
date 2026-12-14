@@ -3,6 +3,8 @@ import pathlib
 import shutil
 import sys
 
+import wiki_vehicles
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 WIKI = DOCS / "origins-wiki"
@@ -60,6 +62,21 @@ EXTRAS = {
                     "hero_l2_wiki", "hero_l2_side", "hero_l2_close", "hero_l2_interior", "bandit_l2_wiki", "bandit_l2_side", "bandit_l2_close", "bandit_l2_interior",
                     "hero_l3_wiki", "hero_l3_side", "hero_l3_close", "hero_l3_interior", "bandit_l3_wiki", "bandit_l3_side", "bandit_l3_close", "bandit_l3_interior"],
         "gallery_title": "All house renders",
+    },
+    "v-suv-mg": {
+        "infobox": {
+            "title": "Armored SUV (SUV MG)",
+            "image": "suv_port_front_left",
+            "caption": "Bohemia's Arma 2 PMC Armored SUV, ported to Ashfall. Blender render",
+            "rows": [["Seats", "5 incl. gunner"], ["Weapon", "M134 minigun, 3000 rpm, 2000-round belt"], ["Turret", "360 degree ring, lowers into the car, hatch closes"], ["Mass", "2.7 t"], ["Status", "ported, needs export"], ["Source", "Arma 2 PMC, APL"]],
+        },
+        "figures": [
+            ["## Ashfall port", ["suv_port_compare"], "Left: DayZ Origins. Right: the Ashfall port of Bohemia's original model."],
+            ["## Ashfall port", ["suv_hatch_sequence", "suv_hatch_open_closed"], "Lowering the minigun and closing the hatch, posed with the game script's math; the hatch open and closed from below, above and the cargo area."],
+        ],
+        "gallery": ["suv_port_front_left", "suv_port_rear_right", "suv_port_side", "suv_port_front", "suv_port_top", "suv_port_turret", "suv_minigun_close", "suv_turret_traverse",
+                    "suv_port_push_bar", "suv_port_wheel", "suv_hatch_sequence", "suv_hatch_open_closed", "suv_interior", "suv_port_compare"],
+        "gallery_title": "Armored SUV port",
     },
 }
 
@@ -177,7 +194,7 @@ def video_refs():
 
 def orig_visuals(page_id):
     credits = json.loads((WIKI / "img" / "orig_credits.json").read_text(encoding="utf-8"))
-    out = video_refs() if page_id == "vehicles" else []
+    out = []
     for at, title, names in ORIG.get(page_id, []):
         items = []
         for n in names:
@@ -229,7 +246,7 @@ def visuals():
             {"at": "## Official wiki: wounds", "kind": "bars", "title": "How long morphine keeps a broken leg working", "unit": "min", "items": [["Regular", 15], ["Type 1 (medic 1)", 25], ["Type 2 (medic 2)", 35], ["Type 3 (medic 3)", 40]], "note": "[O:Healing Wounds & Broken Bones]"},
             {"at": "## Japanese wiki: diseases", "kind": "bars", "title": "Chance of food poisoning", "unit": "%", "items": [["Raw meat", 30], ["Unboiled water bottle", 25], ["Opened can", 20], ["Raw carp", 20], ["Salami sandwich", 10], ["Sandwich", 5], ["Closed sardine can", 2], ["Fried carp", 2], ["Chips", 1], ["Soda", 1], ["Boiled water, BBQ meat, survival pack", 0]], "note": "[J:400] [O:Eating & Drinking]"},
         ],
-        "vehicles": [
+        "vehicles-data": [
             {"at": "## Full vehicle table", "kind": "bars", "title": "Item storage", "unit": "items", "items": [["DC3", 500], ["AN2", 350], ["Nautilus", 300], ["Ural (Civil)", 250], ["Utility truck", 250], ["Mi-17", 250], ["UH-1H", 250], ["RHIB", 250], ["V3S", 220], ["Flying Fortress", 400], ["Raft", 200], ["HMMWV", 150], ["Scrap Bus", 120], ["Scrap Buggy", 100], ["Praga Copter", 80], ["Scrap APC", 70], ["ATV", 20]], "note": "[F:en/Vehicles]"},
             {"at": "## Russian wiki: more vehicles", "kind": "bars", "title": "Top speed on road", "unit": "km/h", "items": [["Bimmer M3", 123], ["Ford Transit MG", 123], ["SUV MG", 123], ["Gatling Capri 69", 110], ["Car", 103], ["Buhanka", 103], ["Maniac Truck", 103], ["HMMWV", 96], ["Scrap Bus", 96], ["Beast", 96], ["Old moto", 88], ["Gaika", 88], ["Ural (Civil)", 81], ["TT650", 78], ["Scrap APC", 65]], "note": "Russian wiki infoboxes; Scrap APC from [F:en/Scrap APC]. [F:ru/Для выживания]"},
             {"at": "end", "kind": "videos", "title": "On video", "items": [video("OZUn11T89f4", "Building vehicles (Russian)")], "note": VIDEO_SRC},
@@ -269,11 +286,24 @@ def main():
     for name in images:
         shutil.copy(WIKI / "img" / f"{name}.jpg", out / "img" / f"{name}.jpg")
     pages = []
+    vmain, vdata, vpages = wiki_vehicles.build((WIKI / "vehicles.md").read_text(encoding="utf-8"), WIKI / "img")
     for page_id, title, path in PAGES:
-        page = {"id": page_id, "title": title, "md": (DOCS / path).read_text(encoding="utf-8")}
+        md = vmain if page_id == "vehicles" else (DOCS / path).read_text(encoding="utf-8")
+        page = {"id": page_id, "title": title, "md": md}
         page.update(EXTRAS.get(page_id, {}))
-        page["visuals"] = orig_visuals(page_id) + visuals().get(page_id, [])
+        vis = orig_visuals(page_id) + visuals().get(page_id, [])
+        if page_id == "vehicles":
+            vis = [v for v in vis if v["at"] in ("## Vehicle features", "end")]
+            vis = [v for v in vis if v["kind"] != "videos"] + [v for v in vis if v["kind"] == "videos"]
+        page["visuals"] = vis
         pages.append(page)
+        if page_id == "vehicles":
+            data = {"id": "vehicles-data", "title": "All vehicle data", "parent": "vehicles", "md": vdata}
+            data["visuals"] = visuals().get("vehicles-data", [])
+            pages.append(data)
+            for vp in vpages:
+                vp.update(EXTRAS.get(vp["id"], {}))
+                pages.append(vp)
     data = json.dumps(pages, ensure_ascii=False).replace("</", "<\\/")
     template = (ROOT / "tools" / "wiki_site_template.html").read_text(encoding="utf-8")
     (out / "index.html").write_text(template.replace("__DATA__", data), encoding="utf-8")
