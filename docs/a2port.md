@@ -56,3 +56,24 @@ Arma is x right, y up, z forward. The importer maps `(x, y, z) -> (x, z, y)`. Th
 4. **Write the prefabs.** `python3 tools/a2port/gen_suv_prefab.py` writes the xob and emat metas, the wheel part, the new `ASH_ArmoredSUV.et`, and the old procedural model as `ASH_ArmoredSUV_Procedural.et`. The new prefab keeps the GUID and switches off the sample car's emissive lens meshes. It also sets mass (2.7 t), engine, suspension and wheel radius.
 
 `suv_build.py` holds all of the geometry logic and needs only `bpy`, so it can be checked in the cloud by rendering it.
+
+### Minigun turret
+
+This copies the vanilla M1025 Humvee roof gun: a `Turret` entity for the ring and the gunner, plus a weapon entity for the gun. The prefabs are written by `gen_suv_prefab.py`.
+
+- **`ASH_ArmoredSUV_Turret.xob`** (prefab `Parts/ASH_ArmoredSUV_Turret.et`, based on `M1025_gun_mount.et`):
+  - Holds the original rotating turret parts: `otocvez`, both gull-wing shields (`poklop1`/`poklop2`) and `gunholder`.
+  - Bone `v_turret_01` sits on the A2 turret axis (`osaveze`) and turns a full 360 degrees through the vanilla `TurretHUMVEE.pap`.
+  - `gunner_idle` turns with it. It uses the A2 gunner proxy position, with the feet 1.3 m below the grips (`GRIP_ABOVE_FEET` in `suv_build.py`).
+  - `v_gun_possition` is on the A2 gun axis (`osahlavne`).
+  - Each part has a 5 mm armour fire-geometry hull.
+  - The SUV prefab mounts it in a `Turret` slot at the ring position. The gunner gets in through the rear doors, as in the Humvee.
+- **`ASH_M134_SUV.xob`** (prefab `Prefabs/Weapons/HeavyWeapons/ASH_M134_SUV.et`, based on `HMG_M2HB_pintle_M1025.et`):
+  - Holds the original minigun and gatling barrels.
+  - Bones: `w_root` and `w_turret_vertical` for the pintle, and `barrel_muzzle` and `barrel_chamber` from the A2 memory points.
+  - `v_hand_l_target` and `v_hand_r_target` sit on the spade grips, which were found in the minigun mesh.
+  - `w_sight` sits above the receiver.
+  - The pintle swivels ±25 degrees and elevates from -15 to 40 degrees.
+  - It fires 3000 rounds a minute, using the M60D 7.62x51 magazine well and sound.
+  - It takes `ASH_M134Belt` (2000 rounds, like the A2 `2000Rnd_762x51_M134`), which is also rare military and crash loot.
+- **Not done yet:** the barrels don't spin, the minigun texture is the plain Gun material, and the M60D shot sound plays once per round.
