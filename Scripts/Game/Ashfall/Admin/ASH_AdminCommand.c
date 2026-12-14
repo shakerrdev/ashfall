@@ -277,44 +277,56 @@ class ASH_AdminCommand : ScrServerCommand
 		vector spot;
 		string place;
 		if (!FindAirfield(spot, place))
-			return Err("No airfield on this map. Places: " + place);
+			return Err("No runway on this map");
 
 		Run(issuerId, ASH_EAdminAction.TELEPORT, issuerId, spot[0], spot[2]);
 		return new ScrServerCmdResult(string.Format("Airfield: %1 at %2 %3", place, spot[0], spot[2]), EServerCmdResultType.OK);
 	}
 
+	protected static vector s_vAirfield;
+	protected static bool s_bAirfieldFound;
+	protected static vector s_vRunwaySum;
+	protected static int s_iRunwayCount;
+
 	static bool FindAirfield(out vector spot, out string place)
 	{
-		SCR_EditableEntityCore core = SCR_EditableEntityCore.Cast(SCR_EditableEntityCore.GetInstance(SCR_EditableEntityCore));
-		if (!core)
-			return false;
-
-		set<SCR_EditableEntityComponent> entities = new set<SCR_EditableEntityComponent>();
-		core.GetAllEntities(entities);
-		foreach (SCR_EditableEntityComponent editable : entities)
+		place = "runway";
+		if (s_bAirfieldFound)
 		{
-			if (!editable || editable.GetEntityType() != EEditableEntityType.COMMENT)
-				continue;
-
-			SCR_MapDescriptorComponent descriptor = SCR_MapDescriptorComponent.Cast(editable.GetOwner().FindComponent(SCR_MapDescriptorComponent));
-			if (!descriptor || !descriptor.Item())
-				continue;
-
-			string name = WidgetManager.Translate(descriptor.Item().GetDisplayName());
-			string lower = name;
-			lower.ToLower();
-			if (!lower.Contains("air"))
-			{
-				place += name + ", ";
-				continue;
-			}
-
-			spot = editable.GetOwner().GetOrigin();
-			place = name;
+			spot = s_vAirfield;
 			return true;
 		}
 
-		return false;
+		vector mins, maxs;
+		GetGame().GetWorld().GetBoundBox(mins, maxs);
+		s_vRunwaySum = vector.Zero;
+		s_iRunwayCount = 0;
+		GetGame().GetWorld().QueryEntitiesByAABB(mins, maxs, AddRunwayPiece);
+		if (s_iRunwayCount == 0)
+			return false;
+
+		s_vAirfield = s_vRunwaySum / s_iRunwayCount;
+		s_vAirfield[1] = GetGame().GetWorld().GetSurfaceY(s_vAirfield[0], s_vAirfield[2]);
+		s_bAirfieldFound = true;
+		spot = s_vAirfield;
+		return true;
+	}
+
+	protected static bool AddRunwayPiece(IEntity entity)
+	{
+		EntityPrefabData data = entity.GetPrefabData();
+		if (!data)
+			return true;
+
+		string prefab = data.GetPrefabName();
+		prefab.ToLower();
+		if (prefab.Contains("runway"))
+		{
+			s_vRunwaySum += entity.GetOrigin();
+			s_iRunwayCount++;
+		}
+
+		return true;
 	}
 
 	protected ScrServerCmdResult OnOtherPlayer(ASH_EAdminAction action, array<string> args, int issuerId, string usage)
