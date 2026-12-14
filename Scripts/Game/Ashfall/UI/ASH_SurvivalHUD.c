@@ -252,12 +252,8 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 			parts.Insert("DRINKING");
 
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.GetLocal();
-		if (stats && (stats.IsBandit() || stats.IsHero()))
-		{
-			string standing = stats.GetStanding();
-			standing.ToUpper();
-			parts.Insert(standing);
-		}
+		if (stats)
+			parts.Insert(StandingBadge(stats));
 
 		string text;
 		foreach (int i, string part : parts)
@@ -269,6 +265,28 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 		}
 
 		return text;
+	}
+
+	protected string StandingBadge(ASH_PlayerStatsComponent stats)
+	{
+		string marks;
+		if (stats.IsHero())
+		{
+			for (int i = 0; i < stats.GetHeroLevel(); i++)
+				marks += "*";
+
+			return "HERO " + marks;
+		}
+
+		if (stats.IsBandit())
+		{
+			for (int i = 0; i < stats.GetBanditLevel(); i++)
+				marks += "x";
+
+			return "BANDIT " + marks;
+		}
+
+		return "SURVIVOR";
 	}
 
 	protected void DrawDebug()
