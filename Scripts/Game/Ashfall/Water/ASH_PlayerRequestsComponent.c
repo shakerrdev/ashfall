@@ -254,8 +254,8 @@ class ASH_PlayerRequestsComponent : ScriptComponent
 				continue;
 
 			SCR_WaterContainerComponent container = SCR_WaterContainerComponent.Cast(item.FindComponent(SCR_WaterContainerComponent));
-			if (container)
-				container.AddWater_S(container.GetMaximumWater());
+			if (container && container.AddWater_S(container.GetMaximumWater()) > 0 && ASH_ServerSettings.GetBool("waterWellNeedsBoiling", true))
+				ASH_Water.SetBoiled(item, false);
 		}
 	}
 

@@ -61,6 +61,10 @@ class ASH_AdminActions
 				return SetInfected(targetId, true);
 			case ASH_EAdminAction.CURE:
 				return SetInfected(targetId, false);
+			case ASH_EAdminAction.FLU:
+				return SetDisease(targetId, "the flu");
+			case ASH_EAdminAction.POISON:
+				return SetDisease(targetId, "food poisoning");
 			case ASH_EAdminAction.BLEED:
 				return Bleed(targetId);
 			case ASH_EAdminAction.GOD:
@@ -139,6 +143,12 @@ class ASH_AdminActions
 		if (survival.IsInfected())
 			text += ", infected";
 
+		if (survival.HasFlu())
+			text += ", flu";
+
+		if (survival.IsPoisoned())
+			text += ", food poisoning";
+
 		if (survival.HasFlag(ASH_ESurvivalFlags.BLEEDING))
 			text += ", bleeding";
 
@@ -202,6 +212,20 @@ class ASH_AdminActions
 		return Ok(string.Format("Set %1 to %2 for %3", stat, WholeNumber(value), GetPlayerName(targetId)));
 	}
 
+	static ASH_AdminResult SetDisease(int targetId, string disease)
+	{
+		ASH_SurvivalComponent survival = GetSurvival(targetId);
+		if (!survival)
+			return NoTarget();
+
+		if (disease == "the flu")
+			survival.SetFlu(true);
+		else
+			survival.SetPoisoned(true);
+
+		return Ok(GetPlayerName(targetId) + " now has " + disease);
+	}
+
 	static ASH_AdminResult SetInfected(int targetId, bool infected)
 	{
 		ASH_SurvivalComponent survival = GetSurvival(targetId);
@@ -209,6 +233,11 @@ class ASH_AdminActions
 			return NoTarget();
 
 		survival.SetInfected(infected);
+		if (!infected)
+		{
+			survival.SetFlu(false);
+			survival.SetPoisoned(false);
+		}
 
 		if (infected)
 			return Ok(GetPlayerName(targetId) + " is now infected");

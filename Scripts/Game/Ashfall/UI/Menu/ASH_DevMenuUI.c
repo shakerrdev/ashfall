@@ -332,6 +332,8 @@ class ASH_DevMenuUI : ChimeraMenuBase
 
 		row = AddRow();
 		AddButton(row, "Infect", ASH_DevButton.Remote(ASH_EAdminAction.INFECT));
+		AddButton(row, "Flu", ASH_DevButton.Remote(ASH_EAdminAction.FLU));
+		AddButton(row, "Poison", ASH_DevButton.Remote(ASH_EAdminAction.POISON));
 		AddButton(row, "Cure", ASH_DevButton.Remote(ASH_EAdminAction.CURE));
 		AddButton(row, "Start bleeding", ASH_DevButton.Remote(ASH_EAdminAction.BLEED));
 
@@ -1023,6 +1025,12 @@ class ASH_DevMenuUI : ChimeraMenuBase
 		array<string> flags = {};
 		if (survival.IsInfected())
 			flags.Insert("infected");
+
+		if (survival.HasFlu())
+			flags.Insert("flu");
+
+		if (survival.IsPoisoned())
+			flags.Insert("poisoned");
 
 		if (survival.HasFlag(ASH_ESurvivalFlags.BLEEDING))
 			flags.Insert("bleeding");

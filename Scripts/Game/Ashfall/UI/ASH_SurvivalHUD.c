@@ -220,7 +220,7 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 
 	protected bool HasBadStatus()
 	{
-		return m_Survival.HasFlag(ASH_ESurvivalFlags.BLEEDING) || m_Survival.IsInfected() || m_Survival.GetWetness() > 0.3;
+		return m_Survival.HasFlag(ASH_ESurvivalFlags.BLEEDING) || m_Survival.IsSick() || m_Survival.GetWetness() > 0.3;
 	}
 
 	protected string BuildStatusText()
@@ -232,6 +232,12 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 
 		if (m_Survival.IsInfected())
 			parts.Insert("INFECTED");
+
+		if (m_Survival.HasFlu())
+			parts.Insert("FLU");
+
+		if (m_Survival.IsPoisoned())
+			parts.Insert("POISONED");
 
 		if (m_Survival.GetWetness() > 0.3)
 			parts.Insert("WET");
@@ -276,6 +282,7 @@ class ASH_SurvivalHUD : SCR_InfoDisplayExtended
 			m_Survival.HasFlag(ASH_ESurvivalFlags.IN_VEHICLE),
 			m_Survival.HasFlag(ASH_ESurvivalFlags.IN_RAIN),
 			m_Survival.HasFlag(ASH_ESurvivalFlags.SWIMMING)));
+		DbgUI.Text(string.Format("infected %1  flu %2  poisoned %3", m_Survival.IsInfected(), m_Survival.HasFlu(), m_Survival.IsPoisoned()));
 		DbgUI.Text(string.Format("infected %1  bleeding %2  god %3",
 			m_Survival.IsInfected(),
 			m_Survival.HasFlag(ASH_ESurvivalFlags.BLEEDING),

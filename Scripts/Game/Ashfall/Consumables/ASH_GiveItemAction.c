@@ -27,7 +27,7 @@ class ASH_GiveItemAction : ScriptedUserAction
 		if (!survival)
 			return false;
 
-		if (m_bCuresInfection && survival.IsInfected())
+		if (m_bCuresInfection && (survival.IsInfected() || survival.HasFlu()))
 			return true;
 
 		if (m_fBlood > 0 && survival.GetBlood() < ASH_SurvivalComponent.BLOOD_UNITS)

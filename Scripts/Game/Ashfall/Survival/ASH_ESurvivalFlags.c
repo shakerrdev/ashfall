@@ -8,5 +8,7 @@ enum ASH_ESurvivalFlags
 	SWIMMING = 32,
 	BLEEDING = 64,
 	NEAR_FIRE = 128,
-	DRINKING = 256
+	DRINKING = 256,
+	FLU = 512,
+	POISONED = 1024
 }

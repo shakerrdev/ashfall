@@ -84,6 +84,10 @@ class ASH_AdminCommand : ScrServerCommand
 				return OnTarget(ASH_EAdminAction.INFECT, args, 1, issuerId);
 			case "cure":
 				return OnTarget(ASH_EAdminAction.CURE, args, 1, issuerId);
+			case "flu":
+				return OnTarget(ASH_EAdminAction.FLU, args, 1, issuerId);
+			case "poison":
+				return OnTarget(ASH_EAdminAction.POISON, args, 1, issuerId);
 			case "bleed":
 				return OnTarget(ASH_EAdminAction.BLEED, args, 1, issuerId);
 			case "god":
@@ -227,7 +231,7 @@ class ASH_AdminCommand : ScrServerCommand
 
 	protected ScrServerCmdResult Help()
 	{
-		string text = "#ash stats|heal|reset|infect|cure|bleed|god|kill [player]\n";
+		string text = "#ash stats|heal|reset|infect|flu|poison|cure|bleed|god|kill [player]\n";
 		text += "#ash set <food|water|blood|temp|wet> <value> [player]\n";
 		text += "#ash rate <x> | pause | time <hour> | weather <clear|cloudy|overcast|rainy|dynamic>\n";
 		text += "#ash tp <x> <z> [player] | goto <player> | bring <player>\n";

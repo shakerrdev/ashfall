@@ -14,6 +14,8 @@ class ASH_SurvivalComponentSerializer : ScriptedComponentSerializer
 		context.WriteValue("temperature", survival.GetTemperature());
 		context.WriteValue("wetness", survival.GetWetness());
 		context.WriteValue("infected", survival.IsInfected());
+		context.WriteValue("flu", survival.HasFlu());
+		context.WriteValue("poisoned", survival.IsPoisoned());
 		return ESerializeResult.OK;
 	}
 
@@ -29,17 +31,23 @@ class ASH_SurvivalComponentSerializer : ScriptedComponentSerializer
 		float temperature = ASH_SurvivalComponent.TEMPERATURE_START;
 		float wetness;
 		bool infected;
+		bool flu;
+		bool poisoned;
 		context.ReadValue("food", food);
 		context.ReadValue("water", water);
 		context.ReadValue("temperature", temperature);
 		context.ReadValue("wetness", wetness);
 		context.ReadValue("infected", infected);
+		context.ReadValue("flu", flu);
+		context.ReadValue("poisoned", poisoned);
 
 		survival.SetFood(food);
 		survival.SetWater(water);
 		survival.SetTemperature(temperature);
 		survival.SetWetness(wetness);
 		survival.SetInfected(infected);
+		survival.SetFlu(flu);
+		survival.SetPoisoned(poisoned);
 		survival.MarkRestored();
 		return true;
 	}

@@ -29,6 +29,16 @@ class ASH_SurvivalComponent : ScriptComponent
 	protected float m_fPondSickChancePerMinute = 0.05;
 
 	protected float m_fSafeWaterUntil;
+	protected bool m_bFluEnabled = true;
+	protected float m_fFluBloodLoss = 1;
+	protected bool m_bPoisonEnabled = true;
+	protected float m_fPoisonHungerMultiplier = 2;
+	protected float m_fPoisonThirstMultiplier = 2;
+	protected float m_fPoisonBloodLoss = 0;
+	protected float m_fPoisonMinutes = 0;
+	protected float m_fPoisonedSeconds;
+	protected float m_fBoilSeconds = 20;
+	protected float m_fFireSeconds;
 
 	[Attribute("0.5", desc: "Overall speed of body temperature changes", category: "Temperature")]
 	protected float m_fTemperatureRate;
@@ -72,6 +82,8 @@ class ASH_SurvivalComponent : ScriptComponent
 	protected static const int WARNING_THIRSTY = 2;
 	protected static const int WARNING_COLD = 4;
 	protected static const int WARNING_INFECTED = 8;
+	protected static const int WARNING_FLU = 16;
+	protected static const int WARNING_POISONED = 32;
 
 	protected int m_iWarningsShown;
 
@@ -119,6 +131,16 @@ class ASH_SurvivalComponent : ScriptComponent
 		m_fWaterMinutes = ASH_ServerSettings.GetFloat("survivalWaterMinutes", m_fWaterMinutes);
 		m_fInfectedBloodLoss = ASH_ServerSettings.GetFloat("survivalInfectedBloodLossPerSecond", m_fInfectedBloodLoss);
 		m_fPondSickChancePerMinute = ASH_ServerSettings.GetFloat("survivalPondSickChancePerMinute", m_fPondSickChancePerMinute);
+		m_bFluEnabled = ASH_ServerSettings.GetBool("diseaseFluEnabled", m_bFluEnabled);
+		m_fColdThreshold = ASH_ServerSettings.GetFloat("diseaseFluColdBelow", m_fColdThreshold);
+		m_fColdSicknessChancePerMinute = ASH_ServerSettings.GetFloat("diseaseFluChancePerMinuteWhenCold", m_fColdSicknessChancePerMinute);
+		m_fFluBloodLoss = ASH_ServerSettings.GetFloat("diseaseFluBloodLossPerSecond", m_fFluBloodLoss);
+		m_bPoisonEnabled = ASH_ServerSettings.GetBool("diseasePoisoningEnabled", m_bPoisonEnabled);
+		m_fPoisonHungerMultiplier = ASH_ServerSettings.GetFloat("diseasePoisoningHungerMultiplier", m_fPoisonHungerMultiplier);
+		m_fPoisonThirstMultiplier = ASH_ServerSettings.GetFloat("diseasePoisoningThirstMultiplier", m_fPoisonThirstMultiplier);
+		m_fPoisonBloodLoss = ASH_ServerSettings.GetFloat("diseasePoisoningBloodLossPerSecond", m_fPoisonBloodLoss);
+		m_fPoisonMinutes = ASH_ServerSettings.GetFloat("diseasePoisoningWearsOffMinutes", m_fPoisonMinutes);
+		m_fBoilSeconds = ASH_ServerSettings.GetFloat("waterBoilSecondsAtFire", m_fBoilSeconds);
 		GetGame().GetCallqueue().CallLater(Tick, TICK_MS, true);
 	}
 
@@ -166,6 +188,51 @@ class ASH_SurvivalComponent : ScriptComponent
 	bool IsInfected()
 	{
 		return HasFlag(ASH_ESurvivalFlags.INFECTED);
+	}
+
+	bool HasFlu()
+	{
+		return HasFlag(ASH_ESurvivalFlags.FLU);
+	}
+
+	bool IsPoisoned()
+	{
+		return HasFlag(ASH_ESurvivalFlags.POISONED);
+	}
+
+	bool IsSick()
+	{
+		return IsInfected() || HasFlu() || IsPoisoned();
+	}
+
+	void SetFlu(bool sick)
+	{
+		SetFlag(ASH_ESurvivalFlags.FLU, sick);
+	}
+
+	void SetPoisoned(bool poisoned)
+	{
+		if (poisoned && !IsPoisoned())
+			m_fPoisonedSeconds = 0;
+
+		SetFlag(ASH_ESurvivalFlags.POISONED, poisoned);
+	}
+
+	bool TryPoison(float chance)
+	{
+		if (!m_bPoisonEnabled || chance <= 0 || IsGodMode() || IsPoisoned())
+			return false;
+
+		if (Math.RandomFloat01() >= chance)
+			return false;
+
+		SetPoisoned(true);
+		return true;
+	}
+
+	void CurePoison()
+	{
+		SetPoisoned(false);
 	}
 
 	bool IsGodMode()
@@ -247,6 +314,8 @@ class ASH_SurvivalComponent : ScriptComponent
 		m_fWetness = 0;
 		m_fColdSeconds = 0;
 		SetFlag(ASH_ESurvivalFlags.INFECTED, false);
+		SetFlag(ASH_ESurvivalFlags.FLU, false);
+		SetFlag(ASH_ESurvivalFlags.POISONED, false);
 		Replication.BumpMe();
 	}
 
@@ -282,7 +351,10 @@ class ASH_SurvivalComponent : ScriptComponent
 		m_fTemperature = Math.Clamp(m_fTemperature + warmth, TEMPERATURE_MIN, TEMPERATURE_MAX);
 
 		if (curesInfection)
+		{
 			SetFlag(ASH_ESurvivalFlags.INFECTED, false);
+			SetFlag(ASH_ESurvivalFlags.FLU, false);
+		}
 
 		Replication.BumpMe();
 
@@ -379,8 +451,16 @@ class ASH_SurvivalComponent : ScriptComponent
 		float dt = realDt * ASH_SurvivalGlobals.s_fRateMultiplier;
 		float activity = GetActivityMultiplier(speed, character.IsInVehicle());
 
-		m_fFood = Math.Max(0, m_fFood - dt * activity / (m_fFoodMinutes * 60));
-		m_fWater = Math.Max(0, m_fWater - dt * activity / (m_fWaterMinutes * 60));
+		float hunger = 1;
+		float thirst = 1;
+		if (IsPoisoned())
+		{
+			hunger = m_fPoisonHungerMultiplier;
+			thirst = m_fPoisonThirstMultiplier;
+		}
+
+		m_fFood = Math.Max(0, m_fFood - dt * activity * hunger / (m_fFoodMinutes * 60));
+		m_fWater = Math.Max(0, m_fWater - dt * activity * thirst / (m_fWaterMinutes * 60));
 
 		bool drinking = controller.GetStance() == ECharacterStance.CROUCH && speed < 0.3 && IsInFreshWater(character);
 		SetFlag(ASH_ESurvivalFlags.DRINKING, drinking);
@@ -388,6 +468,7 @@ class ASH_SurvivalComponent : ScriptComponent
 			DrinkFreshWater(character, realDt);
 
 		UpdateTemperature(dt, speed);
+		UpdateBoiling(character, realDt);
 		UpdateSickness(dt);
 		UpdateBlood(dt);
 		UpdateRegeneration();
@@ -489,8 +570,8 @@ class ASH_SurvivalComponent : ScriptComponent
 	protected void DrinkFreshWater(IEntity character, float dt)
 	{
 		m_fWater = Math.Min(1, m_fWater + FRESH_WATER_PER_SECOND * dt);
-		if (!IsInfected() && !HasFlag(ASH_ESurvivalFlags.GOD_MODE) && !HasSafeWater() && Math.RandomFloat01() < m_fPondSickChancePerMinute * dt / 60)
-			SetInfected(true);
+		if (!HasSafeWater())
+			TryPoison(m_fPondSickChancePerMinute * dt / 60);
 
 		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(character.FindComponent(SCR_InventoryStorageManagerComponent));
 		if (!storage)
@@ -504,8 +585,8 @@ class ASH_SurvivalComponent : ScriptComponent
 			if (item)
 				container = SCR_WaterContainerComponent.Cast(item.FindComponent(SCR_WaterContainerComponent));
 
-			if (container)
-				container.AddWater_S(FRESH_WATER_LITERS_PER_SECOND * dt);
+			if (container && container.AddWater_S(FRESH_WATER_LITERS_PER_SECOND * dt) > 0 && !HasSafeWater())
+				ASH_Water.SetBoiled(item, false);
 		}
 	}
 
@@ -617,9 +698,39 @@ class ASH_SurvivalComponent : ScriptComponent
 		m_fTemperature = Math.Clamp(temperature, TEMPERATURE_MIN, TEMPERATURE_MAX);
 	}
 
+	protected void UpdateBoiling(IEntity character, float dt)
+	{
+		if (!HasFlag(ASH_ESurvivalFlags.NEAR_FIRE) || !ASH_Water.IsBoilingRequired())
+		{
+			m_fFireSeconds = 0;
+			return;
+		}
+
+		m_fFireSeconds += dt;
+		if (m_fFireSeconds < m_fBoilSeconds)
+			return;
+
+		m_fFireSeconds = 0;
+		if (ASH_Water.BoilAll(character) > 0)
+			Hint("Water boiled", "The water in your canteens is boiled and safe to drink.");
+	}
+
 	protected void UpdateSickness(float dt)
 	{
 		SpreadInfection(dt);
+
+		if (IsPoisoned())
+		{
+			m_fPoisonedSeconds += dt;
+			if (m_fPoisonMinutes > 0 && m_fPoisonedSeconds >= m_fPoisonMinutes * 60)
+				SetPoisoned(false);
+		}
+
+		if (!m_bFluEnabled)
+		{
+			m_fColdSeconds = 0;
+			return;
+		}
 
 		if (m_fTemperature >= m_fColdThreshold)
 		{
@@ -633,7 +744,7 @@ class ASH_SurvivalComponent : ScriptComponent
 
 		m_fColdSeconds -= 60;
 		if (Math.RandomFloat01() < m_fColdSicknessChancePerMinute)
-			SetFlag(ASH_ESurvivalFlags.INFECTED, true);
+			SetFlag(ASH_ESurvivalFlags.FLU, true);
 	}
 
 	protected void UpdateBlood(float dt)
@@ -648,6 +759,12 @@ class ASH_SurvivalComponent : ScriptComponent
 
 		if (IsInfected())
 			loss += m_fInfectedBloodLoss;
+
+		if (HasFlu())
+			loss += m_fFluBloodLoss;
+
+		if (IsPoisoned())
+			loss += m_fPoisonBloodLoss;
 
 		if (m_fTemperature < m_fHypothermiaThreshold)
 			loss += m_fHypothermiaBloodLoss;
@@ -665,7 +782,7 @@ class ASH_SurvivalComponent : ScriptComponent
 		if (m_fDefaultRegenScale < 0)
 			m_fDefaultRegenScale = damageManager.GetRegenScale();
 
-		bool healthy = m_fFood > m_fWellFedThreshold && m_fWater > m_fWellFedThreshold && !IsInfected() && m_fTemperature >= m_fColdThreshold;
+		bool healthy = m_fFood > m_fWellFedThreshold && m_fWater > m_fWellFedThreshold && !IsSick() && m_fTemperature >= m_fColdThreshold;
 
 		float scale = 0;
 		if (healthy)
@@ -685,6 +802,16 @@ class ASH_SurvivalComponent : ScriptComponent
 		Warn(WARNING_THIRSTY, m_fWater < 0.2, "Thirsty", "You are badly dehydrated. Drink at a well, a pond or from a canteen.");
 		Warn(WARNING_COLD, m_fTemperature < m_fColdThreshold, "Freezing", "You are getting cold. Get dry, find shelter or light a fire before you get sick.");
 		Warn(WARNING_INFECTED, IsInfected(), "Infected", "You are sick. You slowly lose blood until you take antibiotics.");
+		Warn(WARNING_FLU, HasFlu(), "Flu", "You caught the flu from the cold. You won't heal until you take antibiotics.");
+		Warn(WARNING_POISONED, IsPoisoned(), "Food poisoning", "Your stomach is upset: hunger and thirst come faster. Activated charcoal cures it.");
+	}
+
+	void Hint(string title, string text)
+	{
+		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(GetOwner());
+		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if (stats)
+			stats.ShowMessage(title, text);
 	}
 
 	protected void Warn(int flag, bool active, string title, string text)
