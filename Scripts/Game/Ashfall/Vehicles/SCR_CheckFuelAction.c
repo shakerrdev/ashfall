@@ -47,7 +47,7 @@ modded class SCR_CheckFuelAction
 		storage.GetItems(items);
 		foreach (IEntity item : items)
 		{
-			if (!item || item.FindComponent(BaseVehicle))
+			if (!item || BaseVehicle.Cast(item))
 				continue;
 
 			SCR_FuelManagerComponent fuel = SCR_FuelManagerComponent.Cast(item.FindComponent(SCR_FuelManagerComponent));
