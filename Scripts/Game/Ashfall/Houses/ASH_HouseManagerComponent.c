@@ -42,12 +42,14 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 
 		GetGame().GetCallqueue().CallLater(Load, 2000, false);
 		GetGame().GetCallqueue().CallLater(Save, 300000, true);
+		GetGame().GetCallqueue().CallLater(RemoveAbandoned, 3600000, true);
 	}
 
 	override void OnDelete(IEntity owner)
 	{
 		GetGame().GetCallqueue().Remove(Load);
 		GetGame().GetCallqueue().Remove(Save);
+		GetGame().GetCallqueue().Remove(RemoveAbandoned);
 		GetGame().GetCallqueue().Remove(Rebuild);
 		GetGame().GetCallqueue().Remove(RefreshAll);
 		if (s_Instance == this)
@@ -101,6 +103,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 			return;
 
 		house.Setup(snapshot.m_sOwner, snapshot.m_sCode, snapshot.m_aAllowed, snapshot.m_bLocked);
+		house.SetLastUse(snapshot.m_iLastUse);
 		Register(house);
 		Save();
 	}
@@ -184,6 +187,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		}
 
 		next.Setup(house.GetOwnerIdentity(), house.GetCode(), house.GetAllowedIdentities(), house.IsLocked());
+		next.SetLastUse(System.GetUnixTime());
 		m_aRemoving.Insert(house);
 		DeleteHouseEntity(old);
 		Register(next);
@@ -209,6 +213,27 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		}
 
 		return nearest;
+	}
+
+	void RemoveAbandoned()
+	{
+		float days = ASH_ServerSettings.GetFloat("houseAbandonDays", 14);
+		if (days <= 0 || !m_bLoaded)
+			return;
+
+		float cutoff = System.GetUnixTime() - days * 86400;
+		array<ASH_HouseLockComponent> abandoned = {};
+		foreach (ASH_HouseLockComponent house : m_aHouses)
+		{
+			if (house && house.HasOwner() && house.GetLastUse() > 0 && house.GetLastUse() < cutoff)
+				abandoned.Insert(house);
+		}
+
+		foreach (ASH_HouseLockComponent house : abandoned)
+		{
+			Print(string.Format("[Ashfall] removing house of %1 at %2: not opened or locked for %3 days", house.GetOwnerIdentity(), house.GetOwner().GetOrigin(), days), LogLevel.NORMAL);
+			RemoveHouse(house);
+		}
 	}
 
 	void RemoveHouse(ASH_HouseLockComponent house)
@@ -438,6 +463,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		array<string> owners = {};
 		array<string> allowed = {};
 		array<bool> locked = {};
+		array<int> lastUse = {};
 
 		foreach (ASH_HouseLockComponent house : m_aHouses)
 		{
@@ -460,6 +486,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 			owners.Insert(house.GetOwnerIdentity());
 			allowed.Insert(JoinIdentities(house.GetAllowedIdentities()));
 			locked.Insert(house.IsLocked());
+			lastUse.Insert(house.GetLastUse());
 		}
 
 		if (!FileIO.FileExists(ASH_ServerSettings.DIRECTORY))
@@ -475,6 +502,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		context.WriteValue("owners", owners);
 		context.WriteValue("allowed", allowed);
 		context.WriteValue("locked", locked);
+		context.WriteValue("lastUse", lastUse);
 		if (!context.SaveToFile(HOUSES_FILE))
 			Print("[Ashfall] could not write " + HOUSES_FILE, LogLevel.WARNING);
 	}
@@ -498,6 +526,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		array<string> owners = {};
 		array<string> allowed = {};
 		array<bool> locked = {};
+		array<int> lastUse = {};
 		context.ReadValue("prefabs", prefabs);
 		context.ReadValue("x", xs);
 		context.ReadValue("y", ys);
@@ -507,6 +536,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		context.ReadValue("owners", owners);
 		context.ReadValue("allowed", allowed);
 		context.ReadValue("locked", locked);
+		context.ReadValue("lastUse", lastUse);
 
 		int restored;
 		for (int i = 0; i < prefabs.Count(); i++)
@@ -532,11 +562,15 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 				isLocked = locked[i];
 
 			house.Setup(owners[i], codes[i], identities, isLocked);
+			if (i < lastUse.Count() && lastUse[i] > 0)
+				house.SetLastUse(lastUse[i]);
+
 			Register(house);
 			restored++;
 		}
 
 		Print(string.Format("[Ashfall] restored %1 player houses", restored), LogLevel.NORMAL);
+		GetGame().GetCallqueue().CallLater(RemoveAbandoned, 5000, false);
 	}
 
 	protected IEntity FindExisting(ResourceName prefab, vector position)
@@ -581,6 +615,7 @@ class ASH_HouseSnapshot
 	string m_sCode;
 	ref array<string> m_aAllowed = {};
 	bool m_bLocked;
+	int m_iLastUse;
 
 	static ASH_HouseSnapshot Take(ASH_HouseLockComponent house)
 	{
@@ -596,6 +631,7 @@ class ASH_HouseSnapshot
 		snapshot.m_sCode = house.GetCode();
 		snapshot.m_aAllowed.InsertAll(house.GetAllowedIdentities());
 		snapshot.m_bLocked = house.IsLocked();
+		snapshot.m_iLastUse = house.GetLastUse();
 		return snapshot;
 	}
 }

@@ -33,6 +33,7 @@ class ASH_HouseLockComponent : ScriptComponent
 	protected string m_sCode;
 	protected string m_sOwner;
 	protected ref array<string> m_aAllowedIdentities = {};
+	protected int m_iLastUse;
 
 	static ASH_HouseLockComponent FindFor(IEntity entity)
 	{
@@ -192,7 +193,20 @@ class ASH_HouseLockComponent : ScriptComponent
 			m_aAllowedIdentities.Insert(owner);
 
 		m_bLocked = locked;
+		if (m_iLastUse == 0)
+			m_iLastUse = System.GetUnixTime();
+
 		RefreshPlayers();
+	}
+
+	int GetLastUse()
+	{
+		return m_iLastUse;
+	}
+
+	void SetLastUse(int unixTime)
+	{
+		m_iLastUse = unixTime;
 	}
 
 	void SetCode(string code)
@@ -212,6 +226,7 @@ class ASH_HouseLockComponent : ScriptComponent
 		if (!identity.IsEmpty() && !m_aAllowedIdentities.Contains(identity))
 			m_aAllowedIdentities.Insert(identity);
 
+		m_iLastUse = System.GetUnixTime();
 		RefreshPlayers();
 		return true;
 	}
@@ -219,6 +234,7 @@ class ASH_HouseLockComponent : ScriptComponent
 	void SetLocked(bool locked)
 	{
 		m_bLocked = locked;
+		m_iLastUse = System.GetUnixTime();
 		Replication.BumpMe();
 	}
 
