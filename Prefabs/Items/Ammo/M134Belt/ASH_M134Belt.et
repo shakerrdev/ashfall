@@ -1,0 +1,20 @@
+GenericEntity : "{423D78F865E8AF8A}Prefabs/Weapons/Magazines/Box_762x51_M60_500rnd_2Ball_1Tracer.et" {
+ ID "A092084EB68872BA"
+ components {
+  InventoryMagazineComponent "{51EED12B803954CC}" {
+   Attributes SCR_ItemAttributeCollection "{51EED12B86960275}" {
+    ItemDisplayName UIInfo "{51FEE38527BFEA5B}" {
+     Name "M134 ammo belt"
+     Description "2000 rounds of 7.62x51 for the Armored SUV minigun"
+    }
+   }
+   WeightPerAmmo 0.012
+  }
+  SCR_MagazineComponent "{CA6BE4D6B4DAFD69}" {
+   UIInfo MagazineUIInfo "{57126733AA401586}" {
+    Name "M134 ammo belt"
+   }
+   MaxAmmo 2000
+  }
+ }
+}

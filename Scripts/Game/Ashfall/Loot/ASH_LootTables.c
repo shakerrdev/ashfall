@@ -89,7 +89,8 @@ class ASH_LootTables
 		"2|{C8A2FB078F9C46A9}Prefabs/Items/Medicine/Antibiotics/ASH_Antibiotics.et",
 		"1|{E8F00BF730225B00}Prefabs/Weapons/Grenades/Grenade_M67.et",
 		"1|{645C73791ECA1698}Prefabs/Weapons/Grenades/Grenade_RGD5.et",
-		"2|{0B5C5BBBC46C26A6}Prefabs/Weapons/Rifles/ARY_M14/ARY_Rifle_M14_OpticMount.et|{06C9CA619196C9CC}Prefabs/Weapons/Magazines/ARY_Magazine_762x51_M14_20rnd_Surplus_Ball.et"
+		"2|{0B5C5BBBC46C26A6}Prefabs/Weapons/Rifles/ARY_M14/ARY_Rifle_M14_OpticMount.et|{06C9CA619196C9CC}Prefabs/Weapons/Magazines/ARY_Magazine_762x51_M14_20rnd_Surplus_Ball.et",
+		"1|{A092084EB68872B7}Prefabs/Items/Ammo/M134Belt/ASH_M134Belt.et"
 	};
 
 	static const ref array<string> MILITARY = {
@@ -125,6 +126,7 @@ class ASH_LootTables
 		"1|{0CF54B9A85D8E0D4}Prefabs/Items/Equipment/Binoculars/Binoculars_M22/Binoculars_M22.et",
 		"2|{61D4F80E49BF9B12}Prefabs/Items/Equipment/Compass/Compass_SY183.et",
 		"1|{13772C903CB5E4F7}Prefabs/Items/Equipment/Maps/Map_Paper_01/PaperMap_01_folded.et",
-		"3|{3A421547BC29F679}Prefabs/Items/Equipment/Flashlights/Flashlight_MX991/Flashlight_MX991.et"
+		"3|{3A421547BC29F679}Prefabs/Items/Equipment/Flashlights/Flashlight_MX991/Flashlight_MX991.et",
+		"1|{A092084EB68872B7}Prefabs/Items/Ammo/M134Belt/ASH_M134Belt.et"
 	};
 }

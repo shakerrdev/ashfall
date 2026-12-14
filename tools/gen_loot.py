@@ -39,6 +39,7 @@ TABLES = {
         ("Rifle AK74N 1P29", 3, "Magazine 545x39 AK 30rnd Ball"), ("Handgun M9", 2, "Magazine 9x19 M9 15rnd Ball"),
         ("Backpack ALICE Medium", 3), ("Binoculars M22", 2), ("MorphineInjection 01", 2), ("Blood Bag", 2), ("Antibiotics", 2),
         ("Grenade M67", 1), ("Grenade RGD5", 1), ("Rifle M14 OpticMount (mod)", 2, "Magazine 762x51 M14 20rnd Surplus Ball (mod)"),
+        ("M134 Belt", 1),
     ],
     "MILITARY": [
         ("Canteen Soviet 01", 3), ("FieldDressing US 01", 6), ("MorphineInjection 01", 3),
@@ -56,6 +57,7 @@ TABLES = {
         ("Grenade M67", 1), ("Grenade RGD5", 1),
         ("Backpack ALICE Medium", 2), ("Backpack Veshmeshok", 2),
         ("Binoculars M22", 1), ("Compass SY183", 2), ("PaperMap 01 folded", 1), ("Flashlight MX991", 3),
+        ("M134 Belt", 1),
     ],
 }
 
