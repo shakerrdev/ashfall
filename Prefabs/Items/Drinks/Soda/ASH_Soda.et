@@ -41,6 +41,8 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
    m_ConsumableEffect ASH_ConsumableEffect "{A870065C616F87B8}" {
     m_fFood 0.05
     m_fWater 0.4
+    m_fPoisonChance 0.01
+    m_sSettingsName "Soda"
    }
   }
  }

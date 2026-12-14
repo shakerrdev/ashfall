@@ -10,6 +10,8 @@ class ASH_LootTables
 		"4|{C98FCC6CA6C56069}Prefabs/Items/Medicine/AspirinBottle.et",
 		"4|{8CA2515A4BD34EE4}Prefabs/Items/Medicine/HeatPack/ASH_HeatPack.et",
 		"4|{74B8AA54313F8DEF}Prefabs/Items/Misc/Firewood/ASH_Firewood.et",
+		"2|{EA7CDD900D1E17B8}Prefabs/Items/Medicine/ActivatedCharcoal/ASH_ActivatedCharcoal.et",
+		"2|{FEB02F3DFDE88F80}Prefabs/Items/Medicine/PurificationTablets/ASH_PurificationTablets.et",
 		"4|{575EA58E67448C2A}Prefabs/Items/Equipment/Flashlights/Flashlight_Soviet_01/Flashlight_Soviet_01.et",
 		"2|{13772C903CB5E4F7}Prefabs/Items/Equipment/Maps/Map_Paper_01/PaperMap_01_folded.et",
 		"2|{7CEF68E2BC68CE71}Prefabs/Items/Equipment/Compass/Compass_Adrianov.et",
@@ -65,6 +67,8 @@ class ASH_LootTables
 		"8|{C98FCC6CA6C56069}Prefabs/Items/Medicine/AspirinBottle.et",
 		"5|{0D9A5DCF89AE7AA9}Prefabs/Items/Medicine/MorphineInjection_01/MorphineInjection_01.et",
 		"5|{C8A2FB078F9C46A9}Prefabs/Items/Medicine/Antibiotics/ASH_Antibiotics.et",
+		"5|{EA7CDD900D1E17B8}Prefabs/Items/Medicine/ActivatedCharcoal/ASH_ActivatedCharcoal.et",
+		"3|{FEB02F3DFDE88F80}Prefabs/Items/Medicine/PurificationTablets/ASH_PurificationTablets.et",
 		"4|{14DB24A78188495E}Prefabs/Items/Medicine/BloodBag/ASH_BloodBag.et",
 		"3|{8CA2515A4BD34EE4}Prefabs/Items/Medicine/HeatPack/ASH_HeatPack.et"
 	};

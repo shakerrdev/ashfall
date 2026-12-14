@@ -41,6 +41,8 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
    m_ConsumableEffect ASH_ConsumableEffect "{237F2F5C39D9C352}" {
     m_fFood 0.45
     m_fBlood 800
+    m_fPoisonChance 0.03
+    m_sSettingsName "BakedBeans"
    }
   }
  }

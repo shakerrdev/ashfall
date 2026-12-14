@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{EA7CDD900D1E17B8}Prefabs/Items/Medicine/ActivatedCharcoal/ASH_ActivatedCharcoal.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

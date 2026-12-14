@@ -9,6 +9,7 @@ TABLES = {
     "RESIDENTIAL": [
         ("Baked Beans", 10), ("Canned Pasta", 10), ("Sardines", 8), ("Soda", 12), ("Canteen US 01", 3),
         ("FieldDressing US 01", 6), ("AspirinBottle", 4), ("Heat Pack", 4), ("Firewood", 4),
+        ("Activated Charcoal", 2), ("Purification Tablets", 2),
         ("Flashlight Soviet 01", 4), ("PaperMap 01 folded", 2), ("Compass Adrianov", 2), ("Watch Vostok", 2),
         ("Backpack Kolobok", 1),
         ("Handgun PM", 2, "Magazine 9x18 PM 8rnd Ball"), ("Magazine 9x18 PM 8rnd Ball", 3),
@@ -29,7 +30,7 @@ TABLES = {
         ("Backpack Kolobok", 2),
     ],
     "MEDICAL": [
-        ("FieldDressing US 01", 10), ("AspirinBottle", 8), ("MorphineInjection 01", 5), ("Antibiotics", 5),
+        ("FieldDressing US 01", 10), ("AspirinBottle", 8), ("MorphineInjection 01", 5), ("Antibiotics", 5), ("Activated Charcoal", 5), ("Purification Tablets", 3),
         ("Blood Bag", 4), ("Heat Pack", 3),
     ],
     "CRASH": [

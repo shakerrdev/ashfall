@@ -28,6 +28,12 @@ def effect_block(item, item_id):
             lines.append(f"    {attr} {num(item[key])}")
     if item.get("cures_infection"):
         lines.append("    m_bCuresInfection 1")
+    if item.get("cures_poison"):
+        lines.append("    m_bCuresPoison 1")
+    if "poison_chance" in item:
+        if item["poison_chance"]:
+            lines.append(f"    m_fPoisonChance {num(item['poison_chance'])}")
+        lines.append(f'    m_sSettingsName "{item_id}"')
     if item.get("only_when_needed"):
         lines.append("    m_bOnlyWhenNeeded 1")
     if item.get("lights_fire"):

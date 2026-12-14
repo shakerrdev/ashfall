@@ -16,6 +16,15 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 	[Attribute("0", desc: "Cures infection", category: "Ashfall")]
 	protected bool m_bCuresInfection;
 
+	[Attribute("0", desc: "Cures food poisoning", category: "Ashfall")]
+	protected bool m_bCuresPoison;
+
+	[Attribute("0", desc: "Chance to get food poisoning when consumed, 0-1", category: "Ashfall")]
+	protected float m_fPoisonChance;
+
+	[Attribute("", desc: "Name used for this item in settings.json, e.g. Sardines gives foodPoisonChanceSardines", category: "Ashfall")]
+	protected string m_sSettingsName;
+
 	[Attribute("0", desc: "Only allow use when the item would actually help", category: "Ashfall")]
 	protected bool m_bOnlyWhenNeeded;
 
@@ -115,9 +124,17 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 				survival.SetWetness(0);
 
 			if (m_fSafeWaterMinutes > 0)
+			{
 				survival.PurifyWater(m_fSafeWaterMinutes);
+				ASH_Water.BoilAll(target);
+			}
 
-			if (target != user && (m_fBlood > 0 || m_bCuresInfection))
+			if (m_bCuresPoison)
+				survival.CurePoison();
+
+			survival.TryPoison(GetPoisonChance());
+
+			if (target != user && (m_fBlood > 0 || m_bCuresInfection || m_bCuresPoison))
 				ASH_HelpReward.Give(user, target);
 		}
 	}
@@ -280,9 +297,20 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 			SCR_EntityHelper.DeleteEntityAndChildren(fire);
 	}
 
+	float GetPoisonChance()
+	{
+		if (m_sSettingsName.IsEmpty())
+			return m_fPoisonChance;
+
+		return ASH_ServerSettings.GetFloat("foodPoisonChance" + m_sSettingsName, m_fPoisonChance);
+	}
+
 	protected bool WouldHelp(ASH_SurvivalComponent survival)
 	{
-		if (m_bCuresInfection && survival.IsInfected())
+		if (m_bCuresInfection && (survival.IsInfected() || survival.HasFlu()))
+			return true;
+
+		if (m_bCuresPoison && survival.IsPoisoned())
 			return true;
 
 		if (m_fFood > 0 && survival.GetFood() < 1)
@@ -300,7 +328,7 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		if (m_bDries && survival.GetWetness() > 0.05)
 			return true;
 
-		if (m_fSafeWaterMinutes > 0 && !survival.HasSafeWater())
+		if (m_fSafeWaterMinutes > 0 && (!survival.HasSafeWater() || ASH_Water.HasUnboiled(survival.GetOwner())))
 			return true;
 
 		return false;

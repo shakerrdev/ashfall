@@ -1,6 +1,7 @@
 ITEMS = [
     {
         "id": "BakedBeans",
+        "poison_chance": 0.03,
         "folder": "Food",
         "name": "Baked Beans",
         "description": "A can of baked beans. Filling, and good for your blood.",
@@ -13,6 +14,7 @@ ITEMS = [
     },
     {
         "id": "CannedPasta",
+        "poison_chance": 0.03,
         "folder": "Food",
         "name": "Canned Pasta",
         "description": "Pasta in tomato sauce. Tastes like tin.",
@@ -25,6 +27,7 @@ ITEMS = [
     },
     {
         "id": "Sardines",
+        "poison_chance": 0.02,
         "folder": "Food",
         "name": "Sardines",
         "description": "A tin of sardines in oil.",
@@ -37,6 +40,7 @@ ITEMS = [
     },
     {
         "id": "FieldRation",
+        "poison_chance": 0,
         "folder": "Food",
         "name": "Field Ration",
         "description": "A sealed military ration. A full meal and a little water.",
@@ -51,6 +55,7 @@ ITEMS = [
     },
     {
         "id": "ArmyCrackers",
+        "poison_chance": 0.01,
         "folder": "Food",
         "name": "Army Crackers",
         "description": "Dry army crackers. They keep forever and make you thirsty.",
@@ -64,6 +69,7 @@ ITEMS = [
     },
     {
         "id": "DriedMeat",
+        "poison_chance": 0.02,
         "folder": "Food",
         "name": "Dried Meat",
         "description": "Salted, dried meat. Tough but nourishing.",
@@ -77,6 +83,7 @@ ITEMS = [
     },
     {
         "id": "Soda",
+        "poison_chance": 0.01,
         "folder": "Drinks",
         "name": "Soda",
         "description": "A warm bottle of soda. Sugar and water.",
@@ -112,10 +119,22 @@ ITEMS = [
         "mass": 0.5,
     },
     {
+        "id": "ActivatedCharcoal",
+        "folder": "Medicine",
+        "name": "Activated Charcoal",
+        "description": "Charcoal tablets. Cures food poisoning.",
+        "cures_poison": True,
+        "only_when_needed": True,
+        "mesh": "{0DD3F35E0FB3E4C5}Assets/Props/Garbage/Military/Food/GarbageFoodMilitary_01/GarbageFoodMilitaryUS_01.xob",
+        "dimensions": [6, 2, 8],
+        "volume": 50,
+        "mass": 0.05,
+    },
+    {
         "id": "PurificationTablets",
         "folder": "Medicine",
         "name": "Purification Tablets",
-        "description": "Water purification tablets. Pond and river water is safe to drink for 30 minutes.",
+        "description": "Water purification tablets. Purifies the water in your canteens, and pond and river water is safe to drink for 30 minutes.",
         "safe_water_minutes": 30,
         "only_when_needed": True,
         "mesh": "{0DD3F35E0FB3E4C5}Assets/Props/Garbage/Military/Food/GarbageFoodMilitary_01/GarbageFoodMilitaryUS_01.xob",

@@ -42,6 +42,7 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
     m_fFood 0.8
     m_fWater 0.1
     m_fBlood 1200
+    m_sSettingsName "FieldRation"
    }
   }
  }

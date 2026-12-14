@@ -5,7 +5,7 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
    Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
     ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
      Name "Purification Tablets"
-     Description "Water purification tablets. Pond and river water is safe to drink for 30 minutes."
+     Description "Water purification tablets. Purifies the water in your canteens, and pond and river water is safe to drink for 30 minutes."
     }
     ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
      SizeSetupStrategy Manual
