@@ -453,9 +453,10 @@ def main():
         export(ITEM_TARGET, build_item(vehicle_material), settings)
 
 
-try:
-    main()
-    print("status: OK")
-except Exception:
-    traceback.print_exc(file=sys.stdout)
-    print("status: FAIL")
+if __name__ == "__main__":
+    try:
+        main()
+        print("status: OK")
+    except Exception:
+        traceback.print_exc(file=sys.stdout)
+        print("status: FAIL")
