@@ -34,6 +34,7 @@ class ASH_VehicleTable
 		"Fuel Truck|{DCAF0585D17B917A}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_tanker_CIV_randomized.et|TOWN|0.3",
 		"Scrap Buggy|{5C2E8B1D7A4F3962}Prefabs/Vehicles/Ashfall/ASH_ScrapBuggyOrigins.et|TOWN|2.5",
 		"Bathmobile|{992EDA3BBE21EE4B}Prefabs/Vehicles/Ashfall/ASH_Bathmobile.et|TOWN|0.4",
+		"Armored SUV (SUV MG)|{E7ACD23D1A17367E}Prefabs/Vehicles/Ashfall/ASH_ArmoredSUV.et|TOWN|0.2",
 		"Gatling Capri 69|{A83A7F82274D40AD}Prefabs/Vehicles/Ashfall/ASH_GatlingCapri.et|TOWN|0.4",
 		"Scrap Buggy (Dune)|{92F78B045E29FE07}Prefabs/Vehicles/Ashfall/ASH_ScrapBuggy.et|TOWN|1",
 		"UAZ|{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et|MILITARY|2",

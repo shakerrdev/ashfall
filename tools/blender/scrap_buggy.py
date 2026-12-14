@@ -13,11 +13,15 @@ from ebt_export import export
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 VARIANT = ARGS[0] if ARGS else "classic"
 
-ORIGINS_LIKE = ("origins", "bathmobile", "capri")
+ORIGINS_LIKE = ("origins", "bathmobile", "capri", "suv")
 if VARIANT == "origins":
     import buggy_origins_geometry as geometry
     NAME = "ASH_ScrapBuggyOrigins"
     DIMENSIONS_FILE = "buggy_origins_dimensions.json"
+elif VARIANT == "suv":
+    import suv_geometry as geometry
+    NAME = "ASH_ArmoredSUV"
+    DIMENSIONS_FILE = "suv_dimensions.json"
 elif VARIANT == "capri":
     import capri_geometry as geometry
     NAME = "ASH_GatlingCapri"
@@ -66,6 +70,9 @@ MATERIALS = {
     "BathInside": "{B47A2E61C05D9F32}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_BathInside.emat",
     "Rust": "{B47A2E61C05D9F33}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Rust.emat",
     "Glass": "{B47A2E61C05D9F34}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Glass.emat",
+    "SuvBlack": "{B47A2E61C05D9F36}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_SuvBlack.emat",
+    "Trim": "{B47A2E61C05D9F37}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Trim.emat",
+    "Gun": "{B47A2E61C05D9F38}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Gun.emat",
     "Chrome": "{B47A2E61C05D9F35}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Chrome.emat",
 }
 
