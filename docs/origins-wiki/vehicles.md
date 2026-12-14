@@ -9,6 +9,10 @@ Armour parts `front_plow`, `wheel_guards`, `window_guards`, `windshield_guard` e
 Base-game vehicles in the same table: ATV, hatchback, Datsun/Hilux pickups, fishing boat, Ikarus bus, old bike, S1203, Skoda (3 colours), tractor, TT650, UAZ, UH1H, Ural civil, V3S, Volha (+limo), PBX, AN2, car sedan, Lada (3), LandRover, Mi17 (civil + military), MMT bike, old moto, SUV, small boats, towing tractor, VW Golf, AH6X Little Bird, Pickup PK, UAZ MG, Zodiac.
 Spawned vehicles start damaged (`Damage` 0.05 plus random part damage) and must be repaired [N:gamestar].
 
+## Ashfall: Armored SUV (SUV MG)
+
+The SUV MG is Bohemia's own Arma 2 PMC Armored SUV (`ArmoredSUV_PMC`: 2009 Chevy Suburban, M134 minigun on a roof ring, gull-wing shields). Ashfall ports that exact model from Bohemia's Arma Licensed Data Pack (APL: credited, non-commercial, Arma games only), instead of rebuilding it by hand. It has the original body, textures, collision shapes and wheels. The minigun is a working turret: the ring turns 360 degrees, the gun swivels on its pintle, it fires 7.62 mm at 3000 rounds a minute from a 2000-round belt (rare military and crash loot), and the barrels spin while firing. Like the original, the gun can be lowered into the car and the shields folded into a hatch cover; while it's closed nobody can take the gun. Arma 2 never cut a hole under the ring, so Ashfall cuts one through the roof and headliner. Status: built and checked in Blender renders; not yet exported or seen in game. How it was done: `docs/a2port.md`.
+
 ## Every vehicle and its Ashfall status [G:joenilan sqlfile/dayz_origins.sql] [F:en/Category:Vehicles] [F:ru/Категория:Транспорт]
 
 Spawn counts are `object_spawns` rows in the 1.7.1 server database (fixed spawn points). Classes without a count were added after 1.7.1.
@@ -16,7 +20,7 @@ Spawn counts are `object_spawns` rows in the 1.7.1 server database (fixed spawn 
 | Vehicle | Arma 2 classes | Spawns (1.7.1) | Ashfall |
 |---|---|---|---|
 | SUV (black) | SUV_Special | 10 | missing: mod SUV pack (5EE8436695761AEB) |
-| SUV MG | later version [F:ru/Для выживания] |  | missing: SUV pack + PKT, or own |
+| SUV MG | later version [F:ru/Для выживания] |  | ported: original Arma 2 PMC Armored SUV with working minigun turret and closing hatch, needs export |
 | Ikarus bus | Ikarus, Ikarus_TK_CIV_EP1 | 13 | missing: Zagorus Bus mod (6AD91AF2678D5971) |
 | Scrap Bus | rth_scrapbus | 14 | missing: own model (on the bus mod) |
 | Scrap APC | rth_ScrapApc | 31 | missing: own model |
