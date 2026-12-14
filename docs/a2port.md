@@ -77,3 +77,26 @@ This copies the vanilla M1025 Humvee roof gun: a `Turret` entity for the ring an
   - It fires 3000 rounds a minute, using the M60D 7.62x51 magazine well and sound.
   - It takes `ASH_M134Belt` (2000 rounds, like the A2 `2000Rnd_762x51_M134`), which is also rare military and crash loot.
 - **Not done yet:** the barrels don't spin, the minigun texture is the plain Gun material, and the M60D shot sound plays once per round.
+
+### Lowering the gun and closing the hatch
+
+The original Arma 2 PMC SUV could already do this. The ODOL keeps the model.cfg animations, and the patched converter now dumps them as `ANIM`, `ANIMAXIS` and `BONE` lines in `_proxies.txt`:
+
+| Animation | Bone | What it does |
+|---|---|---|
+| `HideGun_01` | `gunholder` | swings the gun arm 153 degrees into the car |
+| `HideGun_02`–`04` | `otochlavensuv` | counter-rotates the gun in three steps that add up to −153 degrees, so it ends level |
+| `CloseCover1`/`2` | `poklop1`/`poklop2` | folds each shield 90 degrees into a flat hatch cover |
+| `MachineGun` | `gatling_1` | spins the barrels |
+
+The turret xob has matching bones:
+
+- `v_gunholder` and `v_gun_possition` (the weapon hangs on it), placed on the A2 hinges.
+- `v_hatch_1` and `v_hatch_2`.
+- `w_gatling` on the weapon.
+
+`ASH_SuvTurretComponent`, on the turret prefab, plays the sequence with `Animation.SetBoneMatrix`. It uses Rodrigues rotations about the A2 axes converted to Enfusion coordinates, with the angle sign kept because the axis swap flips handedness. The gun takes the first 65% of the 4 seconds and the shields the rest. The stowed state is a replicated `RplProp`.
+
+The `gunner` context gets two actions, available only to people inside the SUV: "Lower minigun and close hatch" (only when the gunner seat is empty) and "Open hatch and raise minigun". While the hatch is closed or moving, modded `SCR_GetInUserAction` and `SCR_SwitchSeatAction` refuse the turret seat. The barrels spin up while the belt's ammo count drops.
+
+If an axis turns the wrong way in game, flip the attribute on the turret prefab (`m_vHolderAxis`, `m_vHatch1Axis`, ...). No code change is needed.
