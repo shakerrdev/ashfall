@@ -97,4 +97,4 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 - [ ] With an empty jerrycan, the vehicle action reads "Check fuel and siphon into jerrycan" and moves fuel into the can
 - [ ] Chopping gives 3 firewood
 - [ ] `#surrender` hides the weapon and shows SURRENDERED; another player with Old Rope can "Tie up"; tied player can't move; "Untie" and `#struggle` free them
-
+- [ ] Drop a jerry can, carry 3 more and an Old Rope: "Craft big jerry can" makes an 80 L can with the fuel of all four

@@ -1,0 +1,19 @@
+GenericEntity : "{E7DF31108D38A8A8}Prefabs/Items/Fuel/Jerrycan_01/Jerrycan_01_item_base.et" {
+ ID "508AB2013EEE1E00"
+ components {
+  ActionsManagerComponent "{508AB5952B584B2E}" {
+   additionalActions {
+    ASH_CraftBigJerrycanAction "{7A3C51E0B2D94F11}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{7A3C51E0B2D94F12}" {
+      Name "Craft big jerry can"
+     }
+     Duration 8
+     "Sort Priority" 20
+    }
+   }
+  }
+ }
+}

@@ -14,7 +14,7 @@ Built 2026-12-13 by comparing `docs/origins-wiki` with the Ashfall code (`script
 | 6 | ✅ Kill message to the killer: "<victim> killed by <killer> using <weapon> from <m>" | missing | S | [G:joenilan .../server_playerDied.sqf] |
 | 7 | ✅ House rules from the official wiki: need hero/bandit level N for house level N, one house per level across both factions, no building within 150 m of towns | partial (level gate, one per level and L(n-1) first done; 150 m from towns missing) | S | [O:Base Building] |
 | 8 | ✅ Sleeping in your house restores blood, less each time | missing | S-M | [O:Sleeping] [F:en/Blood] |
-| 9 | Big jerry can: craft from 4 jerry cans + old rope (keeps fuel), 80 L | missing | S | [O:Finding Fuel] |
+| 9 | ✅ Big jerry can: craft from 4 jerry cans + old rope (keeps fuel), 80 L | missing | S | [O:Finding Fuel] |
 | 10 | ✅ Drain fuel from vehicles into an empty jerry can | missing | S | [O:Finding Fuel] |
 | 11 | ✅ Hatchet and pickaxe can break while harvesting (1.7) | missing | S | [W:wikigg] [O:Mining Materials] |
 | 12 | ✅ Harvest 15 wood piles per hatchet use (W stops), rocks only at mine sites with a pickaxe | partial (shovel cuts firewood) | S-M | [O:Mining Materials] |

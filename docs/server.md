@@ -117,6 +117,8 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "houseSleepCooldownMinutes": 30,
  "fuelSiphonEnabled": 1,
  "fuelSiphonLitersPerUse": 20,
+ "fuelBigJerrycanEnabled": 1,
+ "fuelBigJerrycanCans": 4,
  "woodPilesPerChop": 3,
  "restrainEnabled": 1,
  "restrainSelfUntieChance": 0.1,
@@ -158,6 +160,7 @@ Zombies can knock you out (`zombieKnockout*`): below `zombieKnockoutBloodBelow` 
 - Houses can't be built where `houseTownMinBuildings` or more town buildings stand within `houseTownDistance` m (0 turns the check off).
 - "Sleep" in a finished house (locked first, unless `houseSleepNeedsLock` is 0) restores `houseSleepBlood`, multiplied by `houseSleepFalloff` for every earlier sleep in the same life, at most once per `houseSleepCooldownMinutes`.
 - With an empty or part-full jerrycan in your inventory, the vehicle's "Check fuel" action also siphons up to `fuelSiphonLitersPerUse` litres into it.
+- "Craft big jerry can" on a jerry can lying on the ground turns `fuelBigJerrycanCans` jerry cans (carried or within 2 m) and an Old Rope into an 80 L Big Jerry Can that keeps their fuel.
 - Chopping with the camp shovel gives `woodPilesPerChop` firewood.
 - `#surrender` (any player) lowers your weapon and lets others "Tie up" you with an Old Rope; unconscious players can be tied up too. Tied players can't move or use weapons. "Untie" frees them; `#struggle` tries alone every `restrainStruggleSeconds` with `restrainSelfUntieChance` (or `restrainSelfUntieKnifeChance` with a knife or bayonet).
 
