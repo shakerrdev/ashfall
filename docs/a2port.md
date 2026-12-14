@@ -40,3 +40,19 @@ Anything Ashfall ships that is derived from this data must keep those terms.
 ## Arma to Blender axes
 
 Arma is x right, y up, z forward. The importer maps `(x, y, z) -> (x, z, y)`. The PMC SUV's nose points towards Arma -z, so it faces Blender -y.
+
+## Armored SUV (SUV MG) into Reforger
+
+1. **Convert in the cloud or on Linux.** `python3 tools/a2port/convert.py wheeled_pmc.pbo work/a2port`
+2. **Build textures.** `python3 tools/a2port/suv_textures.py work/a2port/ca/wheeled_pmc/ArmoredSUV/ArmoredSUV_PMC_mlod.p3d` writes `Assets/Vehicles/Wheeled/ASH_ArmoredSUV/Data/*_BCR.png` and `*_NMO.png`:
+   - BCR: albedo, with roughness in A derived from `_smdi`.
+   - NMO: the swizzled `_nohq` (X is in alpha) with green flipped from OpenGL to DirectX, chrome UV islands as metalness, and AO set to 1.
+3. **Export on the PC.** Workbench must be open. Put `tools/blender/port_suv.py` in `work\blender-request` and wait for the dev loop. The script:
+   - Registers the textures with Workbench and writes the `.emat` files with the real texture GUIDs.
+   - Swaps the sample car body for the ported mesh, with the minigun merged in from its proxy.
+   - Moves the wheel chains, seats, lights and exhaust to the SUV's own positions.
+   - Builds 32 physics hulls from the Geometry LOD and fire geometry from the 6e15 LOD.
+   - Exports `ASH_ArmoredSUV.fbx` and `ASH_ArmoredSUV_Wheel.fbx`.
+4. **Write the prefabs.** `python3 tools/a2port/gen_suv_prefab.py` writes the xob and emat metas, the wheel part, the new `ASH_ArmoredSUV.et`, and the old procedural model as `ASH_ArmoredSUV_Procedural.et`. The new prefab keeps the GUID and switches off the sample car's emissive lens meshes. It also sets mass (2.7 t), engine, suspension and wheel radius.
+
+`suv_build.py` holds all of the geometry logic and needs only `bpy`, so it can be checked in the cloud by rendering it.
