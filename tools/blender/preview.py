@@ -15,6 +15,7 @@ VIEWS = {
     "praga": (Vector((0, -1.2, 1.4)), [("front", 35, 2.2, 9), ("side", 90, 1.2, 10), ("rear", 215, 3.0, 10), ("top", 140, 8, 6), ("front_low", 10, 0.6, 6), ("cab", 60, 1.2, 4)]),
     "origins": (Vector((0, 0.0, 0.7)), [("front", 35, 1.6, 6), ("side", 90, 0.8, 6.5), ("rear", 215, 2.0, 6), ("top", 140, 5, 4), ("front_low", 10, 0.5, 4.5), ("side_left", 270, 0.8, 6.5), ("ram", 28, 0.9, 4.8)]),
     "bathmobile": (Vector((0, -0.2, 0.7)), [("front", 35, 1.6, 6), ("side", 90, 0.8, 6.5), ("rear", 215, 2.0, 6), ("top", 140, 5, 4), ("front_low", 10, 0.5, 4.5)]),
+    "capri": (Vector((0, -0.1, 0.8)), [("front", 35, 1.6, 6.5), ("side", 90, 0.8, 7), ("rear", 215, 2.0, 6.5), ("top", 140, 5, 4.5), ("front_low", 10, 0.5, 5)]),
     "buggy": (Vector((0, 0.1, 0.7)), [("front", 35, 1.6, 6), ("side", 90, 0.8, 6.5), ("rear", 215, 2.0, 6), ("top", 140, 5, 4), ("ram", 28, 0.9, 4.8), ("front_low", 10, 0.5, 4.5), ("cockpit", 160, 1.8, 2.6)]),
 }
 
@@ -23,6 +24,7 @@ POV = {
     "buggy": (Vector((-0.36, -0.25, 1.22)), Vector((-0.3, 3.0, 0.85))),
     "origins": (Vector((-0.35, -0.71, 1.18)), Vector((-0.3, 3.0, 0.8))),
     "bathmobile": (Vector((-0.35, -0.8, 1.25)), Vector((-0.3, 3.0, 0.8))),
+    "capri": (Vector((-0.33, -0.8, 1.3)), Vector((-0.3, 3.0, 0.9))),
 }
 
 
@@ -33,7 +35,10 @@ def render(kind, out, only=None):
         d = json.loads((HERE / "praga_dimensions.json").read_text())
         parts = [geometry.body, geometry.main_rotor, geometry.tail_rotor]
     else:
-        if kind.startswith("bathmobile"):
+        if kind.startswith("capri"):
+            import capri_geometry as geometry
+            d = json.loads((HERE / "capri_dimensions.json").read_text())
+        elif kind.startswith("bathmobile"):
             import bathmobile_geometry as geometry
             d = json.loads((HERE / "bathmobile_dimensions.json").read_text())
         elif kind.startswith("origins"):

@@ -13,11 +13,15 @@ from ebt_export import export
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 VARIANT = ARGS[0] if ARGS else "classic"
 
-ORIGINS_LIKE = ("origins", "bathmobile")
+ORIGINS_LIKE = ("origins", "bathmobile", "capri")
 if VARIANT == "origins":
     import buggy_origins_geometry as geometry
     NAME = "ASH_ScrapBuggyOrigins"
     DIMENSIONS_FILE = "buggy_origins_dimensions.json"
+elif VARIANT == "capri":
+    import capri_geometry as geometry
+    NAME = "ASH_GatlingCapri"
+    DIMENSIONS_FILE = "capri_dimensions.json"
 elif VARIANT == "bathmobile":
     import bathmobile_geometry as geometry
     NAME = "ASH_Bathmobile"
@@ -60,6 +64,9 @@ MATERIALS = {
     "Canister": "{8DA0B29DBAB07317}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Canister.emat",
     "Bath": "{B47A2E61C05D9F31}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Bath.emat",
     "BathInside": "{B47A2E61C05D9F32}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_BathInside.emat",
+    "Rust": "{B47A2E61C05D9F33}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Rust.emat",
+    "Glass": "{B47A2E61C05D9F34}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Glass.emat",
+    "Chrome": "{B47A2E61C05D9F35}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Chrome.emat",
 }
 
 DIMENSIONS = json.loads((pathlib.Path(__file__).resolve().parent / DIMENSIONS_FILE).read_text())

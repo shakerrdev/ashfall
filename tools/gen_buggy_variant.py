@@ -34,12 +34,31 @@ def guid(*parts):
     return hashlib.sha1("/".join(("ashfall-vehicle",) + parts).encode()).hexdigest()[:16].upper()
 
 
+EXTRA_MATERIALS = {
+    "Bath": "B47A2E61C05D9F31", "BathInside": "B47A2E61C05D9F32",
+    "Rust": "B47A2E61C05D9F33", "Glass": "B47A2E61C05D9F34", "Chrome": "B47A2E61C05D9F35",
+}
+
+
+def material_assigns(name):
+    lines = ""
+    for i, (material, material_guid) in enumerate(EXTRA_MATERIALS.items()):
+        assign = guid(name, "assign", material)
+        lines += f"""    MaterialAssignClass "{{{assign}}}" {{
+     SourceMaterial "ASH_ScrapBuggy_{material}"
+     AssignedMaterial "{{{material_guid}}}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_{material}.emat"
+    }}
+"""
+    return lines
+
+
 def main(name):
     xob_guid = guid(name, "xob")
     xob_path = f"Assets/Vehicles/Wheeled/ASH_ScrapBuggy/{name}.xob"
     meta = ASSETS / f"{name}.xob.meta"
     if not meta.exists():
         text = TEMPLATE_META.read_text().replace(ORIGINS_XOB, "{" + xob_guid + "}" + xob_path)
+        text = text.replace("   MaterialAssigns {\n", "   MaterialAssigns {\n" + material_assigns(name), 1)
         meta.write_text(text)
     else:
         xob_guid = meta.read_text().split("{", 2)[1].split("}")[0]
