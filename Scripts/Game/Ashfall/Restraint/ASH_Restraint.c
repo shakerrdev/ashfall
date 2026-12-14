@@ -131,7 +131,7 @@ class ASH_UntieAction : ScriptedUserAction
 	}
 }
 
-class ASH_PlayerCommand : ScrServerCommand
+class ASH_SurrenderCommand : ScrServerCommand
 {
 	override bool IsServerSide()
 	{
@@ -173,20 +173,13 @@ class ASH_PlayerCommand : ScrServerCommand
 		return new ScrServerCmdResult(Run(character, survival), EServerCmdResultType.OK);
 	}
 
-	protected string Run(IEntity character, ASH_SurvivalComponent survival)
-	{
-		return string.Empty;
-	}
-}
 
-class ASH_SurrenderCommand : ASH_PlayerCommand
-{
 	override string GetKeyword()
 	{
 		return "surrender";
 	}
 
-	override protected string Run(IEntity character, ASH_SurvivalComponent survival)
+	protected string Run(IEntity character, ASH_SurvivalComponent survival)
 	{
 		if (survival.IsRestrained())
 			return "You are tied up. Type #struggle to try to get free.";
@@ -199,7 +192,7 @@ class ASH_SurrenderCommand : ASH_PlayerCommand
 	}
 }
 
-class ASH_StruggleCommand : ASH_PlayerCommand
+class ASH_StruggleCommand : ASH_SurrenderCommand
 {
 	override string GetKeyword()
 	{
