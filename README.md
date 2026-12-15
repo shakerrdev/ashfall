@@ -4,6 +4,8 @@ A hardcore survival mod for Arma Reforger, inspired by the classic Arma 2 zombie
 
 You wash up with nothing. Keep yourself fed, hydrated, warm and healthy, or bleed out alone in a field.
 
+The [Origins wiki](https://shakerrdev.github.io/ashfall/) collects everything we could find about the mod that inspired Ashfall, with an interactive map, a vehicle browser and a building planner.
+
 ## Status
 
 Early development. The first milestone is the core survival layer and admin tools, tested on Arland.
@@ -59,7 +61,7 @@ Ashfall uses these Workshop mods for its Origins-era guns. They are dependencies
 - **Helicopters**: one flyable helicopter (UH-1H or Mi-8) sits somewhere in the open with little fuel and damaged parts. A new one appears when it is destroyed.
 - **Stash crates** set up a wooden storage box wherever you use them. Empty boxes can be packed up again.
 - **Zombies** roam around buildings near players, soldiers around military sites. They need to see you unless you are close, and see less far at night. Crouching or going prone makes them notice you later, sprinting earlier, and gunshots draw every zombie within 120 m. You are safe from their hits inside a vehicle, but a running engine draws them from twice as far.
-- **Humanity** starts at 2 500. Killing survivors costs 2 000, killing bandits gives 500, and giving someone else a blood bag or antibiotics (look at their chest) gives 250. At -2 000 you are a bandit, at 5 000 a hero. Heroes regenerate blood faster and respawn with a ration, a canteen and a bandage, bandits with two spare pistol magazines. Press F7 for the survivor monitor: humanity, kills, time alive and how easily zombies can see and hear you.
+- **Humanity** starts at 2 500. Above 2 900 you are a hero, below 2 000 a bandit, with four levels each (hero at 2 900, 6 500, 15 000 and 25 000, bandit below 2 000, -6 500, -15 000 and -25 000). What a kill costs or gives depends on both players' side and level, zombie kills count in batches of 15, and dying moves you back towards the middle. Giving someone a blood bag or antibiotics (look at their chest) gives 20. Heroes regenerate blood faster and respawn with a ration, a canteen and a bandage, bandits with two spare pistol magazines. Press F7 for the survivor monitor: humanity, kills, time alive and how easily zombies can see and hear you.
 
 ## Dev menu
 
