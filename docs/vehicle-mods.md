@@ -32,8 +32,8 @@ No usable mod found: Ka-60, HC3 Merlin, AN2, fire engine, Lublin truck, PBX, Nau
 |---|---|
 | Scrap Buggy (Origins and Dune) | done, in game |
 | Praga Copter | done, in game |
-| Gatling Capri 69 | modelled on the buggy chassis (`capri_geometry.py`, prefab `ASH_GatlingCapri.et`); needs `scrap_buggy.py capri` export |
-| Bathmobile | modelled on the Origins buggy chassis (`bathmobile_geometry.py`, prefab `ASH_Bathmobile.et`, in the vehicle table); needs `tools/blender/scrap_buggy.py bathmobile` run in Blender with EBT, then a build |
+| Gatling Capri 69 | modelled on the buggy chassis (`capri_geometry.py`, prefab `ASH_GatlingCapri.et`); exported 2026-12-15, not seen in game yet |
+| Bathmobile | modelled on the Origins buggy chassis (`bathmobile_geometry.py`, prefab `ASH_Bathmobile.et`, in the vehicle table); exported 2026-12-15, not seen in game yet |
 | Amphicar, Volvo FL290 fire engine, Lublin truck, CUCV, fishing boat, Scrap Bus, Scrap APC, Taviander, Gatling Capri 69, Polonez 78, Pickup PK, Ford Transit MG, Bimmer M3, rafts, Scrap Ferry, Flying Fortress | to do |
 
 ## SUV MG / Gunner SUV

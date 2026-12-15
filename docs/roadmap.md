@@ -1,6 +1,6 @@
-# Ashfall roadmap (gap list against Origins)
+# Ashfall roadmap
 
-Built 2026-12-13 by comparing `docs/origins-wiki` with the Ashfall code (`scripts/Game/Ashfall`) and the Tinker Log notes. Status: **has** / **partial** / **missing**; ✅ = done since the roadmap was written (not yet compiled or tested in game until noted). Effort: S (an hour or two, code only), M (a day, may need prefabs or UI), L (several days, models or big systems). Priority: P1 = quick win (S/M effort, big Origins feel), P2 = important but bigger, P3 = later / nice to have. Source tags as in `origins-wiki/sources.md`.
+What Ashfall still needs to feel like Origins. Built 2026-12-13 by comparing `docs/origins-wiki` with the Ashfall code (`scripts/Game/Ashfall`) and the Tinker Log notes. Status: **has** / **partial** / **missing**; ✅ = done since the roadmap was written (not yet compiled or tested in game until noted). Effort: S (an hour or two, code only), M (a day, may need prefabs or UI), L (several days, models or big systems). Priority: P1 = quick win (S/M effort, big Origins feel), P2 = important but bigger, P3 = later / nice to have. Source tags as in `origins-wiki/sources.md`.
 
 ## P1 quick wins
 
@@ -30,7 +30,7 @@ Built 2026-12-13 by comparing `docs/origins-wiki` with the Ashfall code (`script
 | 20 | Real house build flow: cement mixer item, blueprints per level, foundation stage, wait for restart, materials per stage into the house inventory, lock stage with 4-6 digit PIN, "Lock House, Close Doors" | partial (kit + build-stage action, no materials) | M-L | [O:Base Building] [S:steam-de] |
 | 21 | Building materials: rocks (mining sites), wood piles, cement bags, reinforcing material (has), cinder blocks, limestone/reinforced wood produced by L2 houses, short/long planks, scrap connectors, metal supports, screws, battery, code lock | partial | M | [O:Crafting Building Supplies] [F:en/Building Supplies] |
 | 22 | House storage capacities L1 500/15/5, L2 500/30/10, L3 500/55/15, L4 580/70/16 | missing | M | [O:Base Building] |
-| 23 | L2/L3 houses in game (modelled, export pending), L3 garage extension (stages 5-8), L4 mansion | partial | L | [F:en/Houses] |
+| 23 | L2/L3 houses in game (exported, not seen in game yet), L3 garage extension (stages 5-8), L4 mansion | partial | L | [F:en/Houses] |
 | 24 | Garages (small after L1, large after L3) that store vehicles | missing | L | [F:en/Garages] |
 | 25 | Fences and gates: wooden, reinforced, dirt fence with firing hole (excavator), upgraded dirt fence, gate with PIN, upgraded gate; green/red silhouette placement | partial (house yard fence only) | M-L | [O:Base Building] [F:en/Fortifications] |
 | 26 | Excavator: build dirt fences/gates, demolish buildings with a wrecking-ball marker | missing | L | [O:Base Building] [S:survival-sandbox] |
