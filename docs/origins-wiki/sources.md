@@ -1,6 +1,6 @@
 # Sources
 
-Every fact in this wiki ends with one or more source tags in square brackets. This page says what each tag means.
+Every fact in this wiki has a source. The website shows them as small numbers that lead to the references at the bottom of each page. In the files they are tags in square brackets, and this page says what each tag means.
 Fandom revisions are the date of the last edit when the page was read on 2026-12-13.
 
 ## Fandom (dayz-origins.fandom.com)

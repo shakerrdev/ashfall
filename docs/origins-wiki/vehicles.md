@@ -11,7 +11,7 @@ Spawned vehicles start damaged (`Damage` 0.05 plus random part damage) and must 
 
 ## Ashfall: Armored SUV (SUV MG)
 
-The SUV MG is Bohemia's own Arma 2 PMC Armored SUV (`ArmoredSUV_PMC`: 2009 Chevy Suburban, M134 minigun on a roof ring, gull-wing shields). Ashfall ports that exact model from Bohemia's Arma Licensed Data Pack (APL: credited, non-commercial, Arma games only), instead of rebuilding it by hand. It has the original body, textures, collision shapes and wheels. The minigun is a working turret: the ring turns 360 degrees, the gun swivels on its pintle, it fires 7.62 mm at 3000 rounds a minute from a 2000-round belt (rare military and crash loot), and the barrels spin while firing. Like the original, the gun can be lowered into the car and the shields folded into a hatch cover; while it's closed nobody can take the gun. Arma 2 never cut a hole under the ring, so Ashfall cuts one through the roof and headliner. Status: built and checked in Blender renders; not yet exported or seen in game. How it was done: `docs/a2port.md`.
+The SUV MG is Bohemia's own Arma 2 PMC Armored SUV (`ArmoredSUV_PMC`: 2009 Chevy Suburban, M134 minigun on a roof ring, gull-wing shields). Ashfall ports that exact model from Bohemia's Arma Licensed Data Pack (APL: credited, non-commercial, Arma games only), instead of rebuilding it by hand. It has the original body, textures, collision shapes and wheels. The minigun is a working turret: the ring turns 360 degrees, the gun swivels on its pintle, it fires 7.62 mm at 3000 rounds a minute from a 2000-round belt (rare military and crash loot), and the barrels spin while firing. Like the original, the gun can be lowered into the car and the shields folded into a hatch cover; while it's closed nobody can take the gun. Arma 2 never cut a hole under the ring, so Ashfall cuts one through the roof and headliner. Status: exported and seen in game on 2026-12-15: textures, wheels, turret and gunner seat work. Still open: no belt is loaded at spawn, the gunner's hands miss the grips, and firing, barrel spin and the lowering gun are untested. How it was done: `docs/a2port.md`.
 
 ## Every vehicle and its Ashfall status [G:joenilan sqlfile/dayz_origins.sql] [F:en/Category:Vehicles] [F:ru/Категория:Транспорт]
 
@@ -20,12 +20,12 @@ Spawn counts are `object_spawns` rows in the 1.7.1 server database (fixed spawn 
 | Vehicle | Arma 2 classes | Spawns (1.7.1) | Ashfall |
 |---|---|---|---|
 | SUV (black) | SUV_Special | 10 | missing: mod SUV pack (5EE8436695761AEB) |
-| SUV MG | later version [F:ru/Для выживания] |  | ported: original Arma 2 PMC Armored SUV with working minigun turret and closing hatch, needs export |
+| SUV MG | later version [F:ru/Для выживания] |  | ported (original Arma 2 PMC Armored SUV), in game, gun and hatch still being tested |
 | Ikarus bus | Ikarus, Ikarus_TK_CIV_EP1 | 13 | missing: Zagorus Bus mod (6AD91AF2678D5971) |
 | Scrap Bus | rth_scrapbus | 14 | missing: own model (on the bus mod) |
 | Scrap APC | rth_ScrapApc | 31 | missing: own model |
 | Scrap Buggy | rth_ScrapBuggy | 24 | done (own model) |
-| Bathmobile | origins_bathmobile | 2 | own model, needs export |
+| Bathmobile | origins_bathmobile | 2 | own model, exported, not seen in game yet |
 | Amphicar | rth_amphicar | 15 | missing: own model |
 | Praga Copter green / yellow | rth_copter_green, rth_copter_yellow | 11 | done (own model) |
 | Raft / small raft | rth_raft, rth_raft_small | 29 | missing: own model |
@@ -57,7 +57,7 @@ Spawn counts are `object_spawns` rows in the 1.7.1 server database (fixed spawn 
 | DC-3 | DC3 | 1 | missing: mod C47 Dakota |
 | Fishing boat | Fishing_Boat_DZ | 7 | missing: own or boat mod |
 | PBX / Zodiac / small boats | PBX_DZ, Zodiac_DZ, Smallboat_1_DZ, Smallboat_2_DZ | 7 | missing: RHIB mod (WCS) or own |
-| Bimmer M3, Tavilander/Taviander, Ford Transit MG, Polonez 78, Beast, Gaika, Maniac Truck, Excavator, Nautilus, Flying Fortress, Uni Copter, HC3 Merlin, Ka-60, MiG-15, L-39, Sopwith Camel, Yak-42 | later versions [F:en/Vehicles] [F:ru/Транспорт] [F:ru/Летательные аппараты] |  | Gatling Capri modelled; rest missing (see docs/vehicle-mods.md) |
+| Bimmer M3, Tavilander/Taviander, Ford Transit MG, Polonez 78, Beast, Gaika, Maniac Truck, Excavator, Nautilus, Flying Fortress, Uni Copter, HC3 Merlin, Ka-60, MiG-15, L-39, Sopwith Camel, Yak-42 | later versions [F:en/Vehicles] [F:ru/Транспорт] [F:ru/Летательные аппараты] |  | Gatling Capri: own model, exported, not seen in game yet; rest missing (see docs/vehicle-mods.md) |
 
 ## Wiki stats [F:en/<page>]
 
@@ -138,3 +138,8 @@ Details:
 - Lock an aircraft: engine, avionics, main and tail rotor at least 48%; 3 batteries, code lock, electronic circuit, 3 hydraulic pipes, 2 computer chips.
 - Decoder + 1 battery: "Crack Locker" on a locked vehicle.
 - Paint: 6 colours (red, blue, green, pink, black, yellow), 5 cans of one colour per paint job ("Paint in ... color"); trucks have front and rear parts painted separately. Stencils per vehicle model (e.g. V3S pirate: 5 black + 1 white) via "Special: <stencil name>"; white cans are for stencils. Not every vehicle can be painted.
+
+## Folded bikes and boats
+
+- Folded bike: old hammer, screwdriver set, adjustable wrench in tool belt; 1 bicycle frame, 1 chain, 2 wheels, 1 scrap metal; worn on the back instead of a backpack; "Unfold Bike" / "Fold Bike"; 2 seats, no storage [O:Crafting Bicycles & Boats].
+- Folded boat: hunting knife, old pliers, screwdriver set; 2 acetone glue, 1 roll of rubber, 1 moto engine parts, 1 scrap metal; worn as a backpack; "Inflate Boat" in shallow water, needs fuel; 4 people, 50/10/1; deflating loses fuel and cargo left inside [O:Crafting Bicycles & Boats].

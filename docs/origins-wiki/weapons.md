@@ -44,4 +44,9 @@ Damage is in blood points (player has 12000). Values come from the weapon pages 
 | Crossbow | 5333 | 30 m | 1 | | [F:ru/Бесшумное] |
 | Hatchet | 5000 | melee | | | [F:ru/Ближний бой] |
 
-Full name list of Origins weapons: `survival.md` (weapon list) and [F:en/Weapons] [F:de/Waffen].
+Full name lists of Origins weapons: [F:en/Weapons] [F:de/Waffen].
+
+## More weapons and values
+
+- Weapon list [F:en/Weapons]: Origins adds weapons not in vanilla DayZ mod, e.g. Mini Uzi, Desert Eagle (gold/silver), CZ-75/83, APS, PDW, Sa-61, G36 family, SCAR family, Mk17, FN FAL, MG36, M60E4, Saiga, Winchester 1866, KAR-98k, compound crossbow; plus Arma 2 standards (AK, M4/M16, SVD, DMR, M24, M249, M240, PKM, Bizon, MP5...).
+- Weapon damage examples [F:ru/Дробовики] [F:ru/Бесшумное]: shotguns 4500 (buckshot, 40 m) / 2000 (slug, 250 m); Winchester 1866 4500, 15 rounds, 150 m; silenced Bizon/MP5/Uzi/Makarov/M9 899; M4A1 SD 2300; crossbow 5333, 30 m; hatchet 5000 [F:ru/Ближний бой]. Makarov is the spawn pistol [F:ru/Пистолеты].

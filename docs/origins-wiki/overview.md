@@ -16,3 +16,7 @@ From the official "New to Origins" page [O:New to Origins] unless noted. This is
 - Patient Zero super zombie with rare drops.
 - Humanity HUD top right: faction, level, zombie/hero/bandit kill counts [O:Humanity System]. Level shown as crosses (bandit, icon darker red per level) or stars (hero, icon more gold per level).
 - Killing NPCs gives humanity, set by the server admin [O:Humanity System].
+
+## Servers
+
+- Origins is described as having a cloud database (shared characters across servers) and a respawn time over 2 minutes because of it [F:ru/Введение].
