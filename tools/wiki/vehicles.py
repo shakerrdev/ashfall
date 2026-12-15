@@ -61,7 +61,56 @@ V = [
     ("planes", "Planes (MiG-15, L-39, Sopwith Camel, Yak-42)", None, [r"MiG-15", r"L-39", r"Sopwith", r"Yak-42", r"[Pp]lanes?\b"], ["ru:camel", "ru:equip_avionics_ca", "ru:equip_ori_motor_samolet_ca"], []),
 ]
 
-GENERAL = ["Vehicle list from the 1.7.1 server database", "Every vehicle and its Ashfall status", "Vehicle features", "Official wiki: locking and painting"]
+GENERAL = ["Vehicle features", "Official wiki: locking and painting", "Folded bikes and boats"]
+
+GROUPS = [
+    ("cars", "Cars and pickups", ["suv-mg", "suv", "car", "hatchback", "lada", "volga", "golf", "hilux", "datsun", "pickup-pk", "cucv", "landrover", "uaz", "hmmwv", "offroad", "bimmer", "taviander", "capri", "polonez", "beast", "gaika", "atv"]),
+    ("scrap", "Survivor-made", ["scrap-buggy", "scrap-bus", "scrap-apc", "bathmobile", "amphicar", "praga", "raft", "scrap-ferry", "flying-fortress", "uni-copter"]),
+    ("trucks", "Buses, vans and trucks", ["bus", "s1203", "buhanka", "transit", "v3s", "ural", "fire-engine", "trucks", "lublin", "maniac", "excavator", "tractor"]),
+    ("bikes", "Bikes", ["moto", "bike"]),
+    ("air", "Helicopters and planes", ["uh1h", "mi17", "littlebird", "merlin", "ka60", "an2", "dc3", "planes"]),
+    ("boats", "Boats", ["fishing-boat", "pbx", "nautilus"]),
+]
+
+FIELDS = ("seats", "items", "weapons", "backpacks", "speed", "armed", "upgrades")
+STATS = {
+    "suv-mg": (5, 90, 15, 4, 123, 1, 0), "suv": (6, 100, 10, 5, None, 0, 0), "bus": (24, None, None, None, None, 0, 0),
+    "scrap-bus": (None, 120, 20, 10, 96, 1, 1), "scrap-apc": (2, 70, 15, 6, 65, 1, 1), "scrap-buggy": (None, 100, 10, 10, 135, 0, 1),
+    "bathmobile": (2, 100, 10, 10, None, 0, 1), "praga": (4, 80, 15, 5, 240, 0, 0), "raft": (6, 200, 50, 10, None, 0, 0),
+    "car": (4, 50, 10, 2, 103, 0, 0), "hatchback": (4, 50, 10, 2, None, 0, 0), "lada": (4, 100, 10, 10, None, 0, 1),
+    "volga": (4, 50, 10, 2, None, 0, 0), "hilux": (2, 50, 10, 2, None, 0, 0), "datsun": (2, 50, 10, 2, None, 0, 0),
+    "pickup-pk": (3, 150, 20, 2, None, 1, 0), "cucv": (2, 100, 10, 10, None, 0, 1), "landrover": (None, 80, 10, 4, None, 1, 0),
+    "uaz": (5, 50, 10, 7, None, 0, 0), "s1203": (6, None, None, None, None, 0, 0), "v3s": (14, 220, 50, 15, None, 0, 1),
+    "ural": (12, 250, 50, 15, 81, 0, 0), "fire-engine": (4, 150, 15, 10, None, 0, 1), "trucks": (2, 100, 15, 5, None, 0, 1),
+    "lublin": (2, 100, 10, 10, None, 0, 1), "tractor": (2, None, None, None, None, 0, 0), "atv": (2, 20, 10, 2, None, 0, 0),
+    "moto": (2, 5, 0, 0, 78, 0, 0), "bike": (2, 0, 0, 0, None, 0, 0), "uh1h": (8, 250, 30, 6, 250, 1, 0),
+    "mi17": (19, 250, 100, 10, 300, 1, 0), "littlebird": (2, 70, 20, 2, 150, 0, 0), "an2": (16, 350, 70, 5, 230, 0, 0),
+    "dc3": (None, 500, 150, 150, 327, 0, 0), "pbx": (None, 50, 10, 1, None, 0, 0), "bimmer": (2, 65, 10, 3, 123, 0, 1),
+    "taviander": (2, 75, 5, 5, 117, 0, 1), "transit": (2, 120, 15, 10, 123, 1, 1), "capri": (3, 100, 10, 10, 110, 1, 1),
+    "polonez": (4, 100, 10, 10, None, 0, 1), "beast": (None, None, None, None, 96, 0, 0), "gaika": (7, None, None, None, 88, 0, 0),
+    "maniac": (None, 150, 15, 10, 103, 0, 0), "excavator": (2, 120, 15, 10, None, 0, 0), "hmmwv": (4, 150, 20, 5, 96, 0, 0),
+    "offroad": (3, 90, 16, 4, None, 1, 0), "buhanka": (8, 100, 10, 10, 103, 0, 1), "nautilus": (8, 300, 50, 7, None, 0, 0),
+    "scrap-ferry": (3, 120, 15, 5, None, 0, 0), "flying-fortress": (5, 400, 160, 10, None, 1, 0), "uni-copter": (1, 100, 10, 3, 130, 0, 0),
+    "merlin": (None, 150, 15, 5, None, 0, 0), "ka60": (None, 250, 20, 5, None, 1, 0), "planes": (None, None, None, None, 490, 1, 0),
+}
+STATUS = {
+    "suv-mg": ("testing", "Bohemia's original model, drivable; the gun and hatch are still being tested"),
+    "bathmobile": ("testing", "Own model, not seen in game yet"),
+    "capri": ("testing", "Own model, not seen in game yet"),
+    "hmmwv": ("in", "Reforger's M998 and M1025"),
+    "offroad": ("in", "Reforger's M151A2, with and without machine gun"),
+    "buhanka": ("in", "Reforger's UAZ-452"),
+}
+
+
+def status_of(slug, row):
+    if slug in STATUS:
+        return STATUS[slug]
+    text = row[3] if row else ""
+    if text.startswith("done"):
+        return "in", text[4:].strip(" ()") or "Same vehicle in Reforger"
+    detail = text.partition(":")[2].strip()
+    return "missing", detail[:1].upper() + detail[1:] if detail else "No model or mod chosen yet"
 TAG = re.compile(r"\[[FOJGWSNV]:[^\]]+\]")
 
 
@@ -116,15 +165,15 @@ def build(md, wiki_img):
     suv = next((s for s in secs if title_of(s).startswith("Ashfall: Armored SUV")), "")
     yt = json.loads((wiki_img / "yt_credits.json").read_text(encoding="utf-8"))
     credits = json.loads((wiki_img / "orig_credits.json").read_text(encoding="utf-8"))
-    later = status_row(md, "Bimmer M3")
     pages = []
     for slug, title, prefix, pats, imgs, vids in V:
         row = status_row(md, prefix)
         out = [f"# {title}", ""]
-        if row:
-            out += [f"**Ashfall:** {row[3]}. **Arma 2 classes:** {row[1]}. **Spawns in 1.7.1:** {row[2] or 'none, added later'}.", ""]
-        elif later:
-            out += [f"**Ashfall:** {later[3]}. Added after 1.7.1, so it's not in the server database.", ""]
+        status, detail = status_of(slug, row)
+        if row and not row[1].startswith("later"):
+            out += [f"Arma 2 classes: {row[1]}.", ""]
+        else:
+            out += ["Added after 1.7.1, so it isn't in the server database.", ""]
         if slug == "suv-mg" and suv:
             out += [suv.replace("## Ashfall: Armored SUV (SUV MG)", "## Ashfall port"), ""]
         for t, header, rows, bullets in gather(secs, pats):
@@ -134,7 +183,6 @@ def build(md, wiki_img):
                 out += header + ["|" + "---|" * (header[0].count("|") - 1)] + rows + [""]
             out += [f"- {b}" for b in bullets]
             out.append("")
-        out.append("[Back to all vehicles](vehicles.md)")
         visuals = []
         items = []
         for n in imgs:
@@ -148,7 +196,10 @@ def build(md, wiki_img):
         vitems = [[k, r["title"], f"[V:{r['id']}]"] for k, r in yt.items() if r["vehicle"] in vids]
         if vitems:
             visuals.append({"at": "end", "kind": "origs", "title": "Video stills", "items": vitems, "note": "Thumbnails of Origins gameplay videos on YouTube; the tag opens the video."})
-        pages.append({"id": "v-" + slug, "title": title, "parent": "vehicles", "md": "\n".join(out), "visuals": visuals})
+        stats = dict(zip(FIELDS, STATS.get(slug, (None,) * 7)))
+        spawns = int(row[2]) if row and row[2].isdigit() else None
+        thumb = (items or vitems or [[None]])[0][0]
+        pages.append({"id": "v-" + slug, "slug": slug, "title": title, "md": "\n".join(out), "visuals": visuals, "stats": stats, "spawns": spawns, "status": status, "detail": detail, "thumb": thumb})
     links = {}
     for slug, title, prefix, pats, imgs, vids in V:
         if prefix:
@@ -172,18 +223,8 @@ def build(md, wiki_img):
     _, msecs = sections("\n".join(main_lines))
     keep = [s for s in msecs if any(title_of(s).startswith(g) for g in GENERAL)]
     data = [s for s in msecs if not any(title_of(s).startswith(g) for g in GENERAL) and not title_of(s).startswith("Ashfall:")]
-    groups = [
-        ("Cars and pickups", ["suv-mg", "suv", "car", "hatchback", "lada", "volga", "golf", "hilux", "datsun", "pickup-pk", "cucv", "landrover", "uaz", "hmmwv", "offroad", "bimmer", "taviander", "capri", "polonez", "beast", "gaika", "atv"]),
-        ("Survivor-made", ["scrap-buggy", "scrap-bus", "scrap-apc", "bathmobile", "amphicar", "praga", "raft", "scrap-ferry", "flying-fortress", "uni-copter"]),
-        ("Buses, vans and trucks", ["bus", "s1203", "buhanka", "transit", "v3s", "ural", "fire-engine", "trucks", "lublin", "maniac", "excavator", "tractor"]),
-        ("Bikes", ["moto", "bike"]),
-        ("Helicopters and planes", ["uh1h", "mi17", "littlebird", "merlin", "ka60", "an2", "dc3", "planes"]),
-        ("Boats", ["fishing-boat", "pbx", "nautilus"]),
-    ]
-    names = {slug: title for slug, title, *_ in V}
-    toc = "## All vehicle pages\n\n" + "\n".join(f"- **{g}:** " + " · ".join(f"[{names[x]}](v-{x}.md)" for x in xs) for g, xs in groups) + "\n- **Raw data:** [All vehicle data](vehicles-data.md)\n\n"
-    assert sorted(x for _, xs in groups for x in xs) == sorted(names)
-    intro = head.rstrip() + "\n\n" + toc
-    main = intro + "\n".join(keep)
-    data_md = "# All vehicle data\n\nThe stat tables and notes from the en, de and ru wikis, as collected. Each vehicle's page shows its own lines from here.\n\n" + "\n".join(data) + "\n[Back to all vehicles](vehicles.md)\n"
+    names = [slug for slug, *_ in V]
+    assert sorted(x for _, _, xs in GROUPS for x in xs) == sorted(names)
+    main = "# Vehicles\n\n" + "\n".join(keep)
+    data_md = "# All vehicle data\n\nThe stat tables and notes from the en, de and ru wikis, as collected. Each vehicle's page shows its own lines from here.\n\n" + "\n".join(data) + ""
     return main, data_md, pages
