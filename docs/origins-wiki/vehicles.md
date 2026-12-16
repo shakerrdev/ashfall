@@ -90,6 +90,48 @@ Spawn counts are `object_spawns` rows in the 1.7.1 server database (fixed spawn 
 | Praga Copter | 4 | 80/50/5 | | | survivor-built, 240 km/h, 1000 L |
 | Scrap APC | 5 | 70/15/6 (was 500 items before 1.7.8) | yes | yes | 65 km/h, 150 L fuel |
 
+## Japanese vehicle records
+
+See [all Japanese vehicle capacities](japanese.md#vehicle-data).
+
+### Praga Copter
+
+The Japanese list calls it the Scrap Helicopter and records two colour variants. It does not specify their colours. The 1.7.1 database names green and yellow and records five and six spawn points respectively. These counts describe the database, not the number visible in a session. [J:369] [G:joenilan sqlfile/dayz_origins.sql]
+
+| Record | Items | Weapons | Backpacks | Seats |
+|---|---:|---:|---:|---|
+| [Japanese vehicle list](https://w.atwiki.jp/arma2dayz/pages/369.html) [J:369] | 140 | 20 | 6 | Omitted |
+| [English Praga article](https://dayz-origins.fandom.com/wiki/Praga_Copter) [F:en/Praga Copter] | 80 | 50 | 5 | 4 |
+| [English vehicle list](https://dayz-origins.fandom.com/wiki/Vehicles) [F:en/Vehicles] | 80 | 15 | 5 | 4 |
+
+The English figures are from the Ashfall archive collected on 2026-12-13. The storage figures conflict. The Japanese editors explicitly omitted passenger counts because they were uncertain. The page revision date does not establish a mod version for these values. None of these rows establishes the position of the rear seats. [J:369] [F:en/Praga Copter] [F:en/Vehicles]
+
+**Visual references.** The [front three-quarter screenshot](https://img.atwiki.jp/arma2dayz/attach/369/1351/Praga.jpg) shows a narrow hood, split windscreen, exposed drum floats and a raised dark cap above the rotor. Compare the [archived side view](img/orig_en_praga_helicopter.jpg) for the open space behind the cab and the taper of the frame. The [V3S truck](img/orig_en_v3s.jpg) is a secondary cab reference. [J:369] [F:en/Praga Copter] [F:en/V3S]
+
+Additional gameplay previews show the [hood and lower grille](https://i.ytimg.com/vi/XSOLQ1uZ1DM/hq3.jpg) [V:XSOLQ1uZ1DM] and the [opposite side at night](https://i.ytimg.com/vi/5uxJm0o3wRE/hq2.jpg) [V:5uxJm0o3wRE].
+
+### Other vehicle records [J:369]
+
+Selected storage comparisons in items / weapons / backpacks. Keep these separate from the English table below. [J:369] [F:en/Vehicles]
+
+| Vehicle | Japanese list | English list |
+|---|---|---|
+| SUV Special | 110/16/6 | 100/10/5 |
+| SUV MG | 160/25/4 | 90/15/4 |
+| AH6X | 100/20/4 | 70/20/2 |
+| UH-1H | 250/20/5 | 250/30/6 |
+| Uni Copter | 100/10/3 | 100/10/3 |
+
+The Japanese list gives the V3S 220/50/15 and the Flying Fortress 100/10/20. It dates the Camel, L-39M and MiG-15 additions to 1.8.3 and records two Camel colours. [J:369]
+
+### Stencils in 1.7.9.5 [J:386]
+
+The [Japanese stencil catalogue](https://w.atwiki.jp/arma2dayz/pages/386.html) explicitly marks its lists as incomplete. It records **Fluttershy** for the Praga Copter. This is a stencil entry, separate from the two base colours. The listing gives no Praga paint quantities or illustration. [J:386]
+
+The generic SUV entry lists Flowers, Marijuana, Fire and Pirate. It does not specify which SUV variants accept them. The UH-1H list includes Newspaper, Marine Camo and Melon. Newspaper is listed with five white and three black cans. [J:386]
+
+The guide says multiple patterns can share an inventory name. The description identifies the required paint. Carry the stencil and cans in personal inventory outside the backpack or vehicle. The guide also reports an urban camouflage option using three black and three white cans on some vehicles without a stencil. Applicability to the Praga is unconfirmed. [J:386]
+
 ## Vehicle features
 
 - Paint and stencils (1.7.8): about six spray cans per paint job, stencils (Novistrana, Sector B) for patterns [F:en/Customization].

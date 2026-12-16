@@ -13,3 +13,5 @@ PDA Electronic missions reward light bulbs [F:en/Building Supplies].
 ## Restarts
 
 - Bots, missions and goodies appear every restart; fixed bot spawn points since the new island [F:ru/Введение].
+
+[Japanese Origins notes · Missions](japanese.md#missions)

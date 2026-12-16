@@ -37,3 +37,5 @@
 ## Monuments
 
 Rapa Nui moai, dog statue, Jesus, Buddha: 4 stages each of cement, cinder blocks, metal supports and metal tubes (about 50-60 cement each) [F:en/Monuments].
+
+[Japanese Origins notes · Construction](japanese.md#construction)

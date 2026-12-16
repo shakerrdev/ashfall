@@ -16,3 +16,5 @@
 ## Crafting
 
 - Crafting from the tool's right-click menu: short planks (old saw + wood pile), long planks (old saw at a log pile), scrap connector (old hammer + 5 empty tin cans), metal supports (old pliers + 2 reinforcing material), cinder block (2 reinforced wood + 2 limestone) [O:Crafting Building Supplies].
+
+[Japanese Origins notes · Survival and inventory](japanese.md#survival-and-inventory)

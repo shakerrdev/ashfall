@@ -21,3 +21,5 @@ Camping tent (50 items / 10 weapons / 5 backpacks; sleeping restores blood; buil
 - Sleeping restores blood: a lot the first time, less each following time. Sleep in a tent, your house bed, or the stronghold sleeping quarters ("Go To Sleep"; lock the house first). Tent: needs old saw, old hammer, entrenching tool and 1 short plank ("Pitch Tent"); not lockable; pack it with a hatchet ("Pack", the planks are lost) [O:Sleeping].
 
 Sleeping in your own house or any tent restores blood to 12000 [F:en/Blood].
+
+[Japanese Origins notes · Storage](japanese.md#storage)

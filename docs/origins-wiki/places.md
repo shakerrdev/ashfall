@@ -36,3 +36,5 @@ In the Dead Forest on Novistrana between Vladimir and Boleslava. Instead of zomb
 - Flying Fortress crash site on the south-west island; carburetor under the left wing [F:en/Flying Fortress].
 - Bank of Sabina has old safes [F:en/Building Supplies].
 - Race track near Shtangrad and Mitrovice: Taviander, Bimmer and motorcycle spawns [F:en/Race track].
+
+[Japanese Origins notes · Map and buildings](japanese.md#map-and-buildings)

@@ -117,3 +117,5 @@ Level thresholds: hero L1 > 2900, L2 > 6500, L3 > 15000, L4 > 25000; survivor = 
 
 - Server code applies a humanity change sent by the client on death to the killer (`_humanity + _humm_s`) and broadcasts "<victim> killed by <killer> using (Weapon:<weapon>) from (Distance:<m>)" as a title text to the killer [G:joenilan .../compile/server_playerDied.sqf].
 - Database stores Humanity, KillsZ, HeadshotsZ, KillsH (hero/human kills), KillsB (bandit kills), distanceFoot, duration (minutes alive), Generation (lives) [G:joenilan sqlfile/dayz_origins.sql].
+
+[Japanese Origins notes · Skills](japanese.md#skills)

@@ -13,3 +13,5 @@ South-east island, reached only by heli or boat, dark at night. Logging out ther
 ## Gunsmiths
 
 Gunsmiths: Ivan sits in a container; talk to him repeatedly to get a mission to bring random food (always 3 beers and 3 survival food packs); he then tells you where his brother Igor is (one of 15 places, changes each restart). Igor upgrades guns (Mk48 Mod A, M249 Scope, PKP Pecheneg, RPK-74M Scope) and builds new snipers (Fusil F2 Mod, Fusil GM-762 SD Mod, Type 64-S) from screws, metal supports, metal tubes, central carburetor, aluminium, scrap connectors, scopes and "unknown gun parts" from heli crashes; he also repairs weapons and converts ammo [J:396] [F:en/The Tanker Exchange].
+
+[Japanese Origins notes · Locations](japanese.md#locations)

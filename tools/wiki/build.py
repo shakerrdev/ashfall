@@ -29,7 +29,7 @@ NAV = [
     ("Vehicles", [("vehicles", "All vehicles"), ("vehicles-data", "Vehicle data tables")]),
     ("Taviana", [("map", "Map"), ("places", "Places"), ("traders", "Traders and gunsmiths"), ("missions", "Missions"), ("lore", "Story and characters")]),
     ("Ashfall mod", [("ashfall", "About Ashfall"), ("roadmap", "Roadmap"), ("server", "Running a server"), ("house-references", "House references")]),
-    ("About", [("sources", "Sources")]),
+    ("About", [("japanese", "Japanese Origins notes"), ("sources", "Sources")]),
 ]
 FILES = {
     "ashfall": "README.md",

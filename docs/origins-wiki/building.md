@@ -47,3 +47,5 @@ Houses, garages and fences can be torn down with the Excavator (nested buildings
 - Demolish: drive the excavator to the object, switch to the operator seat, choose "Demolish", drag the wrecking-ball marker onto the object, wait for the selection message, press Space; it becomes rubble. Works on houses, garages and fences, not nested buildings [S:survival-sandbox].
 - If you demolish a foundation or house to rebuild, you must wait for the next restart [S:survival-sandbox].
 - Demolishing with the excavator leaves some materials behind: L1 code lock + 3 reinforcing; L2 code lock + 7 reinforcing; L3 code lock + 12 reinforcing + 28 cinder blocks; part-built L4 leaves some of its parts [F:ru/Дома].
+
+[Japanese Origins notes · Construction](japanese.md#construction)

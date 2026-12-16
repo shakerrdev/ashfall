@@ -47,3 +47,5 @@ Zombie attacks can give diseases; several can stack. The single-use illness test
 - Unknown pills: random effect (painkiller, antibiotic, charcoal or nothing); part of skill learning [F:en/Medical Equipment] [F:en/Antibiotics 20mg] [F:en/Activated charcoal] [F:en/Blood with antibiotics] [F:en/Building Supplies].
 - Zombie virus antidote (Ivan's lab) [F:en/Medical Equipment] [F:en/Antibiotics 20mg] [F:en/Activated charcoal] [F:en/Blood with antibiotics] [F:en/Building Supplies].
 - Medical kit holds medicine in its own slot [F:en/Medical Equipment] [F:en/Antibiotics 20mg] [F:en/Activated charcoal] [F:en/Blood with antibiotics] [F:en/Building Supplies].
+
+[Japanese Origins notes · Survival and inventory](japanese.md#survival-and-inventory)

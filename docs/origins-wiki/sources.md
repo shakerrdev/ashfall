@@ -26,6 +26,9 @@ Paths in tags are relative to the repo, e.g. `[G:joenilan sqlfile/dayz_origins.s
 - `[S:survival-sandbox]` https://www.survival-sandbox.de/dayz-origins-bau-anleitungen/
 - `[S:salvation-faq]` https://dayzorigins.wordpress.com/ (Salvation Land server rules/FAQ)
 - `[J:<page id>]` Japanese atwiki https://w.atwiki.jp/arma2dayz/pages/<id>.html (Dayz Origins section, pages edited up to 2025; e.g. 294 systems, 400 conditions, 302 zombies, 305 AI, 306 characters, 304 survivor camp, 379 buildings, 396 Trader Island, 405 Isle Krk, 403 T353, 404 The Tomb, 392 Ivan lab, 380 MAP). `[J:atwiki]` = the section in general.
+  - [Japanese Origins index](japanese.md) covers the 28 section links, page revision dates, chapter cross-references and gaps.
+  - [J:369] [Dayz Origins / Additional vehicles](https://w.atwiki.jp/arma2dayz/pages/369.html), edited 2025-01-06. Vehicle capacities, variants and [Praga.jpg](https://img.atwiki.jp/arma2dayz/attach/369/1351/Praga.jpg). Passenger counts intentionally omitted.
+  - [J:386] [Dayz Origins / Stencils](https://w.atwiki.jp/arma2dayz/pages/386.html), edited 2015-05-15. Incomplete 1.7.9.5 pattern lists and paint notes. Both Japanese pages reviewed 2026-12-17.
 - `[O:<page>]` Official Origins wiki "Original OriginsMod" https://wiki.originsmod.info/index.php?title=<page> (MediaWiki, 102 articles, pages in en/de/ru/fr/nl/pt/pl/es, edited 2014-2016; the most authoritative source for 1.8)
 - `[N:pcgamer-1.0]` https://www.pcgamer.com/dayz-origins-a-new-arma-2-zombie-survival-mod-inspired-by-dayz
 - `[N:pcgamer-1.5]` https://www.pcgamer.com/dayz-origins-mod-1-5-update-customisable-vehicles-player-built-camps-and-more

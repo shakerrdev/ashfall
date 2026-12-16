@@ -49,3 +49,5 @@ Capacities (items / weapons+tools / backpacks; toolbelt items count as weapons) 
 
 - Humanity levels in the survival-sandbox guide: hero 2900 / 6500 / 15000 / 30000, bandit 2000 / -6500 / -15000 / -30000 (L4 differs from the 25000 in other sources) [S:survival-sandbox].
 - Houses can be slept in to restore health. Trick: put a half-empty magazine into the house, close and reopen it, and the magazine is full again (same as the relog refill bug) [F:ru/Дома] [F:en/Bug List].
+
+[Japanese Origins notes · Construction](japanese.md#construction)

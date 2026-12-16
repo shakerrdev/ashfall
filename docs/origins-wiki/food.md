@@ -20,3 +20,5 @@ Food table (blood, digestion time, poisoning chance, hunger, thirst) [J:400] (co
 ## Fuel
 
 - Fuel: jerry can 20 L, big jerry can 80 L (craft 4 jerry cans + old rope, keeps the fuel); fill at fuel tanks and tanker rail cars ("Fill Jerrycan"); "Drain Fuel From ..." vehicles into empty cans; "Refuel ... with (Jerry Can)". Rodina fuel truck holds 620 L in two barrels: needs a fuel hose and adjustable wrench, "Attach Hose", "Fill Refuel Truck" at a tank (progress messages, drive away to stop), "Refuel using hose" on other vehicles; the hose can break [O:Finding Fuel].
+
+[Japanese Origins notes · Food and drink](japanese.md#food-and-drink)

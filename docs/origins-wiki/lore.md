@@ -23,3 +23,5 @@ Sector B is an artificial island NE of Taviana built in the 1950s on Stalin's or
 ## Professor Blood
 
 - Professor Blood: not in game, only in the lore; leads the other faction, built the survivor camp, invented things to help survivors (designed the Flying Fortress), rumoured to have a vaccine before he vanished [J:306].
+
+[Japanese Origins notes · Story and characters](japanese.md#story-and-characters)

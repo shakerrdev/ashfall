@@ -29,3 +29,5 @@ With a walkie-talkie in the tool slot, right-click it to add a friend; both have
 - Action "Surrender" (key 0 since 1.7.8): drop weapons on the spot and put hands on head; moving ends it, but the weapons stay on the ground [J:294] [F:ru/Припасы].
 - 1.7.7 added the MiniVH crossbow with tranquilizer bolts to knock players out instead of killing them, then loot them [J:294] [F:ru/Припасы].
 - "Tie survivor" with an old rope on a surrendered or unconscious player (rope is used up). "Untie survivor" frees someone. "Try to untie yourself": 90% with a hunting knife, otherwise a random chance; failing makes you tired and you must wait before trying again [J:294] [F:ru/Припасы].
+
+[Japanese Origins notes · Story and characters](japanese.md#story-and-characters)

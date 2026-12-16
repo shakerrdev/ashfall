@@ -66,3 +66,5 @@ From the official feature texts, copied onto the DayZ wiki [W:wikigg] (source th
 
 - Skills (Medic, Mechanic) with books [F:ru/Навыки/Умения]; Mikhaelov and other new places [J:atwiki]; melee weapons (sword, scythe), pickaxe as a weapon; big jerry can from 4 cans + rope; armour plates also at police stations [F:en/Tools] [F:en/Building Supplies].
 - 1.8.3: build guide videos and the house numbers in `building.md` [F:en/Houses] [F:en/Garages].
+
+[Japanese Origins notes · Release history](japanese.md#release-history)

@@ -35,3 +35,5 @@ Gatherable: wood pile, rocks, zombie parts, raw meat, blood [F:en/Gather-able Re
 ## Armour
 
 - Armour: police vest (-33% damage), ceramic plate (-33%), steel plate (-44%), Kevlar plate (-55%), plates wear down when hit; crash sites, trader, police stations [F:en/Medical Equipment] [F:en/Antibiotics 20mg] [F:en/Activated charcoal] [F:en/Blood with antibiotics] [F:en/Building Supplies].
+
+[Japanese Origins notes · Survival and inventory](japanese.md#survival-and-inventory)

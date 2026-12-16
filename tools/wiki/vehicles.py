@@ -61,7 +61,7 @@ V = [
     ("planes", "Planes (MiG-15, L-39, Sopwith Camel, Yak-42)", None, [r"MiG-15", r"L-39", r"Sopwith", r"Yak-42", r"[Pp]lanes?\b"], ["ru:camel", "ru:equip_avionics_ca", "ru:equip_ori_motor_samolet_ca"], []),
 ]
 
-GENERAL = ["Vehicle features", "Official wiki: locking and painting", "Folded bikes and boats"]
+GENERAL = ["Japanese vehicle records", "Vehicle features", "Official wiki: locking and painting", "Folded bikes and boats"]
 
 GROUPS = [
     ("cars", "Cars and pickups", ["suv-mg", "suv", "car", "hatchback", "lada", "volga", "golf", "hilux", "datsun", "pickup-pk", "cucv", "landrover", "uaz", "hmmwv", "offroad", "bimmer", "taviander", "capri", "polonez", "beast", "gaika", "atv"]),

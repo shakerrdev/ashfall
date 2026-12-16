@@ -20,3 +20,5 @@ From the official "New to Origins" page [O:New to Origins] unless noted. This is
 ## Servers
 
 - Origins is described as having a cloud database (shared characters across servers) and a respawn time over 2 minutes because of it [F:ru/Введение].
+
+[Japanese Origins notes · Starting out](japanese.md#starting-out)

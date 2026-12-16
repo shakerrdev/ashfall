@@ -14,8 +14,9 @@ Collected 2026-12-13 from the official Origins wiki (wiki.originsmod.info), the 
 | Building | [building](building.md), [houses](houses.md), [materials](materials.md), [bases](bases.md), [fortifications](fortifications.md), [storage](storage.md) |
 | Vehicles | [vehicles](vehicles.md) |
 | Taviana | [places](places.md), [traders](traders.md), [missions](missions.md), [lore](lore.md) |
+| Japanese records | [Japanese Origins field notes](japanese.md) |
 | Sources | [sources](sources.md) |
 
-Not yet mined: YouTube videos beyond the house ones, the dead gamersplatoon forum (only on web.archive.org), and parts of the atwiki (items, vehicles, missions, stencils, beginners' guide).
+Not yet mined: YouTube videos beyond the house ones, the dead gamersplatoon forum (only on web.archive.org), and parts of the Japanese mission catalogue.
 
 The website is built by `tools/wiki/build.py` and published by `.github/workflows/wiki.yml` on every push to `main`.
