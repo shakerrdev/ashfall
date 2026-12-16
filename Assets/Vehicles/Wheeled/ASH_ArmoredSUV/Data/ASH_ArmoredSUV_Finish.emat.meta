@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{75A50BCE8196FCB7}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/Data/ASH_ArmoredSUV_Finish.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+ }
+}

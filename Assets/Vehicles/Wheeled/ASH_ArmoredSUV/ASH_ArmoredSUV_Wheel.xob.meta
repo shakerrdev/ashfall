@@ -2,21 +2,47 @@ MetaFileClass {
  Name "{CD967223B8D4D584}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/ASH_ArmoredSUV_Wheel.xob"
  Configurations {
   FBXResourceClass PC {
-   ExportSkinning 1
    MaterialAssigns {
-    MaterialAssignClass "{BF022F5E628F5C89}" {
-     SourceMaterial "ASH_ArmoredSUV_Body"
-     AssignedMaterial "{7C3A1E58D24B6F01}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/Data/ASH_ArmoredSUV_Body.emat"
-    }
-    MaterialAssignClass "{8E52E3629B919E16}" {
-     SourceMaterial "ASH_ArmoredSUV_Glass"
-     AssignedMaterial "{7C3A1E58D24B6F02}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/Data/ASH_ArmoredSUV_Glass.emat"
-    }
-    MaterialAssignClass "{65146A24929CF611}" {
-     SourceMaterial "ASH_ScrapBuggy_Gun"
-     AssignedMaterial "{B47A2E61C05D9F38}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Gun.emat"
+    MaterialAssignClass "{A32945A8D3871241}" {
+     SourceMaterial "ASH_ArmoredSUV_Finish"
+     AssignedMaterial "{75A50BCE8196FCB7}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/Data/ASH_ArmoredSUV_Finish.emat"
     }
    }
+   MeshParams {
+    MeshParam Wheel {
+    }
+   }
+   GeometryParams {
+    GeometryParam UCL_VC_wheel00 {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{C2BF4F9689827271}Common/Materials/Game/RubberTire/rubber_tire_4mm_min.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_FG_Wheel {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{C2BF4F9689827271}Common/Materials/Game/RubberTire/rubber_tire_4mm_min.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: None"
+   ApplicationVersion "4.5.17 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
   }
  }
 }

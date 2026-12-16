@@ -171,10 +171,11 @@ def main():
 
     body_rel = f"{ASSETS}/ASH_ArmoredSUV.xob"
     body_guid = guid("body", "xob")
-    write(body_rel + ".meta", xob_meta(body_guid, body_rel, materials))
+    vehicle_materials = materials + [("ASH_ArmoredSUV_Finish", "{75A50BCE8196FCB7}" + f"{ASSETS}/Data/ASH_ArmoredSUV_Finish.emat")]
+    write(body_rel + ".meta", xob_meta(body_guid, body_rel, vehicle_materials))
     wheel_rel = f"{ASSETS}/ASH_ArmoredSUV_Wheel.xob"
     wheel_guid = guid("wheel", "xob")
-    write(wheel_rel + ".meta", xob_meta(wheel_guid, wheel_rel, materials))
+    write(wheel_rel + ".meta", xob_meta(wheel_guid, wheel_rel, vehicle_materials))
 
     wheel_prefab_rel = f"{PREFABS}/Parts/ASH_ArmoredSUV_Wheel.et"
     wheel_prefab_guid = guid("wheel", "prefab")
@@ -358,6 +359,8 @@ def main():
         f"Vehicle : \"{BASE}\" {{\n"
         f" ID \"{SUV_PREFAB_GUID[:-1]}A\"\n"
         " components {\n"
+        '  ASH_BuggyPlowComponent "{4E1C7A2B9D3F5061}" {\n   m_bAllowBuggyUpgrades 0\n  }\n'
+        '  SCR_VehicleSoundComponent "{55C2E66AD4EF2CA6}" {\n   Filenames {\n    "{2E85F3093AF07F42}Sounds/Vehicles/Wheeled/M998/Vehicles_M998_Engine.acp" "{306D7467339A1577}Sounds/Vehicles/Wheeled/SampleCar_01/Vehicles_SampleCar_01_Animations.acp" "{7A5D78E3381DF66D}Sounds/Vehicles/Wheeled/SampleCar_01/Vehicles_SampleCar_01_Horn.acp" "{BA8A5BD290F5FB34}Sounds/Vehicles/_SharedData/Destruction/Vehicles_Destruction.acp" "{0E29FA31A7D0A498}Sounds/Vehicles/Wheeled/S105/Vehicles_S105_Rain.acp" "{D2DF25DD8B4A4B62}Sounds/Destruction/Multiphase/Destruction_Multiphase_Vehicle.acp" "{465B31754AAAE693}Sounds/Vehicles/_SharedData/Crashes/Cars/Vehicles_Crashes_Cars.acp"\n   }\n  }\n'
         "  BaseLightManagerComponent \"{51E210F17D2534F7}\" {\n"
         "   EmissiveSurfaceSlots {\n"
         f"{emissive}"
@@ -377,6 +380,7 @@ def main():
         "     RpmMaxPower 5200\n"
         "     RpmMaxTorque 4000\n"
         "    }\n"
+        '    Clutch Clutch Clutch {\n     MaxClutchTorque 550\n    }\n'
         "    Axles {\n"
         f"{axle('4D8B26DF957A8E1C', '4D8B26DFF8859A7B', '4D8B26DFFE211745', 35, 6000)}"
         f"{axle('4D8B26DF8CF2F3D8', '4D8B26DF2B10AE05', '4D8B26DF30A4E4D7', 25, 4000)}"

@@ -1,6 +1,14 @@
 Vehicle : "{5C2E8B1D7A4F3961}Prefabs/Vehicles/Ashfall/ASH_ScrapBuggyOrigins_Base.et" {
  ID "E7ACD23D1A17367A"
  components {
+  ASH_BuggyPlowComponent "{4E1C7A2B9D3F5061}" {
+   m_bAllowBuggyUpgrades 0
+  }
+  SCR_VehicleSoundComponent "{55C2E66AD4EF2CA6}" {
+   Filenames {
+    "{2E85F3093AF07F42}Sounds/Vehicles/Wheeled/M998/Vehicles_M998_Engine.acp" "{306D7467339A1577}Sounds/Vehicles/Wheeled/SampleCar_01/Vehicles_SampleCar_01_Animations.acp" "{7A5D78E3381DF66D}Sounds/Vehicles/Wheeled/SampleCar_01/Vehicles_SampleCar_01_Horn.acp" "{BA8A5BD290F5FB34}Sounds/Vehicles/_SharedData/Destruction/Vehicles_Destruction.acp" "{0E29FA31A7D0A498}Sounds/Vehicles/Wheeled/S105/Vehicles_S105_Rain.acp" "{D2DF25DD8B4A4B62}Sounds/Destruction/Multiphase/Destruction_Multiphase_Vehicle.acp" "{465B31754AAAE693}Sounds/Vehicles/_SharedData/Crashes/Cars/Vehicles_Crashes_Cars.acp"
+   }
+  }
   BaseLightManagerComponent "{51E210F17D2534F7}" {
    EmissiveSurfaceSlots {
     SCR_EmissiveLightSurfaceSlot Light_Indicator_FL {
@@ -78,6 +86,9 @@ Vehicle : "{5C2E8B1D7A4F3961}Prefabs/Vehicles/Ashfall/ASH_ScrapBuggyOrigins_Base
      MaxTorque 440
      RpmMaxPower 5200
      RpmMaxTorque 4000
+    }
+    Clutch Clutch Clutch {
+     MaxClutchTorque 550
     }
     Axles {
      Axle "{4D8B26DF957A8E1C}" {

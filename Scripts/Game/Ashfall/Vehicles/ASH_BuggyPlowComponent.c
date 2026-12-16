@@ -13,6 +13,9 @@ class ASH_BuggyPlowComponent : ScriptComponent
 {
 	static const ResourceName REINFORCING_MATERIAL = "{6F0B2C9E4A7D1835}Prefabs/Items/Misc/ReinforcingMaterial/ASH_ReinforcingMaterial.et";
 
+	[Attribute("1", desc: "Allow buggy plow and plate upgrades")]
+	protected bool m_bAllowBuggyUpgrades;
+
 	[Attribute("Plow", desc: "Slot in the SlotManagerComponent the plow is attached to")]
 	protected string m_sSlotName;
 
@@ -57,7 +60,11 @@ class ASH_BuggyPlowComponent : ScriptComponent
 		if (!entity)
 			return null;
 
-		return ASH_BuggyPlowComponent.Cast(entity.GetRootParent().FindComponent(ASH_BuggyPlowComponent));
+		ASH_BuggyPlowComponent component = ASH_BuggyPlowComponent.Cast(entity.GetRootParent().FindComponent(ASH_BuggyPlowComponent));
+		if (!component || !component.m_bAllowBuggyUpgrades)
+			return null;
+
+		return component;
 	}
 
 	ASH_EPlowType GetPlow()

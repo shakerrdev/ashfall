@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{431E4EB2201D61B9}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/Data/ASH_ArmoredSUV_Finish_BCR.edds"
+ NMOMap "{7B8ED0468BCA2EF1}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/Data/ASH_ArmoredSUV_Finish_NMO.edds"
+}

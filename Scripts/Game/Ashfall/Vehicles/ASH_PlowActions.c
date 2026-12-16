@@ -12,6 +12,9 @@ class ASH_AttachPlowAction : ScriptedUserAction
 	override bool CanBePerformedScript(IEntity user)
 	{
 		ASH_BuggyPlowComponent plow = ASH_BuggyPlowComponent.FindFor(GetOwner());
+		if (!plow)
+			return false;
+
 		array<IEntity> found = {};
 		if (ASH_BuggyPlowComponent.FindMaterial(user, found) < plow.GetMaterialCost())
 		{
@@ -68,6 +71,9 @@ class ASH_AttachPlatesAction : ScriptedUserAction
 	override bool CanBePerformedScript(IEntity user)
 	{
 		ASH_BuggyPlowComponent armor = ASH_BuggyPlowComponent.FindFor(GetOwner());
+		if (!armor)
+			return false;
+
 		array<IEntity> found = {};
 		if (ASH_BuggyPlowComponent.FindMaterial(user, found) < armor.GetPlatesCost())
 		{

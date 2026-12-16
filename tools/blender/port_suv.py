@@ -15,6 +15,7 @@ ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 sys.argv = [sys.argv[0], "--", "suv"]
 import scrap_buggy as sb
 import suv_build
+import suv_trim
 from ebt_export import export
 
 MODEL = REPO / "work/a2port/ca/wheeled_pmc/ArmoredSUV/ArmoredSUV_PMC_mlod.p3d"
@@ -22,12 +23,14 @@ ASSETS = REPO / "Assets/Vehicles/Wheeled/ASH_ArmoredSUV"
 DATA = ASSETS / "Data"
 NAME = "ASH_ArmoredSUV"
 EMATS = {
+    "ASH_ArmoredSUV_Finish": "{75A50BCE8196FCB7}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/Data/ASH_ArmoredSUV_Finish.emat",
     "ASH_ArmoredSUV_Body": "{7C3A1E58D24B6F01}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/Data/ASH_ArmoredSUV_Body.emat",
     "ASH_ArmoredSUV_Glass": "{7C3A1E58D24B6F02}Assets/Vehicles/Wheeled/ASH_ArmoredSUV/Data/ASH_ArmoredSUV_Glass.emat",
     "ASH_ScrapBuggy_Gun": "{B47A2E61C05D9F38}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/Data/ASH_ScrapBuggy_Gun.emat",
 }
-TEXTURES = ["Body_BCR", "Body_NMO", "Glass_BCR", "Glass_NMO"]
+TEXTURES = ["Body_BCR", "Body_NMO", "Glass_BCR", "Glass_NMO", "Finish_BCR", "Finish_NMO"]
 EMAT_BODIES = {
+    "ASH_ArmoredSUV_Finish": "MatPBRBasic {{\n BCRMap \"{Finish_BCR}\"\n NMOMap \"{Finish_NMO}\"\n}}\n",
     "ASH_ArmoredSUV_Body": "MatPBRBasic {{\n BCRMap \"{Body_BCR}\"\n NMOMap \"{Body_NMO}\"\n}}\n",
     "ASH_ArmoredSUV_Glass": (
         "MatPBRBasicGlass {{\n Sort translucent\n BlendMode AlphaBlend\n AlphaMul 0.45\n SpecularMul 2\n"
@@ -89,17 +92,22 @@ def adopt_mesh(target, source):
     target.vertex_groups.new(name="v_body").add(list(range(len(mesh.vertices))), 1.0, "REPLACE")
 
 
-def top_below_body(obj):
-    while obj.parent is not None and obj.parent.name != "v_body":
-        obj = obj.parent
-    return obj
-
-
-def move_wheel_chain(objects, bone, target):
-    wheel = objects[bone]
-    delta = target - sb.world_of(wheel).translation
-    top = top_below_body(wheel)
-    sb.place(top, Matrix.Translation(delta) @ sb.world_of(top))
+def align_wheels(objects, anchors):
+    for axle_id in ("01", "02"):
+        axle = objects["v_axle_" + axle_id]
+        keys = ["l" + axle_id, "r" + axle_id]
+        wheels = [objects["v_wheel_" + key] for key in keys]
+        targets = [anchors[wheel.name] for wheel in wheels]
+        offsets = [target - sb.world_of(wheel).translation for target, wheel in zip(targets, wheels)]
+        centre = (offsets[0] + offsets[1]) * .5
+        sb.place(axle, Matrix.Translation(centre) @ sb.world_of(axle))
+        for key, wheel, target in zip(keys, wheels, targets):
+            suspension = objects["v_suspension_" + key]
+            delta = target - sb.world_of(wheel).translation
+            sb.place(suspension, Matrix.Translation(delta) @ sb.world_of(suspension))
+        for wheel, target in zip(wheels, targets):
+            if (sb.world_of(wheel).translation - target).length > .0001:
+                raise ValueError(f"Misaligned wheel {wheel.name}")
 
 
 def move_anchor(objects, name, position):
@@ -178,9 +186,11 @@ def build_wheel(port, settings):
     collection = bpy.data.collections.new(f"{NAME}_Wheel")
     bpy.context.scene.collection.children.link(collection)
     wheel, radius, width = port.wheel("Wheel_LOD0")
+    suv_trim.rims(wheel)
     for slot in wheel.material_slots:
         slot.material = material(slot.material.name)
     collection.objects.link(wheel)
+    suv_trim.distances(wheel, collection)
     rubber = bpy.data.materials.get(sb.WHEEL_COLLIDER_MATERIAL) or bpy.data.materials.new(sb.WHEEL_COLLIDER_MATERIAL)
     ring = [Vector((dx, radius * math.cos(2 * math.pi * i / 16), radius * math.sin(2 * math.pi * i / 16))) for i in range(16) for dx in (0.0, width)]
     collection.objects.link(sb.collider_from("UCL_VC_wheel00", "VehicleComplex", rubber, ring, True))
@@ -262,6 +272,8 @@ def main():
     addon_utils.enable("EnfusionBlenderTools", default_set=True)
     from EnfusionBlenderTools.core.fbx import fbx_io, skeleton_import
 
+    from suv_surfaces import generate
+    generate(DATA)
     textures = register_textures()
     write_emats(textures)
 
@@ -281,10 +293,11 @@ def main():
     port = suv_build.Port(MODEL)
     print("REPAIRED", port.repaired, flush=True)
     anchors = port.anchors()
-    adopt_mesh(objects["body_LOD0"], port.body("body_tmp"))
+    shell = port.body("body_tmp")
+    suv_trim.exterior(shell)
+    adopt_mesh(objects["body_LOD0"], shell)
 
-    for key in ("l01", "l02", "r01", "r02"):
-        move_wheel_chain(objects, f"v_wheel_{key}", anchors[f"v_wheel_{key}"])
+    align_wheels(objects, anchors)
     for name, position in anchors.items():
         if not name.startswith("v_wheel_") and name != "gunner":
             move_anchor(objects, name, position)
@@ -302,6 +315,7 @@ def main():
         for c in list(obj.users_collection):
             c.objects.unlink(obj)
         collection.objects.link(obj)
+    suv_trim.distances(objects["body_LOD0"], collection)
     bpy.ops.wm.save_as_mainfile(filepath=str(REPO / "work" / f"{NAME}.blend"))
 
     settings = fbx_io.FBXExportSettings(
