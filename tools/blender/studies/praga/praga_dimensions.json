@@ -1,0 +1,39 @@
+{
+  "barrel_radius": 0.29,
+  "barrel_length": 0.88,
+  "barrels_per_side": 5,
+  "pontoon_x": 1.05,
+  "pontoon_center_y": -0.85,
+  "frame_height": 0.1,
+  "cross_beams": [
+    -2.7,
+    -1.6,
+    -0.4,
+    0.8
+  ],
+  "cab_width": 1.9,
+  "cab_back": -0.5,
+  "cab_front": 0.95,
+  "nose_front": 1.45,
+  "cab_height": 1.6,
+  "belt_height": 0.7,
+  "seat_x": 0.45,
+  "seat_y": 0.25,
+  "seat_height": 0.5,
+  "rotor_hub": [
+    0.0,
+    -0.75,
+    3.25
+  ],
+  "rotor_diameter": 9.0,
+  "rotor_blades": 3,
+  "blade_chord": 0.26,
+  "tail_rotor": [
+    -0.2,
+    -5.0,
+    1.75
+  ],
+  "tail_rotor_diameter": 1.4,
+  "tail_segments": 7,
+  "mass": 900
+}
