@@ -52,7 +52,7 @@ def barrel(b, center, axis, d, material):
 def pontoons(b, d):
     r = d["barrel_radius"]
     gap = 0.025
-    materials = ["BarrelA", "BarrelB", "BarrelC", "BarrelB"]
+    materials = ["BarrelB","Cab","CabDark","BarrelB","BarrelA","BarrelA","CabDark","Cab","BarrelA","BarrelB"]
     k = 0
     for x in (-d["pontoon_x"], d["pontoon_x"]):
         n = d["barrels_per_side"]
@@ -60,7 +60,7 @@ def pontoons(b, d):
         start = d["pontoon_center_y"] - total / 2 + d["barrel_length"] / 2
         for i in range(n):
             y = start + i * (d["barrel_length"] + gap)
-            barrel(b, (x, y, r), (0, 1, 0), d, materials[k % len(materials)])
+            barrel(b, (x, y, r), (0, 1, 0), d, materials[k])
             k += 1
         for i in range(n):
             y = start + i * (d["barrel_length"] + gap)
@@ -79,10 +79,14 @@ def frame(b, d):
         for x in (-px, px):
             b.path([(x - 0.18, y, top + 0.02), (x - r * 0.75, y, r * 0.75), (x, y, -0.005), (x + r * 0.75, y, r * 0.75), (x + 0.18, y, top + 0.02)], 0.012, "Steel", 6)
             b.box((x, y, top + 0.005), (0.3, 0.12, 0.02), "Steel")
-    for x in (-0.72, 0.72):
-        b.box((x, (d["cross_beams"][0] + d["cross_beams"][-1]) / 2, deck - 0.05), (0.09, d["cross_beams"][-1] - d["cross_beams"][0] + 0.3, 0.1), "Steel")
-    for x in (-px + 0.1, px - 0.1):
-        b.tube((x, d["cross_beams"][0], top + 0.1), (x * 0.6, d["cross_beams"][1], deck - 0.02), 0.025, "Truss", 6)
+    for x in (-.72,.72):
+        b.tube((x,-2.81,.64),(x,.91,.64),.034,"Steel",10)
+        for y in (-.365,.734):
+            b.box((x,y,.691),(.136,.17,.106),"CabDark")
+    for x in (-1.05,1.05):
+        b.tube((x,-3.04,.615),(x,1.29,.615),.019,"Truss",8)
+    for y in (-3.04,1.29):
+        b.tube((-1.05,y,.615),(1.05,y,.615),.019,"Truss",8)
 
 
 def cab_profile(d):
@@ -93,8 +97,7 @@ def cab_profile(d):
     roof = floor + d["cab_height"]
     belt = floor + d["belt_height"]
     return [
-        (back, floor), (nose - 0.08, floor), (nose, floor + 0.12), (nose, belt - 0.15), (nose - 0.12, belt - 0.02),
-        (front + 0.04, belt + 0.05), (front - 0.22, roof - 0.12), (front - 0.38, roof), (back + 0.1, roof), (back, roof - 0.1),
+        (back, floor), (front-.02, floor), (front + 0.04, belt + 0.05), (front - 0.22, roof - 0.12), (front - 0.38, roof), (back + 0.1, roof), (back, roof - 0.1),
     ]
 
 
@@ -112,7 +115,7 @@ def cab_shell(d):
     shell = bake(shell)
 
     inner_obj = temp_object("cab_inner", lambda b: b.prism(
-        [(back + 0.05, floor + 0.04), (nose - 0.15, floor + 0.04), (nose - 0.07, belt - 0.2), (front - 0.02, belt), (front - 0.25, roof - 0.16), (front - 0.38, roof - 0.05), (back + 0.12, roof - 0.05), (back + 0.05, roof - 0.12)],
+        [(back + 0.05, floor + 0.04), (front-.08,floor+.04),(front-.015,belt+.04), (front - 0.25, roof - 0.16), (front - 0.38, roof - 0.05), (back + 0.12, roof - 0.05), (back + 0.05, roof - 0.12)],
         -w + 0.045, w - 0.045, "Interior"))
     cut(shell, inner_obj)
 
@@ -174,105 +177,19 @@ def cab_details(b, d):
         b.ball((x, d["seat_y"] + 0.43, floor + 0.64), 0.035, "Rubber")
 
 
-def mast(b, d):
-    floor = deck_top(d)
-    roof = floor + d["cab_height"]
-    hub = Vector(d["rotor_hub"])
-    base_z = hub.z - 0.55
-    legs = [(-0.75, d["cab_back"] + 0.2), (0.75, d["cab_back"] + 0.2), (-0.65, d["cab_back"] - 0.9), (0.65, d["cab_back"] - 0.9)]
-    tops = [(hub.x + sx * 0.12, hub.y + sy * 0.12) for sx, sy in ((-1, 1), (1, 1), (-1, -1), (1, -1))]
-    for (x, y), (tx, ty) in zip(legs, tops):
-        z0 = roof + 0.02 if y > d["cab_back"] else floor + 0.65
-        b.tube((x, y, z0), (tx, ty, base_z), 0.035, "Truss", 8)
-    for f in (0.35, 0.7):
-        ring = []
-        for (x, y), (tx, ty) in zip(legs, tops):
-            z0 = roof + 0.02 if y > d["cab_back"] else floor + 0.65
-            ring.append(Vector((x, y, z0)).lerp(Vector((tx, ty, base_z)), f))
-        for a, c in ((0, 1), (1, 3), (3, 2), (2, 0)):
-            b.tube(ring[a], ring[c], 0.018, "Truss", 6)
-        if f == 0.35:
-            low = ring
-    for a, c in ((0, 1), (1, 3), (3, 2), (2, 0)):
-        x0, y0 = legs[a]
-        z0 = roof + 0.02 if y0 > d["cab_back"] else floor + 0.65
-        b.tube((x0, y0, z0), low[c], 0.014, "Truss", 6)
-    b.box((hub.x, hub.y, base_z + 0.02), (0.36, 0.36, 0.05), "Steel")
-    b.lathe((hub.x, hub.y, base_z + 0.04), (0, 0, 1), [(0.001, 0), (0.17, 0), (0.17, 0.05), (0.15, 0.07), (0.15, 0.24), (0.11, 0.28), (0.06, 0.3)], "Steel", 18)
-    b.tube((hub.x, hub.y, base_z + 0.3), (hub.x, hub.y, hub.z - 0.1), 0.045, "Steel", 12)
-    b.lathe((hub.x, hub.y, hub.z - 0.22), (0, 0, 1), [(0.001, 0), (0.14, 0), (0.14, 0.025), (0.001, 0.025)], "Steel", 18)
-    for k in range(3):
-        a = 2 * math.pi * k / 3
-        p = Vector((hub.x + math.cos(a) * 0.12, hub.y + math.sin(a) * 0.12, hub.z - 0.2))
-        b.tube(p, p + Vector((0, 0, 0.12)), 0.01, "Steel", 6)
-
-    eng_y = d["cab_back"] - 0.55
-    eng_z = floor + 0.55
-    b.lathe((0, eng_y - 0.42, eng_z), (0, 1, 0), [(0.28, 0), (0.29, 0.02), (0.29, 0.82), (0.28, 0.84)], "CabDark", 24)
-    for sign in (0, 1):
-        b.disc((0, eng_y - 0.42 + sign * 0.84, eng_z), (0, 1, 0), 0.26, 0.015, "CabDark", 24)
-    for y in (eng_y - 0.3, eng_y + 0.3):
-        b.bent([(-0.55, y, floor - 0.02), (-0.32, y, eng_z - 0.18), (0.32, y, eng_z - 0.18), (0.55, y, floor - 0.02)], 0.03, "Truss", 0.06, 8)
-        b.lathe((0, y, eng_z), (0, 1, 0), [(0.3, -0.025), (0.3, 0.025)], "Steel", 24, True, False, False)
-    block = temp_object("engine", lambda c: c.box((0, eng_y + 0.05, eng_z + 0.48), (0.46, 0.5, 0.36), "Steel"))
-    bevel(block, 0.04, 2, 40)
-    b.absorb(bake(block))
-    for s in (-1, 1):
-        for i in range(3):
-            b.box((s * 0.3, eng_y - 0.1 + i * 0.15, eng_z + 0.5), (0.12, 0.1, 0.2), "Steel")
-            for f in range(4):
-                b.box((s * 0.37, eng_y - 0.1 + i * 0.15, eng_z + 0.42 + f * 0.05), (0.03, 0.11, 0.015), "Steel")
-    b.disc((0, eng_y + 0.34, eng_z + 0.48), (0, 1, 0), 0.24, 0.04, "CabDark", 20)
-    b.bent([(0.25, eng_y - 0.1, eng_z + 0.5), (0.45, eng_y - 0.35, eng_z + 0.55), (0.45, eng_y - 0.8, eng_z + 0.95)], 0.035, "Steel", 0.15, 10)
-    b.tube((0, eng_y + 0.05, eng_z + 0.66), (hub.x, hub.y, base_z + 0.04), 0.03, "Steel", 8)
-
-
-def tail(b, d):
-    floor = deck_top(d)
-    t = Vector(d["tail_rotor"])
-    start_y = d["cab_back"] - 0.9
-    top_z = floor + 1.15
-    low_z = floor + 0.2
-    end = Vector((0, t.y + 0.3, t.z))
-    segments = d["tail_segments"]
-    nodes = []
-    for i in range(segments + 1):
-        f = i / segments
-        half = 0.42 * (1 - f) + 0.07 * f
-        top = Vector((0, start_y, top_z)).lerp(end + Vector((0, 0, 0.05)), f)
-        low = Vector((0, start_y, low_z)).lerp(end - Vector((0, 0, 0.05)), f)
-        nodes.append((top + Vector((-half, 0, 0)), top + Vector((half, 0, 0)), low))
-    for a, c in zip(nodes, nodes[1:]):
-        for k in range(3):
-            b.tube(a[k], c[k], 0.03, "Truss", 6)
-        b.tube(a[0], c[2], 0.016, "Truss", 5)
-        b.tube(a[1], c[2], 0.016, "Truss", 5)
-        b.tube(a[2], c[0], 0.016, "Truss", 5)
-        b.tube(a[0], c[1], 0.014, "Truss", 5)
-    for n in nodes:
-        b.tube(n[0], n[1], 0.016, "Truss", 5)
-        b.tube(n[0], n[2], 0.016, "Truss", 5)
-        b.tube(n[1], n[2], 0.016, "Truss", 5)
-    b.tube(Vector((0, start_y + 0.4, floor + 0.65)), nodes[0][2], 0.03, "Truss", 6)
-    b.tube((0, start_y + 0.6, floor + 1.25), (0, t.y + 0.5, t.z + 0.03), 0.012, "Steel", 6)
-    gear = t + Vector((0.12, 0.05, 0))
-    b.lathe(gear - Vector((0.12, 0, 0)), (1, 0, 0), [(0.001, 0), (0.07, 0), (0.08, 0.06), (0.06, 0.16), (0.001, 0.17)], "Steel", 14)
-    b.tube(end, gear, 0.03, "Steel", 8)
-    fin = temp_object("fin", lambda c: c.prism([(t.y + 0.55, t.z - 0.05), (t.y - 0.05, t.z + 0.05), (t.y - 0.25, t.z + 0.7), (t.y + 0.05, t.z + 0.72)], -0.012, 0.012, "Truss"))
-    bevel(fin, 0.008, 1, 40)
-    b.absorb(bake(fin))
-    b.bent([(0, t.y + 0.4, t.z - 0.05), (0, t.y + 0.2, t.z - 0.7), (0, t.y - 0.15, t.z - 0.85)], 0.015, "Steel", 0.1, 6)
-
-
 def body(b, d):
-    pontoons(b, d)
-    frame(b, d)
-    b.absorb(cab_shell(d))
-    cab_details(b, d)
-    mast(b, d)
-    tail(b, d)
     from praga_finish import fittings
+    from praga_airframe import structure, salvage
+    pontoons(b,d)
+    frame(b,d)
+    start=len(b.bm.verts)
+    b.absorb(cab_shell(d))
+    cab_details(b,d)
     fittings(b,d)
+    for v in list(b.bm.verts)[start:]:
+        v.co.z=1.21+.884*(v.co.z-1.21)
+    salvage(b)
+    structure(b,d)
 
 
 def main_rotor(b, d):
@@ -283,7 +200,7 @@ def main_rotor(b, d):
     from praga_finish import hub_detail
     hub_detail(b,hub)
     for k in range(blades):
-        a = 2 * math.pi * k / blades + math.radians(15)
+        a = 2 * math.pi * k / blades + math.radians(-9)
         dvec = Vector((math.cos(a), math.sin(a), 0))
         side = Vector((-dvec.y, dvec.x, 0))
         b.box(tuple(hub + dvec * 0.2), (0.12, 0.12, 0.07), "Steel", rot=Matrix.Rotation(a, 3, "Z"))
@@ -301,17 +218,17 @@ def main_rotor(b, d):
         for r0, r1 in zip(verts, verts[1:]):
             for j in range(4):
                 jj = (j + 1) % 4
-                b.face([r0[j], r0[jj], r1[jj], r1[j]], "BarrelC" if r1 is verts[-1] else "Blade", True)
+                b.face([r0[j], r0[jj], r1[jj], r1[j]], "Blade", True)
         b.face(list(reversed(verts[0])), "Blade", False)
-        b.face(verts[-1], "BarrelC", False)
+        b.face(verts[-1], "Blade", False)
 
 def tail_rotor(b, d):
     t = Vector(d["tail_rotor"])
     radius = d["tail_rotor_diameter"] / 2
     b.lathe(t - Vector((0.06, 0, 0)), (1, 0, 0), [(0.001, 0), (0.05, 0), (0.06, 0.03), (0.05, 0.1), (0.001, 0.12)], "Steel", 12)
     b.disc(t+Vector((-.069,0,0)),(1,0,0),.044,.019,"Alloy",12)
-    for k in range(2):
-        a = math.pi * k + math.radians(20)
+    for k in range(3):
+        a = math.tau/3 * k + math.radians(20)
         dvec = Vector((0, math.cos(a), math.sin(a)))
         side = Vector((0, -dvec.z, dvec.y))
         rows = []
@@ -322,6 +239,6 @@ def tail_rotor(b, d):
         for r0, r1 in zip(verts, verts[1:]):
             for j in range(4):
                 jj = (j + 1) % 4
-                b.face([r0[j], r0[jj], r1[jj], r1[j]], "TailBlade", True)
-        b.face(list(reversed(verts[0])), "TailBlade", False)
-        b.face(verts[-1], "TailBlade", False)
+                b.face([r0[j], r0[jj], r1[jj], r1[j]], "Blade", True)
+        b.face(list(reversed(verts[0])), "Blade", False)
+        b.face(verts[-1], "Blade", False)

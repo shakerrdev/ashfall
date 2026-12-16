@@ -9,7 +9,7 @@ from EnfusionBlenderTools.core.fbx import fbx_io
 a=Path('Assets/Vehicles/Helicopters/ASH_PragaCopter')
 dest=Path(__file__).parent.resolve()/'stage'/a
 dest.mkdir(exist_ok=True,parents=True)
-bpy.ops.wm.open_mainfile(filepath=str(Path('outputs/Praga/Praga-Rig.blend').resolve()))
+bpy.ops.wm.open_mainfile(filepath=str(Path('outputs/Praga-II/Praga-Rig.blend').resolve()))
 for o in bpy.data.objects:
  o.hide_set(False);o.hide_render=False;o.hide_viewport=False
  if '_LOD' in o.name:
@@ -25,7 +25,7 @@ def read(file):
   if '_LOD' in o.name:
    print(o.name,len(o.data.loop_triangles),[v.name for v in o.vertex_groups],[m.name for m in o.data.materials])
    continue
-  info[o.name]=(o.type,tuple(round(x,4) for row in o.matrix_world for x in row),len(o.data.vertices) if o.type=='MESH' else tuple(b.name for b in o.data.bones) if o.type=='ARMATURE' else None)
+  info[o.name]=(o.type,tuple(round(x,4) for row in o.matrix_world for x in row),tuple(sorted(tuple(round(x,4) for x in v.co) for v in o.data.vertices)) if o.type=='MESH' else tuple(b.name for b in o.data.bones) if o.type=='ARMATURE' else None)
  return info
 for f in dest.glob('*.fbx'):
  old=read(Path('D:/ashfall')/a/f.name);new=read(f)

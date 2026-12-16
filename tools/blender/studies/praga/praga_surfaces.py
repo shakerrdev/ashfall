@@ -17,7 +17,7 @@ def build(dest):
    return g[j]*(1-t)+g[j+1]*t
   return expand(expand(a).T).T
  maps=[np.zeros((n*4,n*4,4),np.uint8) for _ in range(2)]
- for i,(hexcol,rough,metal) in enumerate([('515545',122,43),('293133',150,74),('933f2a',166,27),('b48c49',156,30),('395365',160,36),('854331',157,70),('896143',182,0),('676763',100,201),('523a29',160,0),('20201f',191,0),('c7c4a8',79,172),('c7781e',86,53),('1a1b19',110,16),('101a1c',73,0),('e7dbb2',50,75),('bdab79',168,0)]):
+ for i,(hexcol,rough,metal) in enumerate([('424938',122,43),('293133',150,74),('75352a',166,27),('a18146',156,30),('60889a',160,36),('75402e',157,70),('896143',182,0),('575956',100,201),('523a29',160,0),('20201f',191,0),('a69f8d',79,172),('c7781e',86,53),('1a1b19',110,16),('101a1c',73,0),('e7dbb2',50,75),('bdab79',168,0)]):
   f=rng.standard_normal(x.shape);a=cloud(6);q=cloud(26);b=cloud(90)
   variation=6*a+4*q+4*b+4*f
   h=f*.042+b*.065
@@ -32,6 +32,12 @@ def build(dest):
    for j in range(90):
     m=rng.integers(10,n-80);l=rng.integers(30,n-40);u=np.arange(rng.integers(5,70));row=l+(u*rng.uniform(-.35,.35)).astype(int)
     rgb[row,m+u]+=rng.uniform(-33,74)
+  if i in (0,1,2,3,5,7,10):
+   rust=cloud(12)*.54+cloud(48)*.31+cloud(150)*.18
+   mask=np.clip((rust+.19*f-.76)*3,0,1)[...,None]
+   rgb=rgb*(1-mask)+(np.array([98,54,30])+variation[...,None])*mask
+   h-=mask[...,0]*.39
+   rgb+=np.sin(343*x+q*.5)[...,None]*b[...,None]*4
   if i==6:
    w=y+.009*q+.025*a+.003*b
    v=12*np.sin(w*254)+9*np.sin(w*543)+5*np.sin(w*71)
@@ -51,18 +57,22 @@ def build(dest):
   if i==14:
    h=.17*np.sin(212*x)+.07*np.cos(182*y);rgb+=h[...,None]*134
   if i==15:
-   rgb[:]=[55,59,48]
-   for j,code in enumerate(['111101101101111']):
-    for t,bit in enumerate(code):
-     if bit=='1':
-      mask=(abs(x-(.145+.133*(t%3)+j*.445))<.067)&(abs(y-(.18+.16*(t//3)))<.081)
-      rgb[mask&((f+q)<2.36)]=[212,199,155]
-   seven=((abs(y-.185)<.071)&(abs(x-.719)<.185))|((y>.18)&(y<.901)&(abs(x-.86+.38*(y-.18))<.065))
-   rgb[seven&((f+q)<2.36)]=[212,199,155]
-   rgb+=variation[...,None]
+   stains=cloud(8)*.5+q*.5+b*.32
+   rgb[:]=[44,45,43]
+   rgb+=variation[...,None]*1.3
+   wear=np.clip((stains+f*.23-.56)*2,0,1)
+   rgb+=wear[...,None]*[52,17,-8]
+   k[:]=104;h-=wear*.24
+  if i==0:
+   alt=rgb.copy()
+   pigment=np.clip((rgb[:,:,1]-rgb[:,:,0]+14)/20,0,1)
+   alt+=pigment[...,None]*[103,56,-4]
+   alt+=cloud(14)[...,None]*4
   dy,dx=np.gradient(h)
   region=np.s_[i//4*n:(i//4+1)*n,i%4*n:(i%4+1)*n]
   maps[0][region]=np.clip(np.dstack((rgb,rough+variation)),0,255)
   maps[1][region]=np.clip(np.dstack((128-dx*133,128-dy*133,k,ao*255)),0,255)
+ yellow=maps[0].copy();yellow[:n,:n,:3]=np.clip(alt,0,255)
+ png(dest/'Ochre_BCR.png',yellow)
  for suffix,data in zip(['BCR','NMO'],maps):png(dest/('ASH_PragaCopter_Refit_'+suffix+'.png'),data)
 if __name__=='__main__':build(Path(__file__).parent)

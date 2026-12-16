@@ -21,8 +21,8 @@ c=node('CombineXYZ',-400,-200);c.inputs[2].default_value=1;L(inv.outputs[0],c.in
 nm=node('NormalMap',-200,-250);nm.inputs[0].default_value=.55;L(c.outputs[0],nm.inputs[1]);L(nm.outputs[0],bs.inputs['Normal'])
 glass=bpy.data.materials.new('ASH_PragaCopter_GlassRefit');glass.use_nodes=True
 gb=glass.node_tree.nodes.get('Principled BSDF')
-gb.inputs['Base Color'].default_value=(.084,.18,.23,1);gb.inputs['Alpha'].default_value=.24;gb.inputs['Roughness'].default_value=.17
-tiles='Cab CabDark BarrelA BarrelB BarrelC Truss Wood Steel Seat Rubber Alloy Amber Mesh Gauge Lens Mark'.split()
+gb.inputs['Base Color'].default_value=(.13,.162,.151,1);gb.inputs['Alpha'].default_value=.24;gb.inputs['Roughness'].default_value=.17
+tiles='Cab CabDark BarrelA BarrelB BarrelC Truss Wood Steel Seat Rubber Alloy Amber Mesh Gauge Lens Tank'.split()
 for o in objs:
  b=mesh_kit.Builder()
  rotor='Rotor' in o.name
@@ -41,20 +41,24 @@ for o in objs:
   points=[]
   for l in f.loops:
    x,y,z=l.vert.co
-   if t>=12:
+   if t==10 and -1.27<y< -1.175 and z>.72:
+    u=.5+x/1.53;v=(z-.66)/1.57
+   elif t==15:
+    u,v=[(.5+(y+2.145)/.94,.5+(z-1.038)/.7),(.5+x/.7,.5+(z-1.038)/.7),(.5+(y+2.145)/.94,.5+x/.7)][axis]
+   elif t>=12:
     u,v=[(y if x>0 else -y,z),(x,z),(x,y)][axis]
-   elif 2<=t<=4 and not rotor and axis!=1:
+   elif z<.61 and abs(x)>.745 and t in (0,1,2,3) and not rotor and axis!=1:
     u=.5+(y+.85-.905*round((y+.85)/.905))/.93;v=.5+math.atan2(z-.29,abs(x)-1.05)/math.tau
    else:
     X=.5+x/(9.2 if rotor else 2.85);Y=.5+(y+1.6)/8.6;Z=z/3.6
-    if t in (0,1,8) and not rotor:Y=.5+(y-.45)/2.4;Z=(z-.4)/2.1
+    if t in (0,1,8) and not rotor and y>-.62:Y=.5+(y-.45)/2.4;Z=(z-.4)/2.1
     u,v=[(Y,Z),(X,Z),(Y,X)][axis]
    points.append((u,v))
   for j,vals in enumerate(zip(*points)):
    lo=min(vals);hi=max(vals)
    for l,w in zip(f.loops,vals):
-    if t>=12:w=(w-lo)/max(.000001,hi-lo)
-    elif j and 2<=t<=4 and hi-lo>.5 and w<.5:w+=1
+    if 12<=t<=14:w=(w-lo)/max(.000001,hi-lo)
+    elif j and t in (0,1,2,3) and z<.61 and hi-lo>.5 and w<.5:w+=1
     l[uv].uv[j]=([t%4,3-t//4][j]+.022+.956*min(1,max(0,w)))/4
  bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>4])
  m.materials.clear();m.materials.append(mat)
@@ -111,9 +115,18 @@ distances(body,body.users_collection[0])
 for o in bpy.data.objects:
  o.hide_set(o not in objs);o.hide_render=o not in objs
 bpy.data.orphans_purge(do_recursive=True)
+ochre=mat.copy();ochre.name='ASH_PragaCopter_Ochre';ochre.use_fake_user=True
+for tex in ochre.node_tree.nodes:
+ if tex.type=='TEX_IMAGE' and 'BCR' in tex.image.name:
+  tex.image=bpy.data.images.load(str(p/'Ochre_BCR.png'));tex.image.alpha_mode='CHANNEL_PACKED';tex.image.pack()
 final='--final' in sys.argv
 if final:bpy.ops.wm.save_as_mainfile(filepath=str(out/'Praga-Rig.blend'),copy=True)
 studio();aim('Praga')
 if final:bpy.ops.wm.save_as_mainfile(filepath=str(out/'Praga-Studio.blend'),copy=True)
 else:s.render.resolution_percentage=36;s.cycles.samples=3
-for v in views:shot(v,(out if final else p)/(v+'.png'))
+s.cycles.samples=8 if final else 3
+for v in views:
+ if '--only' in sys.argv and v not in sys.argv:continue
+ shot(v,(out if final else p)/(v+'.png'))
+body.data.materials[0]=ochre
+shot('Praga',(out if final else p)/'Ochre.png')

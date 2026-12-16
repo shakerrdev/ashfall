@@ -32,16 +32,17 @@ for f in dst.glob('*.fbx'):
  new=old[:i]+block.rstrip()+old[j:]
  assert new.count('{')==new.count('}')
  (dst/(f.stem+'.xob.meta')).write_text(new)
-out=Path('outputs/Praga')
+out=Path('outputs/Praga-II')
 with zipfile.ZipFile(out/'Praga-Refit.zip','w',zipfile.ZIP_DEFLATED) as z:
  for f in dst.rglob('*'):
   if f.is_file():z.write(f,f.relative_to(p/'stage').as_posix())
- for n in ('praga_dimensions.json','mesh_kit.py','praga_refit.py','praga_finish.py','praga_surfaces.py','studio.py','after.py','export.py','package.py'):
+ for n in ('praga_airframe.py','praga_dimensions.json','mesh_kit.py','praga_refit.py','praga_finish.py','praga_surfaces.py','studio.py','after.py','export.py','package.py'):
   z.write(p/n,'Source/'+n)
+ z.write(p/'Ochre_BCR.png','Source/Ochre_BCR.png')
  z.writestr('README.md',"""# Ashfall Praga refit
-Staged for review. Preserve the current project and use an isolated Ashfall checkout. Overlay only Assets into that checkout, then import the PNG files in Workbench before recompiling all three FBX resources. The metadata keeps the existing model IDs. Check window transparency, LOD transitions, cabin view, seating, rotor motion and collisions in game before adopting. No compiled output or prefab changes are included.
+Staged for review. Preserve the current project and use an isolated Ashfall checkout. Overlay only Assets into that checkout, then import the PNG files in Workbench before recompiling all three FBX resources. The metadata keeps the existing model IDs. Check window transparency, LOD transitions, cabin view, seating, rotor motion and collisions in game before adopting. The extra rear seats are visual only. The optional ochre finish is a Blender material and alternate map. No compiled output or prefab changes are included.
 
-For an optional rebuild use Blender 4.5.17 with the original Ashfall work/ASH_PragaCopter.blend from the fallback. Run from the unpacked package root after creating outputs/Praga. Use Blender bundled Python with NumPy for praga_surfaces.py and package.py. Adjust local paths to Ashfall and Enfusion Blender Tools if needed.
+For an optional rebuild use Blender 4.5.17 with the original Ashfall work/ASH_PragaCopter.blend from the fallback. Run from the unpacked package root after creating outputs/Praga-II. Use Blender bundled Python with NumPy for praga_surfaces.py and package.py. Adjust local paths to Ashfall and Enfusion Blender Tools if needed.
 
     python Source/praga_surfaces.py
     blender -b D:/ashfall/work/ASH_PragaCopter.blend -t 3 -P Source/after.py -- --final
