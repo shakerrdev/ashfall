@@ -22,7 +22,7 @@ for k in ['Patina']:
 
  for suffix in ['_BCR.png','_NMO.png']:shutil.copyfile(p/(name+suffix),data/(name+suffix))
 files=list(dst.glob('*.fbx'))
-assert len(files)==4
+assert len(files)==5
 for f in files:
  old=(r/a/(f.stem+'.xob.meta')).read_text()
  i=old.index('   MaterialAssigns {');j=old.index('\n   }',i)

@@ -53,8 +53,9 @@ def shot(v,path):
  aim(v);s.render.filepath=str(path);bpy.ops.render.render(write_still=True)
 
 
-def fit(plates,dozer):
- for n,vis in [('EnginePlates',plates),('PlowDozer',dozer)]:
+views.update(Pointed=((-5.85,7.89,3.98),(0,.22,1.05),54),Quarter=((2.68,6.54,3.51),(0,1.19,.79),49))
+def fit(plates,dozer,pointed=False):
+ for n,vis in [('EnginePlates',plates),('PlowDozer',dozer),('PlowRam',pointed)]:
   o=bpy.data.objects[n+'_LOD0'];o.hide_render=not vis;o.hide_set(not vis)
 def assemble():
  from mathutils import Matrix

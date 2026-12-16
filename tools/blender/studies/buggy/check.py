@@ -9,4 +9,5 @@ for k in ['Rig','Studio']:
  for o in bpy.data.objects:
   if '_LOD' in o.name and 'interior' not in o.name:
    assert all(0<=v<=1 for l in o.data.uv_layers.active.data for v in l.uv),o.name
- print('UV OK')
+ assert not bpy.data.objects['PlowRam_LOD0'].hide_render and bpy.data.objects['PlowDozer_LOD0'].hide_render
+ print('UV and default OK')

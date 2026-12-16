@@ -15,7 +15,7 @@ for o in bpy.data.objects:
  if '_LOD' in o.name:
   print(o.name,len(o.data.loop_triangles),sum(not v.groups for v in o.data.vertices),sum(f.area<1e-11 for f in o.data.polygons))
   assert not o.data.validate(clean_customdata=False)
-for n in ('ASH_ScrapBuggyOrigins','ASH_ScrapBuggyOrigins_Wheel','ASH_ScrapBuggyOrigins_EnginePlates','ASH_ScrapBuggyOrigins_PlowDozer'):
+for n in ('ASH_ScrapBuggyOrigins','ASH_ScrapBuggyOrigins_Wheel','ASH_ScrapBuggyOrigins_EnginePlates','ASH_ScrapBuggyOrigins_PlowDozer','ASH_ScrapBuggyOrigins_PlowRam'):
  fbx_io._export_collection_as_fbx(dest/(n+'.fbx'),bpy.data.collections[n],1.,None)
 def read(file):
  bpy.ops.wm.read_factory_settings(use_empty=True)
