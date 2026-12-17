@@ -1,0 +1,11 @@
+Blender source reopened and static FBX imported in an empty Blender scene.
+498 named mesh objects and 71,628 evaluated triangles matched.
+Maximum per-object world bounds deviation 0.0000002 m.
+Meter scale confirmed. Nose points toward -X, up is +Z, all four tires have 0.91 m diameter and a 3.17 m wheelbase.
+Overall XYZ bounds (min x/y/z, max x/y/z) in meters: -2.906, -1.235, 0.000, 2.651, 1.235, 2.676.
+Triangle overlap checks cleared all four tire casings and modeled tread against skirts, skirt crowns, floor, frame rails, side plates, steps and rear wheel tubs.
+Twenty downward clearance rays cleared the roof aperture. The closed rear leaf cleared both jambs and the raised lid cleared the adjacent locker.
+Six rays reached the recessed glazing through the revised vision frames.
+The preserved blockout matched the four detailed tire bounds. The revised envelope matched Revision 2 within 1 mm.
+Static pose only. Rear leaf closed. Driver sight slots use recessed glazing. Swing, steering, suspension, animation and gameplay were not tested.
+FBX carries geometry and basic material slots. Procedural finish is authored in the Blender file.

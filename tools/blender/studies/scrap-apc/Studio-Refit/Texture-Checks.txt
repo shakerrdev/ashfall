@@ -1,0 +1,4 @@
+Textured FBX reimport matched 498 named meshes, triangle counts and per-part bounds within 0.1 mm.
+Every mesh has an in-range shared atlas UV layer. The 2048 px Base Color image was embedded and linked after import.
+Small hardware and lamps retain their separate flat materials.
+The 2048 px Roughness sidecar was loaded and linked explicitly for the transport preview.
