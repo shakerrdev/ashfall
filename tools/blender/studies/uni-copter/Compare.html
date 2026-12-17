@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uni Copter | Ashfall</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #171d20; color: #e8ebea; }
+  body { margin: 0 auto; max-width: 90rem; padding: 2rem clamp(1rem, 3vw, 3rem) 4rem; }
+  h1 { font-size: clamp(2.6rem, 7vw, 5rem); margin: 0; letter-spacing: -.05em; }
+  h2 { font-size: 1.3rem; margin-top: 2.3rem; }
+  p, figcaption { color: #bbc6c7; }
+  p { max-width: 66ch; line-height: 1.55; }
+  a { color: #eed29b; }
+  nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  figure { margin: 0; }
+  figcaption { font-size: .9rem; padding: .5rem 0; }
+  img { display: block; width: 100%; height: auto; border-radius: .35rem; background: #343e45; }
+</style>
+<main>
+  <h1>Uni Copter</h1>
+  <p>Ashfall’s first model study pairs an open single-seat frame with a narrow boom and splayed skids. Each comparison uses the same camera and lighting for the proportion blockout and detailed mesh.</p>
+  <nav aria-label="Model files">
+    <a href="Uni-Copter.blend">Editable Blender scene</a>
+    <a href="Uni-Copter.fbx">Static FBX mesh</a>
+  </nav>
+  <section>
+    <h2>Front three-quarter</h2>
+    <div class="pair">
+      <figure><a href="Blockout-Three-quarter.jpg"><img src="Blockout-Three-quarter.jpg" width="1120" height="700" alt="Untextured three-quarter view of the single-seat copter blockout"></a><figcaption>Proportion blockout</figcaption></figure>
+      <figure><a href="Model-Three-quarter.jpg"><img src="Model-Three-quarter.jpg" width="1120" height="700" alt="Detailed three-quarter view with faded green frame, oxblood seat and exposed cylinders"></a><figcaption>Detailed model</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>Side profile</h2>
+    <div class="pair">
+      <figure><a href="Blockout-Profile.jpg"><img src="Blockout-Profile.jpg" width="1120" height="700" alt="Blockout side profile showing the tail boom and low skids" loading="lazy"></a><figcaption>Proportion blockout</figcaption></figure>
+      <figure><a href="Model-Profile.jpg"><img src="Model-Profile.jpg" width="1120" height="700" alt="Matched profile showing the detailed seat, fuel tank, power bay and rotors" loading="lazy"></a><figcaption>Detailed model</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>Power bay</h2>
+    <figure><a href="Model-Power-bay.jpg"><img src="Model-Power-bay.jpg" width="1120" height="700" alt="Closer view across the exposed power bay and triangular tail frame" loading="lazy"></a></figure>
+  </section>
+  <p>The archived views informed the silhouette. Dimensions, hidden mechanical parts and finishes are interpretations. The FBX carries the visual geometry and separate rotor pivots. Procedural wear is in the Blender scene. Runtime behavior remains untested.</p>
+</main>
+</html>
