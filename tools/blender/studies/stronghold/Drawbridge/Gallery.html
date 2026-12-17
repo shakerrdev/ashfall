@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashfall · Stronghold revision</title>
+<style>
+  :root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; background: #191d1b; color: #eeede6 }
+  body { max-width: 1540px; margin: auto; padding: 2rem clamp(1rem, 3vw, 3rem) 4rem }
+  h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.1 }
+  h2 { margin: 2.8rem 0 0.6rem }
+  p { color: #c9c9b9; max-width: 82ch }
+  a { color: #ffd697 }
+  nav { display: flex; flex-wrap: wrap; gap: .45rem 1.35rem }
+  .pair, .refs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1.1rem }
+  .refs { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  figure { margin: 0 }
+  img { display: block; width: 100%; height: auto; border-radius: .4rem; background: #292f2b }
+  figcaption { margin-top: .35rem; color: #d1d1c5 }
+  .wide { max-width: 62rem }
+  @media(max-width: 760px) { .pair { grid-template-columns: 1fr } .refs { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+</style>
+<main>
+  <h1>Stronghold</h1>
+  <p>The upper courtyard sits below a timber catwalk that connects all four towers. The main gate lowers outward onto the approach.</p>
+  <nav aria-label="Study files">
+    <a href="Stronghold.blend">Editable Blender scene</a>
+    <a href="Stronghold.fbx">Static FBX</a>
+    <a href="README.md">Model notes</a>
+    <a href="../Gallery.html">Earlier study</a>
+  </nav>
+
+  <h2>Upper layout</h2>
+  <p>The barracks runs along the west side, facing the well and courtyard. The storehouse sits behind it, and the chapel spans the rear-right side. North is at the top and the main gate is at the bottom.</p>
+  <div class="pair">
+    <figure><a href="Earlier-Plan.jpg"><img src="Earlier-Plan.jpg" alt="Earlier overhead plan showing the level deck and stair opening"></a><figcaption>Earlier plan</figcaption></figure>
+    <figure><a href="Revised-Plan.jpg"><img src="Revised-Plan.jpg" alt="Revised overhead plan showing the continuous catwalk and reoriented buildings"></a><figcaption>Revised plan</figcaption></figure>
+    <figure><a href="Earlier-Deck.jpg"><img src="Earlier-Deck.jpg" alt="Earlier upper deck viewed from the front"></a><figcaption>Earlier deck</figcaption></figure>
+    <figure><a href="Revised-Deck.jpg"><img src="Revised-Deck.jpg" alt="Recessed courtyard with the barracks at left, chapel at rear and clear tower doors"></a><figcaption>Revised courtyard</figcaption></figure>
+  </div>
+
+  <h2>Main gate</h2>
+  <p>The leaf pivots at the threshold. In Blender, scrub frames 1–48 from closed to open to see the cables follow the leaf.</p>
+  <div class="pair">
+    <figure><a href="Earlier-Gate.jpg"><img src="Earlier-Gate.jpg" alt="Earlier gate opened overhead"></a><figcaption>Earlier open gate</figcaption></figure>
+    <figure><a href="Revised-Gate.jpg"><img src="Revised-Gate.jpg" alt="Revised drawbridge lowered toward the camera with cables on both sides"></a><figcaption>Lowered drawbridge</figcaption></figure>
+  </div>
+
+  <h2>Covered garage</h2>
+  <p>The central drive lane enters between side storage bays. The corner towers house the stairs to the catwalk. The guide shows parked vehicles and crates, with limited sightlines across the full lower floor. Bay dimensions and crate placement are provisional.</p>
+  <div class="pair">
+    <figure><a href="Earlier-Garage.jpg"><img src="Earlier-Garage.jpg" alt="Earlier garage seen from the entrance"></a><figcaption>Earlier garage</figcaption></figure>
+    <figure><a href="Revised-Garage.jpg"><img src="Revised-Garage.jpg" alt="Revised garage through the open drawbridge"></a><figcaption>Revised garage</figcaption></figure>
+  </div>
+  <figure class="wide"><a href="Revised-Garage-Plan.jpg"><img src="Revised-Garage-Plan.jpg" alt="Garage without its ceiling, showing the central drive lane and wall storage"></a><figcaption>Garage cutaway</figcaption></figure>
+
+  <h2>Origins reference views</h2>
+  <div class="pair">
+    <figure><a href="References/Aerial-Approach.jpg"><img src="References/Aerial-Approach.jpg" alt="Origins helicopter approach showing the barracks, storehouse and chapel placement"></a><figcaption>Finished layout and roof orientations</figcaption></figure>
+    <figure><a href="References/Aerial-Oblique.jpg"><img src="References/Aerial-Oblique.jpg" alt="Origins aerial view showing the timber path around the recessed courtyard"></a><figcaption>Catwalk, well and recessed courtyard</figcaption></figure>
+  </div>
+  <p><a href="https://www.youtube.com/watch?v=SqJYJiR75zI">DayZ Origins 1.7.5 Stronghold helicopter landing</a></p>
+  <div class="refs">
+    <figure><a href="https://www.youtube.com/watch?v=5ygiOT6V1Tk&amp;t=370"><img src="References/Guide-Gate-0610.jpg" alt="Night-vision view of the lowered gate and pulley at the jamb"></a><figcaption>6:10 · Open drawbridge</figcaption></figure>
+    <figure><a href="https://www.youtube.com/watch?v=5ygiOT6V1Tk&amp;t=410"><img src="References/Guide-Tower-Stair-0650.jpg" alt="Steep timber stair inside an enclosed tower"></a><figcaption>6:50 · Tower stair</figcaption></figure>
+    <figure><a href="https://www.youtube.com/watch?v=5ygiOT6V1Tk&amp;t=460"><img src="References/Guide-Catwalk-0740.jpg" alt="Timber catwalk raised above the center court"></a><figcaption>7:40 · Raised catwalk</figcaption></figure>
+    <figure><a href="https://www.youtube.com/watch?v=5ygiOT6V1Tk&amp;t=560"><img src="References/Guide-Storehouse-0920.jpg" alt="Storehouse entrance facing the open upper courtyard"></a><figcaption>9:20 · Storehouse</figcaption></figure>
+    <figure><a href="https://www.youtube.com/watch?v=5ygiOT6V1Tk&amp;t=580"><img src="References/Guide-Tower-Door-0940.jpg" alt="A player follows the catwalk into a corner tower door"></a><figcaption>9:40 · Tower approach</figcaption></figure>
+    <figure><a href="https://www.youtube.com/watch?v=5ygiOT6V1Tk&amp;t=620"><img src="References/Guide-Garage-1020.jpg" alt="Trucks and crates seen inside the covered level"></a><figcaption>10:20 · Garage interior</figcaption></figure>
+    <figure><a href="https://www.youtube.com/watch?v=5ygiOT6V1Tk&amp;t=800"><img src="References/Guide-Barracks-1320.jpg" alt="Finished barracks and well viewed from the front of the upper courtyard"></a><figcaption>13:20 · Barracks and well</figcaption></figure>
+    <figure><a href="https://www.youtube.com/watch?v=5ygiOT6V1Tk&amp;t=940"><img src="References/Guide-Chapel-1540.jpg" alt="Storehouse and chapel side by side at the rear"></a><figcaption>15:40 · Chapel and storehouse</figcaption></figure>
+  </div>
+</main>
+</html>
