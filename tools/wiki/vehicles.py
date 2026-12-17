@@ -61,6 +61,31 @@ V = [
     ("planes", "Planes (MiG-15, L-39, Sopwith Camel, Yak-42)", None, [r"MiG-15", r"L-39", r"Sopwith", r"Yak-42", r"[Pp]lanes?\b"], ["ru:camel", "ru:equip_avionics_ca", "ru:equip_ori_motor_samolet_ca"], []),
 ]
 
+
+# Each caption identifies studies separately from models used in Ashfall.
+ASHFALL_IMAGES = {
+    "suv-mg": [("suv_port_front_left", "Ashfall port of Bohemia’s Armored SUV")],
+    "suv": [("ashfall_suv_study", "Ashfall Special body and finish study")],
+    "scrap-buggy": [
+        ("ashfall_buggy_origins", "Ashfall Scrap Buggy, Origins variant"),
+        ("ashfall_buggy_dune", "Ashfall Scrap Buggy, Dune variant, with preview wheels"),
+        ("ashfall_buggy_plow_study", "Close V plow study"),
+    ],
+    "bathmobile": [
+        ("ashfall_bathmobile", "Ashfall Bathmobile model"),
+        ("ashfall_bathmobile_study", "Bathmobile proportions study with revised rear drum"),
+    ],
+    "capri": [("ashfall_capri", "Ashfall Gatling Capri 69 body preview")],
+    "praga": [
+        ("ashfall_praga_study", "Praga Copter refit study"),
+        ("ashfall_praga_rear", "Praga Copter refit study, rear bay"),
+    ],
+    "scrap-apc": [("ashfall_scrap_apc_study", "Textured Scrap APC studio study")],
+    "uni-copter": [("ashfall_uni_copter_study", "Uni Copter pulley revision study")],
+    "flying-fortress": [("ashfall_flying_fortress_study", "Textured Flying Fortress refit study")],
+}
+
+
 GENERAL = ["Japanese vehicle records", "Vehicle features", "Official wiki: locking and painting", "Folded bikes and boats"]
 
 GROUPS = [
@@ -183,7 +208,15 @@ def build(md, wiki_img):
                 out += header + ["|" + "---|" * (header[0].count("|") - 1)] + rows + [""]
             out += [f"- {b}" for b in bullets]
             out.append("")
+        ashfall_items = [[name, caption, ""] for name, caption in ASHFALL_IMAGES.get(slug, [])]
         visuals = []
+        if ashfall_items and slug != "suv-mg":
+            visuals.append({
+                "at": "top",
+                "kind": "origs",
+                "title": "Ashfall model previews",
+                "items": ashfall_items,
+            })
         items = []
         for n in imgs:
             lang, s = n.split(":") if ":" in n else ("en", n)
@@ -198,7 +231,7 @@ def build(md, wiki_img):
             visuals.append({"at": "end", "kind": "origs", "title": "Video stills", "items": vitems, "note": "Thumbnails of Origins gameplay videos on YouTube; the tag opens the video."})
         stats = dict(zip(FIELDS, STATS.get(slug, (None,) * 7)))
         spawns = int(row[2]) if row and row[2].isdigit() else None
-        thumb = (items or vitems or [[None]])[0][0]
+        thumb = (ashfall_items or items or vitems or [[None]])[0][0]
         pages.append({"id": "v-" + slug, "slug": slug, "title": title, "md": "\n".join(out), "visuals": visuals, "stats": stats, "spawns": spawns, "status": status, "detail": detail, "thumb": thumb})
     links = {}
     for slug, title, prefix, pats, imgs, vids in V:
