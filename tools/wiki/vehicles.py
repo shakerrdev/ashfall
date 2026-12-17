@@ -86,6 +86,42 @@ ASHFALL_IMAGES = {
 }
 
 
+REFORGER_IMAGES = {
+    'offroad': ('reforger_m151', 'Reforger M151A2 shown in the Additional FIA Vehicles mod', '[W:workshop 6A22F33063C50060 Additional FIA Vehicles]'),
+    'car': ('reforger_s105', 'Šárka S105 sedan', '[W:resistance-ops]'),
+    's1203': ('reforger_s1203', 'Šárka S1203 passenger van', '[W:resistance-ops]'),
+    'hatchback': ('reforger_t601', 'Sputnik T601 and Dana V2101 in Reforger 1.9', '[V:QmrLWDnJr58]'),
+    'lada': ('reforger_t601', 'Dana V2101 and Sputnik T601 in Reforger 1.9', '[V:QmrLWDnJr58]'),
+    'buhanka': ('reforger_buhanka', 'UAZ-452 body shown in the UAZ-452 Offroad workshop variant', '[W:workshop 62332D2F8F3AB376 UAZ-452 Offroad by TheUnknownTeam]'),
+    'uh1h': ('reforger_uh1h', 'Reforger UH-1H', '[W:reforger-release]'),
+    'mi17': ('reforger_mi8', 'Reforger Mi-8MT used for the Mi-17', '[W:reforger-release]'),
+    'v3s': ('reforger_ural', 'Reforger Ural-4320 transport used in Ashfall for the V3S', '[W:reforger-release]'),
+    'ural': ('reforger_ural', 'Reforger Ural-4320 transport family', '[W:reforger-release]'),
+    'hmmwv': ('reforger_hmmwv', 'Reforger M1025 in Workbench', '[W:reforger-modding]'),
+}
+
+WORKSHOP_IMAGES = {
+    'suv': ('workshop_suv', 'SUV pack', '[W:workshop 5EE8436695761AEB SUV pack by The Gator]'),
+    'bus': ('workshop_bus', 'Zagoria 89 Zagorus Bus', '[W:workshop 6AD91AF2678D5971 Zagoria 89 Zagorus Bus by TandemHEAT]'),
+    'volga': ('workshop_volga', 'Zagoria 89 GAZ Volga', '[W:workshop 6ACAF5CE63F8775C Zagoria 89 GAZ Volga by TandemHEAT]'),
+    'golf': ('workshop_golf', 'Golf II', '[W:workshop 6B0C2F4E9A71D358 Golf II by justLuKy]'),
+    'hilux': ('workshop_hilux', 'Toyota 1983 REVAMPED', '[W:workshop 5EE162A9B07BAAA7 Toyota 1983 REVAMPED by Saport]'),
+    'landrover': ('workshop_landrover', 'Phoenix Studios Defender', '[W:workshop 65EAEC3425A6A613 Phoenix Studios Defender by Whiskey2shots]'),
+    'trucks': ('workshop_trucks', 'KamAZ 5350', '[W:workshop 633343E891C1CD38 KamAZ 5350 by TraceSnowOwl]'),
+    'tractor': ('workshop_tractor', 'Belarus MTZ 80', '[W:workshop 6AAC73AE3938724D Belarus MTZ 80 by PandaMods]'),
+    'atv': ('workshop_atv', 'ReforgedZ ATV', '[W:workshop 6A5B72A46AD89133 ReforgedZ ATV by Modest23]'),
+    'moto': ('workshop_moto', 'Sport Bike - Africa Twin', '[W:workshop 6A4A9628C2E66AE3 Sport Bike - Africa Twin by 9aniin]'),
+    'bike': ('workshop_bike', 'WW2_Bicycle', '[W:workshop 62B4A8E40D31F94B WW2_Bicycle by Modest23]'),
+    'littlebird': ('workshop_littlebird', 'MH-6J', '[W:workshop 69372D5C78C6F51D MH-6J by Tonic]'),
+    'dc3': ('workshop_dc3', 'AeroplaneHavens C47 Dakota', '[W:workshop 66A2A0B8531C9D2A AeroplaneHavens C47 Dakota by AeroLabs]'),
+    'pbx': ('workshop_pbx', 'RHIB', '[W:workshop 5994614FB5AD35C2 RHIB by Worst Case Scenario]'),
+    'excavator': ('workshop_excavator', 'Lav Excavator', '[W:workshop 6972AD4192AAC293 Lav Excavator by Fat Abu Cheese]'),
+    'scrap-bus': ('workshop_bus', 'Zagorus Bus donor model for a future Scrap Bus', '[W:workshop 6AD91AF2678D5971 Zagoria 89 Zagorus Bus by TandemHEAT]'),
+    'datsun': ('workshop_hilux', 'Toyota Hilux shown as a proposed stand-in for the Datsun', '[W:workshop 5EE162A9B07BAAA7 Toyota 1983 REVAMPED by Saport]'),
+    'pickup-pk': ('workshop_hilux', 'Toyota Hilux donor model for a future Pickup PK', '[W:workshop 5EE162A9B07BAAA7 Toyota 1983 REVAMPED by Saport]'),
+    'beast': ('workshop_trucks', 'KamAZ 5350 comparison for the Origins Beast transporter', '[W:workshop 633343E891C1CD38 KamAZ 5350 by TraceSnowOwl]'),
+}
+
 GENERAL = ["Japanese vehicle records", "Vehicle features", "Official wiki: locking and painting", "Folded bikes and boats"]
 
 GROUPS = [
@@ -217,6 +253,17 @@ def build(md, wiki_img):
                 "title": "Ashfall model previews",
                 "items": ashfall_items,
             })
+        reforger_image = REFORGER_IMAGES.get(slug)
+        workshop_image = WORKSHOP_IMAGES.get(slug)
+        for picture, heading in (
+            (reforger_image, "Reforger model used in Ashfall"),
+            (workshop_image, "Workshop comparison" if slug == "beast" else "Proposed Workshop vehicle"),
+        ):
+            if not picture:
+                continue
+            if slug in ("buhanka", "offroad"):
+                heading = "Reforger model reference"
+            visuals.append({"at": "top", "kind": "origs", "title": heading, "items": [picture]})
         items = []
         for n in imgs:
             lang, s = n.split(":") if ":" in n else ("en", n)
@@ -231,8 +278,11 @@ def build(md, wiki_img):
             visuals.append({"at": "end", "kind": "origs", "title": "Video stills", "items": vitems, "note": "Thumbnails of Origins gameplay videos on YouTube; the tag opens the video."})
         stats = dict(zip(FIELDS, STATS.get(slug, (None,) * 7)))
         spawns = int(row[2]) if row and row[2].isdigit() else None
-        thumb = (ashfall_items or items or vitems or [[None]])[0][0]
-        pages.append({"id": "v-" + slug, "slug": slug, "title": title, "md": "\n".join(out), "visuals": visuals, "stats": stats, "spawns": spawns, "status": status, "detail": detail, "thumb": thumb})
+        lead = next(iter(ashfall_items), None) or reforger_image or workshop_image
+        if not lead:
+            lead = next(iter(items or vitems), None)
+        thumb = lead[0] if lead else None
+        pages.append({"id": "v-" + slug, "slug": slug, "title": title, "md": "\n".join(out), "visuals": visuals, "stats": stats, "spawns": spawns, "status": status, "detail": detail, "thumb": thumb, "lead": lead})
     links = {}
     for slug, title, prefix, pats, imgs, vids in V:
         if prefix:

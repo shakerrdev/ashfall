@@ -2,6 +2,8 @@
 
 ## What you can build
 
+[See the Ashfall Stronghold model and drawbridge](bases.md#strongholds).
+
 Overview [F:en/Building]: heroes and bandits each have house levels 1-3 (later 4), one per level. Garages: small after a finished L1 house, large needs L3. Only one of each building type per player. Strongholds (clan), watchtowers (anyone, unlimited, no storage, not lockable), fortifications (fences).
 
 ## Rules and limits

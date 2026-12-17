@@ -18,7 +18,7 @@ Compared the full vehicle list in `docs/origins-wiki/vehicles.md` ("Every vehicl
 | SUV (SUV_Special, 10 spawns) | SUV pack (The Gator) | 5EE8436695761AEB | 173 MB |
 | GAZ Volga and limo | Zagoria 89 GAZ Volga (TandemHEAT) | 6ACAF5CE63F8775C | 91 MB |
 | VW Golf | Golf II (justLuKy) | 6B0C2F4E9A71D358 | 39 MB |
-| Hilux / Datsun pickups, base for Pickup PK | Toyota 1983 REVAMPED (Saport) | 5E4C888BB557C51E | 70 MB |
+| Hilux / Datsun pickups, base for Pickup PK | Toyota 1983 REVAMPED (Saport) | 5EE162A9B07BAAA7 | 69 MB |
 | Land Rover | Phoenix Studios Defender | 65EAEC3425A6A613 | 106 MB |
 | Tractor | Belarus MTZ 80 tractor (PandaMods) | 6AAC73AE3938724D | 47 MB |
 

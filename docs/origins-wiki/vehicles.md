@@ -34,7 +34,7 @@ Spawn counts are `object_spawns` rows in the 1.7.1 server database (fixed spawn 
 | Lada (incl. LM police, white) | Lada1, Lada1_TK_CIV_EP1, Lada2_TK_CIV_EP1, LadaLM | 14 | done (V2101) |
 | GAZ Volga / Volga limo | Volha_2_TK_CIV_EP1, VolhaLimo_TK_CIV_EP1 | 9 | missing: mod Zagoria 89 GAZ Volga (6ACAF5CE63F8775C) |
 | VW Golf | VWGolf | 4 | missing: mod Golf II (6B0C2F4E9A71D358) |
-| Hilux pickup (open/covered) | hilux1_civil_1_open, hilux1_civil_2_covered, hilux1_civil_3_open_EP1 | 15 | missing: mod Toyota 1983 REVAMPED (5E4C888BB557C51E) |
+| Hilux pickup (open/covered) | hilux1_civil_1_open, hilux1_civil_2_covered, hilux1_civil_3_open_EP1 | 15 | missing: mod Toyota 1983 REVAMPED (5EE162A9B07BAAA7) |
 | Datsun pickup (open/covered) | datsun1_civil_3_open, datsun1_civil_2_covered | 10 | missing: same Toyota mod or own |
 | Pickup PK | Pickup_PK_DZ | 3 | missing: Toyota mod + PKM |
 | CUCV pickup / M1008 | p85_cucv_pickup, ori_p85_cucv | 9 | missing: own or mod |

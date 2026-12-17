@@ -11,6 +11,8 @@ Built with a crane next to an electrical pylon, at least 150 m from any town. Le
 
 ## Strongholds
 
+The Ashfall Stronghold gallery shows a standalone Blender study of the 23-stage build. The revised model includes the outward drawbridge, raised catwalk and garage route. The model is a preview and gameplay testing is pending. [Stronghold model files and verification](../../tools/blender/studies/stronghold/Drawbridge/README.md).
+
 Blueprint from the Sector B mayor. Clan leader needs an L3 house at stage 4; 5 members present for the foundation. 23-24 stages; stage 9 adds the gate and lock (5 batteries, code lock, 5 big jerry cans, engine parts). Each stage roughly 285 wood, 120 rocks, 15 reinforcing, 50 cement, 15 cinder blocks. Stages add 4 corner towers, outer walls, upper floor with well, storeroom, barracks with beds, church with spire, finally a garage extension [F:en/Stronghold] [F:en/Building].
 
 - Stronghold: stages 1-10 build the base structure (foundation, towers, walls, upper platform); after stage 10 it is fully protected. Stages 11-23 are upgrades: well (fill water bottles), storehouse, barracks (switch between 5 outfits only available there), church (pray: +1000 humanity as hero, -1000 as bandit). Since 1.8.3 "Spawn in Base" spawns you in the stronghold if you have no L4 house. At least 5 players within 15 m of the cement mixer for the foundation; the blueprint holder becomes leader and can add and remove members later. Tools for every stage: axe, entrenching tool, adjustable wrench, old saw, old hammer, old pliers. Blueprint only on the Sector B mayor's body, very rare. Cannot be demolished. Must be at least 40 m from other buildings, fences and gates included. Leader needs an L3 house and level 3 [S:steam-de].

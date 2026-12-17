@@ -155,6 +155,8 @@ VISUALS = {
 }
 
 RENDERS = {
+    "bases": [["top", "Ashfall Stronghold model study", ["ashfall_stronghold_overview", "ashfall_stronghold_stage10", "ashfall_stronghold_drawbridge", "ashfall_stronghold_garage", "ashfall_stronghold_courtyard", "ashfall_stronghold_plan"]]],
+
     "houses": [["House levels and materials", "Ashfall's own house models", ["hero_l1_wiki", "bandit_l1_wiki", "hero_l2_wiki", "bandit_l2_wiki", "hero_l3_wiki", "bandit_l3_wiki", "hero_l1_interior", "bandit_l1_interior"]]],
     "house-references": [
         ["Hero L1", "Hero level 1", ["hero_l1_wiki", "hero_l1_front", "hero_l1_side", "hero_l1_back", "hero_l1_close", "hero_l1_interior"]],
@@ -170,6 +172,13 @@ RENDERS = {
 }
 
 CAPTIONS = {
+    "ashfall_stronghold_overview": "Completed stronghold, exterior overview",
+    "ashfall_stronghold_stage10": "Stage 10 with walls, towers and upper deck",
+    "ashfall_stronghold_drawbridge": "Revised drawbridge and cable mechanism",
+    "ashfall_stronghold_garage": "Vehicle route through the garage",
+    "ashfall_stronghold_courtyard": "Upper courtyard and raised catwalk",
+    "ashfall_stronghold_plan": "Plan view of the revised stronghold",
+
     "suv_port_compare": "The same car in Origins and as Ashfall's port", "suv_hatch_sequence": "The gun folds down, then the shields close", "suv_hatch_open_closed": "Hatch open and closed, from inside and above",
     "dayz_origins_wiki_banner": "Origins artwork", "origins17sc2": "Weapons added in 1.7", "full_1359024208_salvationcity": "The gate of Salvation City",
     "dayzorigins02": "Scrap Buggy", "dayzorigins03": "Survivor-made raft", "dayzorigins04": "Praga Copter", "dayzorigins05": "Scrap Bus",

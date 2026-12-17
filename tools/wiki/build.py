@@ -49,6 +49,9 @@ TAG_ONE = re.compile(r"\[([FOJGWSNV]):([^\]\n]+)\]")
 INLINE_BEFORE = re.compile(r"(?:^|\b(?:in|on|as|from|with|see|and|than|Sources?:))\s*$")
 
 FIXED = {
+    "resistance-ops": ("Bohemia Interactive, Resistance Ops", "https://reforger.armaplatform.com/news/update-march-13-2024"),
+    "reforger-release": ("Bohemia Interactive, Reforger 1.0", "https://reforger.armaplatform.com/news/update-november-16-2023"),
+    "reforger-modding": ("Bohemia Interactive, Changes and Improvements in 1.9", "https://reforger.armaplatform.com/news/modding-update-sept-24-2026"),
     "wikigg": ("DayZ wiki, Origins release notes", "https://dayz.wiki.gg/wiki/Mod:DayZ_Origins"),
     "steam-de": ("German Steam guide", "https://steamcommunity.com/sharedfiles/filedetails/?id=1235535258"),
     "survival-sandbox": ("survival-sandbox.de build guide", "https://www.survival-sandbox.de/dayz-origins-bau-anleitungen/"),
@@ -87,6 +90,11 @@ def source(kind, ref):
             return "YouTube", "https://www.youtube.com/"
         at = int(float(m[2])) if m[2] else 0
         return "YouTube video" + (f" at {at} s" if at else ""), f"https://www.youtube.com/watch?v={m[1]}" + (f"&t={at}s" if at else "")
+    if kind == "W":
+        workshop = re.fullmatch(r"workshop ([0-9A-F]{16}) (.+)", ref)
+        if workshop:
+            mod_id, label = workshop.groups()
+            return label, f"https://reforger.armaplatform.com/workshop/{mod_id}"
     key, _, rest = ref.partition(" ")
     label, url = FIXED.get(key, (ref, ""))
     return label + (f" ({rest.strip()})" if rest.strip() else ""), url
@@ -497,7 +505,11 @@ def vehicle_browser(site, vpages, root):
 
 
 def infobox(site, page, root):
-    picture = site.image(page["thumb"], page["title"], root) if page["thumb"] else ""
+    picture = ""
+    if page["lead"]:
+        image, caption, tag = page["lead"]
+        credit = source(*TAG_ONE.match(tag).groups())[0] if tag else content.RENDER
+        picture = site.image(image, caption, root, credit)
     rows = "".join(f"<dt>{e(k)}</dt><dd>{e(str(v))}</dd>" for k, v in stat_rows(page))
     rows += f'<dt>Ashfall</dt><dd><span class="status {page["status"]}">{STATUS[page["status"]]}</span><br>{e(page["detail"])}</dd>'
     return f'<aside class="infobox">{picture}<dl>{rows}</dl><p>Stats mostly from the English fandom vehicle table, speeds from the Russian one. Other values are below.</p></aside>'
