@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrap APC | Ashfall</title>
+<style>
+:root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; background: #191d1b; color: #eeede6 }
+main { max-width: 1440px; margin: auto; padding: 2rem clamp(1rem, 3vw, 3rem) 4rem }
+h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.1 }
+h2 { margin: 2.5rem 0 .65rem }
+p { max-width: 75ch; color: #d1d1c5 }
+a { color: #ffd697 }
+nav, .pair, .refs { display: grid; gap: .75rem 1rem }
+nav { display: flex; flex-wrap: wrap }
+.pair { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.refs { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+figure { margin: 0 }
+img { display: block; width: 100%; height: auto; border-radius: .35rem; background: #272e29 }
+figcaption { margin-top: .35rem; color: #d1d1c5 }
+@media (max-width: 650px) { .pair, .refs { grid-template-columns: 1fr } }
+</style>
+</head>
+<body><main>
+<h1>Scrap APC</h1>
+<p>Ashfall visual study. Two axles, a 3.17 m wheelbase, 0.91 m tires and a 2.10 m roof before the raised hardware. All dimensions are inferred. Each pair uses the same camera and light setup.</p>
+<nav aria-label="Study files">
+<a href="Scrap-APC.blend">Editable Blender study</a>
+<a href="Scrap-APC.fbx">Static FBX</a>
+<a href="Scrap-APC-Blockout.blend">First blockout</a>
+<a href="README.md">Model notes</a>
+<a href="Checks.txt">Verification</a>
+</nav>
+<section>
+<h2>Side profile</h2>
+<div class="pair">
+<figure><a href="Blockout-Side.jpg"><img src="Blockout-Side.jpg" width="1080" height="660" alt="Blockout, Side profile"></a><figcaption>First blockout</figcaption></figure>
+<figure><a href="Detail-Side.jpg"><img src="Detail-Side.jpg" width="1080" height="660" alt="Detailed Scrap APC, Side profile"></a><figcaption>Detailed pass</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Front three-quarter</h2>
+<div class="pair">
+<figure><a href="Blockout-Front-quarter.jpg"><img src="Blockout-Front-quarter.jpg" width="1080" height="660" alt="Blockout, Front three-quarter"></a><figcaption>First blockout</figcaption></figure>
+<figure><a href="Detail-Front-quarter.jpg"><img src="Detail-Front-quarter.jpg" width="1080" height="660" alt="Detailed Scrap APC, Front three-quarter"></a><figcaption>Detailed pass</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Rear three-quarter</h2>
+<div class="pair">
+<figure><a href="Blockout-Rear-quarter.jpg"><img src="Blockout-Rear-quarter.jpg" width="1080" height="660" alt="Blockout, Rear three-quarter"></a><figcaption>First blockout</figcaption></figure>
+<figure><a href="Detail-Rear-quarter.jpg"><img src="Detail-Rear-quarter.jpg" width="1080" height="660" alt="Detailed Scrap APC, Rear three-quarter"></a><figcaption>Detailed pass</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Elevated roof and access</h2>
+<div class="pair">
+<figure><a href="Blockout-Roof.jpg"><img src="Blockout-Roof.jpg" width="1080" height="660" alt="Blockout, Elevated roof and access"></a><figcaption>First blockout</figcaption></figure>
+<figure><a href="Detail-Roof.jpg"><img src="Detail-Roof.jpg" width="1080" height="660" alt="Detailed Scrap APC, Elevated roof and access"></a><figcaption>Detailed pass</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Origins references</h2>
+<p>The wiki image and community video previews are bundled for visual comparison. Video frame times, full repair state and any reinforcement stage remain unverified.</p>
+<div class="refs">
+<figure><a href="References/orig_en_scrap_apc.jpg"><img src="References/orig_en_scrap_apc.jpg" alt="Cutout showing side wedge and wheel covers"></a><figcaption>Front-side wedge, wheel covers, step and roof hardware. Static wiki image. <a href="https://dayz-origins.fandom.com/wiki/Scrap_APC">DayZ Origins Wiki, Scrap APC</a> · <a href="https://static.wikia.nocookie.net/dayz-origins/images/4/44/Scrap_Apc.png/revision/latest/scale-to-width-down/1280?cb=20130629105718">Image credit</a></figcaption></figure>
+<figure><a href="References/yt_dd2z7jtnybq.jpg"><img src="References/yt_dd2z7jtnybq.jpg" alt="Elevated rear preview on a road"></a><figcaption>Elevated rear view in daylight. Near-side skirts fitted. Wheel condition partly obscured. <a href="https://www.youtube.com/watch?v=dd2Z7jtNybQ">PSyG, Scrap APC – DayZ Origins Episode 02</a></figcaption></figure>
+<figure><a href="References/yt_nnrrweipi38.jpg"><img src="References/yt_nnrrweipi38.jpg" alt="Low preview showing tread and boarding step"></a><figcaption>Low side detail while inventory is open. Exposed tread and step visible. <a href="https://www.youtube.com/watch?v=nNRrWEiPi38">DayZ Origins Scrap APC repair</a></figcaption></figure>
+<figure><a href="References/yt_va5q2opp5as.jpg"><img src="References/yt_va5q2opp5as.jpg" alt="Front wedge partly visible at a doorway"></a><figcaption>Front body and round lamps partly visible in daylight. <a href="https://www.youtube.com/watch?v=Va5q2OPp5as">DayZ Origins – APC Acquisition!</a></figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Open geometry questions</h2>
+<p>The original axle and tire dimensions, sight lines, access leaf and opening shapes, and cabin capacity need clearer footage. The raised lid, rear leaf and minimal interior are provisional study geometry.</p>
+</section>
+</main></body></html>
