@@ -55,10 +55,12 @@ def tub_shell(builder):
     builder.face(rings[-1],"Basin",False)
 
 
-def tub(builder):
+def tub(builder,drum_scale=1.0):
     tub_part=temp_object("Tub shell",tub_shell)
+    opening_radius=.185*drum_scale+.006
     opening=temp_object("Rear storage cutout",lambda b:
-                       b.lathe((0,-1.850,DRUM_Z),Y,[(.191,-.255),(.191,.282)],"Rust",48))
+                       b.lathe((0,-1.850,DRUM_Z),Y,
+                               [(opening_radius,-.280),(opening_radius,.310)],"Rust",48))
     cut(tub_part,opening)
     builder.absorb(bake(tub_part))
     builder.lathe((.177,-.474,.601),Z,[(0,.002),(.030,.002),(.036,.008),(.032,.014),(0,.011)],"Alloy",24)
@@ -186,17 +188,29 @@ def hose(builder):
         builder.tube(a,b,.035,"Alloy",18)
 
 
-def storage_drum(builder):
-    builder.lathe((0,-1.837,DRUM_Z),Y,[(0,-.206),(.146,-.206),(.176,-.186),
-                  (.182,-.159),(.182,.227),(.175,.255),(.150,.263),(0,.263)],"Red",48)
-    for y in (-2.013,-1.608):
-        builder.lathe((0,y,DRUM_Z),Y,[(.175,-.016),(.184,-.014),(.185,.014),(.175,.017)],
+def storage_drum(builder,drum_scale=1.0):
+    center_y=-1.837
+    depth_scale=1+.45*(drum_scale-1)
+    profile=[(0,-.206),(.146,-.206),(.176,-.186),(.182,-.159),
+             (.182,.227),(.175,.255),(.150,.263),(0,.263)]
+    builder.lathe((0,center_y,DRUM_Z),Y,
+                  [(r*drum_scale,y*depth_scale) for r,y in profile],"Red",48)
+    for offset in (-.176,.229):
+        y=center_y+offset*depth_scale
+        builder.lathe((0,y,DRUM_Z),Y,
+                      [(r*drum_scale,h) for r,h in
+                       [(.175,-.016),(.184,-.014),(.185,.014),(.175,.017)]],
                       "Rust",48,True,False,False)
-    builder.disc((0,-2.047,DRUM_Z),Y,.128,.018,"Red",36,rim_material="Rust")
-    builder.bent([(-.047,-2.058,.946),(-.047,-2.084,.965),
-                  (.047,-2.084,.965),(.047,-2.058,.946)],.009,"Engine",.012,8)
+    lid_y=center_y-.210*depth_scale
+    builder.disc((0,lid_y,DRUM_Z),Y,.128*drum_scale,.018,"Red",36,rim_material="Rust")
+    handle_width=.047*drum_scale
+    builder.bent([(-handle_width,lid_y-.011,.946),(-handle_width,lid_y-.037,.965),
+                  (handle_width,lid_y-.037,.965),(handle_width,lid_y-.011,.946)],
+                 .009,"Engine",.012,8)
+    cradle_height=.794-.122*(drum_scale-1)
     for x in (-.137,.137):
-        builder.bent([(x,-1.739,.469),(x,-1.797,.775),(x,-1.946,.794)],.014,"FrameGrey",.024,10)
+        builder.bent([(x,-1.739,.469),(x,-1.797,cradle_height-.019),(x,-1.946,cradle_height)],
+                     .014,"FrameGrey",.024,10)
 
 
 def road_wheel(builder,rear):
@@ -259,14 +273,15 @@ def controls(studio,group,weighted):
     return obj
 
 
-def make_model(scene,studio,mat):
+def make_model(scene,mat,drum_scale):
     group=bpy.data.collections.new("Bathmobile | Reference proportions")
     scene.collection.children.link(group)
     dims={"scale":SCALE}
     components=(
-        ("Tub and drain",tub),("Frame and suspension",frame),("Seat and fittings",cabin),
+        ("Tub and drain",lambda builder:tub(builder,drum_scale)),
+        ("Frame and suspension",frame),("Seat and fittings",cabin),
         ("Exposed engine and headers",powertrain),("Tall radiator",radiator),
-        ("Ribbed conduit",hose),("Recessed storage drum",storage_drum),
+        ("Ribbed conduit",hose),("Recessed storage drum",lambda builder:storage_drum(builder,drum_scale)),
     )
     for name,fn in components:
         mesh=bpy.data.meshes.new(name)
@@ -337,7 +352,7 @@ def add_camera(name,location,target,lens):
     return camera
 
 
-def build(repo,studio_file,rig_file,output,render):
+def build(repo,studio_file,rig_file,output,render,drum_scale=1.0,rear_only=False):
     base=repo/"tools/blender/studies/bathmobile"
     tools=repo/"tools/blender"
     sys.path[:0]=[str(base),str(tools),str(tools/"studies/buggy")]
@@ -356,7 +371,7 @@ def build(repo,studio_file,rig_file,output,render):
     previous=bpy.data.collections["Refit Bathmobile"]
     original=bpy.data.collections["Original Bathmobile"]
     mat=bpy.data.materials["ASH_Bathmobile_Enamel"]
-    model=make_model(scene,previous,mat)
+    model=make_model(scene,mat,drum_scale)
     controls(previous,model,weighted)
     bpy.data.objects.remove(weighted,do_unlink=True)
     bpy.data.meshes.remove(weights)
@@ -372,7 +387,7 @@ def build(repo,studio_file,rig_file,output,render):
     }
     cameras["Profile"].data.type="ORTHO"
     cameras["Profile"].data.ortho_scale=5.13
-    scene.camera=cameras["Low-side"]
+    scene.camera=cameras["Rear-quarter" if rear_only else "Low-side"]
     scene.render.filepath="//"
     scene.cycles.samples=16
     for group in (original,previous):
@@ -385,7 +400,12 @@ def build(repo,studio_file,rig_file,output,render):
     bpy.ops.export_scene.fbx(filepath=str(output/"Bathmobile-Proportions.fbx"),use_selection=True,
                              object_types={"MESH"},bake_anim=False,mesh_smooth_type="FACE",
                              path_mode="COPY",embed_textures=True)
-    if render:
+    if rear_only:
+        for name in ("Rear-quarter","Low-side"):
+            scene.camera=cameras[name]
+            scene.render.filepath=str(output/f"Revised-{name}.jpg")
+            bpy.ops.render.render(write_still=True)
+    elif render:
         for group,other,label in ((model,previous,"Revised"),(previous,model,"Prior")):
             group.hide_render=group.hide_viewport=False
             other.hide_render=other.hide_viewport=True
@@ -400,5 +420,8 @@ if __name__=="__main__":
     for name in ("repo","studio_file","rig_file","output"):
         parser.add_argument(name,type=Path)
     parser.add_argument("--render",action="store_true")
+    parser.add_argument("--drum-scale",type=float,default=1.0)
+    parser.add_argument("--rear-only",action="store_true")
     args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
-    build(args.repo.resolve(),args.studio_file.resolve(),args.rig_file.resolve(),args.output.resolve(),args.render)
+    build(args.repo.resolve(),args.studio_file.resolve(),args.rig_file.resolve(),args.output.resolve(),args.render,
+          args.drum_scale,args.rear_only)
