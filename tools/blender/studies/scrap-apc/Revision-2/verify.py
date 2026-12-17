@@ -76,6 +76,9 @@ for x in (.56,.76,1.00,1.18):
         assert not any(t.ray_cast(Vector((x,y,3)),Vector((0,0,-1)),1.08)[0] is not None
                        for t in roof_parts), (x,y)
 
+raised_lid = tree(source['Roof access lid, raised'])
+assert not any(raised_lid.overlap(tree(source[name])) for name in ('Deck salvage locker','Locker lid','Locker catch'))
+
 rear_leaf = tree(source['Rear access upper leaf'])
 rear_jambs = [tree(part) for name,part in source.items() if name.startswith('Rear access jamb')]
 assert len(rear_jambs) == 2 and not any(rear_leaf.overlap(t) for t in rear_jambs)
@@ -108,7 +111,7 @@ summary = [
     'Meter scale confirmed. Nose points toward -X, up is +Z, all four tires have 0.91 m diameter and a 3.17 m wheelbase.',
     'Overall XYZ bounds (min x/y/z, max x/y/z) in meters: ' + ', '.join(f'{v:.3f}' for v in envelope) + '.',
     'Triangle overlap checks cleared all four tire casings and modeled tread against skirts, skirt crowns, floor, frame rails, side plates, steps and rear wheel tubs.',
-    'Twenty downward clearance rays cleared the roof aperture. The closed rear leaf cleared both jambs.',
+    'Twenty downward clearance rays cleared the roof aperture. The closed rear leaf cleared both jambs and the raised lid cleared the adjacent locker.',
     'Six rays reached the recessed glazing through the revised vision frames.',
     'The preserved blockout matched the four detailed tire bounds. The revised envelope matched the first detailed pass within 1 mm.',
     'Static pose only. Rear leaf closed. Driver sight slots use recessed glazing. Swing, steering, suspension, animation and gameplay were not tested.',

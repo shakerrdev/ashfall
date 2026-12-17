@@ -202,7 +202,9 @@ def model(detail):
     box('Cargo roof right rail',(1.18,-.72,2.064),(1.55,.35,.06),steel)
     box('Cargo roof rear bridge',(1.74,0,2.064),(.43,1.16,.06),red)
     box('Roof access lid, raised',(1.48,0,2.36),(.66,1.04,.057),steel,.015,1.23)
-    box('Deck salvage locker', (1.68,.56,2.22),(.63,.49,.25),green)
+    locker_y = .695 if detail else .56
+    locker_width = .31 if detail else .49
+    box('Deck salvage locker',(1.68,locker_y,2.22),(.63,locker_width,.25),green)
     plate('Rear access upper leaf',[(1.96,-.66,2.044),(1.96,.66,2.044),(2.542,.66,1.29),(2.542,-.66,1.29)],(-.044,0,-.015),red)
     for side in (-1,1):
         plate('Rear access jamb',[(1.96,side*.68,2.044),(1.96,side*.895,2.044),(2.56,side*.895,1.27),
@@ -260,8 +262,8 @@ def model(detail):
         bpy.context.object.name = 'Steering wheel'
         bpy.context.object.data.materials.append(rubber)
         rod('Steering crossbar',(-.78,.26,1.38),(-.78,.58,1.38),.017,dark)
-        box('Locker lid',(1.68,.56,2.359),(.65,.50,.037),green)
-        box('Locker catch',(1.35,.56,2.29),(.035,.089,.092),grey)
+        box('Locker lid',(1.68,locker_y,2.359),(.65,locker_width+.01,.037),green)
+        box('Locker catch',(1.35,locker_y,2.29),(.035,.089,.092),grey)
         rod('Rear access pull',(2.465,-.16,1.499),(2.465,.16,1.499),.021,grey)
         for i in (-1,1):
             rod('Rear pull standoff',(2.405,i*.16,1.49),(2.465,i*.16,1.499),.020,grey)

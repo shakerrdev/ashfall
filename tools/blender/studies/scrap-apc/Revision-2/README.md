@@ -5,6 +5,7 @@ The revised mesh retains the period-inspired silhouette and the first pass's
 coarser plate oxidation, finer pitting and muted patches of old paint.
 The visual opening details include inset smoked glazing, separate surround
 pieces, exterior grab bars, internal cargo framing and rear wheel tubs.
+The narrowed roof locker sits outboard of the raised access lid.
 The cab includes a small gauge shelf and floor shifter. These fittings are
 Ashfall interpretations. The archived Origins previews leave access layout,
 build state, and seating capacity provisional.
