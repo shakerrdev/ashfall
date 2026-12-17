@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathmobile proportions | Ashfall</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #171d20; color: #e8ebea; }
+  body { margin: 0 auto; max-width: 90rem; padding: 2rem clamp(1rem, 3vw, 3rem) 4rem; }
+  h1 { font-size: clamp(2.4rem, 7vw, 4.7rem); margin: 0; letter-spacing: -.05em; }
+  h2 { font-size: 1.3rem; margin-top: 2.3rem; }
+  p, figcaption { color: #bbc6c7; line-height: 1.55; }
+  p { max-width: 76ch; }
+  a { color: #eed29b; }
+  nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); gap: .75rem; }
+  .archive { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: .75rem; }
+  figure { margin: 0; }
+  figcaption { font-size: .9rem; padding: .5rem 0; }
+  img { display: block; width: 100%; height: auto; border-radius: .35rem; background: #343e45; }
+  .video-frame { display: block; overflow: hidden; aspect-ratio: 16 / 9; position: relative; border-radius: .35rem; }
+  .video-frame img { position: absolute; width: 160%; max-width: none; left: -30%; top: -50%; }
+  .video-frame.daylight img { width: 285%; left: -85%; top: -168%; }
+  .video-frame.rear img { width: 270%; left: -79%; top: -240%; }
+</style>
+<main>
+  <h1>Bathmobile proportions</h1>
+  <p>The Bathmobile now has a slimmer tub, a shorter wheelbase, a taller radiator and a staggered tire size. The rear drum passes through a cutout behind the seat, a visual interpretation of the original storage.</p>
+  <nav aria-label="Bathmobile model files">
+    <a href="Bathmobile-Proportions.blend">Editable Blender study</a>
+    <a href="Bathmobile-Proportions.fbx">Static FBX mesh</a>
+  </nav>
+  <section>
+    <h2>Matched low side</h2>
+    <div class="pair">
+      <figure><a href="Prior-Low-side.jpg"><img src="Prior-Low-side.jpg" width="1200" height="750" alt="The prior Ashfall refit with equal-sized tires and a broad tub"></a><figcaption>Previous refit</figcaption></figure>
+      <figure><a href="Revised-Low-side.jpg"><img src="Revised-Low-side.jpg" width="1200" height="750" alt="Revised silhouette with tall rear tires and the tub cut around the storage drum"></a><figcaption>Reference proportions</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>Rear tires mounted in Origins</h2>
+    <p>The daylight chase shows the Bathmobile driving with a clearly larger rear tire. The race lineup shows the same stagger across multiple cars. The frames support a size difference, with perspective limiting the precision of measurements.</p>
+    <div class="archive">
+      <figure><a class="video-frame daylight" href="References/LouVizz-Chase.jpg"><img src="References/LouVizz-Chase.jpg" width="1280" height="720" alt="Daylight side view of an Origins Bathmobile driving with both visible tires mounted"></a><figcaption>Driving side view. <a href="https://www.youtube.com/watch?v=XmsWnMU9CEs">LouVizz, Bathmobile Chased By Gatlin</a></figcaption></figure>
+      <figure><a class="video-frame" href="References/Fodey-Race.jpg"><img src="References/Fodey-Race.jpg" width="1280" height="720" alt="Three Origins Bathmobiles with rear wheels mounted in a night-vision race lineup"></a><figcaption>Race lineup. <a href="https://www.youtube.com/watch?v=GIRrOs1at8U">Fodey BPD, Bath Mobile Race</a></figcaption></figure>
+      <figure><a class="video-frame rear" href="References/LouVizz-Rear.jpg"><img src="References/LouVizz-Rear.jpg" width="640" height="480" alt="Rear view showing the red drum centered between two installed rear tires"></a><figcaption>Rear tires and centered drum. <a href="https://www.youtube.com/watch?v=XmsWnMU9CEs">LouVizz, Bathmobile Chased By Gatlin</a></figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>Cabin and storage</h2>
+    <div class="pair">
+      <figure><a href="Prior-Rear-quarter.jpg"><img src="Prior-Rear-quarter.jpg" width="1200" height="750" alt="Previous refit with a rectangular can attached to the rear" loading="lazy"></a><figcaption>Previous refit</figcaption></figure>
+      <figure><a href="Revised-Rear-quarter.jpg"><img src="Revised-Rear-quarter.jpg" width="1200" height="750" alt="Revised rear quarter showing the outside lid and the part of the drum recessed into the basin" loading="lazy"></a><figcaption>Recessed storage drum</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>Radiator and tub</h2>
+    <div class="pair">
+      <figure><a href="Prior-Front-quarter.jpg"><img src="Prior-Front-quarter.jpg" width="1200" height="750" alt="Previous front three-quarter view" loading="lazy"></a><figcaption>Previous refit</figcaption></figure>
+      <figure><a href="Revised-Front-quarter.jpg"><img src="Revised-Front-quarter.jpg" width="1200" height="750" alt="Revised front three-quarter view showing the slimmer tub and taller radiator" loading="lazy"></a><figcaption>Reference proportions</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>True profile</h2>
+    <div class="pair">
+      <figure><a href="Prior-Profile.jpg"><img src="Prior-Profile.jpg" width="1200" height="750" alt="Previous model from a true side profile" loading="lazy"></a><figcaption>Previous refit</figcaption></figure>
+      <figure><a href="Revised-Profile.jpg"><img src="Revised-Profile.jpg" width="1200" height="750" alt="Revised model from a true side profile" loading="lazy"></a><figcaption>Reference proportions</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>Additional Origins screenshots</h2>
+    <div class="archive">
+      <figure><a href="References/Origins-Wiki.jpg"><img src="References/Origins-Wiki.jpg" width="1100" height="583" alt="English Origins wiki photograph of the Bathmobile in front of a bus" loading="lazy"></a><figcaption><a href="https://dayz-origins.fandom.com/wiki/Vehicles">Origins wiki</a></figcaption></figure>
+      <figure><a href="References/Origins-2013-Forum.jpg"><img src="References/Origins-2013-Forum.jpg" width="1920" height="1080" alt="April 2013 player screenshot of the Bathmobile beside an industrial yard" loading="lazy"></a><figcaption><a href="https://www.hwupgrade.it/forum/archive/index.php/t-2483659-p-5.html">MrBrillio, April 2013 forum post</a></figcaption></figure>
+      <figure><a href="References/Origins-Japanese-Wiki.jpg"><img src="References/Origins-Japanese-Wiki.jpg" width="772" height="580" alt="Original Bathmobile from the front quarter with the drum visible inside the tub" loading="lazy"></a><figcaption><a href="https://img.atwiki.jp/arma2dayz/attach/369/1298/Bathmobile.jpg">Japanese Origins wiki</a></figcaption></figure>
+    </div>
+  </section>
+</main>
+</html>
