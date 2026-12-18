@@ -27,7 +27,7 @@ What Ashfall still needs to feel like Origins. Built 2026-12-13 by comparing `do
 
 | # | Item | Status | Effort | Source |
 |---|---|---|---|---|
-| 20 | Real house build flow: cement mixer item, blueprints per level, foundation stage, wait for restart, materials per stage into the house inventory, lock stage with 4-6 digit PIN, "Lock House, Close Doors" | partial (kit + build-stage action, no materials) | M-L | [O:Base Building] [S:steam-de] |
+| 20 | Real house build flow: cement mixer item, blueprints per level, foundation stage, wait for restart, materials per stage into the house inventory, lock stage with 4-6 digit PIN, "Lock House, Close Doors" | partial (kit, dedicated foundation restart wait, build action, 4-6 digit PIN. Mixer, blueprints, stage materials and automatic door closure still open) | M-L | [O:Base Building] [S:steam-de] |
 | 21 | Building materials: rocks (mining sites), wood piles, cement bags, reinforcing material (has), cinder blocks, limestone/reinforced wood produced by L2 houses, short/long planks, scrap connectors, metal supports, screws, battery, code lock | partial | M | [O:Crafting Building Supplies] [F:en/Building Supplies] |
 | 22 | House storage capacities L1 500/15/5, L2 500/30/10, L3 500/55/15, L4 580/70/16 | missing | M | [O:Base Building] |
 | 23 | L2/L3 houses in game (exported, not seen in game yet), L3 garage extension (stages 5-8), L4 mansion | partial | L | [F:en/Houses] |
@@ -68,7 +68,7 @@ What Ashfall still needs to feel like Origins. Built 2026-12-13 by comparing `do
 | 61 | Spawn selection with PvP-zone percentages; spawn in base (L4 house/stronghold) | partial (beach spawns) | M | [F:en/Taviana Towns and Cities] [S:steam-de] |
 | 62 | Night zombies kept away by campfires while sleeping (1.5) | missing | M | [W:wikigg] |
 | 63 | Flip overturned vehicles (more players for bigger vehicles), salvage parts from wrecks (1.7) | missing | M | [W:wikigg] |
-| 64 | Day/night: full 24 h cycle every 4 h with matching 4 h restarts | partial (x4 day, x8 night) | S | [O:New to Origins] [W:wikigg] |
+| 64 | Day/night: full 24 h cycle every 4 h with matching 4 h restarts | 6x day and night implemented. Set restartEveryHours to 4 with a host relauncher. Runtime verification pending | S | [O:New to Origins] [W:wikigg] |
 
 ## Already matching Origins (for reference)
 

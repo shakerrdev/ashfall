@@ -11,6 +11,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 	protected ref array<ASH_HouseLockComponent> m_aHouses = {};
 	protected ref array<ASH_HouseLockComponent> m_aRemoving = {};
 	protected bool m_bLoaded;
+	protected bool m_bWaitForRestart;
 	protected ResourceName m_sAdoptPrefab;
 	protected IEntity m_Adopted;
 
@@ -40,6 +41,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		if (!Replication.IsServer())
 			return;
 
+		m_bWaitForRestart = ASH_ServerSettings.GetBool("houseWaitForRestart", true) && RplSession.Mode() == RplMode.Dedicated;
 		GetGame().GetCallqueue().CallLater(Load, 2000, false);
 		GetGame().GetCallqueue().CallLater(Save, 300000, true);
 		GetGame().GetCallqueue().CallLater(RemoveAbandoned, 3600000, true);
@@ -102,7 +104,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		if (!house)
 			return;
 
-		house.Setup(snapshot.m_sOwner, snapshot.m_sCode, snapshot.m_aAllowed, snapshot.m_bLocked);
+		house.Setup(snapshot.m_sOwner, snapshot.m_sCode, snapshot.m_aAllowed, snapshot.m_bLocked, snapshot.m_bWaitingForRestart);
 		house.SetLastUse(snapshot.m_iLastUse);
 		Register(house);
 		Save();
@@ -171,7 +173,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 
 	bool BuildNextStage(ASH_HouseLockComponent house, IEntity user)
 	{
-		if (!house || house.GetNextStage().IsEmpty())
+		if (!house || house.IsWaitingForRestart() || house.GetNextStage().IsEmpty())
 			return false;
 
 		IEntity old = house.GetOwner();
@@ -431,11 +433,14 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		}
 
 		string code = RandomCode();
-		house.Setup(identity, code, null, true);
+		bool waitForRestart = m_bWaitForRestart && !force && house.GetStage() == 1 && !house.GetNextStage().IsEmpty();
+		house.Setup(identity, code, null, true, waitForRestart);
 		Register(house);
 		Save();
 
-		if (stats)
+		if (stats && waitForRestart)
+			stats.ShowMessage("Foundation placed", string.Format("Your door code is %1. Build stage 2 after the next server restart.", code));
+		else if (stats)
 			stats.ShowMessage("House built", string.Format("Your door code is %1. Anyone who enters it can open the doors. Look at the house to lock, unlock, show or change the code.", code));
 
 		return true;
@@ -649,6 +654,7 @@ class ASH_HouseSnapshot
 	string m_sCode;
 	ref array<string> m_aAllowed = {};
 	bool m_bLocked;
+	bool m_bWaitingForRestart;
 	int m_iLastUse;
 
 	static ASH_HouseSnapshot Take(ASH_HouseLockComponent house)
@@ -665,6 +671,7 @@ class ASH_HouseSnapshot
 		snapshot.m_sCode = house.GetCode();
 		snapshot.m_aAllowed.InsertAll(house.GetAllowedIdentities());
 		snapshot.m_bLocked = house.IsLocked();
+		snapshot.m_bWaitingForRestart = house.IsWaitingForRestart();
 		snapshot.m_iLastUse = house.GetLastUse();
 		return snapshot;
 	}

@@ -118,6 +118,21 @@ class ASH_ShowCodeAction : ASH_HouseAction
 
 class ASH_BuildStageAction : ASH_HouseAction
 {
+	override bool CanBePerformedScript(IEntity user)
+	{
+		ASH_HouseLockComponent lock = GetLock();
+		if (!lock)
+			return false;
+
+		if (lock.IsWaitingForRestart())
+		{
+			SetCannotPerformReason("Wait for the next server restart");
+			return false;
+		}
+
+		return super.CanBePerformedScript(user);
+	}
+
 	override bool CanBeShownScript(IEntity user)
 	{
 		ASH_HouseLockComponent lock = GetLock();
@@ -143,6 +158,12 @@ class ASH_BuildStageAction : ASH_HouseAction
 		ASH_HouseManagerComponent manager = ASH_HouseManagerComponent.GetInstance();
 		if (!lock || !manager || !lock.IsAllowed(GetPlayerId(pUserEntity)))
 			return;
+
+		if (lock.IsWaitingForRestart())
+		{
+			Tell(pUserEntity, "Foundation", "Build after the next server restart.");
+			return;
+		}
 
 		int stage = lock.GetStage() + 1;
 		int count = lock.GetStageCount();

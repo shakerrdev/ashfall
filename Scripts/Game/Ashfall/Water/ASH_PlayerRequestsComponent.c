@@ -181,15 +181,18 @@ class ASH_PlayerRequestsComponent : ScriptComponent
 
 		int playerId = controller.GetPlayerId();
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if (!IsValidHouseCode(code))
+		{
+			if (stats)
+				stats.ShowMessage("Door code", "Use 4 to 6 digits.");
+
+			return;
+		}
+
 		if (change)
 		{
-			if (!lock.IsOwner(playerId) || !IsFourDigits(code))
-			{
-				if (stats)
-					stats.ShowMessage("Door code", "Use four digits.");
-
+			if (!lock.IsOwner(playerId))
 				return;
-			}
 
 			lock.SetCode(code);
 			if (stats)
@@ -213,12 +216,12 @@ class ASH_PlayerRequestsComponent : ScriptComponent
 			manager.Save();
 	}
 
-	protected static bool IsFourDigits(string code)
+	static bool IsValidHouseCode(string code)
 	{
-		if (code.Length() != 4)
+		if (code.Length() < 4 || code.Length() > 6)
 			return false;
 
-		for (int i = 0; i < 4; i++)
+		for (int i = 0; i < code.Length(); i++)
 		{
 			if (!"0123456789".Contains(code.Get(i)))
 				return false;

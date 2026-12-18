@@ -24,6 +24,15 @@ class ASH_HouseLockComponent : ScriptComponent
 	[RplProp()]
 	protected bool m_bLocked = true;
 
+	// Session only. Rebuilds carry this flag, loading houses.json clears it.
+	[RplProp()]
+	protected bool m_bWaitingForRestart;
+
+	bool IsWaitingForRestart()
+	{
+		return m_bWaitingForRestart;
+	}
+
 	[RplProp()]
 	protected int m_iOwnerId;
 
@@ -181,8 +190,9 @@ class ASH_HouseLockComponent : ScriptComponent
 		return m_aAllowedIdentities;
 	}
 
-	void Setup(string owner, string code, array<string> allowed, bool locked)
+	void Setup(string owner, string code, array<string> allowed, bool locked, bool waitingForRestart = false)
 	{
+		m_bWaitingForRestart = waitingForRestart;
 		m_sOwner = owner;
 		m_sCode = code;
 		m_aAllowedIdentities.Clear();

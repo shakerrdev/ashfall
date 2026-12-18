@@ -23,8 +23,8 @@ SCR_BaseGameMode GameMode_Ashfall : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/Ga
    m_bRandomStartingDaytimeRange 1
    m_iRangeHoursStart 6
    m_iRangeHoursEnd 17
-   m_fDayTimeAcceleration 4
-   m_fNightTimeAcceleration 8
+   m_fDayTimeAcceleration 6
+   m_fNightTimeAcceleration 6
    m_bRandomStartingWeather 1
    m_bRandomWeatherChanges 1
   }

@@ -107,6 +107,7 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "zombieKnockoutEnabled": 1,
  "zombieKnockoutBloodBelow": 9000,
  "zombieKnockoutChance": 0.15,
+ "houseWaitForRestart": 1,
  "houseAbandonDays": 14,
  "houseTownDistance": 150,
  "houseTownMinBuildings": 8,
@@ -153,6 +154,10 @@ Origins-style diseases can each be turned off or tuned:
 
 Zombies can knock you out (`zombieKnockout*`): below `zombieKnockoutBloodBelow` blood each hit has a `zombieKnockoutChance` chance. This only works if the game mode allows unconsciousness.
 
+On dedicated servers, new kit foundations must wait for the next server restart before stage 2. Reconnecting does not count. Set `houseWaitForRestart` to 0 for immediate building, especially if your server runs continuously. Local play, forced admin placement and later stages skip the wait.
+
+Owners can change the initial four-digit door code to any 4 to 6 digits. Leading zeros count. Guests must enter the new code again.
+
 `houseAbandonDays` removes a player house nobody has opened or locked for that many days (checked at start and every hour). 0 keeps houses forever.
 
 ### Houses, fuel and restraint
@@ -167,6 +172,8 @@ Zombies can knock you out (`zombieKnockout*`): below `zombieKnockoutBloodBelow` 
 `spawnExtraItems` is a comma-separated list of prefabs every fresh spawn also gets, for example `{13772C903CB5E4F7}Prefabs/Items/Equipment/Maps/Map_Paper_01/PaperMap_01_folded.et`.
 
 Humanity, lives and longest life are also kept in `profile/Ashfall/players.json` (every 5 minutes and when a player leaves), so they survive restarts even without native persistence. Set `saveHumanityFile` to 0 to turn this off.
+
+Arland runs at 6x throughout the day and night. One full day takes four real hours from the randomized starting time. To match restarts to that cycle, configure your host to relaunch the server on exit, then set `restartEveryHours` to 4. Each launch rolls a new starting time.
 
 `restartEveryHours` (dedicated servers only, 0 = off) warns players 30, 15, 5 and 1 minutes ahead and then shuts the server down. Run the server under a tool that starts it again (a service, a scheduled task or your host's panel).
 

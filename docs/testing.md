@@ -89,6 +89,13 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 - [ ] Charcoal and purification tablets appear in houses and hospitals
 - [ ] Set `houseAbandonDays` to 0.0001, restart: houses not opened since are removed and logged; opening or locking a house resets its timer
 
+## House progression and time (2026-12-18)
+
+- [ ] On dedicated with houseWaitForRestart enabled, place a kit. Confirm the PIN and wait hint. Owner and authorized guest cannot build stage 2, including after reconnect or a same-session house rebuild.
+- [ ] Restart with the same profile. Confirm stage 2 works, retaining the PIN and guest access. Repeat with the wait disabled, local play and forced admin placement to check immediate building.
+- [ ] Change a four-digit PIN to 00123 then 001234. Guests must re-enter it each time. Verify after restart. Reject three or seven digits, spaces and letters. Guests cannot change the PIN.
+- [ ] Check that ten real minutes advance the clock one hour in daylight and again at night. With restartEveryHours set to 4 and a relauncher, verify the 30, 15, 5 and 1 minute warnings and one shutdown after four hours. With 0, verify no scheduled shutdown.
+
 ## Remaining quick wins (2026-12-14)
 
 - [ ] Status line always shows SURVIVOR, HERO with one * per level, or BANDIT with one x per level
