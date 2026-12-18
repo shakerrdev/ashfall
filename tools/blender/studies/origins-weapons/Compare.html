@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashfall • Arma 2 weapon studies</title>
+<style>
+*{box-sizing:border-box}body{max-width:1320px;margin:auto;padding:2vw 4vw;background:#111719;color:#eef1eb;font:15px/1.5 system-ui}header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}small{font:12px monospace;letter-spacing:.15em;color:#e5c992;text-transform:uppercase}h1{font-size:clamp(34px,4vw,60px);letter-spacing:-.05em;line-height:1;margin:14px 0}a{color:#e5c992;text-underline-offset:4px}button{background:none;border:1px solid #53605e;color:inherit;padding:8px 14px;cursor:pointer;border-radius:4px;font:inherit}button[aria-pressed=true]{background:#e5c992;color:#131818}nav{margin:14px 0}main{position:relative;background:#546370;cursor:ew-resize;touch-action:pan-y}img{width:100%;display:block}#top{position:absolute;inset:0;clip-path:inset(0 60% 0 0)}#bar{position:absolute;top:0;bottom:0;left:40%;border-left:2px solid #ffebad}input{width:100%;accent-color:#e5c992;cursor:ew-resize;margin:12px 0}p,footer{color:#b0bebc}footer{margin-top:32px;border-top:1px solid #44504a;padding-top:20px}#refs img{width:min(380px,100%);background:#dadbd8}#items button{flex:1;font-size:17px;font-weight:600}#caption{flex:1;min-width:220px;padding:1em}#views{flex:1}#info{font:13px monospace;color:#c4cfc5}#links{gap:20px}main img{user-select:none;pointer-events:none}
+</style>
+<header><small>Ashfall &nbsp; / &nbsp; Arma 2 archive &nbsp; / &nbsp; 01–03</small><a href="Provenance.md">Workshop review &amp; source notes</a></header>
+<nav id="items"></nav>
+<header><h1 id="title"></h1><div id="links" class="row"><a id="blend">Blender</a><a id="fbx">FBX</a><a id="base">Baseline scene</a></div></header>
+<header><nav id="views"></nav><span id="info"></span></header>
+<main><img id="rev" alt="Detailed revision"><img id="top" alt="Stock import"><div id="bar"></div></main>
+<input type="range" min="0" max="100" value="40" aria-label="Baseline share of frame" id="slide">
+<header><a id="left">↖ Baseline image</a><div class="row"><button onclick="split(100)">Baseline</button><button onclick="split(50)">Split</button><button onclick="split(0)">Refit</button></div><a id="right">Refit image ↗</a></header>
+<p>Drag across the image to compare. Switch models to keep the current angle. Use the image links for full resolution.</p>
+<div class="row" id="refs"><img id="stock" alt="Original Arma 2 inventory image"><img id="wiki" src="orig_en_ak_107.jpg" alt="Origins reference"><div id="caption"><small id="source"></small><p id="notes"></p></div></div>
+<footer><span>Arma 2 assets © 2013 Bohemia Interactive a.s. · Adapted for Ashfall</span><a href="Arma_Public_License.txt">APL · Noncommercial · Arma only</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const models={
+AK107:['AK-107 Kobra','ak107_kobra','4K body · 2K optic','Look for the sight hood, dial, fastener slots and polymer ribs. The Origins photo shows the opposite side to the inventory view.'],
+BizonSD:['Bizon SD','bizonsd','2K body · 1K sleeve','The curved ribbing, sleeve fluting and stamped cover use separate geometry. The SD silhouette follows the original silenced variant.'],
+CZ550:['CZ 550','huntingrifle','4K × 2K atlas','The walnut stock and metal have separate finishes. Compare the lens reflections, raised focus grip and dial marks in the detail and first-person views.']};
+let model='AK107',view='Front';
+function render(){
+ const [title,icon,info,notes]=models[model],base=model+'/Baseline',ref=model+'/'+model;
+ el('title').textContent=title;el('info').textContent=info;el('notes').textContent=notes;
+ el('blend').href=ref+'.blend';el('base').href=base+'.blend';el('fbx').href=ref+'.fbx';
+ el('left').href=el('top').src=base+'-'+view+'.png';el('right').href=el('rev').src=ref+'-'+view+'.png';
+ el('stock').src='w_'+icon+'_ca.png';el('wiki').style.display=model=='AK107'?'block':'none';
+ el('source').textContent=model=='AK107'?'Arma 2 + Origins':'Arma 2 inventory';
+ for(const id of ['items','views'])for(const t of el(id).children)t.setAttribute('aria-pressed',String(t.value===(id=='items'?model:view)))
+}
+function add(parent,k,label){
+ const b=document.createElement('button');b.value=k;b.textContent=label;el(parent).append(b);
+ b.onclick=()=>{if(parent=='items')model=k;else view=k;render()}
+}
+for(const [k,v] of Object.entries(models))add('items',k,v[0]);
+for(const [k,v] of Object.entries({Profile:'Profile',Front:'Front ¾',Rear:'Rear ¾',Player:'First person',Detail:'Detail'}))add('views',k,v);
+function split(v){el('slide').value=v;el('top').style.clipPath='inset(0 '+(100-v)+'% 0 0)';el('bar').style.left=v+'%';el('bar').hidden=v==0||v==100}
+el('slide').oninput=e=>split(e.target.value);
+const pane=document.querySelector('main');
+function move(e){const rect=pane.getBoundingClientRect();split(Math.min(100,Math.max(0,100*(e.clientX-rect.left)/rect.width)))}
+pane.onpointerdown=e=>{pane.setPointerCapture(e.pointerId);move(e)};
+pane.onpointermove=e=>{if(pane.hasPointerCapture(e.pointerId))move(e)};
+pane.ondragstart=()=>false;
+render();split(35)
+</script></html>
