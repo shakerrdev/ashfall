@@ -29,6 +29,9 @@ class ASH_LootTables
 	};
 
 	static const ref array<string> INDUSTRIAL = {
+		"2|{C250BFD8FAA5436C}Prefabs/Items/Misc/HydraulicPipe/ASH_HydraulicPipe.et",
+		"3|{03AAD36D680FFDA4}Prefabs/Items/Misc/OldPliers/ASH_OldPliers.et",
+		"3|{6A336993E13702E9}Prefabs/Items/Misc/ScrewdriverSet/ASH_ScrewdriverSet.et",
 		"3|{A04CA91AD9B6DEBA}Prefabs/Items/Food/BakedBeans/ASH_BakedBeans.et",
 		"4|{3BDB7C4383BF6570}Prefabs/Items/Drinks/Soda/ASH_Soda.et",
 		"2|{630FB4AD4A735264}Prefabs/Items/Equipment/Canteens/Canteen_US_01.et",
@@ -88,6 +91,8 @@ class ASH_LootTables
 	};
 
 	static const ref array<string> CRASH = {
+		"3|{FA7FF751F9E178E2}Prefabs/Items/Misc/ComputerChip/ASH_ComputerChip.et",
+		"3|{C250BFD8FAA5436C}Prefabs/Items/Misc/HydraulicPipe/ASH_HydraulicPipe.et",
 		"1|{3C85B3B612827A37}Prefabs/Items/Building/HeroBlueprintL3/ASH_HeroBlueprintL3.et",
 		"1|{16DB1CD906F5FAB5}Prefabs/Items/Building/BanditBlueprintL3/ASH_BanditBlueprintL3.et",
 		"3|{3EB02CDAD5F23C82}Prefabs/Weapons/Rifles/SVD/Rifle_SVD.et|{9CCB46C6EE632C1A}Prefabs/Weapons/Magazines/Magazine_762x54_SVD_10rnd_Sniper.et",
@@ -108,6 +113,8 @@ class ASH_LootTables
 	};
 
 	static const ref array<string> MILITARY = {
+		"1|{FFF6316E0AC2B9C8}Prefabs/Items/Misc/LockerDecoder/ASH_LockerDecoder.et",
+		"1|{FA7FF751F9E178E2}Prefabs/Items/Misc/ComputerChip/ASH_ComputerChip.et",
 		"3|{558117556F3880A8}Prefabs/Weapons/Attachments/Bayonets/Bayonet_M9.et",
 		"3|{98C79F5FAE12F9B6}Prefabs/Weapons/Attachments/Bayonets/Bayonet_6Kh4.et",
 		"2|{73950FBA2D7DB5C5}Prefabs/Items/Equipment/Radios/Radio_ANPRC68.et",

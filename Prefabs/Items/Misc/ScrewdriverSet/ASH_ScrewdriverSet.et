@@ -1,0 +1,28 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "5EB2636431F31968"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Screwdriver Set"
+     Description "Reusable tools for vehicle locker installation."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 18 6 10
+     ItemVolume 1080
+     Weight 0.5
+    }
+   }
+  }
+  MeshObject "{1159365A6A0E7100}" {
+   Object "{DBEAA3CD4B3B08DF}Assets/Props/Industrial/ToolBox_01/ToolBox_01.xob"
+  }
+  RigidBody "{9009662C543B23D3}" {
+   Mass 0.5
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+ }
+}

@@ -11,4 +11,4 @@ With loot enabled the server tries up to 25 sites 20 seconds after mode start. E
 3. On a stocked box try a full pack first, then race two searches with free space. Expect exactly one circuit. Reconnect and verify the box stays empty and the radio still sounds.
 4. Save and restart. Check for duplicate props, new independent stock rolls and retained personal inventory. Verify disabling loot prevents placement on the next start.
 
-The circuit uses a pouch model. Vehicle lock installation is tracked separately in roadmap item 28.
+The circuit uses a pouch model. Use a circuit to [install a vehicle locker](vehicle-locks.md).

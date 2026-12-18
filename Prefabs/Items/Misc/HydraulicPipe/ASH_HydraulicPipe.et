@@ -1,0 +1,28 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "15214EFFA35DC2AA"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Hydraulic Pipe"
+     Description "Helicopter locker part. Three required."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 18 6 10
+     ItemVolume 1080
+     Weight 0.5
+    }
+   }
+  }
+  MeshObject "{A049330FC494296A}" {
+   Object "{E20A38B86EF7369B}Assets/Props/Naval/FishingGear_01/FishingRope_01.xob"
+  }
+  RigidBody "{BFCD7225C49E923F}" {
+   Mass 0.5
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+ }
+}

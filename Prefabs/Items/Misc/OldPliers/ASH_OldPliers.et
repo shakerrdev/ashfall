@@ -1,0 +1,28 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "71DD2453D394DF81"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Old Pliers"
+     Description "Reusable vehicle locker installation tool."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 18 6 10
+     ItemVolume 1080
+     Weight 0.5
+    }
+   }
+  }
+  MeshObject "{3216FD3AB8BF3BFF}" {
+   Object "{8FDEE3196C8B75AB}Assets/Items/Equipment/Kits/RepairKit_01/RepairKit_01_wrench.xob"
+  }
+  RigidBody "{B9A41967FB50780F}" {
+   Mass 0.5
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+ }
+}

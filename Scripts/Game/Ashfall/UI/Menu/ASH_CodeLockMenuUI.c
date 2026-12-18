@@ -30,7 +30,13 @@ class ASH_CodeLockMenuUI : ChimeraMenuBase
 		TextWidget title = TextWidget.Cast(root.FindAnyWidget("Title"));
 		if (title)
 		{
-			if (s_iSafeOperation == ASH_Safe.PLACE)
+			if (s_iSafeOperation == ASH_VehicleLockComponent.INSTALL)
+				title.SetText("INSTALL VEHICLE LOCKER");
+			else if (s_iSafeOperation == ASH_VehicleLockComponent.LOCK)
+				title.SetText("LOCK VEHICLE");
+			else if (s_iSafeOperation == ASH_VehicleLockComponent.UNLOCK)
+				title.SetText("UNLOCK VEHICLE");
+			else if (s_iSafeOperation == ASH_Safe.PLACE)
 				title.SetText("SET PIN AND BURY SAFE");
 			else if (s_iSafeOperation == ASH_Safe.DIG)
 				title.SetText("DIG UP SAFE");
@@ -47,7 +53,11 @@ class ASH_CodeLockMenuUI : ChimeraMenuBase
 		TextWidget hint = TextWidget.Cast(root.FindAnyWidget("Hint"));
 		if (hint)
 		{
-			if (s_iSafeOperation == ASH_Safe.PLACE || s_iSafeOperation == ASH_Safe.CHANGE)
+			if (s_iSafeOperation == ASH_VehicleLockComponent.INSTALL)
+				hint.SetText("Choose 4 to 6 digits. Installation locks the vehicle.");
+			else if (s_iSafeOperation == ASH_VehicleLockComponent.LOCK || s_iSafeOperation == ASH_VehicleLockComponent.UNLOCK)
+				hint.SetText("Enter the 4 to 6 digit vehicle PIN.   Esc closes");
+			else if (s_iSafeOperation == ASH_Safe.PLACE || s_iSafeOperation == ASH_Safe.CHANGE)
 				hint.SetText("Choose 4 to 6 digits. Remember the PIN to dig up this safe.");
 			else if (s_iSafeOperation != 0)
 				hint.SetText("Enter the safe PIN. You need a camp shovel.   Esc closes");
@@ -72,7 +82,11 @@ class ASH_CodeLockMenuUI : ChimeraMenuBase
 		SCR_ButtonTextComponent button = SCR_ButtonTextComponent.FindButtonTextComponent(buttonRoot);
 		if (button)
 		{
-			if (s_iSafeOperation == ASH_Safe.PLACE || s_iSafeOperation == ASH_Safe.BURY)
+			if (s_iSafeOperation == ASH_VehicleLockComponent.INSTALL)
+				button.SetText("Install");
+			else if (s_iSafeOperation == ASH_VehicleLockComponent.LOCK)
+				button.SetText("Lock");
+			else if (s_iSafeOperation == ASH_Safe.PLACE || s_iSafeOperation == ASH_Safe.BURY)
 				button.SetText("Bury");
 			else if (s_iSafeOperation == ASH_Safe.DIG)
 				button.SetText("Dig up");

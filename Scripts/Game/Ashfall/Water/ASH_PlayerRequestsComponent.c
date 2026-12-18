@@ -177,6 +177,15 @@ class ASH_PlayerRequestsComponent : ScriptComponent
 		IEntity building = rpl.GetEntity();
 		int playerId = controller.GetPlayerId();
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if (safeOperation >= ASH_VehicleLockComponent.INSTALL && safeOperation <= ASH_VehicleLockComponent.UNLOCK)
+		{
+			ASH_VehicleLockComponent locker = ASH_VehicleLockComponent.Find(building);
+			if (locker && stats && building == locker.GetOwner())
+				stats.ShowMessage("Vehicle locker", locker.Submit(character, code, safeOperation));
+
+			return;
+		}
+
 		if (safeOperation != 0)
 		{
 			string result = ASH_Safe.Submit(building, character, code, safeOperation);

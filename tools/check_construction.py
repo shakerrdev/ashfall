@@ -47,6 +47,24 @@ def main():
     scripts = ROOT / "Scripts/Game/Ashfall"
     loot = (scripts / "Loot/ASH_LootTables.c").read_text()
     catalog = (scripts / "Admin/ASH_ItemCatalog.c").read_text()
+    locker = (scripts / "Vehicles/ASH_VehicleLockComponent.c").read_text()
+    wheeled = resolve("{62F416029692CE40}Prefabs/Vehicles/Core/Wheeled_Base.et")
+    for action in ("ASH_VehicleLockComponent", "ASH_VehiclePinAction", "ASH_DecodeVehicleAction"):
+        assert wheeled.count(action) == 1
+    car = ROOT / "Configs/Systems/Persistence/Configuration/Vehicle/Car.conf"
+    assert "ASH_VehicleLockComponentSerializer" in car.read_text()
+    assert field(car.with_suffix(".conf.meta").read_text(), "Name") == "{1F9D595A322F3843}" + car.relative_to(ROOT).as_posix()
+    heli = resolve("{CBD8C2393BE87581}Prefabs/Vehicles/Core/Helicopter_Base.et")
+    assert "m_bAircraft 1" in heli and "m_bAircraft" not in wheeled
+    assert "ASH_DecodeVehicleAction" in heli and "ASH_VehiclePinAction" in heli
+    air = car.with_name("Helicopter.conf")
+    assert "ASH_VehicleLockComponentSerializer" in air.read_text()
+    assert field(air.with_suffix(".conf.meta").read_text(), "Name") == "{1A0E198E0E9444E9}" + air.relative_to(ROOT).as_posix()
+    parts = dict(re.findall(r'ResourceName (\w+) = "([^"]+)"', locker))
+    assert set(parts) == {"DECODER", "PLIERS", "DRIVERS", "KEYPAD", "PIPE", "CHIP"}
+    for resource in parts.values():
+        assert resolve(resource) and resource in catalog and resource in loot
+    print("Validated vehicle locker actions, serializer registration and supply sources.")
     from gen_items import ITEMS, prefab as generate_item
     tester = next(i for i in ITEMS if i["id"] == "IllnessTester")
     resource = re.search(r'Illness Tester\|([^"]+)', catalog)[1]

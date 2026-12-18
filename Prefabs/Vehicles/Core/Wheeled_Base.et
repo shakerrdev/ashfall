@@ -1,0 +1,40 @@
+Vehicle {
+ ID "BBCBA43A9778AE21"
+ components {
+  ASH_VehicleLockComponent "{C782A42EAF674011}" {
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{C782A42EAF674012}" {
+     ContextName "ash_locker"
+     Position PointInfo "{C782A42EAF674013}" {
+      Offset 0 1 0
+     }
+     Radius 4
+    }
+   }
+   additionalActions {
+    ASH_VehiclePinAction "{C782A42EAF674014}" {
+     ParentContextList {
+      "ash_locker"
+     }
+     UIInfo UIInfo "{C782A42EAF674015}" {
+      Name "Vehicle locker"
+     }
+     VisibilityRange 4
+     Duration 0
+    }
+    ASH_DecodeVehicleAction "{C782A42EAF674016}" {
+     ParentContextList {
+      "ash_locker"
+     }
+     UIInfo UIInfo "{C782A42EAF674017}" {
+      Name "Crack locker"
+     }
+     VisibilityRange 4
+     Duration 10
+    }
+   }
+  }
+ }
+}

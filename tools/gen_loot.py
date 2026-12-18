@@ -18,6 +18,7 @@ TABLES = {
         ("Shotgun HarrySingleShot (mod)", 1, "AmmoBox ShotgunShells Birdshot (mod)"), ("AmmoBox ShotgunShells Birdshot (mod)", 2),
     ],
     "INDUSTRIAL": [
+        ("Hydraulic Pipe", 2), ("Old Pliers", 3), ("Screwdriver Set", 3),
         ("Baked Beans", 3), ("Soda", 4), ("Canteen US 01", 2), ("Firewood", 6), ("Wood Saw", 3), ("ETool ALICE", 3),
         ("Jerrycan 01 item", 4), ("RepairKit 01 wrench", 4), ("Barbed Tape", 2), ("Old Rope", 3), ("Stash Crate", 1), ("Camping Tent", 2), ("Reinforcing Material", 3),
         ("Mining Pick", 3), ("Rock Sack", 2), ("Cement Bag", 5), ("Cinder Blocks", 4), ("Lock Battery", 2), ("Code Lock", 2),
@@ -38,6 +39,7 @@ TABLES = {
         ("Blood Bag", 4), ("Heat Pack", 3),
     ],
     "CRASH": [
+        ("Computer Chip", 3), ("Hydraulic Pipe", 3),
         ("Hero Blueprint L3", 1), ("Bandit Blueprint L3", 1),
         ("Rifle SVD", 3, "Magazine 762x54 SVD 10rnd Sniper"), ("Rifle M21", 3, "Magazine 762x51 M14 20rnd M80"),
         ("MG M249", 2, "Box 556x45 M249 200rnd Ball"), ("Rifle M16A2 4x20", 3, "Magazine 556x45 STANAG 30rnd M855 Ball"),
@@ -47,6 +49,7 @@ TABLES = {
         ("M134 Belt", 1),
     ],
     "MILITARY": [
+        ("Locker Decoder", 1), ("Computer Chip", 1),
         ("Bayonet M9", 3), ("Bayonet 6Kh4", 3),
         ("Radio ANPRC68", 2), ("Radio R148", 2),
         ("Hero Blueprint L2", 1), ("Bandit Blueprint L2", 1),
