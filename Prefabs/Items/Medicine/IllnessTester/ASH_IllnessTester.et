@@ -1,0 +1,46 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "508AB2013EEE1E00"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Illness Tester"
+     Description "Single use. Reports one active illness and the matching treatment."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 10 3 12
+     ItemVolume 360
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{F56B27A635C63113}" {
+     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
+     HandAdditiveRotation 180 -90 0
+     HandAdditiveTranslation 0 0.005 0
+    }
+    CustomAttributes {
+     ItemActionAnimAttributes "{97629D8C25ABD52F}" {
+      AnimationGraphTemplate "{DFFC0A34A77ADCB4}anims/workspaces/player/player_main.agr"
+      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimDuration 3
+      AllowMovementDuringAction 1
+     }
+    }
+   }
+  }
+  MeshObject "{58B085B3867A7FB1}" {
+   Object "{C93586479590F3C6}Assets/Items/Equipment/Accessories/Pouch_Medical_Soviet/Pouch_Medical_Soviet_item.xob"
+  }
+  RigidBody "{C863B3A9434D2B51}" {
+   Mass 0.1
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+  SCR_ConsumableItemComponent "{90768723EB86BCFA}" {
+   m_ConsumableEffect ASH_ConsumableEffect "{509E1573CE5A0907}" {
+    m_bTestsIllness 1
+   }
+  }
+ }
+}

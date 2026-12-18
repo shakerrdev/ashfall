@@ -28,6 +28,8 @@ def effect_block(item, item_id):
             lines.append(f"    {attr} {num(item[key])}")
     if item.get("cures_infection"):
         lines.append("    m_bCuresInfection 1")
+    if item.get("tests_illness"):
+        lines.append("    m_bTestsIllness 1")
     if item.get("cures_poison"):
         lines.append("    m_bCuresPoison 1")
     if "poison_chance" in item:

@@ -119,6 +119,18 @@ ITEMS = [
         "mass": 0.5,
     },
     {
+        "id": "IllnessTester",
+        "folder": "Medicine",
+        "name": "Illness Tester",
+        "description": "Single use. Reports one active illness and the matching treatment.",
+        "tests_illness": True,
+        "mesh": "{C93586479590F3C6}Assets/Items/Equipment/Accessories/Pouch_Medical_Soviet/Pouch_Medical_Soviet_item.xob",
+        "dimensions": [10, 3, 12],
+        "volume": 360,
+        "mass": 0.1,
+        "use_seconds": 3,
+    },
+    {
         "id": "ActivatedCharcoal",
         "folder": "Medicine",
         "name": "Activated Charcoal",

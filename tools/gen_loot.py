@@ -32,6 +32,7 @@ TABLES = {
         ("Backpack Kolobok", 2),
     ],
     "MEDICAL": [
+        ("Illness Tester", 3),
         ("Ivan Archive", 1), ("Blood Groups", 2), ("Empty Blood Bag", 5), ("Medical Gloves", 4),
         ("FieldDressing US 01", 10), ("AspirinBottle", 8), ("MorphineInjection 01", 5), ("Antibiotics", 5), ("Activated Charcoal", 5), ("Purification Tablets", 3),
         ("Blood Bag", 4), ("Heat Pack", 3),

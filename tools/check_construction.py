@@ -47,6 +47,14 @@ def main():
     scripts = ROOT / "Scripts/Game/Ashfall"
     loot = (scripts / "Loot/ASH_LootTables.c").read_text()
     catalog = (scripts / "Admin/ASH_ItemCatalog.c").read_text()
+    from gen_items import ITEMS, prefab as generate_item
+    tester = next(i for i in ITEMS if i["id"] == "IllnessTester")
+    resource = re.search(r'Illness Tester\|([^"]+)', catalog)[1]
+    diagnostic = resolve(resource)
+    assert diagnostic == generate_item(tester) and resource in loot
+    assert "m_bTestsIllness 1" in diagnostic and "m_bDeleteOnUse 0" not in diagnostic
+    assert "m_bCures" not in diagnostic and "m_bOnlyWhenNeeded" not in diagnostic
+    print("Validated single-use illness tester and loot registration.")
     salvage = (scripts / "Zombies/ASH_SalvageAction.c").read_text()
     for variant in ("", "_US", "_USSR"):
         zombie = (ROOT / f"Prefabs/Characters/Zombies/ASH_Zombie{variant}.et").read_text()

@@ -35,6 +35,7 @@ class ASH_ItemCatalog
 		"Ashfall|Zombie Part|{DE1EBEBD4A90B7F8}Prefabs/Items/Medicine/ZombiePart/ASH_ZombiePart.et",
 		"Ashfall|Zombie Sample|{BE59910907235F9A}Prefabs/Items/Medicine/ZombieSample/ASH_ZombieSample.et",
 		"Ashfall|Cloth Bandage|{B6799E77558DD773}Prefabs/Items/Medicine/ClothBandage/ASH_ClothBandage.et",
+		"Ashfall|Illness Tester|{EE8E823595DB0D30}Prefabs/Items/Medicine/IllnessTester/ASH_IllnessTester.et",
 		"Ashfall|Blood Bag|{14DB24A78188495E}Prefabs/Items/Medicine/BloodBag/ASH_BloodBag.et",
 		"Ashfall|Heat Pack|{8CA2515A4BD34EE4}Prefabs/Items/Medicine/HeatPack/ASH_HeatPack.et",
 		"Ashfall|Purification Tablets|{FEB02F3DFDE88F80}Prefabs/Items/Medicine/PurificationTablets/ASH_PurificationTablets.et",

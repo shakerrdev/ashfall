@@ -72,6 +72,7 @@ class ASH_LootTables
 	};
 
 	static const ref array<string> MEDICAL = {
+		"3|{EE8E823595DB0D30}Prefabs/Items/Medicine/IllnessTester/ASH_IllnessTester.et",
 		"1|{C3CA1D21A6B36ED7}Prefabs/Items/Medicine/IvanArchive/ASH_IvanArchive.et",
 		"2|{DF3B0671FB10649B}Prefabs/Items/Medicine/BloodGroups/ASH_BloodGroups.et",
 		"5|{F4967F4917D247D9}Prefabs/Items/Medicine/EmptyBloodBag/ASH_EmptyBloodBag.et",

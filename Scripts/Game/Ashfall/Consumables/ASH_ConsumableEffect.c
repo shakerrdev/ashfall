@@ -19,6 +19,9 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 	[Attribute("0", desc: "Cures food poisoning", category: "Ashfall")]
 	protected bool m_bCuresPoison;
 
+	[Attribute("0", desc: "Report one current illness to the user", category: "Ashfall")]
+	protected bool m_bTestsIllness;
+
 	[Attribute("0", desc: "Chance to get food poisoning when consumed, 0-1", category: "Ashfall")]
 	protected float m_fPoisonChance;
 
@@ -73,6 +76,9 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		if (!survival)
 			return false;
 
+		if (m_bTestsIllness)
+			return target == user;
+
 		if (m_bMinesRock || m_bCutsWood)
 		{
 			if ((m_bMinesRock && IsNearGranite(user)) || (m_bCutsWood && IsNearTree(user)))
@@ -94,10 +100,37 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		return CanApplyEffect(target, user, failReason);
 	}
 
+	protected string IllnessResult(ASH_SurvivalComponent status)
+	{
+		if (status.IsInfected())
+			return "Infection detected. Use antibiotics.";
+
+		if (status.HasFlu())
+			return "Flu detected. Use antibiotics.";
+
+		if (status.IsPoisoned())
+			return "Food poisoning detected. Use activated charcoal.";
+
+		return "No illness detected. This test does not check injuries.";
+	}
+
 	override void ApplyEffect(notnull IEntity target, notnull IEntity user, IEntity item, ItemUseParameters animParams)
 	{
 		if (!Replication.IsServer())
 			return;
+
+		if (m_bTestsIllness)
+		{
+			if (target != user)
+				return;
+
+			ASH_SurvivalComponent status = ASH_SurvivalComponent.Find(user);
+			ASH_PlayerStatsComponent tester = ASH_PlayerStatsComponent.Find(GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user));
+			if (status && tester)
+				tester.ShowMessage("Illness tester", IllnessResult(status));
+
+			return;
+		}
 
 		if (!m_sHousePrefab.IsEmpty())
 		{
