@@ -440,18 +440,17 @@ def add_hits(text):
 def roadmap_table(text):
     def row(m):
         cells = m[0].split("|")
-        done = "✅" in cells[2]
-        cells[2] = cells[2].replace("✅ ", "")
         state = cells[3].strip()
-        word = re.match(r"has|partial|missing", state)
-        if done:
-            cells[3] = " done "
-        elif word:
-            cells[3] = f" {word[0]}" + (f": {state[len(word[0]):].strip(' ()')} " if state[len(word[0]):].strip(" ()") else " ")
+        word = re.fullmatch(r"(done|partial|missing)(?: [(](.+)[)])?", state)
+        if not word or (state == "done") != cells[2].startswith(" ✅ "):
+            raise SystemExit(f"Invalid roadmap status or completion marker on item {cells[1].strip()}: {state}")
+        cells[2] = cells[2].removeprefix(" ✅ ")
+        if word[2]:
+            cells[3] = f" {word[1]}: {word[2]} "
         return "|".join(cells)
 
     text = re.sub(r"(?m)^\| \d+ \|.*$", row, text)
-    return text.replace("✅ = done since", "done = finished since")
+    return text
 
 
 def stat_rows(page):

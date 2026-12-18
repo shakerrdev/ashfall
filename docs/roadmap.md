@@ -1,27 +1,29 @@
 # Ashfall roadmap
 
-What Ashfall still needs to feel like Origins. Built 2026-12-13 by comparing `docs/origins-wiki` with the Ashfall code (`scripts/Game/Ashfall`) and the Tinker Log notes. Status: **has** / **partial** / **missing**; ✅ = done since the roadmap was written (not yet compiled or tested in game until noted). Effort: S (an hour or two, code only), M (a day, may need prefabs or UI), L (several days, models or big systems). Priority: P1 = quick win (S/M effort, big Origins feel), P2 = important but bigger, P3 = later / nice to have. Source tags as in `origins-wiki/sources.md`.
+Updated 18 December 2026. **Done** means the feature is implemented in code. In-game and multiplayer checks are still pending unless noted. **Partial** means some work remains. **Missing** means the feature is still open.
+
+P1 covers quick wins, P2 covers core systems and P3 covers larger additions. Effort ranges from S for a small code change to M for work involving prefabs or UI and L for larger systems or models. See the [source guide](origins-wiki/sources.md) for reference tags.
 
 ## P1 quick wins
 
 | # | Item | Status | Effort | Source |
 |---|---|---|---|---|
-| 1 | ✅ Humanity levels: survivor 2000-2900, hero L1-L4 at 2900/6500/15000/25000, bandit L1-L4 below 2000/-6500/-15000/-25000 (Ashfall: one bandit line at -2000, hero at 5000) | partial | S | [O:Humanity System] [J:294] |
-| 2 | ✅ Official kill table by killer/victim faction and level (survivor kills survivor -500, kills bandit +400 x level, hero kills bandit +300 x level, ...) instead of flat -2000/+500 | partial | S | [O:Humanity System] |
-| 3 | ✅ Zombie kills give humanity (survivor +20, hero L1 +15, L2 +8, L3 +3, bandit +5, L4 0), applied every 15 kills | missing | S | [O:Humanity System] |
-| 4 | ✅ Death changes humanity (hero L1-L4 -200/-500/-800/-900, bandit +300/+600/+800/+900, beyond ±35000 ±1800) | missing | S | [O:Humanity System] |
-| 5 | ✅ Humanity HUD: faction icon with level shown as stars (hero) or crosses (bandit), always on screen | partial (status line shows HERO L2 / BANDIT L1, no icon) | S | [O:Humanity System] |
-| 6 | ✅ Kill message to the killer: "<victim> killed by <killer> using <weapon> from <m>" | missing | S | [G:joenilan .../server_playerDied.sqf] |
-| 7 | ✅ House rules from the official wiki: need hero/bandit level N for house level N, one house per level across both factions, no building within 150 m of towns | partial (level gate, one per level and L(n-1) first done; 150 m from towns missing) | S | [O:Base Building] |
-| 8 | ✅ Sleeping in your house restores blood, less each time | missing | S-M | [O:Sleeping] [F:en/Blood] |
-| 9 | ✅ Big jerry can: craft from 4 jerry cans + old rope (keeps fuel), 80 L | missing | S | [O:Finding Fuel] |
-| 10 | ✅ Drain fuel from vehicles into an empty jerry can | missing | S | [O:Finding Fuel] |
-| 11 | ✅ Hatchet and pickaxe can break while harvesting (1.7) | missing | S | [W:wikigg] [O:Mining Materials] |
-| 12 | ✅ Harvest 15 wood piles per hatchet use (W stops), rocks only at mine sites with a pickaxe | partial (shovel cuts firewood) | S-M | [O:Mining Materials] |
-| 13 | ✅ Zombies can knock you unconscious below 9000 blood | missing | S | [F:ru/Нечисть] |
-| 14 | ✅ Surrender action (drop weapons, hands on head) and tie up a surrendered/unconscious player with old rope; untie, try to untie yourself (90% with knife) | missing | M | [J:294] |
-| 15 | ✅ Unboiled water / opened cans can poison; activated charcoal cures; boil water at a fire | partial (pond water sickness) | M | [J:400] [O:Finding Fresh Water] |
-| 16 | ✅ Houses deleted if not unlocked+locked for 14 days | missing | S | [O:Base Building] |
+| 1 | ✅ Humanity levels: survivor 2000-2900, hero L1-L4 at 2900/6500/15000/25000, bandit L1-L4 below 2000/-6500/-15000/-25000 | done | S | [O:Humanity System] [J:294] |
+| 2 | ✅ Official kill table by killer/victim faction and level (survivor kills survivor -500, kills bandit +400 x level, hero kills bandit +300 x level, ...) instead of flat -2000/+500 | done | S | [O:Humanity System] |
+| 3 | ✅ Zombie kills give humanity (survivor +20, hero L1 +15, L2 +8, L3 +3, bandit +5, L4 0), applied every 15 kills | done | S | [O:Humanity System] |
+| 4 | ✅ Death changes humanity (hero L1-L4 -200/-500/-800/-900, bandit +300/+600/+800/+900, beyond ±35000 ±1800) | done | S | [O:Humanity System] |
+| 5 | ✅ Humanity HUD: faction icon with level shown as stars (hero) or crosses (bandit), always on screen | done | S | [O:Humanity System] |
+| 6 | ✅ Kill message to the killer: "<victim> killed by <killer> using <weapon> from <m>" | done | S | [G:joenilan .../server_playerDied.sqf] |
+| 7 | ✅ House rules from the official wiki: need hero/bandit level N for house level N, one house per level across both factions, no building within 150 m of towns | done | S | [O:Base Building] |
+| 8 | ✅ Sleeping in your house restores blood, less each time | done | S-M | [O:Sleeping] [F:en/Blood] |
+| 9 | ✅ Big jerry can: craft from 4 jerry cans + old rope (keeps fuel), 80 L | done | S | [O:Finding Fuel] |
+| 10 | ✅ Drain fuel from vehicles into an empty jerry can | done | S | [O:Finding Fuel] |
+| 11 | Hatchet and pickaxe can break while harvesting (1.7) | partial (camp shovel and mining pick can break. Hatchet still open) | S | [W:wikigg] [O:Mining Materials] |
+| 12 | Harvest 15 wood piles per hatchet use (W stops), rocks only at mine sites with a pickaxe | partial (mining pick works near granite. Camp shovel gives three piles by default. Hatchet and movement cancellation pending) | S-M | [O:Mining Materials] |
+| 13 | ✅ Zombies can knock you unconscious below 9000 blood | done | S | [F:ru/Нечисть] |
+| 14 | ✅ Surrender action (drop weapons, hands on head) and tie up a surrendered/unconscious player with old rope; untie, try to untie yourself (90% with knife) | done | M | [J:294] |
+| 15 | ✅ Unboiled water / opened cans can poison; activated charcoal cures; boil water at a fire | done | M | [J:400] [O:Finding Fresh Water] |
+| 16 | ✅ Houses deleted if not unlocked+locked for 14 days | done | S | [O:Base Building] |
 
 ## P2 core Origins systems
 
@@ -34,12 +36,12 @@ What Ashfall still needs to feel like Origins. Built 2026-12-13 by comparing `do
 | 24 | Garages (small after L1, large after L3) that store vehicles | missing | L | [F:en/Garages] |
 | 25 | Fences and gates: wooden, reinforced, dirt fence with firing hole (excavator), upgraded dirt fence, gate with PIN, upgraded gate; green/red silhouette placement | partial (house yard fence only) | M-L | [O:Base Building] [F:en/Fortifications] |
 | 26 | Excavator: build dirt fences/gates, demolish buildings with a wrecking-ball marker | missing | L | [O:Base Building] [S:survival-sandbox] |
-| 27 | Safe (4-6 digit PIN, lock and bury / dig out), storage box (75/20/7), camping tent (sleep, 50/10/5) | implemented (public crate, tent, sleep and PIN safe with burial. Multiplayer and native save checks pending) | M | [O:Placing a Safe/Storage Box] [O:Sleeping] |
+| 27 | ✅ Bury and recover a safe with a 4–6 digit PIN. Exposed safes are public. Packable crates hold 75/20/7 and camping tents hold 50/10/5. Tents support sleep. Native save and multiplayer checks pending. | done | M | [O:Placing a Safe/Storage Box] [O:Sleeping] |
 | 28 | Vehicle locks: install locker (battery, code lock, electrical circuit), PIN, lock/unlock; decoder cracks it | missing | M | [O:Locking/Unlocking Vehicles] |
-| 29 | Electrical circuits in hidden crates, radio/walkie-talkie beeps near them | implemented, needs playtest (see [cache checks](circuit-caches.md)) | M | [F:en/Electrical Circuit] [J:379] |
+| 29 | ✅ Hidden crates roll a 50% chance of one electrical circuit per restart. Carried radios signal within 100 m even after looting. [Cache checks](circuit-caches.md) | done | M | [F:en/Electrical Circuit] [J:379] |
 | 30 | Diseases: flu from cold (antibiotics), food poisoning (charcoal), blood infection from unsterile bandaging/transfusion (antiseptic prevents, blood bag with antibiotics cures), zombie virus, Ivan virus; illness tester | partial (cold-related flu, food poisoning, generic infection and single-use self-test in medical loot. Test reports infection, then flu, then poisoning in priority order. Distinct viruses and blood infection pending) | M-L | [J:400] [O:Healing Wounds & Broken Bones] |
 | 31 | Broken legs with morphine timer and splints (homemade/medical) | partial (vanilla) | M | [O:Healing Wounds & Broken Bones] |
-| 32 | Zombie body actions: cut cloths (rags as bandages), cut zombie, take blood sample | partial ([three actions](salvage.md), carried books and bayonets, native dressing, playtest pending) | M | [J:302] [O:Healing Wounds & Broken Bones] |
+| 32 | Zombie body actions for cloth bandages, zombie parts and samples. [Salvage rules](salvage.md) | partial (all three actions share one attempt per body. Carried books, bayonets and standard dressings stand in for learned skills, cutting tools and cloth-specific infection risk) | M | [J:302] [O:Healing Wounds & Broken Bones] |
 | 33 | Dr. Ivan / Patient Zero: rare tough zombie in a yellow coat, ~128k blood, drop table (tools, rare blueprints) | missing | M | [O:Dr. Ivan] [F:en/Doctor Ivan] |
 | 34 | Hero/bandit skins per level (all-in-one), female characters, character select (gender, hair) | partial (hero/bandit respawn perks only) | L | [O:Clothing System] [W:wikigg] |
 | 35 | Hunting: cows 6, sheep 4, goats 2, boars, rabbits; gut with knife; cook at fire | missing (no animals on Arland?) | M | [O:Hunting & Looking For Food] |
@@ -66,9 +68,9 @@ What Ashfall still needs to feel like Origins. Built 2026-12-13 by comparing `do
 | 59 | More survivor-made vehicles: Scrap Bus, Scrap APC, Bathmobile, Nautilus submarine, rafts, Flying Fortress, folded bike/boat | partial (Scrap Buggy, Praga) | L | [F:en/Vehicles] [O:Crafting Bicycles & Boats] |
 | 60 | Mutants/aliens in a dead forest survivor camp, ghosts, The Tomb (King Solibor's sword) | missing | L | [J:304] [J:404] [N:pcgamer-1.7.7] |
 | 61 | Spawn selection with PvP-zone percentages; spawn in base (L4 house/stronghold) | partial (beach spawns) | M | [F:en/Taviana Towns and Cities] [S:steam-de] |
-| 62 | Night zombies kept away by campfires while sleeping (1.5) | implemented for timed house and tent rest, runtime checks pending | M | [W:wikigg] |
+| 62 | ✅ Lit campfires protect sleeping players from zombie targeting at night during timed house or tent rest. | done | M | [W:wikigg] |
 | 63 | Flip overturned vehicles (more players for bigger vehicles), salvage parts from wrecks (1.7) | missing | M | [W:wikigg] |
-| 64 | Day/night: full 24 h cycle every 4 h with matching 4 h restarts | 6x day and night implemented. Set restartEveryHours to 4 with a host relauncher. Runtime verification pending | S | [O:New to Origins] [W:wikigg] |
+| 64 | ✅ Arland runs at 6× speed for a four-hour day and night cycle. Matching restarts require a host relauncher and `restartEveryHours` set to 4. [Server setup](server.md) | done | S | [O:New to Origins] [W:wikigg] |
 
 ## Already matching Origins (for reference)
 
