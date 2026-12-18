@@ -84,7 +84,7 @@ class ASH_Legacy
 
 	static ASH_LegacySettings Settings()
 	{
-		if (s_Settings && s_Ready)
+		if (s_Settings && (s_Ready || !GetGame().InPlayMode()))
 			return s_Settings;
 		if (s_Settings && !Replication.IsServer())
 		{
@@ -123,7 +123,6 @@ class ASH_Legacy
 		}
 		else
 			s_Settings.Enabled = false;
-
 
 		s_Settings.Scale = Math.Clamp(s_Settings.Scale, 0.7, 1.15);
 		s_Settings.Timeout = Math.Clamp(s_Settings.Timeout, 1, 60);

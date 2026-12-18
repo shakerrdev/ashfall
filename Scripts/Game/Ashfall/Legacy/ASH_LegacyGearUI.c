@@ -44,6 +44,17 @@ modded class SCR_InventoryStorageManagerComponent
 	}
 }
 
+// Group only single-use supplies with no per-instance health, magazine or child state.
+// Both arrows retain a real entity index. Grouping never mutates quantities.
+class ASH_LegacyRow
+{
+	int Left = -1;
+	int Right = -1;
+	int Outside;
+	int Carried;
+	int Focus;
+}
+
 class ASH_LegacyGearUI : ChimeraMenuBase
 {
 	protected SCR_InventoryStorageManagerComponent m_Manager;
@@ -66,11 +77,14 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 	protected string m_Message;
 	protected int m_First;
 	protected int m_Grid;
+	protected int m_MaxGrid;
 	protected IEntity m_Selected;
 	protected ref ASH_LegacyTiles m_UI;
 	protected ref ASH_LegacyEndpoint m_Left = new ASH_LegacyEndpoint();
 	protected ref ASH_LegacyEndpoint m_Right = new ASH_LegacyEndpoint();
 	protected ref array<IEntity> m_List = {};
+	protected ref array<IEntity> m_Medical = {};
+	protected ref array<ref ASH_LegacyRow> m_Rows = {};
 	protected ref ASH_LegacyOperation m_Pending;
 
 	override void OnMenuOpen()
@@ -183,7 +197,7 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 	{
 		if (!m_Player || !m_Manager || !m_Kit || !m_Near || !m_Manager.ASH_CanOpen())
 			return false;
-		if (m_Bag && (!m_Worn || m_Worn != m_Kit.GetClothFromArea(LoadoutBackpackArea)))
+		if (m_Bag && (!m_Worn || !Store(m_Worn) || m_Worn != m_Kit.GetClothFromArea(LoadoutBackpackArea)))
 			return false;
 		if (!m_External)
 			return true;
@@ -224,7 +238,7 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 		{
 			m_Age += tDelta;
 			if (m_Age > 8)
-				m_Message = "Awaiting server confirmation. Close Gear to resync.";
+				m_Message = "Awaiting server confirmation";
 		}
 		if (m_Tick >= 0.4)
 			Refresh();
@@ -298,8 +312,47 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 			m_Selected = null;
 			m_Popup = false;
 		}
-		m_First = Math.Clamp(m_First, 0, Math.Max(0, m_List.Count() - 17));
+		Rows();
+		m_First = Math.Clamp(m_First, 0, Math.Max(0, m_Rows.Count() - 17));
 		Paint();
+	}
+
+	protected void Rows()
+	{
+		m_Rows.Clear();
+		map<string, ASH_LegacyRow> grouped = new map<string, ASH_LegacyRow>();
+		foreach (int n, IEntity item : m_List)
+		{
+			if (!item)
+				continue;
+			string key = ASH_Legacy.Prefab(item);
+			bool unit = (key.Contains("/Food/") || key.Contains("/Drinks/")) && key.Contains("/ASH_") && !item.FindComponent(DamageManagerComponent) && !item.FindComponent(BaseInventoryStorageComponent) && !item.FindComponent(BaseMagazineComponent);
+			ASH_LegacyRow row;
+			if (unit)
+				row = grouped.Get(key);
+			if (!row)
+			{
+				row = new ASH_LegacyRow();
+				m_Rows.Insert(row);
+				row.Focus = n;
+				if (unit)
+					grouped.Set(key, row);
+			}
+			if (m_Left.Items.Contains(item))
+			{
+				row.Outside++;
+				if (row.Left < 0 || item == m_Selected)
+					row.Left = n;
+			}
+			else
+			{
+				row.Carried++;
+				if (row.Right < 0 || item == m_Selected)
+					row.Right = n;
+			}
+			if (item == m_Selected)
+				row.Focus = n;
+		}
 	}
 
 	void Finished(ASH_LegacyOperation operation, bool success)
@@ -357,9 +410,18 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 		}
 		if (!m_Right.Actor || !m_Right.Contains(item))
 			return "";
+		BaseInventoryStorageComponent mount = ASH_LegacyUse.Mount(m_Player);
+		if (mount && ASH_LegacyUse.Accessory(item) && m_Manager.CanMoveItemToStorage(item, mount))
+			return "Attach";
 		if (item.FindComponent(BaseWeaponComponent) && m_Kit.CanUseItem(item))
 			return "Equip";
-		if (!m_Kit.CanUseItem_Inventory(item))
+		SCR_ConsumableEffectHealthItems effect = ASH_LegacyUse.Effect(item);
+		if (effect && !effect.AllowsInventoryUseWithoutHitZone())
+		{
+			if (!ASH_LegacyUse.Zone(m_Player, effect))
+				return "";
+		}
+		else if (!m_Kit.CanUseItem_Inventory(item) && !m_Kit.CanUseItem(item))
 			return "";
 		if (item.FindComponent(MagazineComponent))
 			return "Reload";
@@ -369,6 +431,36 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 		if (name.Contains("/Drinks/") || name.Contains("/Canteens/"))
 			return "Drink";
 		return "Use";
+	}
+
+	protected IEntity Removable()
+	{
+		BaseInventoryStorageComponent mount = ASH_LegacyUse.Mount(m_Player);
+		if (!mount || !m_Right.Actor || mount.GetOwner() != m_Selected || !m_Right.Contains(m_Selected))
+			return null;
+		array<IEntity> attached = {};
+		mount.GetAll(attached, false);
+		foreach (IEntity part : attached)
+		{
+			if (part && ASH_LegacyUse.Accessory(part) && m_Manager.CanRemoveItemFromStorage(part, mount))
+				return part;
+		}
+		return null;
+	}
+
+	protected void AccessoryMove(IEntity part, bool detach)
+	{
+		BaseInventoryStorageComponent mount = ASH_LegacyUse.Mount(m_Player);
+		if (!part || !mount || m_Pending)
+			return;
+		ASH_LegacyOperation operation = new ASH_LegacyOperation();
+		operation.Item = part;
+		operation.Menu = this;
+		m_Pending = operation;
+		m_Age = 0;
+		ASH_PlayerRequestsComponent requests = ASH_PlayerRequestsComponent.GetLocal();
+		if (!requests || !requests.ASH_Move(operation, mount.GetOwner(), null, null, detach))
+			Finished(operation, false);
 	}
 
 	protected void Use()
@@ -397,6 +489,15 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 			m_Bag = !m_Bag;
 			ResetSelection();
 		}
+		else if (action == "Attach")
+			AccessoryMove(m_Selected, false);
+		else if (ASH_LegacyUse.Effect(m_Selected))
+		{
+			if (ASH_LegacyUse.Begin(m_Player, m_Selected))
+				Close();
+			else
+				m_Message = "Cannot use this item now";
+		}
 		else if (m_Kit.UseItem(m_Selected, ESlotFunction.TYPE_GENERIC, SCR_EUseContext.FROM_INVENTORY))
 			Close();
 		else
@@ -414,6 +515,11 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 		}
 		if (m_Pending)
 			return;
+		if (m_External && !ASH_LegacyStorage.WorldAccess(m_Player, m_Anchor))
+		{
+			Close();
+			return;
+		}
 		m_Message = "";
 		m_Popup = false;
 		if (index >= 0 && m_List.IsIndexValid(index))
@@ -432,6 +538,8 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 			Back();
 			return;
 		}
+		else if (command == "detach")
+			AccessoryMove(Removable(), true);
 		else if (command == "use")
 		{
 			Use();
@@ -447,7 +555,7 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 		if (wheel > 0)
 			step = -1;
 		if (index == -2 || index == -3)
-			m_Grid = Math.Clamp(m_Grid + step, 0, Math.Max(0, m_Right.Items.Count() * 10));
+			m_Grid = Math.Clamp(m_Grid + step, 0, m_MaxGrid);
 		else
 			m_First += step;
 		m_Popup = false;
@@ -478,7 +586,12 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 		BaseMagazineComponent mag = BaseMagazineComponent.Cast(item.FindComponent(BaseMagazineComponent));
 		BaseWeaponComponent weapon = BaseWeaponComponent.Cast(item.FindComponent(BaseWeaponComponent));
 		if (weapon)
+		{
 			mag = weapon.GetCurrentMagazine();
+			BaseWeaponManagerComponent weapons = BaseWeaponManagerComponent.Cast(m_Player.FindComponent(BaseWeaponManagerComponent));
+			if (weapons && weapons.GetCurrentWeapon() == weapon)
+				name = "* " + name;
+		}
 		if (mag)
 			name += string.Format("  [%1/%2]", mag.GetAmmoCount(), mag.GetMaxAmmoCount());
 		return name;
@@ -512,43 +625,62 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 	protected void Paint()
 	{
 		m_UI.Begin();
+		m_MaxGrid = 0;
 		m_UI.Draw(-562,-347,1124,694,"",0xF0171D15);
 		m_UI.Draw(-562,-347,1124,39,"  GEAR",0xFF596540,"",-1,null,25);
+		m_Medical.Clear();
+		if (m_Right.Actor && ASH_Legacy.Slots() && ASH_LegacyStorage.Medical(m_Right.Items, m_Medical))
+		{
+			m_UI.Draw(72,-345,140,34,"MEDICAL",0x00596540,"",-1,null,16);
+			for (int k = 0; k < 6; k++)
+			{
+				if (k < m_Medical.Count())
+					Cell(m_Medical[k],214 + k * 56,-345,53,34);
+				else
+					m_UI.Draw(214 + k * 56,-345,53,34,"",0xFF333B2B);
+			}
+		}
+		if (m_Right.Store)
+			m_UI.Draw(232,-346,317,36,NameOf(m_Right.Store.GetOwner()),0x00596540);
 		string source = "Ground";
 		if (m_Left.Store)
 			source = Summary(m_Left.Store);
 		else if (m_Left.Actor)
 			source = "Body";
 		m_UI.Draw(-549,-303,432,30,source,0xFF333B2B);
-		m_UI.Draw(-113,-303,48,30,"Kit",0xFF333B2B);
-		int end = Math.Min(m_List.Count(), m_First + 17);
+		string heading = "Kit";
+		if (m_Right.Store)
+			heading = "Bag";
+		m_UI.Draw(-113,-303,48,30,heading,0xFF333B2B);
+		int end = Math.Min(m_Rows.Count(), m_First + 17);
 		for (int n = m_First; n < end; n++)
 		{
-			IEntity item = m_List[n];
+			ASH_LegacyRow row = m_Rows[n];
+			IEntity item = m_List[row.Focus];
 			if (!item)
 				continue;
 			int y = -271 + (n - m_First) * 29;
 			int tint = 0x88303927;
 			if (item == m_Selected)
 				tint = 0xFF626F45;
-			m_UI.Draw(-482,y,350,28,NameOf(item),tint,"select",n);
-			if (m_Left.Items.Contains(item))
+			m_UI.Draw(-482,y,350,28,NameOf(item),tint,"select",row.Focus);
+			if (row.Outside)
 			{
-				m_UI.Draw(-549,y,32,28," 1",tint,"select",n);
+				m_UI.Draw(-549,y,32,28,row.Outside.ToString(),tint,"select",row.Left);
 				if (!m_Pending && !(m_Right.Store && ASH_LegacyStorage.IsPack(item)))
-					m_UI.Draw(-131,y,34,28," >",0xFF52633C,"take",n);
+					m_UI.Draw(-131,y,34,28," >",0xFF52633C,"take",row.Left);
 			}
-			else
+			if (row.Carried)
 			{
-				m_UI.Draw(-96,y,31,28," 1",tint,"select",n);
+				m_UI.Draw(-96,y,31,28,row.Carried.ToString(),tint,"select",row.Right);
 				if (!m_Pending && (!m_Bag || item != m_Worn) && !(m_Left.Store && ASH_LegacyStorage.IsPack(m_Left.Store.GetOwner()) && ASH_LegacyStorage.IsPack(item)))
-					m_UI.Draw(-516,y,33,28," <",0xFF52633C,"give",n);
+					m_UI.Draw(-516,y,33,28," <",0xFF52633C,"give",row.Right);
 			}
 		}
 
 		string counts = string.Format("  %1 items     /     %2 carried", m_Left.Items.Count(), m_Right.Items.Count());
-		if (m_List.Count() > 17)
-			counts += string.Format("       %1-%2 / %3", m_First + 1, end, m_List.Count());
+		if (m_Rows.Count() > 17)
+			counts += string.Format("       %1-%2 / %3", m_First + 1, end, m_Rows.Count());
 		m_UI.Draw(-549,225,484,28,counts,0xFF252E21);
 		if (m_Right.Store)
 			Group(NameOf(m_Worn), "bag", -298, 8, 8);
@@ -570,6 +702,9 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 		if (m_Selected && detail.IsEmpty())
 		{
 			detail = NameOf(m_Selected);
+			ASH_LegacyRule rule = ASH_Legacy.Item(m_Selected);
+			if (rule && ASH_Legacy.Slots())
+				detail += string.Format("     %1   /   %2 packed", rule.Kind, rule.Cost);
 			UIInfo info = Info(m_Selected);
 			if (info && !info.GetDescription().IsEmpty())
 				detail += "    /    " + WidgetManager.Translate(info.GetDescription());
@@ -591,6 +726,9 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 			else
 				m_UI.Draw(195,300,176,36,verb,0xFF546141,"use");
 		}
+		IEntity part = Removable();
+		if (!m_Pending && part)
+			m_UI.Draw(-270,300,455,36,"Remove " + NameOf(part),0xFF546141,"detach");
 		m_UI.Draw(379,300,167,36,"Close",0xFF546141,"close");
 		m_UI.End();
 	}
@@ -625,7 +763,7 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 		foreach (IEntity item : m_Right.Items)
 		{
 			ASH_LegacyRule rule = ASH_Legacy.Item(item);
-			if (!item || (kind != "bag" && (!rule || rule.Kind != kind)))
+			if (!item || m_Medical.Contains(item) || (kind != "bag" && (!rule || rule.Kind != kind)))
 				continue;
 			int cost = 1;
 			if (rule && ASH_Legacy.Slots())
@@ -651,7 +789,11 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 			title += string.Format("     %1 / %2", total, limit);
 			total = Math.Max(total, limit);
 		}
-		int skip = Math.Min(m_Grid, Math.Max(0, Math.Ceil(total / (1.0 * columns)) - rows));
+		int remainingRows = Math.Max(0, Math.Ceil(total / (1.0 * columns)) - rows);
+		m_MaxGrid = Math.Max(m_MaxGrid, remainingRows);
+		int skip = Math.Min(m_Grid, remainingRows);
+		if (remainingRows)
+			title += string.Format("      rows %1-%2", skip + 1, skip + rows);
 		m_UI.Draw(-48,y,592,26,title,0xFF333B2B,"",-2);
 		int width = 594 / columns;
 		int stop = Math.Min(total, (skip + rows) * columns);

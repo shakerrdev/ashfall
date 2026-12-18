@@ -185,14 +185,72 @@ class ASH_LegacyStorage
 		return 1;
 	}
 
-	static bool FitsPersonal(IEntity actor, ASH_LegacyRule incoming, IEntity moving, IEntity replaced)
+	// The first unit of each supported treatment uses a kit cell. Extras stay in upper pockets.
+	static bool Medical(array<IEntity> items, array<IEntity> reserved, IEntity moving = null, IEntity replaced = null)
 	{
-		int remaining = PersonalLimit(incoming.Kind) - Cost(incoming);
+		bool kit;
+		array<string> used = {};
+		foreach (IEntity entity : items)
+		{
+			if (!entity || entity == moving || entity == replaced)
+				continue;
+			ASH_LegacyRule rule = ASH_Legacy.Item(entity);
+			if (!rule)
+				continue;
+			if (rule.Kind == "medical")
+				kit = true;
+			if (rule.Profile.StartsWith("med-") && used.Count() < 6 && !used.Contains(rule.Profile))
+			{
+				used.Insert(rule.Profile);
+				reserved.Insert(entity);
+			}
+		}
+		if (!kit)
+			reserved.Clear();
+		return kit;
+	}
+
+	static bool CanRelease(BaseInventoryStorageComponent store, IEntity item)
+	{
+		ASH_LegacyRule rule = ASH_Legacy.Item(item);
+		if (!rule || rule.Kind != "medical")
+			return true;
+		IEntity actor = Character(store);
+		if (!actor || !PersonalStore(store, actor))
+			return true;
 		array<IEntity> items = {};
 		Personal(actor, items);
+		int upper;
 		foreach (IEntity child : items)
 		{
-			if (child == moving || child == replaced)
+			ASH_LegacyRule other = ASH_Legacy.Item(child);
+			if (other && other.Kind == "upper")
+				upper += other.Cost;
+		}
+		return upper <= PersonalLimit("upper");
+	}
+
+	static bool FitsPersonal(IEntity actor, ASH_LegacyRule incoming, IEntity moving, IEntity replaced)
+	{
+		array<IEntity> items = {};
+		Personal(actor, items);
+		array<IEntity> reserved = {};
+		bool kit = Medical(items, reserved, moving, replaced);
+		int cost = Cost(incoming);
+		if (kit && incoming.Profile.StartsWith("med-") && reserved.Count() < 6)
+		{
+			cost = 0;
+			foreach (IEntity treatment : reserved)
+			{
+				if (ASH_Legacy.Item(treatment).Profile == incoming.Profile)
+					cost = Cost(incoming);
+			}
+		}
+
+		int remaining = PersonalLimit(incoming.Kind) - cost;
+		foreach (IEntity child : items)
+		{
+			if (child == moving || child == replaced || reserved.Contains(child))
 				continue;
 			ASH_LegacyRule other = ASH_Legacy.Item(child);
 			if (!other)

@@ -151,9 +151,16 @@ modded class ASH_PlayerRequestsComponent
 			return false;
 		if (anchor)
 		{
-			if (!ASH_LegacyStorage.WorldAccess(actor, anchor))
+			BaseInventoryStorageComponent mount = ASH_LegacyUse.Mount(actor);
+			if (mount && anchor == mount.GetOwner())
+			{
+				if (child || worn || !ASH_LegacyUse.Accessory(op.Item))
+					return false;
+				left.Store = mount;
+			}
+			else if (!ASH_LegacyStorage.WorldAccess(actor, anchor))
 				return false;
-			if (ChimeraCharacter.Cast(anchor))
+			else if (ChimeraCharacter.Cast(anchor))
 			{
 				if (child)
 					return false;
@@ -242,7 +249,7 @@ modded class ASH_PlayerRequestsComponent
 		GetGame().GetCallqueue().Remove(ASH_Timeout);
 		s_ASHBusy.RemoveItem(op);
 		m_ASHServer = null;
-		if (result && (!op.Item || ASH_Legacy.Parent(op.Item) != op.Destination || (op.Other && ASH_Legacy.Parent(op.Other) != op.Original)))
+		if (result && (!op.Item || ASH_Legacy.Parent(op.Item) != op.Destination || (op.Swapping && (!op.Other || ASH_Legacy.Parent(op.Other) != op.Original))))
 		{
 			Print("[Legacy] Transfer callback and actual storage disagree. Reconcile from entities.", LogLevel.WARNING);
 			result = false;

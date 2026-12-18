@@ -111,10 +111,15 @@ modded class SCR_InteractionHandlerComponent
 	{
 		ChimeraCharacter actor = ChimeraCharacter.Cast(controlledEntity);
 		InputManager input = GetGame().GetInputManager();
-		if ((!ASH_Legacy.Wheel() && !ASH_Legacy.Gear()) || !actor || !input || !GetCanInteractScript(actor) || actor.IsInVehicleADS() || actor.GetCharacterController().IsWeaponADS() || ASH_HousePlacement.IsActive() || input.IsContextActive("MenuTextEditContext") || actor.GetCharacterController().GetLifeState() != ECharacterLifeState.ALIVE)
+		if (!actor || !input || (!ASH_Legacy.Wheel() && !ASH_Legacy.Gear()) || !GetCanInteractScript(actor) || actor.IsInVehicleADS() || actor.GetCharacterController().IsWeaponADS() || ASH_HousePlacement.IsActive() || input.IsContextActive("MenuTextEditContext") || actor.GetCharacterController().GetLifeState() != ECharacterLifeState.ALIVE)
 		{
 			if (m_ASHActive)
 				ASH_Clear();
+			if (m_ASHCapture && input)
+			{
+				input.ActivateContext("ASH_LegacyConfirmContext");
+				m_ASHCapture = input.GetActionValue("ASH_LegacyAccept") > 0 || input.GetActionValue("ASH_LegacyCancel") > 0;
+			}
 			super.OnPostFrame(owner, controlledEntity, timeSlice);
 			return;
 		}
@@ -192,6 +197,11 @@ modded class SCR_InteractionHandlerComponent
 			confirm = false;
 		}
 
+		if (m_ASHTime > 0 && m_ASHIndex >= m_ASHRows.Count() + 1 + m_ASHWeapons.Count())
+		{
+			m_ASHIndex = 0;
+			confirm = false;
+		}
 		if (m_ASHHeld && !pressed)
 		{
 			m_bPerformAction = false;
@@ -240,9 +250,15 @@ modded class SCR_InteractionHandlerComponent
 		}
 		m_ASHRoot.SetVisible(true);
 		m_ASHTiles.Begin();
-		if (m_pLastUserAction && m_ASHAllowed.IsIndexValid(m_iSelectedActionIndex) && m_ASHAllowed[m_iSelectedActionIndex])
+		if ((m_ASHTime <= 0 || m_ASHIndex < m_ASHRows.Count()) && m_pLastUserAction && m_ASHAllowed.IsIndexValid(m_iSelectedActionIndex) && m_ASHAllowed[m_iSelectedActionIndex])
 		{
 			string hint = "< >";
+			if (SCR_OpenStorageAction.Cast(m_pLastUserAction) || SCR_OpenVehicleStorageAction.Cast(m_pLastUserAction))
+				hint = "[+]";
+			else if (SCR_PickUpItemAction.Cast(m_pLastUserAction))
+				hint = "+";
+			else if (SCR_LootAction.Cast(m_pLastUserAction))
+				hint = "[?]";
 			if (m_bIsPerforming && m_pLastUserAction.GetActionDuration() > 0)
 				hint = string.Format("%1%%", Math.Round(100 * m_fCurrentProgress / m_pLastUserAction.GetActionDuration()));
 			m_ASHTiles.Draw(0, -52, 86, 28, hint, 0x55151910, "", -1, null, 22, 0xFFCEEF92);

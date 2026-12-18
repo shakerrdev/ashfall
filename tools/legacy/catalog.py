@@ -21,9 +21,15 @@ tools = ('ASH_MiningPick','ASH_OldPliers','ASH_LockerDecoder','ASH_WoodSaw',
 costs = {'ASH_Firewood':2,'ASH_CementBag':3,'ASH_CinderBlocks':3,'ASH_ReinforcingMaterial':3,
          'ASH_RockSack':3,'ASH_BigJerrycan':3,'ASH_CampingTent':3,'ASH_OldSafe':6,
          'Jerrycan_01_item':3,'ASH_StashBox':2,'ASH_StashCrate':4,'ASH_ScrapMetal':3}
+medical = {'ASH_ActivatedCharcoal':'charcoal','ASH_Antibiotics':'antibiotics',
+           'AspirinBottle':'aspirin','ASH_BloodBag':'blood','MorphineInjection_01':'morphine',
+           'SalineBag_USSR_01':'saline','SalineBag_US_01':'saline'}
+
 def classify(path):
     name = Path(path).stem
     group = path.split('/')[2]
+    if name in medical:
+        return 'upper',1,'med-'+medical[name]
     if name.startswith('Backpack_'):
         return 'pack',1, 'ALICE' if 'ALICE' in name else 'Patrol'
     if group in ('HeadGear','Uniforms','Footwear','Vests'):

@@ -9,6 +9,7 @@ class ASH_LegacyOperation : ScriptedInventoryOperationCallback
 	IEntity Item;
 	BaseInventoryStorageComponent Destination;
 	IEntity Other;
+	bool Swapping;
 	BaseInventoryStorageComponent Original;
 
 	override protected void OnComplete()
@@ -124,10 +125,23 @@ class ASH_LegacyEndpoint
 		if (other)
 		{
 			// Never simulate a swap with two independent drops.
-			if (!to.Contains(other) || !manager.CanSwapItemStorages(item, other))
+			if (!to.Contains(other))
 				return false;
 			op.Other = other;
+			op.Swapping = true;
 			op.Destination = ASH_Legacy.Parent(other);
+			if (!op.Destination || !ASH_LegacyStorage.Accessible(op.Destination))
+				return false;
+			if (Ground)
+			{
+				// EquipAny uses replace for a loose entity and swap for two occupied stores.
+				InventoryStorageSlot target = op.Destination.FindItemSlot(other);
+				if (!target || target.GetAttachedEntity() != other || !manager.CanReplaceItem(item, op.Destination, target.GetID()))
+					return false;
+				return manager.TryReplaceItem(item, op.Destination, target.GetID(), op);
+			}
+			if (!manager.CanSwapItemStorages(item, other))
+				return false;
 			if (Store && ASH_Legacy.Slots() && !ASH_LegacyStorage.Fits(Store, ASH_Legacy.Prefab(other), other, item))
 				return false;
 			return manager.TrySwapItemStorages(item, other, op);

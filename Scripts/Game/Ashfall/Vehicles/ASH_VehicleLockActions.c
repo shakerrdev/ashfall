@@ -184,13 +184,13 @@ modded class SCR_UniversalInventoryStorageComponent
 		if (ASH_CargoBlocked())
 			return false;
 		if (ASH_Legacy.Slots() && ASH_LegacyStorage.Managed(this))
-			return ASH_LegacyStorage.Restoring() || (nextItem && slotID >= 0 && slotID < GetSlotsCount() && ASH_LegacyStorage.Fits(this, ASH_Legacy.Prefab(nextItem), nextItem, Get(slotID)));
+			return ASH_LegacyStorage.Restoring() || (nextItem && slotID >= 0 && slotID < GetSlotsCount() && ASH_LegacyStorage.CanRelease(this, Get(slotID)) && ASH_LegacyStorage.Fits(this, ASH_Legacy.Prefab(nextItem), nextItem, Get(slotID)));
 		return super.CanReplaceItem(nextItem, slotID);
 	}
 
 	override bool CanRemoveItem(IEntity item)
 	{
-		if (ASH_Legacy.Slots() && !ASH_LegacyStorage.Restoring() && !ASH_LegacyStorage.Accessible(this))
+		if (ASH_Legacy.Slots() && !ASH_LegacyStorage.Restoring() && (!ASH_LegacyStorage.Accessible(this) || !ASH_LegacyStorage.CanRelease(this, item)))
 			return false;
 		return !ASH_CargoBlocked() && super.CanRemoveItem(item);
 	}

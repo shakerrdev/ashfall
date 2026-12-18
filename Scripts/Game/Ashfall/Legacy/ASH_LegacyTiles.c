@@ -10,6 +10,8 @@ class ASH_LegacyTile : ScriptedWidgetEventHandler
 	string Command;
 	int Index;
 	bool Grid;
+	int RestColor;
+	bool Hover;
 
 	void ASH_LegacyTile(Widget parent, ASH_LegacyGearUI menu)
 	{
@@ -36,6 +38,28 @@ class ASH_LegacyTile : ScriptedWidgetEventHandler
 			world.GetItemPreviewManager().SetPreviewItem(Preview, entity);
 		Entity = entity;
 		Preview.SetVisible(entity != null);
+	}
+
+	void Tint()
+	{
+		int color = RestColor;
+		if (Hover && !Command.IsEmpty())
+			color = 0xFF738451;
+		Fill.SetColor(Color.FromInt(color));
+	}
+
+	override bool OnMouseEnter(Widget w, int x, int y)
+	{
+		Hover = true;
+		Tint();
+		return true;
+	}
+
+	override bool OnMouseLeave(Widget w, Widget enterW, int x, int y)
+	{
+		Hover = false;
+		Tint();
+		return true;
 	}
 
 	override bool OnMouseButtonDown(Widget w, int x, int y, int button)
@@ -95,11 +119,12 @@ class ASH_LegacyTiles
 		FrameSlot.SetAnchorMax(tile.Root, ax, ay);
 		FrameSlot.SetPos(tile.Root, x * Scale, y * Scale);
 		FrameSlot.SetSize(tile.Root, width * Scale, height * Scale);
-		tile.Fill.SetColor(Color.FromInt(tint));
+		tile.RestColor = tint;
 		tile.Label.SetText(label);
 		tile.Label.SetColor(Color.FromInt(ink));
 		tile.Label.SetExactFontSize(font * Scale);
 		tile.Command = command;
+		tile.Tint();
 		tile.Index = index;
 		tile.Grid = x >= -48 && y < 258;
 		tile.ShowItem(item);
@@ -109,6 +134,7 @@ class ASH_LegacyTiles
 	{
 		for (int n = m_Next; n < m_Tiles.Count(); n++)
 		{
+			m_Tiles[n].Hover = false;
 			m_Tiles[n].ShowItem(null);
 			m_Tiles[n].Root.SetVisible(false);
 		}
