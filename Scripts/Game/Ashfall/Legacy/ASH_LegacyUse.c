@@ -51,8 +51,26 @@ class ASH_LegacyUse
 		if (controller.GetRightHandItem() == item || controller.GetAttachedGadgetAtLeftHandSlot() == item)
 			use.Changed(item, true, false);
 		else
-			gadgets.SetGadgetMode(item, EGadgetMode.IN_HAND);
+			GetGame().GetCallqueue().CallLater(use.Equip, 100, false);
 		return true;
+	}
+
+	// Finish the menu close and weapon restore before requesting the hand animation.
+	protected void Equip()
+	{
+		if (!m_Item || !m_Actor || !m_Controller || m_Actor != SCR_PlayerController.GetLocalControlledEntity())
+		{
+			Clear();
+			return;
+		}
+		SCR_GadgetManagerComponent gadgets = SCR_GadgetManagerComponent.GetGadgetManager(m_Actor);
+		SCR_InventoryStorageManagerComponent manager = SCR_InventoryStorageManagerComponent.Cast(m_Actor.FindComponent(SCR_InventoryStorageManagerComponent));
+		if (!gadgets || !manager || !manager.ASH_CanOpen() || !ASH_LegacyStorage.PersonalStore(ASH_Legacy.Parent(m_Item), m_Actor) || !m_Controller.CanEquipGadget(m_Item))
+		{
+			Clear();
+			return;
+		}
+		gadgets.SetGadgetMode(m_Item, EGadgetMode.IN_HAND);
 	}
 
 	protected void Changed(IEntity gadget, bool held, bool ground)
@@ -77,6 +95,7 @@ class ASH_LegacyUse
 	{
 		if (m_Controller)
 			m_Controller.m_OnGadgetStateChangedInvoker.Remove(Changed);
+		GetGame().GetCallqueue().Remove(Equip);
 		GetGame().GetCallqueue().Remove(Clear);
 		if (s_Pending == this)
 			s_Pending = null;
@@ -84,7 +103,7 @@ class ASH_LegacyUse
 
 	static BaseInventoryStorageComponent Mount(ChimeraCharacter actor)
 	{
-		BaseWeaponManagerComponent weapons = BaseWeaponManagerComponent.Cast(actor.FindComponent(BaseWeaponManagerComponent));
+		BaseWeaponManagerComponent weapons = actor.GetCharacterController().GetWeaponManagerComponent();
 		if (!weapons || !weapons.GetCurrentWeapon() || actor.IsInVehicle())
 			return null;
 		IEntity gun = weapons.GetCurrentWeapon().GetOwner();

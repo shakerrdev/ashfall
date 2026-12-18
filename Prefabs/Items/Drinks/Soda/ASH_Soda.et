@@ -13,15 +13,22 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
      ItemVolume 500
     }
     ItemAnimationAttributes ItemAnimationAttributes "{56E159184E1F4D87}" {
-     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
-     AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
-     HandAdditiveRotation 180 -90 0
-     HandAdditiveTranslation 0 0.005 0
+     AnimationInstance "{4A7690194B14941A}Assets/Items/Equipment/workspaces/Canteen_US_player.asi"
+     AnimationAttachments {
+      AnimationAttachmentInfo "{685AB1F8F9A7EBC8}" {
+       AnimGraph "{A3C6C4D92BA4D309}Assets/Items/Equipment/workspaces/Canteen_US.agr"
+       AnimInstance "{4A7690194B14941A}Assets/Items/Equipment/workspaces/Canteen_US_player.asi"
+       BindingName "Gadget"
+      }
+     }
     }
     CustomAttributes {
+     SCR_AlternativeModel "{72DD339080DFE722}" {
+      m_sAlternativeModel "{96CDF4C0166F696E}Assets/Items/Equipment/Canteens/Canteen_US/Canteen_US_01.xob"
+     }
      ItemActionAnimAttributes "{697516E3C7E0EFB1}" {
       AnimationGraphTemplate "{DFFC0A34A77ADCB4}anims/workspaces/player/player_main.agr"
-      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimationCommandName "CMD_Item_Action"
       ActionAnimDuration 4
       AllowMovementDuringAction 1
      }
@@ -38,7 +45,11 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
    ModelGeometry 1
   }
   SCR_ConsumableItemComponent "{BE98DD7111561755}" {
-   m_ConsumableEffect ASH_ConsumableEffect "{A870065C616F87B8}" {
+   m_bAlternativeModelOnAction 1
+   m_eAnimVariable ADRIANOV
+   m_eUseMask 7
+   m_ConsumableEffect ASH_DrinkEffect "{A870065C616F87B8}" {
+    m_fApplyToSelfDuration 4
     m_fFood 0.05
     m_fWater 0.4
     m_fPoisonChance 0.01

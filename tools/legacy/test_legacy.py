@@ -149,6 +149,26 @@ class Wiring(unittest.TestCase):
             self.assertIn(op,transfer)
         self.assertNotRegex(transfer+server,r'TryDeleteItem|TrySpawn|SpawnEntity|DeleteEntity')
 
+    def test_ingame_regressions(self):
+        layout=(ROOT/'UI/layouts/Menus/Ashfall/ASH_LegacyTile.layout').read_text()
+        self.assertNotIn('Visible 0',layout)
+        self.assertEqual(layout.count('OffsetBottom 0'),3)
+        self.assertIn('equipped.GetAll(all, false)',code('Interaction'))
+        self.assertIn('BaseContainerProps', (SCRIPTS.parent/'Survival/SCR_ConsumableFlaskEffect.c').read_text())
+        self.assertFalse((SCRIPTS/'ASH_QA.c').exists())
+        generated=0
+        for path in (ROOT/'Prefabs/Items').rglob('ASH_*.et'):
+            body=path.read_text('utf8')
+            if 'ItemActionAnimAttributes' not in body or 'm_ConsumableEffect ASH_' not in body:
+                continue
+            generated+=1
+            for key in ('m_eAnimVariable ADRIANOV','BindingName "Gadget"','m_fApplyToSelfDuration'):
+                self.assertIn(key,body,str(path))
+            if 'ASH_DrinkEffect' in body:
+                self.assertIn('CMD_Item_Action',body)
+                self.assertIn('Canteen_US_player.asi',body)
+        self.assertGreaterEqual(generated,27)
+
     def test_layout_bounds(self):
         for width,height in [(1280,720),(1920,1080),(2560,1440),(3840,2160),(3440,1440)]:
             for dpi in (.8,1,1.25,1.5,2):

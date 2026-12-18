@@ -22,7 +22,9 @@ def num(value):
 
 
 def effect_block(item, item_id):
-    lines = [f'   m_ConsumableEffect ASH_ConsumableEffect "{{{guid(item_id, "effect")}}}" {{']
+    effect = "ASH_DrinkEffect" if item.get("folder") == "Drinks" else "ASH_ConsumableEffect"
+    lines = [f'   m_ConsumableEffect {effect} "{{{guid(item_id, "effect")}}}" {{']
+    lines.append(f'    m_fApplyToSelfDuration {num(item.get("use_seconds", 4))}')
     for key, attr in (("food", "m_fFood"), ("water", "m_fWater"), ("blood", "m_fBlood"), ("warmth", "m_fWarmth")):
         if item.get(key):
             lines.append(f"    {attr} {num(item[key])}")
@@ -99,6 +101,28 @@ def prefab(item):
    Object "{mesh}"
   }}
 """
+    # The controller needs an animation attachment to deliver item-use completion.
+    # A drink uses the canteen during the gesture to keep the static siphon out of the camera.
+    drink = item.get("folder") == "Drinks"
+    use_model = ""
+    model_attribute = ""
+    if drink:
+        command = "CMD_Item_Action"
+        graph = "{A3C6C4D92BA4D309}Assets/Items/Equipment/workspaces/Canteen_US.agr"
+        player = "{4A7690194B14941A}Assets/Items/Equipment/workspaces/Canteen_US_player.asi"
+        pose = f'     AnimationInstance "{player}"'
+        use_model = "   m_bAlternativeModelOnAction 1\n"
+        model_attribute = """     SCR_AlternativeModel "{72DD339080DFE722}" {
+      m_sAlternativeModel "{96CDF4C0166F696E}Assets/Items/Equipment/Canteens/Canteen_US/Canteen_US_01.xob"
+     }
+"""
+    else:
+        command = "CMD_HealSelf"
+        graph = "{883777E45A6C4DA1}Assets/Items/Medicine/Workspaces/Gauze_01.agr"
+        player = "{79BD98038DD60F88}Assets/Items/Medicine/Workspaces/Gauze_01_player.asi"
+        pose = """     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
+""".rstrip()
     return f"""GenericEntity : "{ITEM_BASE}" {{
  ID "508AB2013EEE1E00"
  components {{
@@ -114,15 +138,19 @@ def prefab(item):
      ItemVolume {item.get("volume", 100)}
     }}
     ItemAnimationAttributes ItemAnimationAttributes "{{{guid(item_id, "anim")}}}" {{
-     AnimationInstance "{{4FCBEA45CAEBC9C0}}anims/workspaces/player/player_main_1h.asi"
-     AnimationIKPose "{{3E5C93E85F05C6B5}}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
-     HandAdditiveRotation 180 -90 0
-     HandAdditiveTranslation 0 0.005 0
+{pose}
+     AnimationAttachments {{
+      AnimationAttachmentInfo "{{685AB1F8F9A7EBC8}}" {{
+       AnimGraph "{graph}"
+       AnimInstance "{player}"
+       BindingName "Gadget"
+      }}
+     }}
     }}
     CustomAttributes {{
-     ItemActionAnimAttributes "{{{guid(item_id, "action")}}}" {{
+{model_attribute}     ItemActionAnimAttributes "{{{guid(item_id, "action")}}}" {{
       AnimationGraphTemplate "{{DFFC0A34A77ADCB4}}anims/workspaces/player/player_main.agr"
-      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimationCommandName "{command}"
       ActionAnimDuration {num(item.get("use_seconds", 4))}
       AllowMovementDuringAction 1
      }}
@@ -136,6 +164,8 @@ def prefab(item):
    ModelGeometry 1
   }}
 {actions_block(item, item_id)}  SCR_ConsumableItemComponent "{{{guid(item_id, "consumable")}}}" {{
+{use_model}   m_eAnimVariable ADRIANOV
+   m_eUseMask 7
 {effect_block(item, item_id)}
   }}
  }}

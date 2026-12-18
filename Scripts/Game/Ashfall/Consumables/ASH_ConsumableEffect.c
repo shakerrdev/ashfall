@@ -409,8 +409,41 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		return false;
 	}
 
+	override ItemUseParameters GetAnimationParameters(IEntity item, notnull IEntity target, ECharacterHitZoneGroup group = ECharacterHitZoneGroup.VIRTUAL)
+	{
+		ItemUseParameters params = super.GetAnimationParameters(item, target, group);
+		if (params && !ASH_DrinkEffect.Cast(this))
+		{
+			if (m_fFood > 0)
+				params.SetIntParam(EBandagingAnimationBodyParts.LowerHead);
+			else
+				params.SetIntParam(EBandagingAnimationBodyParts.UpperTorso);
+		}
+		return params;
+	}
+
 	void ASH_ConsumableEffect()
 	{
-		m_eConsumableType = SCR_EConsumableType.MORPHINE;
+		m_eConsumableType = SCR_EConsumableType.NONE;
+	}
+}
+
+// A dedicated class lets stock hints and the animation command agree on the drink action.
+[BaseContainerProps()]
+class ASH_DrinkEffect : ASH_ConsumableEffect
+{
+	void ASH_DrinkEffect()
+	{
+		m_eConsumableType = SCR_EConsumableType.STAMINA_KIT;
+	}
+
+	override bool UpdateAnimationCommands(IEntity user)
+	{
+		ChimeraCharacter actor = ChimeraCharacter.Cast(user);
+		if (!actor || !actor.GetAnimationComponent())
+			return false;
+		m_iPlayerApplyToSelfCmdId = actor.GetAnimationComponent().BindCommand("CMD_Item_Action");
+		m_iPlayerApplyToOtherCmdId = m_iPlayerApplyToSelfCmdId;
+		return m_iPlayerApplyToSelfCmdId >= 0;
 	}
 }

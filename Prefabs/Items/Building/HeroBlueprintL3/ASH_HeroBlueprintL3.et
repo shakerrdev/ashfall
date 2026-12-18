@@ -15,8 +15,13 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
     ItemAnimationAttributes ItemAnimationAttributes "{0B9B7D02D4047815}" {
      AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
      AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
-     HandAdditiveRotation 180 -90 0
-     HandAdditiveTranslation 0 0.005 0
+     AnimationAttachments {
+      AnimationAttachmentInfo "{685AB1F8F9A7EBC8}" {
+       AnimGraph "{883777E45A6C4DA1}Assets/Items/Medicine/Workspaces/Gauze_01.agr"
+       AnimInstance "{79BD98038DD60F88}Assets/Items/Medicine/Workspaces/Gauze_01_player.asi"
+       BindingName "Gadget"
+      }
+     }
     }
     CustomAttributes {
      ItemActionAnimAttributes "{8B4809C07593B87C}" {
@@ -60,7 +65,10 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
    }
   }
   SCR_ConsumableItemComponent "{A65EBE5EF9A39195}" {
+   m_eAnimVariable ADRIANOV
+   m_eUseMask 7
    m_ConsumableEffect ASH_ConsumableEffect "{CD3E8C0983133479}" {
+    m_fApplyToSelfDuration 1
     m_sHousePrefab "{055BFDCD5BAFB1C5}Prefabs/Structures/Ashfall/ASH_Site_HeroL3_S0.et"
     m_sPreviewPrefab "{AD7201923F222248}Prefabs/Structures/Ashfall/ASH_House_HeroL3.et"
     m_fClearRadius 10

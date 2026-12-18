@@ -15,8 +15,13 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
     ItemAnimationAttributes ItemAnimationAttributes "{4860FE39D4092FCF}" {
      AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
      AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
-     HandAdditiveRotation 180 -90 0
-     HandAdditiveTranslation 0 0.005 0
+     AnimationAttachments {
+      AnimationAttachmentInfo "{685AB1F8F9A7EBC8}" {
+       AnimGraph "{883777E45A6C4DA1}Assets/Items/Medicine/Workspaces/Gauze_01.agr"
+       AnimInstance "{79BD98038DD60F88}Assets/Items/Medicine/Workspaces/Gauze_01_player.asi"
+       BindingName "Gadget"
+      }
+     }
     }
     CustomAttributes {
      ItemActionAnimAttributes "{BE7E2181EB77DE9B}" {
@@ -38,7 +43,10 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
    ModelGeometry 1
   }
   SCR_ConsumableItemComponent "{60638C3CF6FB6421}" {
+   m_eAnimVariable ADRIANOV
+   m_eUseMask 7
    m_ConsumableEffect ASH_ConsumableEffect "{0080076EBAA89A30}" {
+    m_fApplyToSelfDuration 6
     m_fFood 0.8
     m_fWater 0.1
     m_fBlood 1200
