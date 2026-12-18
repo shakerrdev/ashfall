@@ -1,0 +1,105 @@
+GenericEntity {
+ ID "1F069EB504D7CF33"
+ components {
+  MeshObject "{BBEC11FA6E47E340}" {
+   Object "{CA3DFAC52081D6F2}Assets/Props/Construction/ConcreteMixer_01/ConcreteMixer_01.xob"
+   ClutterOccluder 1
+  }
+  RigidBody "{F0F8003242FF01EE}" {
+   ResponseIndex "Normal"
+   ModelGeometry 1
+   Static 1
+  }
+  RplComponent "{43F87EA0519A1A11}" {
+   Enabled 1
+  }
+  Hierarchy "{10C63B9139F38D20}" {
+  }
+  ASH_HouseLockComponent "{EF8BDDDF6AE38D7B}" {
+   m_sHouseType "HeroL2"
+   m_iStage 0
+   m_iStageCount 4
+   m_sNextStage "{687599A429255C39}Prefabs/Structures/Ashfall/ASH_Site_HeroL2_S1.et"
+   m_sRecipe "3,25,2,2,0,0,0"
+  }
+  ActionsManagerComponent "{0507E41F807C2A6B}" {
+   ActionContexts {
+    UserActionContext "{582D7B6033A61FC0}" {
+     ContextName "ash_mixer"
+     Position PointInfo "{E1CBA6371ABA593D}" {
+      Offset 0 1 0
+     }
+     Radius 2.5
+    }
+   }
+   additionalActions {
+    ASH_EnterCodeAction "{3D16E94D58E5B3B8}" {
+     ParentContextList {
+      "ash_mixer"
+     }
+     UIInfo UIInfo "{32A50685F740C08C}" {
+      Name "Enter code"
+     }
+     VisibilityRange 4
+    }
+    ASH_ToggleLockAction "{77E09DB8D5B7CFCC}" {
+     ParentContextList {
+      "ash_mixer"
+     }
+     UIInfo UIInfo "{5FCD3A401637F5CF}" {
+      Name "Lock"
+     }
+     VisibilityRange 4
+    }
+    ASH_ShowCodeAction "{313746A85CE5F208}" {
+     ParentContextList {
+      "ash_mixer"
+     }
+     UIInfo UIInfo "{74BFD9A04BDEB04C}" {
+      Name "Show code"
+     }
+     VisibilityRange 4
+    }
+    ASH_ChangeCodeAction "{B29E98B55B5EFD7A}" {
+     ParentContextList {
+      "ash_mixer"
+     }
+     UIInfo UIInfo "{F91BB0429AD2850A}" {
+      Name "Change code"
+     }
+     VisibilityRange 4
+    }
+    ASH_BuildStageAction "{6757468D23056F43}" {
+     ParentContextList {
+      "ash_mixer"
+     }
+     UIInfo UIInfo "{AF4C26DBB944FC50}" {
+      Name "Build next stage"
+     }
+     VisibilityRange 4
+    }
+    ASH_SleepAction "{546B237AA7DDD197}" {
+     ParentContextList {
+      "ash_mixer"
+     }
+     UIInfo UIInfo "{43FD4B75FD4582F8}" {
+      Name "Sleep"
+     }
+     VisibilityRange 4
+    }
+    ASH_DeliverMaterialsAction "{3B98DB181DBABE48}" {
+     ParentContextList {
+      "ash_mixer"
+     }
+     UIInfo UIInfo "{B9CDECAB773EB349}" {
+      Name "Deliver building supplies"
+     }
+     VisibilityRange 4
+    }
+   }
+  }
+ }
+ Flags 0x80403 0
+ {
+ }
+}

@@ -1,0 +1,119 @@
+GenericEntity {
+ ID "88D4DB7FA72D6B8A"
+ components {
+  MeshObject "{B1B3A5553A61455C}" {
+   Object "{9E4F62A96AA158D7}Assets/Structures/Ashfall/Houses/ASH_House_BanditL2_Foundation.xob"
+   ClutterOccluder 1
+  }
+  RigidBody "{DB736F364A04D678}" {
+   ResponseIndex "Normal"
+   ModelGeometry 1
+   Static 1
+  }
+  RplComponent "{0AC61B711BCC1115}" {
+   Enabled 1
+  }
+  Hierarchy "{2A7A44156155D3B1}" {
+  }
+  ASH_HouseLockComponent "{82F73A4BE42B874D}" {
+   m_sHouseType "BanditL2"
+   m_iStage 3
+   m_iStageCount 4
+   m_sNextStage "{A9E23B31324D4AA0}Prefabs/Structures/Ashfall/ASH_House_BanditL2.et"
+   m_sRecipe "7,55,4,4,0,0,0"
+  }
+  ActionsManagerComponent "{390CA982074BCC6E}" {
+   ActionContexts {
+    UserActionContext "{B768AE242E46EF94}" {
+     ContextName "ash_gate"
+     Position PointInfo "{1066E26E738D2695}" {
+      Offset 0.425 1.3 5.3
+     }
+     Radius 2.5
+    }
+    UserActionContext "{94150BA0FDBF0B99}" {
+     ContextName "ash_house"
+     Position PointInfo "{605BB2BFF9BC3670}" {
+      Offset 0.425 1.3 3.3
+     }
+     Radius 2.5
+    }
+   }
+   additionalActions {
+    ASH_EnterCodeAction "{729090FDF74B0F82}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{BB1A792F8F4B732D}" {
+      Name "Enter code"
+     }
+     VisibilityRange 4
+    }
+    ASH_ToggleLockAction "{90BFB5FF295D2ECD}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{CBBD991421B0618F}" {
+      Name "Lock"
+     }
+     VisibilityRange 4
+    }
+    ASH_ShowCodeAction "{4E5FC2D938C13387}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{BA415EE47CE93AD7}" {
+      Name "Show code"
+     }
+     VisibilityRange 4
+    }
+    ASH_ChangeCodeAction "{4CCA96437DD63609}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{AA4DDC2660F7336F}" {
+      Name "Change code"
+     }
+     VisibilityRange 4
+    }
+    ASH_BuildStageAction "{AFD1D0275FE7883C}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{8B2956B583EF1702}" {
+      Name "Build next stage"
+     }
+     VisibilityRange 4
+    }
+    ASH_SleepAction "{04015B3024FF3654}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{9F13EF22A527DC48}" {
+      Name "Sleep"
+     }
+     VisibilityRange 4
+    }
+    ASH_DeliverMaterialsAction "{2F046405E9D405FF}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{6C7FF357BF86F720}" {
+      Name "Deliver building supplies"
+     }
+     VisibilityRange 4
+    }
+   }
+  }
+ }
+ Flags 0x80403 0
+ {
+ }
+}

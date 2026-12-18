@@ -1,0 +1,28 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "35321CBA21389ED6"
+ components {
+  InventoryItemComponent "{23DCA54A75CC38E9}" {
+   Attributes SCR_ItemAttributeCollection "{0174DECBC67588B8}" {
+    ItemDisplayName SCR_InventoryUIInfo "{69AC3011D58B1D4F}" {
+     Name "Code Lock"
+     Description "An electronic lock for a house door."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 14 6 10
+     ItemVolume 840
+     Weight 0.6
+    }
+   }
+  }
+  MeshObject "{E480773CFDF5EB0D}" {
+   Object "{16B8DF2B48A440A2}Assets/Props/Civilian/RadioSmall_01/RadioSmall_01.xob"
+  }
+  RigidBody "{CC1BBC21816CDCDB}" {
+   Mass 0.6
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+ }
+}

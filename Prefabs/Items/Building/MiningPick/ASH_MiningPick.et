@@ -1,0 +1,47 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "508AB2013EEE1E00"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Mining Pick"
+     Description "Use within four metres of granite to collect a sack of five rocks. Can break."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 45 10 8
+     ItemVolume 2000
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{D07EF842CBECDE05}" {
+     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
+     HandAdditiveRotation 180 -90 0
+     HandAdditiveTranslation 0 0.005 0
+    }
+    CustomAttributes {
+     ItemActionAnimAttributes "{5C71C04410DE4D57}" {
+      AnimationGraphTemplate "{DFFC0A34A77ADCB4}anims/workspaces/player/player_main.agr"
+      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimDuration 8
+      AllowMovementDuringAction 1
+     }
+    }
+   }
+  }
+  MeshObject "{01A6063B67212106}" {
+   Object "{57E87FB49DD07398}Assets/Props/Industrial/Mining/MiningPick_01/MiningPick_01.xob"
+  }
+  RigidBody "{C8488C824D2A27D1}" {
+   Mass 2.5
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+  SCR_ConsumableItemComponent "{F8332647AF750E81}" {
+   m_ConsumableEffect ASH_ConsumableEffect "{44333C7BE6FE16B7}" {
+    m_bMinesRock 1
+    m_bDeleteOnUse 0
+   }
+  }
+ }
+}

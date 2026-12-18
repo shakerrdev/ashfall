@@ -51,6 +51,8 @@ def effect_block(item, item_id):
         lines.append("    m_bDries 1")
     if item.get("cuts_wood"):
         lines.append("    m_bCutsWood 1")
+    if item.get("mines_rock"):
+        lines.append("    m_bMinesRock 1")
     if item.get("reusable"):
         lines.append("    m_bDeleteOnUse 0")
     lines.append("   }")

@@ -1,0 +1,70 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "508AB2013EEE1E00"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Hero House Blueprint L2"
+     Description "Place a cement mixer on open ground. Unlock it and deliver supplies. Bring a camp shovel and wrench to build each stage."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 16 2 12
+     ItemVolume 384
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{405B0AF8A57F24A0}" {
+     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
+     HandAdditiveRotation 180 -90 0
+     HandAdditiveTranslation 0 0.005 0
+    }
+    CustomAttributes {
+     ItemActionAnimAttributes "{A4F85772B6800800}" {
+      AnimationGraphTemplate "{DFFC0A34A77ADCB4}anims/workspaces/player/player_main.agr"
+      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimDuration 1
+      AllowMovementDuringAction 1
+     }
+    }
+   }
+  }
+  MeshObject "{3706FAF5CD103445}" {
+   Object "{E443663E5241622A}Assets/Items/Equipment/Maps/Map_Paper_01/Map_Paper_01_folded.xob"
+  }
+  RigidBody "{3D0ADF360AB2AF18}" {
+   Mass 0.1
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+  ActionsManagerComponent "{508AB5952B584B2E}" {
+   additionalActions {
+    SCR_PickUpItemAction "{51EC842E3A187379}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo SCR_ActionUIInfo "{51EC842E413D3E1D}" {
+      Name "#AR-Inventory_PickUp"
+      m_sIconName "pick-up"
+     }
+    }
+    ASH_BuildHouseAction "{42F61F09D5361A31}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{AED966391E17E74F}" {
+      Name "Place cement mixer"
+     }
+     Duration 5
+    }
+   }
+  }
+  SCR_ConsumableItemComponent "{1CC520959E94C133}" {
+   m_ConsumableEffect ASH_ConsumableEffect "{4F3431D821913C74}" {
+    m_sHousePrefab "{D28629ABC487CF82}Prefabs/Structures/Ashfall/ASH_Site_HeroL2_S0.et"
+    m_sPreviewPrefab "{FDAC7517E1BB3B50}Prefabs/Structures/Ashfall/ASH_House_HeroL2.et"
+    m_fClearRadius 9
+   }
+  }
+ }
+}

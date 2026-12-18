@@ -7,6 +7,7 @@ OUTPUT = ROOT / "Scripts/Game/Ashfall/Loot/ASH_LootTables.c"
 
 TABLES = {
     "RESIDENTIAL": [
+        ("Hero Blueprint L1", 1), ("Bandit Blueprint L1", 1),
         ("Baked Beans", 10), ("Canned Pasta", 10), ("Sardines", 8), ("Soda", 12), ("Canteen US 01", 3),
         ("FieldDressing US 01", 6), ("AspirinBottle", 4), ("Heat Pack", 4), ("Firewood", 4),
         ("Activated Charcoal", 2), ("Purification Tablets", 2), ("Old Rope", 1),
@@ -19,7 +20,7 @@ TABLES = {
     "INDUSTRIAL": [
         ("Baked Beans", 3), ("Soda", 4), ("Canteen US 01", 2), ("Firewood", 6), ("Wood Saw", 3), ("ETool ALICE", 3),
         ("Jerrycan 01 item", 4), ("RepairKit 01 wrench", 4), ("Barbed Tape", 2), ("Old Rope", 3), ("Stash Crate", 1), ("Reinforcing Material", 3),
-        ("House Kit Small", 1), ("House Kit Medium", 1), ("House Kit Large", 1),
+        ("Mining Pick", 3), ("Rock Sack", 2), ("Cement Bag", 5), ("Cinder Blocks", 4), ("Lock Battery", 2), ("Code Lock", 2),
         ("Flashlight Soviet 01", 3), ("Binoculars B8", 1), ("Backpack Veshmeshok", 1),
         ("Shotgun HarrySingleShot (mod)", 3, "AmmoBox ShotgunShells Buckshot (mod)"), ("AmmoBox ShotgunShells Buckshot (mod)", 3),
         ("AmmoBox ShotgunShells Slug (mod)", 2),
@@ -34,6 +35,7 @@ TABLES = {
         ("Blood Bag", 4), ("Heat Pack", 3),
     ],
     "CRASH": [
+        ("Hero Blueprint L3", 1), ("Bandit Blueprint L3", 1),
         ("Rifle SVD", 3, "Magazine 762x54 SVD 10rnd Sniper"), ("Rifle M21", 3, "Magazine 762x51 M14 20rnd M80"),
         ("MG M249", 2, "Box 556x45 M249 200rnd Ball"), ("Rifle M16A2 4x20", 3, "Magazine 556x45 STANAG 30rnd M855 Ball"),
         ("Rifle AK74N 1P29", 3, "Magazine 545x39 AK 30rnd Ball"), ("Handgun M9", 2, "Magazine 9x19 M9 15rnd Ball"),
@@ -42,6 +44,7 @@ TABLES = {
         ("M134 Belt", 1),
     ],
     "MILITARY": [
+        ("Hero Blueprint L2", 1), ("Bandit Blueprint L2", 1),
         ("Canteen Soviet 01", 3), ("FieldDressing US 01", 6), ("MorphineInjection 01", 3),
         ("Rifle AK74", 3, "Magazine 545x39 AK 30rnd Ball"), ("Rifle AKS74U", 2, "Magazine 545x39 AK 30rnd Ball"),
         ("Rifle M16A2", 3, "Magazine 556x45 STANAG 30rnd M855 Ball"), ("Rifle M16A2 carbine", 2, "Magazine 556x45 STANAG 30rnd M855 Ball"),

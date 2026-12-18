@@ -18,7 +18,7 @@ Early development. The first milestone is the core survival layer and admin tool
 | Random beach spawns with civilian clothes, a bandage, painkillers, a flashlight and a Makarov with one spare magazine; zombies ignore you for the first minute | playable |
 | Loot in houses, sheds and military buildings, cut down to a DayZ Origins style item pool | playable |
 | Zombies that chase, hit, cause bleeding and infection | rough, off by default (`zombiesEnabled`) |
-| House kits with code locks, saved across restarts | first version |
+| L1–L3 blueprints, deliveries, house PINs and persistence | awaiting game tests |
 | Humanity, murders, bandit and hero standing | first version |
 | Abandoned low-fuel vehicles in towns | first version |
 | Helicopter crash sites with military loot | first version |
@@ -52,7 +52,9 @@ Ashfall uses these Workshop mods for its Origins-era guns. They are dependencies
 - **Water** comes from drinks, canteens and wells or water pumps. Use a well to drink and refill every canteen you carry, or crouch in a pond or river. Pond and river water can make you sick, so wells are safer. Purification tablets make it safe for 30 minutes.
 - **Firewood** lights a campfire for 20 minutes. A camp shovel cuts more firewood when you use it next to a tree.
 - **Blood bags** restore 4000 blood. Find them in hospitals, military bases and crash sites.
-- **Houses**: the hero and bandit kits build a level 1 hero or bandit house in two stages: the kit places the concrete foundation, then "Build stage 2 of 2" at the gate puts up the cabin, a tall fence with a gate and a ring of hedgehogs. The gate and door open only for players with the code, and nobody without it can climb into a locked yard. The large kit builds a village house. Use the kit from your inventory or quick slot, or drop it and choose "Place house". A see-through preview follows where you look: green means the spot is free, red means it isn't (the hint says why). The mouse wheel rotates it, left click or Enter builds it, right click or Backspace cancels. You get a four-digit door code; anyone who enters it can open the doors. Look at the house to enter the code, lock or unlock the doors, or (owner only) show or change the code. Changing the code locks everyone else out again. Houses are kept in `profile/Ashfall/houses.json`.
+- **Houses** use faction blueprints. Look in homes for L1, military areas for L2 and helicopter crashes for L3. Finish the previous level before placing a higher one. Use the blueprint or drop it and choose **Place cement mixer**. The preview shows the finished house. Rotate with the mouse wheel, place with left click or Enter and cancel with right click or Backspace.
+- **Construction** starts at the mixer. Unlock the site and choose **Deliver building supplies** to hand over only what the current stage needs. **Build stage** lists missing items. Carry a camp shovel and wrench to finish each stage. On dedicated servers the foundation normally needs one restart before you can continue. See the [building guide](docs/server.md#building-a-house).
+- **House access** uses a four-digit initial PIN. The owner can change it to 4–6 digits. Guests need the new code after a change. Houses and partial deliveries are saved in `profile/Ashfall/houses.json`.
 - **Stash crates** you place show up on your map until you pack them up (markers are kept until you leave the server).
 - **Towels** dry you off when you are wet. They can be reused.
 - **Loot** spawns on the floors of houses, shops, pubs, drugstores, farms, sheds, fuel stations and military buildings near players and refills after a while. Weapons come with a magazine or two. Civilian buildings near the coast rarely have guns; head inland or to military sites.

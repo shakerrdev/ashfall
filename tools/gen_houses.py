@@ -509,6 +509,8 @@ CONTEXTS = [
 
 def root(owner, house, stage, stages, fenced):
     next_stage = ref(stage_name(house, stage + 1, stages)) if stage < stages else ""
+    if house.get("recipe"):
+        next_stage = house["next_stage"]
     lines = [
         "GenericEntity {",
         f' ID "{hex_id(owner, "root")}"',
@@ -534,6 +536,8 @@ def root(owner, house, stage, stages, fenced):
     ]
     if next_stage:
         lines.append(f'   m_sNextStage "{next_stage}"')
+    if house.get("recipe"):
+        lines.append(f'   m_sRecipe "{house["recipe"]}"')
     if fenced:
         hx, hz = house.get("yard_half", (FENCE_X + 0.8, FENCE_Z + 0.8))
         lines.append(f"   m_vYardHalfSize {hx:g} 0 {hz:g}")
@@ -554,7 +558,10 @@ def root(owner, house, stage, stages, fenced):
             "    }",
         ]
     lines += ["   }", "   additionalActions {"]
-    for cls, label in ACTIONS:
+    actions = ACTIONS
+    if house.get("recipe"):
+        actions = ACTIONS + [("ASH_DeliverMaterialsAction", "Deliver building supplies")]
+    for cls, label in actions:
         lines += [f'    {cls} "{{{hex_id(owner, cls)}}}" {{', "     ParentContextList {"]
         lines += [f'      "{name}"' for name, _, _ in contexts]
         lines += [

@@ -1,6 +1,8 @@
 class ASH_LootTables
 {
 	static const ref array<string> RESIDENTIAL = {
+		"1|{CCC45E04CF735D21}Prefabs/Items/Building/HeroBlueprintL1/ASH_HeroBlueprintL1.et",
+		"1|{9B43C2086CF1D385}Prefabs/Items/Building/BanditBlueprintL1/ASH_BanditBlueprintL1.et",
 		"10|{A04CA91AD9B6DEBA}Prefabs/Items/Food/BakedBeans/ASH_BakedBeans.et",
 		"10|{A3777AC56EA2E59B}Prefabs/Items/Food/CannedPasta/ASH_CannedPasta.et",
 		"8|{DC043B491F666521}Prefabs/Items/Food/Sardines/ASH_Sardines.et",
@@ -39,9 +41,12 @@ class ASH_LootTables
 		"3|{2502FDF949A9BCA3}Prefabs/Items/Misc/OldRope/ASH_OldRope.et",
 		"1|{5C44D8777DE0AB0B}Prefabs/Items/Misc/StashCrate/ASH_StashCrate.et",
 		"3|{6F0B2C9E4A7D1835}Prefabs/Items/Misc/ReinforcingMaterial/ASH_ReinforcingMaterial.et",
-		"1|{4DA974FE53ACB081}Prefabs/Items/Building/HouseKitSmall/ASH_HouseKitSmall.et",
-		"1|{8C11943517AE182A}Prefabs/Items/Building/HouseKitMedium/ASH_HouseKitMedium.et",
-		"1|{94E1D862A0658230}Prefabs/Items/Building/HouseKitLarge/ASH_HouseKitLarge.et",
+		"3|{C96BCAF94E219008}Prefabs/Items/Building/MiningPick/ASH_MiningPick.et",
+		"2|{76738431BFF17518}Prefabs/Items/Building/RockSack/ASH_RockSack.et",
+		"5|{F74AC71E6360CC66}Prefabs/Items/Building/CementBag/ASH_CementBag.et",
+		"4|{9228E0C66BA5EFDF}Prefabs/Items/Building/CinderBlocks/ASH_CinderBlocks.et",
+		"2|{0D124CDBF168F06F}Prefabs/Items/Building/LockBattery/ASH_LockBattery.et",
+		"2|{397AECC7B978CF29}Prefabs/Items/Building/CodeLock/ASH_CodeLock.et",
 		"3|{575EA58E67448C2A}Prefabs/Items/Equipment/Flashlights/Flashlight_Soviet_01/Flashlight_Soviet_01.et",
 		"1|{243948B23D90BECB}Prefabs/Items/Equipment/Binoculars/Binoculars_B8/Binoculars_B8.et",
 		"1|{3DE0155EC9767B98}Prefabs/Items/Equipment/Backpacks/Backpack_Veshmeshok.et",
@@ -76,6 +81,8 @@ class ASH_LootTables
 	};
 
 	static const ref array<string> CRASH = {
+		"1|{3C85B3B612827A37}Prefabs/Items/Building/HeroBlueprintL3/ASH_HeroBlueprintL3.et",
+		"1|{16DB1CD906F5FAB5}Prefabs/Items/Building/BanditBlueprintL3/ASH_BanditBlueprintL3.et",
 		"3|{3EB02CDAD5F23C82}Prefabs/Weapons/Rifles/SVD/Rifle_SVD.et|{9CCB46C6EE632C1A}Prefabs/Weapons/Magazines/Magazine_762x54_SVD_10rnd_Sniper.et",
 		"3|{B31929F65F0D0279}Prefabs/Weapons/Rifles/M14/Rifle_M21.et|{BCB5E5C608ECFF50}Prefabs/Weapons/Magazines/Magazine_762x51_M14_20rnd_M80.et",
 		"2|{D2B48DEBEF38D7D7}Prefabs/Weapons/MachineGuns/M249/MG_M249.et|{4FCBBDF274FD2157}Prefabs/Weapons/Magazines/Box_556x45_M249_200rnd_Ball.et",
@@ -94,6 +101,8 @@ class ASH_LootTables
 	};
 
 	static const ref array<string> MILITARY = {
+		"1|{0EFDA14C2768CF02}Prefabs/Items/Building/HeroBlueprintL2/ASH_HeroBlueprintL2.et",
+		"1|{99FBACD22DC0A8E1}Prefabs/Items/Building/BanditBlueprintL2/ASH_BanditBlueprintL2.et",
 		"3|{70BC751317551D9B}Prefabs/Items/Equipment/Canteens/Canteen_Soviet_01.et",
 		"6|{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et",
 		"3|{0D9A5DCF89AE7AA9}Prefabs/Items/Medicine/MorphineInjection_01/MorphineInjection_01.et",

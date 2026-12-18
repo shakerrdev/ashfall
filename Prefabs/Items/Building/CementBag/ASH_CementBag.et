@@ -1,0 +1,28 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "6E425D267252629C"
+ components {
+  InventoryItemComponent "{544C86D56E1D3B3F}" {
+   Attributes SCR_ItemAttributeCollection "{A097C7B6AF7F9199}" {
+    ItemDisplayName SCR_InventoryUIInfo "{7EEB7B3C7BCC8C81}" {
+     Name "Cement Bag"
+     Description "Dry cement for a house mixer or foundation."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 32 10 24
+     ItemVolume 7680
+     Weight 5
+    }
+   }
+  }
+  MeshObject "{28864765D3017E13}" {
+   Object "{F4A6B9CC408CD0F4}Assets/Props/Military/Sandbags/Sandbag_01_single.xob"
+  }
+  RigidBody "{BC2995E97764F536}" {
+   Mass 5
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+ }
+}

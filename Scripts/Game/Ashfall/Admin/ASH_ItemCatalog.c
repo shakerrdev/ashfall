@@ -2,6 +2,18 @@ class ASH_ItemCatalog
 {
 	static const ref array<string> ENTRIES = {
 		"Ashfall|M134 Belt|{A092084EB68872B7}Prefabs/Items/Ammo/M134Belt/ASH_M134Belt.et",
+		"Ashfall|Bandit Blueprint L1|{9B43C2086CF1D385}Prefabs/Items/Building/BanditBlueprintL1/ASH_BanditBlueprintL1.et",
+		"Ashfall|Bandit Blueprint L2|{99FBACD22DC0A8E1}Prefabs/Items/Building/BanditBlueprintL2/ASH_BanditBlueprintL2.et",
+		"Ashfall|Bandit Blueprint L3|{16DB1CD906F5FAB5}Prefabs/Items/Building/BanditBlueprintL3/ASH_BanditBlueprintL3.et",
+		"Ashfall|Cement Bag|{F74AC71E6360CC66}Prefabs/Items/Building/CementBag/ASH_CementBag.et",
+		"Ashfall|Cinder Blocks|{9228E0C66BA5EFDF}Prefabs/Items/Building/CinderBlocks/ASH_CinderBlocks.et",
+		"Ashfall|Code Lock|{397AECC7B978CF29}Prefabs/Items/Building/CodeLock/ASH_CodeLock.et",
+		"Ashfall|Hero Blueprint L1|{CCC45E04CF735D21}Prefabs/Items/Building/HeroBlueprintL1/ASH_HeroBlueprintL1.et",
+		"Ashfall|Hero Blueprint L2|{0EFDA14C2768CF02}Prefabs/Items/Building/HeroBlueprintL2/ASH_HeroBlueprintL2.et",
+		"Ashfall|Hero Blueprint L3|{3C85B3B612827A37}Prefabs/Items/Building/HeroBlueprintL3/ASH_HeroBlueprintL3.et",
+		"Ashfall|Lock Battery|{0D124CDBF168F06F}Prefabs/Items/Building/LockBattery/ASH_LockBattery.et",
+		"Ashfall|Rock Sack|{76738431BFF17518}Prefabs/Items/Building/RockSack/ASH_RockSack.et",
+		"Ashfall|Mining Pick|{C96BCAF94E219008}Prefabs/Items/Building/MiningPick/ASH_MiningPick.et",
 		"Ashfall|House Kit Large|{94E1D862A0658230}Prefabs/Items/Building/HouseKitLarge/ASH_HouseKitLarge.et",
 		"Ashfall|House Kit Medium|{8C11943517AE182A}Prefabs/Items/Building/HouseKitMedium/ASH_HouseKitMedium.et",
 		"Ashfall|House Kit Small|{4DA974FE53ACB081}Prefabs/Items/Building/HouseKitSmall/ASH_HouseKitSmall.et",

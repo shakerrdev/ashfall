@@ -154,11 +154,28 @@ Origins-style diseases can each be turned off or tuned:
 
 Zombies can knock you out (`zombieKnockout*`): below `zombieKnockoutBloodBelow` blood each hit has a `zombieKnockoutChance` chance. This only works if the game mode allows unconsciousness.
 
-On dedicated servers, new kit foundations must wait for the next server restart before stage 2. Reconnecting does not count. Set `houseWaitForRestart` to 0 for immediate building, especially if your server runs continuously. Local play, forced admin placement and later stages skip the wait.
+### Building a house
+
+A blueprint places a mixer and reserves one house slot for its level. It includes the mixer. L1 plans spawn in residential loot, L2 in military loot and L3 at helicopter crashes. Hero and bandit plans require the matching humanity rank. Finish the preceding level first. Old kits and their foundations keep their original build path and remain available to admins.
+
+Unlock the site and choose **Deliver building supplies**. This spends matching items from your inventory permanently, up to the unpaid amount for this stage. Extra items stay with you. Authorized guests can help. **Build stage** reports shortages without spending anything. Carry a camp shovel and a repair wrench for the build. Both tools stay with you. The finished house locks with the same code.
+
+Industrial loot supplies the tools, cement, reinforcing material, masonry, batteries and code locks. Use the camp shovel at trees for wood. Use a mining pick within 4 m of granite for one sack of five rocks. A full inventory drops the sack at your feet. Mining uses `toolBreakChance`. One cinder block pack contains five blocks.
+
+| Stage | Rock sacks | Firewood | Cement | Reinforcing | L3 block packs |
+|---|---:|---:|---:|---:|---:|
+| 1 | 3 | 25 | 2 | 2 | 1 |
+| 2 | 5 | 35 | 4 | 4 | 2 |
+| 3 | 6 | 45 | 4 | 4 | 3 |
+| 4 | 7 | 55 | 4 | 4 | 5 |
+
+L1 ends at stage 2. L2 and L3 end at stage 4. Only L3 uses blocks. Add one battery and one code lock at stage 2 for L1 and hero L3, or stage 3 for L2 and bandit L3. L3 uses estimated main-house costs based on L2 and excludes the garage. Intermediate stages share the foundation model. Several supply items use temporary prop models.
+
+On dedicated servers, new foundations must wait for the next server restart before stage 2. Reconnecting does not count. Set `houseWaitForRestart` to 0 for immediate building, especially if your server runs continuously. Local play, forced admin placement and later stages skip the wait.
 
 Owners can change the initial four-digit door code to any 4 to 6 digits. Leading zeros count. Guests must enter the new code again.
 
-`houseAbandonDays` removes a player house nobody has opened or locked for that many days (checked at start and every hour). 0 keeps houses forever.
+`houseAbandonDays` removes a player house nobody has opened, locked or supplied for that many days (checked at start and every hour). 0 keeps houses forever.
 
 ### Houses, fuel and restraint
 

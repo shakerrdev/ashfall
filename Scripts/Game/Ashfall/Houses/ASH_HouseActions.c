@@ -73,6 +73,14 @@ class ASH_ToggleLockAction : ASH_HouseAction
 	override bool GetActionNameScript(out string outName)
 	{
 		ASH_HouseLockComponent lock = GetLock();
+		if (lock && lock.NeedsMaterials())
+		{
+			outName = "Lock site";
+			if (lock.IsLocked())
+				outName = "Unlock site";
+			return true;
+		}
+
 		if (lock && lock.IsLocked())
 			outName = "Unlock doors";
 		else
@@ -113,6 +121,36 @@ class ASH_ShowCodeAction : ASH_HouseAction
 		ASH_HouseLockComponent lock = GetLock();
 		if (lock && lock.IsOwner(GetPlayerId(pUserEntity)))
 			Tell(pUserEntity, "Door code", string.Format("The code is %1.", lock.GetCode()));
+	}
+}
+
+class ASH_DeliverMaterialsAction : ASH_HouseAction
+{
+	override bool CanBeShownScript(IEntity user)
+	{
+		ASH_HouseLockComponent lock = GetLock();
+		return lock && lock.NeedsMaterials() && lock.IsAllowed(GetPlayerId(user)) && !lock.IsWaitingForRestart();
+	}
+
+	override bool CanBePerformedScript(IEntity user)
+	{
+		ASH_HouseLockComponent lock = GetLock();
+		if (lock && lock.IsLocked())
+		{
+			SetCannotPerformReason("Unlock the site first");
+			return false;
+		}
+		return true;
+	}
+
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		if (!Replication.IsServer())
+			return;
+
+		ASH_HouseManagerComponent manager = ASH_HouseManagerComponent.GetInstance();
+		if (manager)
+			Tell(pUserEntity, "Building supplies", manager.DeliverMaterials(GetLock(), pUserEntity));
 	}
 }
 
@@ -165,10 +203,9 @@ class ASH_BuildStageAction : ASH_HouseAction
 			return;
 		}
 
-		int stage = lock.GetStage() + 1;
-		int count = lock.GetStageCount();
-		if (manager.BuildNextStage(lock, pUserEntity))
-			Tell(pUserEntity, "House", string.Format("Stage %1 of %2 built.", stage, count));
+		string message;
+		manager.BuildNextStage(lock, pUserEntity, message);
+		Tell(pUserEntity, "House", message);
 	}
 }
 

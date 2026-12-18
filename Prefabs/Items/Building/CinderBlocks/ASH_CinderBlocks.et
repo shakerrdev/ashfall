@@ -1,0 +1,28 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "B4936239025DC687"
+ components {
+  InventoryItemComponent "{54E46D1F395ADBCA}" {
+   Attributes SCR_ItemAttributeCollection "{9E6DB1CFB1210116}" {
+    ItemDisplayName SCR_InventoryUIInfo "{ADFFE03B104DC978}" {
+     Name "Cinder Blocks"
+     Description "Five masonry blocks for level 3 houses."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 40 20 25
+     ItemVolume 20000
+     Weight 8
+    }
+   }
+  }
+  MeshObject "{873C702AEEDF74DE}" {
+   Object "{3793EA9778B2CF82}Assets/Props/Garbage/Generic/Junk_01/Junk_01_bricks.xob"
+  }
+  RigidBody "{C25AF692A61BEAD4}" {
+   Mass 8
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+ }
+}

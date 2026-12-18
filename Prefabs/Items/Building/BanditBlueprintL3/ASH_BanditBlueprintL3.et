@@ -1,0 +1,70 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "508AB2013EEE1E00"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Bandit House Blueprint L3"
+     Description "Place a cement mixer on open ground. Unlock it and deliver supplies. Bring a camp shovel and wrench to build each stage."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 16 2 12
+     ItemVolume 384
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{33AF14D6F106BA5F}" {
+     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{3E5C93E85F05C6B5}Assets/Weapons/Grenades/RGD5/anims/anm/p_rgd5_ik.anm"
+     HandAdditiveRotation 180 -90 0
+     HandAdditiveTranslation 0 0.005 0
+    }
+    CustomAttributes {
+     ItemActionAnimAttributes "{DC59B2F6FEEE1934}" {
+      AnimationGraphTemplate "{DFFC0A34A77ADCB4}anims/workspaces/player/player_main.agr"
+      ActionAnimationCommandName "CMD_HealSelf"
+      ActionAnimDuration 1
+      AllowMovementDuringAction 1
+     }
+    }
+   }
+  }
+  MeshObject "{3080DAD334852A7F}" {
+   Object "{E443663E5241622A}Assets/Items/Equipment/Maps/Map_Paper_01/Map_Paper_01_folded.xob"
+  }
+  RigidBody "{E4EF4E14F37BD77D}" {
+   Mass 0.1
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+  ActionsManagerComponent "{508AB5952B584B2E}" {
+   additionalActions {
+    SCR_PickUpItemAction "{51EC842E3A187379}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo SCR_ActionUIInfo "{51EC842E413D3E1D}" {
+      Name "#AR-Inventory_PickUp"
+      m_sIconName "pick-up"
+     }
+    }
+    ASH_BuildHouseAction "{D5583C1EE5D39385}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{EB2C0151B00AE4A1}" {
+      Name "Place cement mixer"
+     }
+     Duration 5
+    }
+   }
+  }
+  SCR_ConsumableItemComponent "{4FD38B559D7E44D4}" {
+   m_ConsumableEffect ASH_ConsumableEffect "{DC6C13A57DA475A6}" {
+    m_sHousePrefab "{2DB175F3D42CEE9B}Prefabs/Structures/Ashfall/ASH_Site_BanditL3_S0.et"
+    m_sPreviewPrefab "{880B52D050C2D820}Prefabs/Structures/Ashfall/ASH_House_BanditL3.et"
+    m_fClearRadius 10
+   }
+  }
+ }
+}

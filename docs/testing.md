@@ -89,6 +89,16 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 - [ ] Charcoal and purification tablets appear in houses and hospitals
 - [ ] Set `houseAbandonDays` to 0.0001, restart: houses not opened since are removed and logged; opening or locking a house resets its timer
 
+## Construction and mining (2026-12-18)
+
+- [ ] Run `python tools/check_construction.py`. To regenerate after changing recipes, run `python tools/gen_construction.py`, then `python tools/gen_loot.py`.
+- [ ] Load a pre-delivery houses.json and complete a legacy kit. Check that the existing house code still works.
+- [ ] Verify all six plans in loot. Cancel placement and try the wrong faction, an occupied level and an unfinished prerequisite. Keep the plan on each rejection. Successful placement consumes one plan and shows a mixer.
+- [ ] With an outsider and a guest, try supplying a locked and unlocked mixer. Only an authorized player at the unlocked mixer can pay. Supply partial loads, excess items and unrelated loot. Reload and verify the exact remainder for two separate sites.
+- [ ] Mine granite and try again away from stone. Check overflow with a full pack and breakage with toolBreakChance set to 1. Check that the camp shovel still cuts wood.
+- [ ] Try building without tools or payment. Complete the foundation with both tools. Test the dedicated wait, then complete each level. Verify intermediate counts reset, access persists and the finished house locks.
+- [ ] On a test server, interrupt a stage spawn and verify that the previous site and delivered materials remain available.
+
 ## House progression and time (2026-12-18)
 
 - [ ] On dedicated with houseWaitForRestart enabled, place a kit. Confirm the PIN and wait hint. Owner and authorized guest cannot build stage 2, including after reconnect or a same-session house rebuild.

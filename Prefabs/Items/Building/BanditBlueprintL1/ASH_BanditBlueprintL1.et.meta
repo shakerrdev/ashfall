@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9B43C2086CF1D385}Prefabs/Items/Building/BanditBlueprintL1/ASH_BanditBlueprintL1.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

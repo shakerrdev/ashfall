@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0EFDA14C2768CF02}Prefabs/Items/Building/HeroBlueprintL2/ASH_HeroBlueprintL2.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

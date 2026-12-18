@@ -39,6 +39,12 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 	[Attribute("0", desc: "Cuts firewood when used next to a tree", category: "Ashfall")]
 	protected bool m_bCutsWood;
 
+	[Attribute("0", desc: "Mines a sack of rocks near granite", category: "Ashfall")]
+	protected bool m_bMinesRock;
+
+	protected static const ResourceName ROCK_SACK = "{76738431BFF17518}Prefabs/Items/Building/RockSack/ASH_RockSack.et";
+	protected static bool s_bGraniteFound;
+
 	[Attribute("0", desc: "Minutes pond and river water stays safe to drink")]
 	protected float m_fSafeWaterMinutes;
 
@@ -67,9 +73,9 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		if (!survival)
 			return false;
 
-		if (m_bCutsWood)
+		if (m_bMinesRock || m_bCutsWood)
 		{
-			if (IsNearTree(user))
+			if ((m_bMinesRock && IsNearGranite(user)) || (m_bCutsWood && IsNearTree(user)))
 				return true;
 
 			failReason = SCR_EConsumableFailReason.UNDAMAGED;
@@ -96,6 +102,14 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		if (!m_sHousePrefab.IsEmpty())
 		{
 			BuildHouse(user, item);
+			return;
+		}
+
+		if (m_bMinesRock)
+		{
+			if (IsNearGranite(user) && GiveHarvest(user, ROCK_SACK))
+				MaybeBreakTool(user, item);
+
 			return;
 		}
 
@@ -242,6 +256,23 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		return GetGame().SpawnEntityPrefab(resource, user.GetWorld(), params);
 	}
 
+	protected static bool IsNearGranite(IEntity user)
+	{
+		s_bGraniteFound = false;
+		user.GetWorld().QueryEntitiesBySphere(user.GetOrigin(), 4, OnGraniteCandidate, null, EQueryEntitiesFlags.STATIC);
+		return s_bGraniteFound;
+	}
+
+	protected static bool OnGraniteCandidate(IEntity entity)
+	{
+		EntityPrefabData data = entity.GetPrefabData();
+		if (!data || !data.GetPrefabName().Contains("Prefabs/Rocks/Granite/Granite"))
+			return true;
+
+		s_bGraniteFound = true;
+		return false;
+	}
+
 	protected static bool IsNearTree(IEntity user)
 	{
 		s_bTreeFound = false;
@@ -280,24 +311,17 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		int count = Math.Max(1, ASH_ServerSettings.GetInt("woodPilesPerChop", 3));
 		for (int i = 0; i < count; i++)
 		{
-			GiveFirewood(user);
+			GiveHarvest(user, FIREWOOD_PREFAB);
 		}
 	}
 
-	protected void GiveFirewood(IEntity user)
+	protected bool GiveHarvest(IEntity user, ResourceName prefab)
 	{
 		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(user.FindComponent(SCR_InventoryStorageManagerComponent));
-		if (storage && storage.TrySpawnPrefabToStorage(FIREWOOD_PREFAB))
-			return;
+		if (storage && storage.TrySpawnPrefabToStorage(prefab))
+			return true;
 
-		Resource resource = Resource.Load(FIREWOOD_PREFAB);
-		if (!resource || !resource.IsValid())
-			return;
-
-		EntitySpawnParams params = new EntitySpawnParams();
-		params.TransformMode = ETransformMode.WORLD;
-		params.Transform[3] = user.GetOrigin() + Vector(0, 0.3, 0);
-		GetGame().SpawnEntityPrefab(resource, user.GetWorld(), params);
+		return ASH_WorldUtils.SpawnPrefab(prefab, user.GetOrigin() + Vector(0, 0.3, 0)) != null;
 	}
 
 	protected static void PutOutFire(IEntity fire)

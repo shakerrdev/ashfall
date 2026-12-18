@@ -106,6 +106,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 
 		house.Setup(snapshot.m_sOwner, snapshot.m_sCode, snapshot.m_aAllowed, snapshot.m_bLocked, snapshot.m_bWaitingForRestart);
 		house.SetLastUse(snapshot.m_iLastUse);
+		house.SetDelivered(snapshot.m_sDelivered);
 		Register(house);
 		Save();
 	}
@@ -130,11 +131,11 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		return houseType.Substring(marker + 1, 1).ToInt();
 	}
 
-	bool OwnsHouseLevel(string identity, int level)
+	bool OwnsHouseLevel(string identity, int level, bool finished = false)
 	{
 		foreach (ASH_HouseLockComponent house : m_aHouses)
 		{
-			if (house && house.GetOwnerIdentity() == identity && HouseLevelOf(house.GetHouseType()) == level)
+			if (house && house.GetOwnerIdentity() == identity && HouseLevelOf(house.GetHouseType()) == level && (!finished || house.GetNextStage().IsEmpty()))
 				return true;
 		}
 
@@ -165,16 +166,85 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		if (OwnsHouseLevel(identity, level))
 			return string.Format("You already have a level %1 house. Each survivor can own one house of each level.", level);
 
-		if (level > 1 && !OwnsHouseLevel(identity, level - 1))
-			return string.Format("Build a level %1 house first.", level - 1);
+		if (level > 1 && !OwnsHouseLevel(identity, level - 1, true))
+			return string.Format("Finish a level %1 house first.", level - 1);
 
 		return string.Empty;
 	}
 
-	bool BuildNextStage(ASH_HouseLockComponent house, IEntity user)
+	protected bool CanWorkOn(ASH_HouseLockComponent house, IEntity user)
 	{
-		if (!house || house.IsWaitingForRestart() || house.GetNextStage().IsEmpty())
+		if (!Replication.IsServer() || !m_bLoaded || !user || !house || !m_aHouses.Contains(house) || m_aRemoving.Contains(house))
 			return false;
+
+		if (house.IsWaitingForRestart() || house.GetNextStage().IsEmpty())
+			return false;
+
+		int id = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user);
+		return house.IsAllowed(id) && vector.Distance(user.GetOrigin(), house.GetOwner().GetOrigin()) <= 12;
+	}
+
+	string DeliverMaterials(ASH_HouseLockComponent house, IEntity user)
+	{
+		if (!CanWorkOn(house, user) || !house.NeedsMaterials())
+			return "This site is not ready for deliveries.";
+
+		if (house.IsLocked())
+			return "Unlock the site first.";
+
+		ASH_HouseMaterials materials = new ASH_HouseMaterials();
+		if (!house.ReadMaterials(materials))
+			return "Invalid building recipe.";
+
+		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(user.FindComponent(SCR_InventoryStorageManagerComponent));
+		if (!storage)
+			return "Inventory unavailable.";
+
+		int added = materials.Deliver(storage);
+		if (added > 0)
+		{
+			house.SetDelivered(materials.Save());
+			house.SetLastUse(System.GetUnixTime());
+			Save();
+		}
+
+		string missing = materials.Missing();
+		if (missing.IsEmpty())
+			return "All supplies delivered. Build with a camp shovel and wrench.";
+
+		return string.Format("Delivered %1. Still needed: %2.", added, missing);
+	}
+
+	bool BuildNextStage(ASH_HouseLockComponent house, IEntity user, out string message)
+	{
+		message = "Unable to build here.";
+		if (!CanWorkOn(house, user))
+			return false;
+
+		if (house.NeedsMaterials())
+		{
+			message = "Unlock the site first.";
+			if (house.IsLocked())
+				return false;
+
+			ASH_HouseMaterials materials = new ASH_HouseMaterials();
+			message = "Invalid building recipe.";
+			if (!house.ReadMaterials(materials))
+				return false;
+
+			string missing = materials.Missing();
+			if (!missing.IsEmpty())
+			{
+				message = "Still needed: " + missing;
+				return false;
+			}
+
+			message = "Bring a camp shovel and wrench.";
+			if (!ASH_HouseMaterials.HasTools(user))
+				return false;
+		}
+
+		message = "Could not create the next stage. Supplies retained.";
 
 		IEntity old = house.GetOwner();
 		vector angles = old.GetYawPitchRoll();
@@ -188,7 +258,14 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 			return false;
 		}
 
-		next.Setup(house.GetOwnerIdentity(), house.GetCode(), house.GetAllowedIdentities(), house.IsLocked());
+		bool waitForRestart = m_bWaitForRestart && next.GetStage() == 1 && !next.GetNextStage().IsEmpty();
+		bool locked = house.IsLocked() || (house.NeedsMaterials() && next.GetNextStage().IsEmpty());
+		next.Setup(house.GetOwnerIdentity(), house.GetCode(), house.GetAllowedIdentities(), locked, waitForRestart);
+		message = string.Format("Stage %1 of %2 built.", house.GetStage() + 1, house.GetStageCount());
+		if (waitForRestart)
+			message += " Continue after the next server restart.";
+		else if (house.NeedsMaterials() && next.GetNextStage().IsEmpty())
+			message += " House locked. Your site code still works.";
 		next.SetLastUse(System.GetUnixTime());
 		m_aRemoving.Insert(house);
 		DeleteHouseEntity(old);
@@ -438,7 +515,9 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		Register(house);
 		Save();
 
-		if (stats && waitForRestart)
+		if (stats && house.NeedsMaterials())
+			stats.ShowMessage("Cement mixer placed", string.Format("Site code %1. Unlock the mixer and deliver supplies. Use Build stage to check what is missing.", code));
+		else if (stats && waitForRestart)
 			stats.ShowMessage("Foundation placed", string.Format("Your door code is %1. Build stage 2 after the next server restart.", code));
 		else if (stats)
 			stats.ShowMessage("House built", string.Format("Your door code is %1. Anyone who enters it can open the doors. Look at the house to lock, unlock, show or change the code.", code));
@@ -503,6 +582,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		array<string> allowed = {};
 		array<bool> locked = {};
 		array<int> lastUse = {};
+		array<string> delivered = {};
 
 		foreach (ASH_HouseLockComponent house : m_aHouses)
 		{
@@ -526,6 +606,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 			allowed.Insert(JoinIdentities(house.GetAllowedIdentities()));
 			locked.Insert(house.IsLocked());
 			lastUse.Insert(house.GetLastUse());
+			delivered.Insert(house.GetDelivered());
 		}
 
 		if (!FileIO.FileExists(ASH_ServerSettings.DIRECTORY))
@@ -542,6 +623,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		context.WriteValue("allowed", allowed);
 		context.WriteValue("locked", locked);
 		context.WriteValue("lastUse", lastUse);
+		context.WriteValue("delivered", delivered);
 		if (!context.SaveToFile(HOUSES_FILE))
 			Print("[Ashfall] could not write " + HOUSES_FILE, LogLevel.WARNING);
 	}
@@ -576,6 +658,8 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		context.ReadValue("allowed", allowed);
 		context.ReadValue("locked", locked);
 		context.ReadValue("lastUse", lastUse);
+		array<string> delivered = {};
+		context.ReadValue("delivered", delivered);
 
 		int restored;
 		for (int i = 0; i < prefabs.Count(); i++)
@@ -601,6 +685,8 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 				isLocked = locked[i];
 
 			house.Setup(owners[i], codes[i], identities, isLocked);
+			if (i < delivered.Count())
+				house.SetDelivered(delivered[i]);
 			if (i < lastUse.Count() && lastUse[i] > 0)
 				house.SetLastUse(lastUse[i]);
 
@@ -652,6 +738,7 @@ class ASH_HouseSnapshot
 	float m_fYaw;
 	string m_sOwner;
 	string m_sCode;
+	string m_sDelivered;
 	ref array<string> m_aAllowed = {};
 	bool m_bLocked;
 	bool m_bWaitingForRestart;
@@ -669,6 +756,7 @@ class ASH_HouseSnapshot
 		snapshot.m_fYaw = owner.GetYawPitchRoll()[0];
 		snapshot.m_sOwner = house.GetOwnerIdentity();
 		snapshot.m_sCode = house.GetCode();
+		snapshot.m_sDelivered = house.GetDelivered();
 		snapshot.m_aAllowed.InsertAll(house.GetAllowedIdentities());
 		snapshot.m_bLocked = house.IsLocked();
 		snapshot.m_bWaitingForRestart = house.IsWaitingForRestart();

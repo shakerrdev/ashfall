@@ -16,6 +16,11 @@ class ASH_HouseLockComponent : ScriptComponent
 	[Attribute(desc: "Prefab of the next build stage", params: "et")]
 	protected ResourceName m_sNextStage;
 
+	[Attribute(desc: "Delivery counts in ASH_HouseMaterials order, empty for legacy kits")]
+	protected string m_sRecipe;
+
+	protected string m_sDelivered;
+
 	[Attribute("0 0 0", desc: "Half size of the fenced yard around the root; zero when there is no fence yet")]
 	protected vector m_vYardHalfSize;
 
@@ -105,6 +110,26 @@ class ASH_HouseLockComponent : ScriptComponent
 			return data.GetPrefabName();
 
 		return string.Empty;
+	}
+
+	bool NeedsMaterials()
+	{
+		return !m_sRecipe.IsEmpty();
+	}
+
+	string GetDelivered()
+	{
+		return m_sDelivered;
+	}
+
+	void SetDelivered(string delivered)
+	{
+		m_sDelivered = delivered;
+	}
+
+	bool ReadMaterials(ASH_HouseMaterials materials)
+	{
+		return materials.Load(m_sRecipe, m_sDelivered);
 	}
 
 	int GetStage()
