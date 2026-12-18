@@ -171,7 +171,11 @@ class ASH_ZombieComponent : ScriptComponent
 		vector position = GetOwner().GetOrigin();
 
 		if (m_Target && !IsValidTarget(m_Target, position, m_fLoseRange))
+		{
 			m_Target = null;
+			ClearWaypoint();
+			m_fNextRepath = 0;
+		}
 
 		if (!m_Target)
 		{
@@ -325,7 +329,7 @@ class ASH_ZombieComponent : ScriptComponent
 			return false;
 
 		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(chimera);
-		if (survival && survival.IsGodMode())
+		if (survival && (survival.IsGodMode() || survival.IsSleepingByFire()))
 			return false;
 
 		if (s_fSpawnGraceSeconds > 0)

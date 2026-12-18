@@ -192,6 +192,11 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		if (!shooter)
 			return;
 
+		// Drop fire protection before alerting the horde to the shooter.
+		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(shooter);
+		if (survival)
+			survival.InterruptSleep();
+
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
 		if (stats)
 			stats.MarkCombat();

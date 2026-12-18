@@ -233,7 +233,111 @@ class ASH_SurvivalComponent : ScriptComponent
 	protected int m_iSleeps;
 	protected float m_fNextSleep;
 
-	string Sleep()
+	protected IEntity m_SleepShelter;
+	protected vector m_vSleepOrigin;
+	protected float m_fWakeAt;
+	protected bool m_bFireProtection;
+
+	protected bool CanRestAt(IEntity shelter)
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(GetOwner());
+		if (!shelter || !character || character.IsInVehicle() || IsRestrained() || IsSurrendered())
+			return false;
+
+		CharacterControllerComponent controller = character.GetCharacterController();
+		if (!controller || controller.GetLifeState() != ECharacterLifeState.ALIVE)
+			return false;
+
+		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(character);
+		if (playerId <= 0)
+			return false;
+
+		float distance = vector.Distance(character.GetOrigin(), shelter.GetOrigin());
+		ASH_HouseLockComponent house = ASH_HouseLockComponent.FindFor(shelter);
+		if (house)
+		{
+			if (distance > 10 || !house.GetNextStage().IsEmpty() || !house.IsAllowed(playerId))
+				return false;
+
+			return ASH_ServerSettings.GetBool("houseSleepEnabled", true) && (house.IsLocked() || !ASH_ServerSettings.GetBool("houseSleepNeedsLock", true));
+		}
+
+		return distance <= 4 && shelter.GetPrefabData() && shelter.GetPrefabData().GetPrefabName() == ASH_PitchTentAction.TENT && ASH_ServerSettings.GetBool("tentSleepEnabled", true);
+	}
+
+	string BeginSleep(IEntity shelter)
+	{
+		if (!Replication.IsServer() || !CanRestAt(shelter))
+			return "You cannot sleep here.";
+
+		if (m_fWakeAt > 0)
+			return "Already resting. Move to wake up.";
+
+		float now = GetGame().GetWorld().GetWorldTime();
+		if (now < m_fNextSleep)
+			return string.Format("You can't sleep yet. Try again in %1 min.", Math.Ceil((m_fNextSleep - now) / 60000));
+
+		if (GetBlood() >= BLOOD_UNITS)
+			return "Your blood is already full.";
+
+		int seconds = Math.ClampInt(ASH_ServerSettings.GetInt("sleepDurationSeconds", 10), 0, 60);
+		if (seconds == 0)
+			return FinishSleep();
+
+		m_SleepShelter = shelter;
+		m_vSleepOrigin = GetOwner().GetOrigin();
+		m_fWakeAt = now + seconds * 1000;
+		m_bFireProtection = ASH_ServerSettings.GetBool("sleepCampfireProtection", true) && IsNight() && IsNearFire(GetOwner());
+		if (m_bFireProtection)
+			return string.Format("Resting for %1 seconds. The fire keeps night zombies away. Stay still.", seconds);
+
+		return string.Format("Resting for %1 seconds. Stay still to recover.", seconds);
+	}
+
+	bool IsSleepingByFire()
+	{
+		return m_bFireProtection && m_SleepShelter && vector.DistanceSq(m_vSleepOrigin, GetOwner().GetOrigin()) <= 1;
+	}
+
+	void InterruptSleep()
+	{
+		if (m_fWakeAt <= 0)
+			return;
+
+		ClearSleep();
+		Hint("Sleep", "Rest interrupted. No cooldown used.");
+	}
+
+	protected void ClearSleep()
+	{
+		m_fWakeAt = 0;
+		m_bFireProtection = false;
+		m_SleepShelter = null;
+	}
+
+	protected void UpdateSleep()
+	{
+		if (m_fWakeAt <= 0)
+			return;
+
+		if (!CanRestAt(m_SleepShelter) || vector.DistanceSq(m_vSleepOrigin, GetOwner().GetOrigin()) > 1)
+		{
+			InterruptSleep();
+			return;
+		}
+
+		if (GetGame().GetWorld().GetWorldTime() >= m_fWakeAt)
+		{
+			ClearSleep();
+			Hint("Sleep", FinishSleep());
+			return;
+		}
+
+		// Reuse the one-second fire check instead of querying the world for every zombie.
+		m_bFireProtection = HasFlag(ASH_ESurvivalFlags.NEAR_FIRE) && IsNight() && ASH_ServerSettings.GetBool("sleepCampfireProtection", true);
+	}
+
+	protected string FinishSleep()
 	{
 		float now = GetGame().GetWorld().GetWorldTime();
 		if (now < m_fNextSleep)
@@ -479,12 +583,14 @@ class ASH_SurvivalComponent : ScriptComponent
 		CharacterControllerComponent controller = character.GetCharacterController();
 		if (!controller || controller.GetLifeState() == ECharacterLifeState.DEAD)
 		{
+			ClearSleep();
 			GetGame().GetCallqueue().Remove(Tick);
 			return;
 		}
 
 		if (GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(character) == 0)
 		{
+			ClearSleep();
 			m_bHasLastPosition = false;
 			return;
 		}
@@ -492,6 +598,7 @@ class ASH_SurvivalComponent : ScriptComponent
 		float realDt = TICK_MS / 1000.0;
 		float speed = MeasureSpeed(character, realDt);
 		UpdateEnvironmentFlags(character, controller);
+		UpdateSleep();
 
 		if (IsGodMode())
 		{

@@ -54,7 +54,7 @@ GenericEntity {
       Name "Sleep"
      }
      VisibilityRange 3
-     Duration 5
+     Duration 0
     }
     ASH_PackStashAction "{D1CCA280560E6CFF}" {
      ParentContextList {

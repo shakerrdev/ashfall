@@ -95,6 +95,6 @@ class ASH_TentSleepAction : ScriptedUserAction
 			return;
 		}
 
-		stats.ShowMessage("Sleep", survival.Sleep());
+		stats.ShowMessage("Sleep", survival.BeginSleep(pOwnerEntity));
 	}
 }

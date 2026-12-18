@@ -89,6 +89,12 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 - [ ] Charcoal and purification tablets appear in houses and hospitals
 - [ ] Set `houseAbandonDays` to 0.0001, restart: houses not opened since are removed and logged; opening or locking a house resets its timer
 
+## Night rest and campfires
+
+- [ ] At night, start a 10-second rest near a lit fire while a zombie is chasing you. Check that the zombie loses its target, ignores pack alerts for you and can pursue another nearby awake survivor. Verify normal targeting after waking.
+- [ ] Repeat in daylight, beyond 4 m, with a cold fireplace and with sleepCampfireProtection off. Extinguish the fire or switch to daylight mid-rest and verify targeting resumes within a survival tick plus a zombie update.
+- [ ] Move more than 1 m, fire, throw a grenade, unlock a required locked house, remove guest access, pack the tent or disconnect. Expect no healing or cooldown after interruption. Check a full uninterrupted rest and sleepDurationSeconds set to 0.
+
 ## Camping and storage boxes
 
 - [ ] Find a camping tent in industrial loot. Drop it and try pitching on a slope, beside an obstacle, without tools and without firewood. Keep the kit and materials on failure. Face a clear patch with the camp shovel, wrench and firewood. Expect one tent, both tools retained and one firewood spent.

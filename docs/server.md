@@ -112,6 +112,8 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "houseTownDistance": 150,
  "houseTownMinBuildings": 8,
  "tentSleepEnabled": 1,
+ "sleepDurationSeconds": 10,
+ "sleepCampfireProtection": 1,
  "houseSleepEnabled": 1,
  "houseSleepNeedsLock": 1,
  "houseSleepBlood": 6000,
@@ -160,6 +162,10 @@ Zombies can knock you out (`zombieKnockout*`): below `zombieKnockoutBloodBelow` 
 Look for packed tents and stash crates in industrial loot. Drop the tent, face a flat clearing and choose **Pitch tent**. Carry a camp shovel, wrench and one firewood. Pitching spends the wood. Empty the tent or crate before packing it. If the kit does not fit, it drops at your feet.
 
 Anyone can use either container. A tent holds 50 general items, 10 weapons and 5 packs. A crate holds 75, 20 and 7. Both use the native world save. Previously placed crates keep their old prefab. Empty, pack and place one again to switch to the new limits.
+
+Rest takes `sleepDurationSeconds` (0–60, default 10). Set it to 0 for instant recovery. Stay within one metre of your starting spot. Losing access, packing the tent, getting into a vehicle or firing while zombie shot detection is active interrupts rest without spending the cooldown.
+
+With `sleepCampfireProtection` enabled, Ashfall zombies ignore a resting player at night within four metres of a lit fireplace. The fire and time of day are checked each second. Other players in camp remain targets. Extinguishing the fire removes protection while rest continues.
 
 Tent sleep uses the same diminishing recovery and cooldown as house sleep. Set `tentSleepEnabled` to 0 to disable tent sleep independently. Resting at full blood leaves the next recovery available.
 

@@ -293,7 +293,7 @@ class ASH_SleepAction : ASH_HouseAction
 		if (!lock.IsLocked() && ASH_ServerSettings.GetBool("houseSleepNeedsLock", true))
 			return;
 
-		string result = survival.Sleep();
+		string result = survival.BeginSleep(lock.GetOwner());
 		Tell(pUserEntity, "Sleep", result);
 	}
 }
