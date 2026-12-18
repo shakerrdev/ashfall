@@ -13,7 +13,6 @@ ASSETS = "Assets/Vehicles/Wheeled/ASH_ArmoredSUV"
 PREFABS = "Prefabs/Vehicles/Ashfall"
 BASE = "{5C2E8B1D7A4F3961}Prefabs/Vehicles/Ashfall/ASH_ScrapBuggyOrigins_Base.et"
 SUV_PREFAB_GUID = "E7ACD23D1A17367E"
-OLD_XOB = "{50BEFCDCDBA1661B}Assets/Vehicles/Wheeled/ASH_ScrapBuggy/ASH_ArmoredSUV.xob"
 EMATS = {
     "ASH_ArmoredSUV_Body": "7C3A1E58D24B6F01",
     "ASH_ArmoredSUV_Glass": "7C3A1E58D24B6F02",
@@ -188,10 +187,9 @@ def main():
 
     procedural_rel = f"{PREFABS}/ASH_ArmoredSUV_Procedural.et"
     procedural_guid = guid("procedural", "prefab")
-    write(procedural_rel, (
-        f"Vehicle : \"{BASE}\" {{\n ID \"{procedural_guid[:-1]}A\"\n components {{\n"
-        f"  MeshObject \"{{51DAA09FEFBFC0E7}}\" {{\n   Object \"{OLD_XOB}\"\n  }}\n }}\n}}\n"
-    ))
+    # Keep old world references loadable after retirement of the procedural mesh.
+    suv_ref = "{" + SUV_PREFAB_GUID + "}" + f"{PREFABS}/ASH_ArmoredSUV.et"
+    write(procedural_rel, f'Vehicle : "{suv_ref}" {{\n ID "{procedural_guid[:-1]}A"\n}}\n')
     write(procedural_rel + ".meta", prefab_meta(procedural_guid, procedural_rel))
 
     belt_rel = "Prefabs/Items/Ammo/M134Belt/ASH_M134Belt.et"

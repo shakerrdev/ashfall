@@ -53,7 +53,7 @@ Arma is x right, y up, z forward. The importer maps `(x, y, z) -> (x, z, y)`. Th
    - Moves the wheel chains, seats, lights and exhaust to the SUV's own positions.
    - Builds 32 physics hulls from the Geometry LOD and fire geometry from the 6e15 LOD.
    - Exports `ASH_ArmoredSUV.fbx` and `ASH_ArmoredSUV_Wheel.fbx`.
-4. **Write the prefabs.** `python3 tools/a2port/gen_suv_prefab.py` writes the xob and emat metas, the wheel part, the new `ASH_ArmoredSUV.et`, and the old procedural model as `ASH_ArmoredSUV_Procedural.et`. The new prefab keeps the GUID and switches off the sample car's emissive lens meshes. It also sets mass (2.7 t), engine, suspension and wheel radius.
+4. **Write the prefabs.** `python3 tools/a2port/gen_suv_prefab.py` writes the xob and emat metas, the wheel part, the new `ASH_ArmoredSUV.et`, and a compatibility prefab at `ASH_ArmoredSUV_Procedural.et`. The procedural mesh was retired. Its old prefab GUID now inherits the current SUV with its wheel, suspension and material setup. The new prefab keeps the GUID and switches off the sample car's emissive lens meshes. It also sets mass (2.7 t), engine, suspension and wheel radius.
 
 `suv_build.py` holds all of the geometry logic and needs only `bpy`, so it can be checked in the cloud by rendering it.
 
