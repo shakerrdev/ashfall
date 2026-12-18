@@ -24,3 +24,11 @@ The server stores PINs as text in the native vehicle save. Use a game-only PIN. 
 - Save two identical vehicles in different lock states. Restart, reconnect and check each lock, cargo, PIN and placement separately. Verify a pre-lock save loads with no locker.
 
 In-game validation is pending. Tools, decoder, chips and pipes use placeholder meshes.
+
+## Vehicle recovery
+
+Use the standard unflip action on overturned wheeled vehicles. The game suggests a group size based on vehicle mass and the available assistance. More players can join the same action.
+
+For a destroyed vehicle or an active Ashfall helicopter crash site, bring a wrench and hold **Salvage wreck parts** for eight seconds within four metres. A wheeled wreck gives one reinforcing material. A helicopter wreck gives one hydraulic pipe. The wrench stays in your inventory. Everyone shares a single reward per wreck. If your pack is full, make room and try again. Decorative scenery is excluded.
+
+Test with two players racing for the same part, a full pack, an interrupted action and a save reload. Check the crash-site timer removes the wreck and its action together. Verify other players can still push an overturned vehicle and that intact vehicles never offer salvage.

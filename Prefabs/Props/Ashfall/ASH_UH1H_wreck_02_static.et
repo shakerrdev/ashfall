@@ -1,0 +1,35 @@
+GenericEntity : "{E98385D7F126474C}Prefabs/Props/Wrecks/UH1H_wreck/UH1H_wreck_02_static.et" {
+ ID "98CA7CD8F044231E"
+ components {
+  ASH_WreckSalvageComponent "{FDF285209F72B3CC}" {
+   m_bAircraft 1
+   m_bCrashSite 1
+  }
+  RplComponent "{A748E4B9F7847D3C}" {
+   "Parent Node From Parent Entity" 0
+  }
+  ActionsManagerComponent "{C5127FF353246176}" {
+   ActionContexts {
+    UserActionContext "{00DB47EBE6667DA9}" {
+     ContextName "ash_wreck"
+     Position PointInfo "{9539BF603BA65590}" {
+      Offset 0 1 0
+     }
+     Radius 4
+    }
+   }
+   additionalActions {
+    ASH_StripWreckAction "{F200E232EFACDEA8}" {
+     ParentContextList {
+      "ash_wreck"
+     }
+     UIInfo UIInfo "{EE3BD5FAC50E12DF}" {
+      Name "Salvage wreck parts"
+     }
+     VisibilityRange 4
+     Duration 8
+    }
+   }
+  }
+ }
+}

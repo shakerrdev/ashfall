@@ -1,0 +1,35 @@
+GenericEntity : "{9668B6C528DCECBD}Prefabs/Props/Wrecks/Mi8MT_wreck/Mi8MT_wreck_static.et" {
+ ID "B44329003D7FE061"
+ components {
+  ASH_WreckSalvageComponent "{67ABA2D939FC9203}" {
+   m_bAircraft 1
+   m_bCrashSite 1
+  }
+  RplComponent "{C21765F47B77147E}" {
+   "Parent Node From Parent Entity" 0
+  }
+  ActionsManagerComponent "{FBDF1AA383DFA325}" {
+   ActionContexts {
+    UserActionContext "{BF5EA483C3487DBD}" {
+     ContextName "ash_wreck"
+     Position PointInfo "{B843528384FEC647}" {
+      Offset 0 1 0
+     }
+     Radius 4
+    }
+   }
+   additionalActions {
+    ASH_StripWreckAction "{C6B18B0B764D9CD7}" {
+     ParentContextList {
+      "ash_wreck"
+     }
+     UIInfo UIInfo "{A4AC2E9BC04E08D5}" {
+      Name "Salvage wreck parts"
+     }
+     VisibilityRange 4
+     Duration 8
+    }
+   }
+  }
+ }
+}

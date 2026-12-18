@@ -32,9 +32,9 @@ class ASH_CrashSiteManagerComponent : SCR_BaseGameModeComponent
 	protected float m_fMinPlayerDistance;
 
 	protected static const ref array<ResourceName> WRECKS = {
-		"{9668B6C528DCECBD}Prefabs/Props/Wrecks/Mi8MT_wreck/Mi8MT_wreck_static.et",
-		"{74DCE1AEC6832E18}Prefabs/Props/Wrecks/UH1H_wreck/UH1H_wreck_static.et",
-		"{E98385D7F126474C}Prefabs/Props/Wrecks/UH1H_wreck/UH1H_wreck_02_static.et"
+		"{026B116B621F2BBE}Prefabs/Props/Ashfall/ASH_Mi8MT_wreck_static.et",
+		"{39C72094C179BE66}Prefabs/Props/Ashfall/ASH_UH1H_wreck_static.et",
+		"{85F1FB9D1305F2BB}Prefabs/Props/Ashfall/ASH_UH1H_wreck_02_static.et"
 	};
 
 	protected static const ResourceName SMOKE_PREFAB = "{E931C0A6240D4D27}Prefabs/Particles/Smoke/Smoke_Smokestack_Medium.et";

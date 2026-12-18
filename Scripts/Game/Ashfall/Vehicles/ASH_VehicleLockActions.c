@@ -8,7 +8,8 @@ class ASH_VehiclePinAction : ScriptedUserAction
 	override bool CanBeShownScript(IEntity user)
 	{
 		ChimeraCharacter actor = ChimeraCharacter.Cast(user);
-		return actor && !actor.IsInVehicle() && ASH_VehicleLockComponent.Find(GetOwner()) != null;
+		ASH_WreckSalvageComponent wreck = ASH_WreckSalvageComponent.Find(GetOwner());
+		return actor && !actor.IsInVehicle() && (!wreck || !wreck.IsWreck()) && ASH_VehicleLockComponent.Find(GetOwner()) != null;
 	}
 
 	override bool GetActionNameScript(out string outName)
@@ -40,7 +41,8 @@ class ASH_DecodeVehicleAction : ScriptedUserAction
 {
 	override bool CanBeShownScript(IEntity user)
 	{
-		return ASH_VehicleLockComponent.Blocks(GetOwner());
+		ASH_WreckSalvageComponent wreck = ASH_WreckSalvageComponent.Find(GetOwner());
+		return (!wreck || !wreck.IsWreck()) && ASH_VehicleLockComponent.Blocks(GetOwner());
 	}
 
 	override bool CanBePerformedScript(IEntity user)

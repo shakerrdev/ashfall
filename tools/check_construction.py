@@ -55,7 +55,7 @@ def main():
     assert "ASH_VehicleLockComponentSerializer" in car.read_text()
     assert field(car.with_suffix(".conf.meta").read_text(), "Name") == "{1F9D595A322F3843}" + car.relative_to(ROOT).as_posix()
     heli = resolve("{CBD8C2393BE87581}Prefabs/Vehicles/Core/Helicopter_Base.et")
-    assert "m_bAircraft 1" in heli and "m_bAircraft" not in wheeled
+    assert heli.count("m_bAircraft 1") == 2 and "m_bAircraft 1" not in wheeled
     assert "ASH_DecodeVehicleAction" in heli and "ASH_VehiclePinAction" in heli
     air = car.with_name("Helicopter.conf")
     assert "ASH_VehicleLockComponentSerializer" in air.read_text()
@@ -64,7 +64,17 @@ def main():
     assert set(parts) == {"DECODER", "PLIERS", "DRIVERS", "KEYPAD", "PIPE", "CHIP"}
     for resource in parts.values():
         assert resolve(resource) and resource in catalog and resource in loot
-    print("Validated vehicle locker actions, serializer registration and supply sources.")
+    for vehicle, config in ((wheeled, car), (heli, air)):
+        assert "m_bCrashSite 0" in vehicle and vehicle.count("ASH_StripWreckAction") == 1
+        assert "ASH_WreckSalvageComponentSerializer" in config.read_text()
+    crashes = (scripts / "CrashSites/ASH_CrashSiteManagerComponent.c").read_text()
+    wrecks = re.findall(r'"(\{[0-9A-F]{16}\}Prefabs/Props/Ashfall/ASH_.*wreck.*?\.et)"', crashes)
+    assert len(set(wrecks)) == 3
+    for resource in wrecks:
+        wreck = resolve(resource)
+        assert "m_bCrashSite 1" in wreck and "m_bAircraft 1" in wreck
+        assert "RplComponent" in wreck and wreck.count("ASH_StripWreckAction") == 1
+    print("Validated vehicle locker actions, serializer registration, supplies and wreck salvage.")
     from gen_items import ITEMS, prefab as generate_item
     tester = next(i for i in ITEMS if i["id"] == "IllnessTester")
     resource = re.search(r'Illness Tester\|([^"]+)', catalog)[1]

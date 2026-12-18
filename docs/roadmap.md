@@ -69,7 +69,7 @@ P1 covers quick wins, P2 covers core systems and P3 covers larger additions. Eff
 | 60 | Mutants/aliens in a dead forest survivor camp, ghosts, The Tomb (King Solibor's sword) | missing | L | [J:304] [J:404] [N:pcgamer-1.7.7] |
 | 61 | Spawn selection with PvP-zone percentages; spawn in base (L4 house/stronghold) | partial (beach spawns) | M | [F:en/Taviana Towns and Cities] [S:steam-de] |
 | 62 | ✅ Lit campfires protect sleeping players from zombie targeting at night during timed house or tent rest. | done | M | [W:wikigg] |
-| 63 | Flip overturned vehicles (more players for bigger vehicles), salvage parts from wrecks (1.7) | missing | M | [W:wikigg] |
+| 63 | ✅ [Vehicle recovery](vehicle-locks.md#vehicle-recovery) with native mass-based group flipping and one salvage reward per destroyed car, helicopter or active crash site | done | M | [W:wikigg] |
 | 64 | ✅ Arland runs at 6× speed for a four-hour day and night cycle. Matching restarts require a host relauncher and `restartEveryHours` set to 4. [Server setup](server.md) | done | S | [O:New to Origins] [W:wikigg] |
 
 ## Already matching Origins (for reference)

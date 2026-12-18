@@ -1,6 +1,10 @@
 Vehicle {
  ID "BBCBA43A9778AE21"
  components {
+  ASH_WreckSalvageComponent "{10D570DA57C5876F}" {
+   m_bAircraft 0
+   m_bCrashSite 0
+  }
   ASH_VehicleLockComponent "{C782A42EAF674011}" {
   }
   ActionsManagerComponent "{C97BE5489221AE18}" {
@@ -14,6 +18,16 @@ Vehicle {
     }
    }
    additionalActions {
+    ASH_StripWreckAction "{1D3590F374CECE7D}" {
+     ParentContextList {
+      "ash_locker"
+     }
+     UIInfo UIInfo "{24EDFCFCEBD29741}" {
+      Name "Salvage wreck parts"
+     }
+     VisibilityRange 4
+     Duration 8
+    }
     ASH_VehiclePinAction "{C782A42EAF674014}" {
      ParentContextList {
       "ash_locker"
