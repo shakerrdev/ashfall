@@ -21,6 +21,8 @@ GenericEntity {
    m_iStageCount 2
    m_vYardHalfSize 4.8 0 4.4
   }
+  Persistence "{0A448A0FF78F64ED}" {
+  }
   ASH_HouseStorageComponent "{65C5C21B133D4EFD}" {
    Attributes SCR_ItemAttributeCollection "{531CA3E2BCF89118}" {
     ItemDisplayName SCR_InventoryUIInfo "{8BC8886CF9B16804}" {

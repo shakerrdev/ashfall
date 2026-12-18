@@ -1,9 +1,9 @@
 GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
  ID "35321CBA21389ED6"
  components {
-  InventoryItemComponent "{23DCA54A75CC38E9}" {
-   Attributes SCR_ItemAttributeCollection "{0174DECBC67588B8}" {
-    ItemDisplayName SCR_InventoryUIInfo "{69AC3011D58B1D4F}" {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
      Name "Code Lock"
      Description "An electronic lock for a house door."
     }

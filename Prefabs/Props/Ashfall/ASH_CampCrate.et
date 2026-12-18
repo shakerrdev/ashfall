@@ -10,6 +10,8 @@ GenericEntity {
    ModelGeometry 1
    Static 1
   }
+  Persistence "{64A292A88E0879D8}" {
+  }
   ASH_CampStorageComponent "{6530845A09302DE0}" {
    Attributes SCR_ItemAttributeCollection "{6530845A09302DFF}" {
     ItemDisplayName SCR_InventoryUIInfo "{6530845A09302D03}" {

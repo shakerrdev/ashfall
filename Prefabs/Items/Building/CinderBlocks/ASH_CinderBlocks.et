@@ -1,9 +1,9 @@
 GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
  ID "B4936239025DC687"
  components {
-  InventoryItemComponent "{54E46D1F395ADBCA}" {
-   Attributes SCR_ItemAttributeCollection "{9E6DB1CFB1210116}" {
-    ItemDisplayName SCR_InventoryUIInfo "{ADFFE03B104DC978}" {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
      Name "Cinder Blocks"
      Description "Five masonry blocks for level 3 houses."
     }

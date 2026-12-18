@@ -1,9 +1,9 @@
 GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
  ID "489461CFF44A0F1F"
  components {
-  InventoryItemComponent "{E4D9014FAA73B46A}" {
-   Attributes SCR_ItemAttributeCollection "{1E38949BA9AE5DAA}" {
-    ItemDisplayName SCR_InventoryUIInfo "{DBDC8509F16A8F4D}" {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
      Name "Rock Sack"
      Description "Five rocks for a house foundation or walls."
     }

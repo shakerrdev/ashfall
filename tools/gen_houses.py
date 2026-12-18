@@ -513,6 +513,8 @@ STORAGE_LIMITS = {1: (500, 15, 5), 2: (500, 30, 10), 3: (500, 55, 15), 4: (580, 
 def storage_lines(owner, level):
     cargo, weapons, packs = STORAGE_LIMITS[level]
     return [
+        f'  Persistence "{{{hex_id(owner, "persistence")}}}" {{',
+        '  }',
         f'  ASH_HouseStorageComponent "{{{hex_id(owner, "storage")}}}" {{',
         f'   Attributes SCR_ItemAttributeCollection "{{{hex_id(owner, "storage_attrs")}}}" {{',
         f'    ItemDisplayName SCR_InventoryUIInfo "{{{hex_id(owner, "storage_label")}}}" {{',

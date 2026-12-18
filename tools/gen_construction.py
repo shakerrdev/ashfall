@@ -56,9 +56,9 @@ def supply(key, name, desc, mass, dims, mesh):
     return f"""GenericEntity : "{items.ITEM_BASE}" {{
  ID "{uid('root')[1:-1]}"
  components {{
-  InventoryItemComponent "{uid('inventory')}" {{
-   Attributes SCR_ItemAttributeCollection "{uid('attributes')}" {{
-    ItemDisplayName SCR_InventoryUIInfo "{uid('display')}" {{
+  InventoryItemComponent "{{5222EB4D0C73006B}}" {{
+   Attributes SCR_ItemAttributeCollection "{{5222EB4D0A2B466B}}" {{
+    ItemDisplayName SCR_InventoryUIInfo "{{5222EB4D07D865FA}}" {{
      Name "{name}"
      Description "{desc}"
     }}

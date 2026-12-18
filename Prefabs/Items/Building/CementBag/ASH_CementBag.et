@@ -1,9 +1,9 @@
 GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
  ID "6E425D267252629C"
  components {
-  InventoryItemComponent "{544C86D56E1D3B3F}" {
-   Attributes SCR_ItemAttributeCollection "{A097C7B6AF7F9199}" {
-    ItemDisplayName SCR_InventoryUIInfo "{7EEB7B3C7BCC8C81}" {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
      Name "Cement Bag"
      Description "Dry cement for a house mixer or foundation."
     }

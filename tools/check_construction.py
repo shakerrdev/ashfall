@@ -40,6 +40,10 @@ def check_storage():
 
 def main():
     check_storage()
+    for item in (ROOT / "Prefabs/Items/Building").glob("*/ASH_*.et"):
+        text = item.read_text()
+        assert 'InventoryItemComponent "{5222EB4D0C73006B}"' in text, item
+        assert text.count("InventoryItemComponent ") == 1, item
     scripts = ROOT / "Scripts/Game/Ashfall"
     loot = (scripts / "Loot/ASH_LootTables.c").read_text()
     catalog = (scripts / "Admin/ASH_ItemCatalog.c").read_text()
@@ -55,6 +59,7 @@ def main():
     for key, limits in (("CampCrate", (75, 20, 7)), ("PitchedTent", (50, 10, 5))):
         camp = resolve(field((ROOT / f"Prefabs/Props/Ashfall/ASH_{key}.et.meta").read_text(), "Name"))
         assert camp.count("ASH_CampStorageComponent") == 1
+        assert camp.count('  Persistence "') == 1
         assert "ASH_PackStashAction" in camp and "SCR_OpenStorageAction" in camp
         assert ("ASH_TentSleepAction" in camp) == (key == "PitchedTent")
         for label, count in zip(("Cargo", "Weapon", "Pack"), limits):

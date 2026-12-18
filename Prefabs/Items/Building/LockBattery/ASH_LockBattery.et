@@ -1,9 +1,9 @@
 GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
  ID "66B5E1A7EE91CE51"
  components {
-  InventoryItemComponent "{B4A87F7A88EA0DBA}" {
-   Attributes SCR_ItemAttributeCollection "{F71ADA335F336EFC}" {
-    ItemDisplayName SCR_InventoryUIInfo "{4AB2F3E97B68C7DC}" {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
      Name "Lock Battery"
      Description "Power supply for a house keypad."
     }
