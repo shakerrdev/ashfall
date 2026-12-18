@@ -1,0 +1,4 @@
+FrameWidgetClass {
+ Name "ASH_LegacyWheel"
+ "Ignore Cursor" 1
+}

@@ -72,10 +72,28 @@ class ASH_Legacy
 		}
 	}
 
+	protected static ASH_PlayerRequestsComponent s_PolicyOwner;
+	protected static bool s_Ready;
+
+	// Engine caches override flags on component creation. Clients may receive the
+	// controller after a remote character's storages have already initialized.
+	static bool RegisterChecks()
+	{
+		return Slots() || (!Replication.IsServer() && !s_Ready);
+	}
+
 	static ASH_LegacySettings Settings()
 	{
-		if (s_Settings)
+		if (s_Settings && s_Ready)
 			return s_Settings;
+		if (s_Settings && !Replication.IsServer())
+		{
+			ASH_PlayerRequestsComponent owner = ASH_PlayerRequestsComponent.GetLocal();
+			if (!owner || owner.ASH_Policy().IsEmpty())
+				return s_Settings;
+			Apply(owner);
+			return s_Settings;
+		}
 
 		Resource config = Resource.Load("{D4E77810807F3EF1}Configs/Ashfall/Legacy.conf");
 		if (config && config.IsValid())
@@ -86,11 +104,31 @@ class ASH_Legacy
 			Print("[Legacy] Settings missing, using native controls", LogLevel.ERROR);
 			s_Settings = new ASH_LegacySettings();
 		}
-		if (!s_Settings.Enabled)
-			return s_Settings;
+		if (Replication.IsServer() && GetGame().InPlayMode())
+		{
+			s_Settings.Enabled = ASH_ServerSettings.GetBool("legacyEnabled", s_Settings.Enabled);
+			s_Settings.Interaction = ASH_ServerSettings.GetBool("legacyInteraction", s_Settings.Interaction);
+			s_Settings.Gear = ASH_ServerSettings.GetBool("legacyGear", s_Settings.Gear);
+			s_Settings.EnforceSlots = ASH_ServerSettings.GetBool("legacyEnforceSlots", s_Settings.EnforceSlots);
+			s_Settings.OpenCargoPacks = ASH_ServerSettings.GetBool("legacyOpenCargoPacks", s_Settings.OpenCargoPacks);
+			s_Settings.Scale = ASH_ServerSettings.GetFloat("legacyScale", s_Settings.Scale);
+			s_Settings.Timeout = ASH_ServerSettings.GetFloat("legacyTimeout", s_Settings.Timeout);
+			s_Settings.Upper = Math.Clamp(ASH_ServerSettings.GetInt("legacyUpper", s_Settings.Upper), 0, 128);
+			s_Settings.Lower = Math.Clamp(ASH_ServerSettings.GetInt("legacyLower", s_Settings.Lower), 0, 128);
+			s_Settings.Belt = Math.Clamp(ASH_ServerSettings.GetInt("legacyBelt", s_Settings.Belt), 0, 128);
+			s_Settings.VehicleSlots = Math.Max(0, ASH_ServerSettings.GetInt("legacyVehicleSlots", s_Settings.VehicleSlots));
+			s_Settings.VehicleWeapons = Math.Max(0, ASH_ServerSettings.GetInt("legacyVehicleWeapons", s_Settings.VehicleWeapons));
+			s_Settings.VehiclePacks = Math.Max(0, ASH_ServerSettings.GetInt("legacyVehiclePacks", s_Settings.VehiclePacks));
+			s_Ready = true;
+		}
+		else
+			s_Settings.Enabled = false;
+
 
 		s_Settings.Scale = Math.Clamp(s_Settings.Scale, 0.7, 1.15);
 		s_Settings.Timeout = Math.Clamp(s_Settings.Timeout, 1, 60);
+		if (!s_Settings.Enabled && s_Ready)
+			return s_Settings;
 		IndexProfiles(s_Settings.VehicleOverrides);
 		Resource data = Resource.Load("{D4E77810807F3EF2}Configs/Ashfall/LegacyCatalog.conf");
 		ASH_LegacyCatalog catalog;
@@ -122,6 +160,61 @@ class ASH_Legacy
 		}
 		Print(string.Format("[Legacy] v1, %1 rules, wheel %2, Gear %3, slots %4", s_Items.Count(), s_Settings.Interaction, s_Settings.Gear, s_Settings.EnforceSlots));
 		return s_Settings;
+	}
+
+	static string Policy()
+	{
+		ASH_LegacySettings cfg = Settings();
+		int flags = 0;
+		if (cfg.Enabled)
+			flags += 1;
+		if (cfg.Interaction)
+			flags += 2;
+		if (cfg.Gear)
+			flags += 4;
+		if (cfg.EnforceSlots)
+			flags += 8;
+		if (cfg.OpenCargoPacks)
+			flags += 16;
+		return string.Format("1|%1|%2|%3|%4|%5|%6", flags, cfg.Scale, cfg.Timeout, cfg.Upper, cfg.Lower, cfg.Belt) + string.Format("|%1|%2|%3", cfg.VehicleSlots, cfg.VehicleWeapons, cfg.VehiclePacks);
+	}
+
+	static void Apply(ASH_PlayerRequestsComponent owner)
+	{
+		if (Replication.IsServer() || !owner || owner != ASH_PlayerRequestsComponent.GetLocal())
+			return;
+		if (!s_Settings)
+			Settings();
+		array<string> fields = {};
+		owner.ASH_Policy().Split("|", fields, false);
+		if (fields.Count() != 10 || fields[0] != "1")
+			return;
+		int flags = fields[1].ToInt();
+		s_Settings.Enabled = (flags & 1) != 0;
+		s_Settings.Interaction = (flags & 2) != 0;
+		s_Settings.Gear = (flags & 4) != 0;
+		s_Settings.EnforceSlots = (flags & 8) != 0;
+		s_Settings.OpenCargoPacks = (flags & 16) != 0;
+		s_Settings.Scale = fields[2].ToFloat();
+		s_Settings.Timeout = fields[3].ToFloat();
+		s_Settings.Upper = fields[4].ToInt();
+		s_Settings.Lower = fields[5].ToInt();
+		s_Settings.Belt = fields[6].ToInt();
+		s_Settings.VehicleSlots = fields[7].ToInt();
+		s_Settings.VehicleWeapons = fields[8].ToInt();
+		s_Settings.VehiclePacks = fields[9].ToInt();
+		s_PolicyOwner = owner;
+		s_Ready = true;
+	}
+
+	static void Clear(ASH_PlayerRequestsComponent owner)
+	{
+		if (!Replication.IsServer() && s_PolicyOwner == owner && s_Settings)
+		{
+			s_Settings.Enabled = false;
+			s_PolicyOwner = null;
+			s_Ready = false;
+		}
 	}
 
 	static bool Slots()

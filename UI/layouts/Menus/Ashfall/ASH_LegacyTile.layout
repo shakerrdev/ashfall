@@ -1,0 +1,35 @@
+FrameWidgetClass {
+ Name "Tile"
+ {
+  ImageWidgetClass "{BE34E8200000111C}" {
+   Name "Fill"
+   Slot FrameWidgetSlot "{BE34E8200000111D}" {
+    Anchor 0 0 1 1
+   }
+   "Ignore Cursor" 1
+  }
+  ItemPreviewWidgetClass "{BE34E8200000111E}" {
+   Name "Preview"
+   Slot FrameWidgetSlot "{BE34E8200000111F}" {
+    Anchor 0 0 1 1
+   }
+   "Ignore Cursor" 1
+   Visible 0
+  }
+  TextWidgetClass "{BE34E82000001120}" {
+   Name "Label"
+   Slot FrameWidgetSlot "{BE34E82000001121}" {
+    Anchor 0 0 1 1
+    OffsetLeft 5
+    OffsetRight 5
+   }
+   "Ignore Cursor" 1
+   "Font Size" 19
+   "Min Font Size" 12
+   "Vertical Alignment" Center
+   FontProperties FontProperties "{BE34E82000001122}" {
+    Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+   }
+  }
+ }
+}

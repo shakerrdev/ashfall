@@ -1,6 +1,57 @@
 // Count direct children once. A weapon's magazine and a stored pack's contents travel with it.
 class ASH_LegacyStorage
 {
+	static bool Reach(ChimeraCharacter actor, IEntity target)
+	{
+		CharacterVicinityComponent vicinity = CharacterVicinityComponent.Cast(actor.FindComponent(CharacterVicinityComponent));
+		if (!vicinity || vector.Distance(actor.GetOrigin(), target.GetOrigin()) > Math.Min(5, vicinity.GetDiscoveryRadius()))
+			return false;
+		TraceParam ray = new TraceParam();
+		ray.Start = actor.GetOrigin() + Vector(0, 1.3, 0);
+		ray.End = target.GetOrigin() + Vector(0, 0.1, 0);
+		ray.Exclude = actor;
+		ray.LayerMask = EPhysicsLayerPresets.Projectile;
+		ray.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
+		if (actor.GetWorld().TraceMove(ray, null) >= 1)
+			return true;
+		return ray.TraceEnt && ray.TraceEnt.GetRootParent() == target.GetRootParent();
+	}
+
+	static bool Loose(ChimeraCharacter actor, IEntity item)
+	{
+		if (!item || item.GetParent() || ASH_Legacy.Parent(item) || Vehicle.Cast(item) || ChimeraCharacter.Cast(item) || item.FindComponent(ASH_LimitedStorageComponent))
+			return false;
+		InventoryItemComponent component = InventoryItemComponent.Cast(item.FindComponent(InventoryItemComponent));
+		return component && !component.IsLocked() && Reach(actor, item);
+	}
+
+	static bool WorldAccess(ChimeraCharacter actor, IEntity anchor)
+	{
+		if (!anchor || anchor == actor || ASH_Legacy.Parent(anchor) || ASH_VehicleLockComponent.Blocks(anchor) || !Reach(actor, anchor))
+			return false;
+		ChimeraCharacter body = ChimeraCharacter.Cast(anchor);
+		if (body)
+			return !body.IsInVehicle() && body.GetCharacterController().GetLifeState() == ECharacterLifeState.DEAD;
+		ASH_LimitedStorageComponent limited = ASH_LimitedStorageComponent.Cast(anchor.FindComponent(ASH_LimitedStorageComponent));
+		if (limited)
+			return limited.ASH_Accessible();
+		if (IsPack(anchor))
+			return Loose(actor, anchor);
+		if (!Vehicle.Cast(anchor))
+			return false;
+		ActionsManagerComponent actions = ActionsManagerComponent.Cast(anchor.FindComponent(ActionsManagerComponent));
+		if (!actions)
+			return false;
+		array<BaseUserAction> list = {};
+		actions.GetActionsList(list);
+		foreach (BaseUserAction action : list)
+		{
+			if (SCR_OpenVehicleStorageAction.Cast(action) && action.CanBeShown(actor))
+				return true;
+		}
+		return false;
+	}
+
 	static bool Restoring()
 	{
 		return Replication.IsServer() && SCR_PersistenceSystem.IsLoadInProgress(0);
@@ -23,7 +74,7 @@ class ASH_LegacyStorage
 		for (int depth = 0; storage && depth < 16; depth++)
 		{
 			IEntity owner = storage.GetOwner();
-			if (!owner || ASH_VehicleLockComponent.Blocks(owner))
+			if (!owner || (Vehicle.Cast(owner) && ASH_VehicleLockComponent.Blocks(owner)))
 				return false;
 
 			ASH_LimitedStorageComponent limited = ASH_LimitedStorageComponent.Cast(storage);
@@ -77,6 +128,19 @@ class ASH_LegacyStorage
 		return null;
 	}
 
+	static bool PersonalStore(BaseInventoryStorageComponent store, IEntity actor)
+	{
+		for (int depth = 0; depth < 16 && store; depth++)
+		{
+			if (store.GetOwner() == actor)
+				return true;
+			if (IsPack(store.GetOwner()) || IsCargo(store))
+				return false;
+			store = ASH_Legacy.Parent(store.GetOwner());
+		}
+		return false;
+	}
+
 	static void Personal(IEntity actor, array<IEntity> result)
 	{
 		InventoryStorageManagerComponent manager = InventoryStorageManagerComponent.Cast(actor.FindComponent(InventoryStorageManagerComponent));
@@ -86,7 +150,7 @@ class ASH_LegacyStorage
 		manager.GetStorages(stores);
 		foreach (BaseInventoryStorageComponent store : stores)
 		{
-			if (!store || IsPack(store.GetOwner()))
+			if (!store || IsPack(store.GetOwner()) || !PersonalStore(store, actor))
 				continue;
 			if (store.GetOwner() != actor && !SCR_UniversalInventoryStorageComponent.Cast(store))
 				continue;
@@ -159,11 +223,20 @@ class ASH_LegacyStorage
 			node = ASH_Legacy.Parent(node.GetOwner());
 		}
 
+		// A full jacket is another cargo store. Do not let it conceal nested bags or bypass pocket costs.
+		if (moving && incoming.Kind == "clothing")
+		{
+			SCR_UniversalInventoryStorageComponent contents = SCR_UniversalInventoryStorageComponent.Cast(moving.FindComponent(SCR_UniversalInventoryStorageComponent));
+			array<IEntity> cargo = {};
+			if (contents && contents.GetAll(cargo, false) > 0)
+				return false;
+		}
+
 		bool bag = IsPack(store.GetOwner());
 		if (!bag && !IsCargo(store))
 		{
 			IEntity actor = Character(store);
-			if (!actor || incoming.Kind == "pack" || incoming.Weapon())
+			if (!actor || !PersonalStore(store, actor) || incoming.Kind == "pack" || incoming.Weapon())
 				return false;
 			return FitsPersonal(actor, incoming, moving, replaced);
 		}
@@ -204,9 +277,9 @@ class ASH_LegacyStorage
 
 modded class EquipedWeaponStorageComponent
 {
-	override bool OnOverrideCanStoreItem() { return ASH_Legacy.Slots() || super.OnOverrideCanStoreItem(); }
-	override bool OnOverrideCanStoreResource() { return ASH_Legacy.Slots() || super.OnOverrideCanStoreResource(); }
-	override bool OnOverrideCanReplaceItem() { return ASH_Legacy.Slots() || super.OnOverrideCanReplaceItem(); }
+	override bool OnOverrideCanStoreItem() { return ASH_Legacy.RegisterChecks() || super.OnOverrideCanStoreItem(); }
+	override bool OnOverrideCanStoreResource() { return ASH_Legacy.RegisterChecks() || super.OnOverrideCanStoreResource(); }
+	override bool OnOverrideCanReplaceItem() { return ASH_Legacy.RegisterChecks() || super.OnOverrideCanReplaceItem(); }
 
 	protected bool ASH_WeaponFits(ResourceName prefab, IEntity item, int slot = -1)
 	{
@@ -237,5 +310,76 @@ modded class EquipedWeaponStorageComponent
 	override bool CanReplaceItem(IEntity nextItem, int slotID)
 	{
 		return super.CanReplaceItem(nextItem, slotID) && ASH_WeaponFits(ASH_Legacy.Prefab(nextItem), nextItem, slotID);
+	}
+}
+
+
+// The shipped filtered class returns true early if it has no configured types.
+modded class SCR_FilteredInventoryStorageComponent
+{
+	override bool CanStoreItem(IEntity item, int slotID)
+	{
+		if (ASH_Legacy.Slots() && ASH_LegacyStorage.Managed(this) && !ASH_LegacyStorage.Restoring() && !ASH_LegacyStorage.Fits(this, ASH_Legacy.Prefab(item), item))
+			return false;
+		return super.CanStoreItem(item, slotID);
+	}
+
+	override bool CanStoreResource(ResourceName resourceName, int slotID)
+	{
+		if (ASH_Legacy.Slots() && ASH_LegacyStorage.Managed(this) && !ASH_LegacyStorage.Restoring() && !ASH_LegacyStorage.Fits(this, resourceName))
+			return false;
+		return super.CanStoreResource(resourceName, slotID);
+	}
+}
+
+modded class SCR_HandSlotStorageComponent
+{
+	override bool CanStoreItem(IEntity item, int slotID)
+	{
+		if (!super.CanStoreItem(item, slotID))
+			return false;
+		if (!ASH_Legacy.Slots() || ASH_LegacyStorage.Restoring())
+			return true;
+		ASH_LegacyRule rule = ASH_Legacy.Item(item);
+		return rule && ASH_LegacyStorage.FitsPersonal(GetOwner(), rule, item, null);
+	}
+
+	override bool CanStoreResource(ResourceName resourceName, int slotID)
+	{
+		if (!super.CanStoreResource(resourceName, slotID))
+			return false;
+		if (!ASH_Legacy.Slots() || ASH_LegacyStorage.Restoring())
+			return true;
+		ASH_LegacyRule rule = ASH_Legacy.Rule(resourceName);
+		return rule && ASH_LegacyStorage.FitsPersonal(GetOwner(), rule, null, null);
+	}
+}
+
+// A carried pack has its own ledger. Other clothes must be emptied before equipping
+// if they contain loose items that would otherwise enter without an admission check.
+modded class SCR_CharacterInventoryStorageComponent
+{
+	override bool OnOverrideCanStoreItem() { return ASH_Legacy.RegisterChecks() || super.OnOverrideCanStoreItem(); }
+	override bool OnOverrideCanReplaceItem() { return ASH_Legacy.RegisterChecks() || super.OnOverrideCanReplaceItem(); }
+
+	protected bool ASH_AdmitLoadout(IEntity item)
+	{
+		if (!item || !ASH_Legacy.Slots() || ASH_LegacyStorage.Restoring() || ASH_LegacyStorage.IsPack(item))
+			return true;
+		SCR_UniversalInventoryStorageComponent contents = SCR_UniversalInventoryStorageComponent.Cast(item.FindComponent(SCR_UniversalInventoryStorageComponent));
+		if (!contents)
+			return true;
+		array<IEntity> clothing = {};
+		return contents.GetAll(clothing, false) == 0;
+	}
+
+	override bool CanStoreItem(IEntity item, int slotID)
+	{
+		return ASH_AdmitLoadout(item) && super.CanStoreItem(item, slotID);
+	}
+
+	override bool CanReplaceItem(IEntity nextItem, int slotID)
+	{
+		return ASH_AdmitLoadout(nextItem) && super.CanReplaceItem(nextItem, slotID);
 	}
 }

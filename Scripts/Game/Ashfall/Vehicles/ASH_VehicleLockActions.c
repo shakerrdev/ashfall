@@ -151,10 +151,10 @@ modded class SCR_UniversalInventoryStorageComponent
 		return ASH_IsVehicleCargo() && ASH_VehicleLockComponent.Blocks(GetOwner()) && !(Replication.IsServer() && SCR_PersistenceSystem.IsLoadInProgress(0));
 	}
 
-	override bool OnOverrideCanStoreItem() { return ASH_Legacy.Slots() || ASH_IsVehicleCargo() || super.OnOverrideCanStoreItem(); }
-	override bool OnOverrideCanStoreResource() { return ASH_Legacy.Slots() || ASH_IsVehicleCargo() || super.OnOverrideCanStoreResource(); }
-	override bool OnOverrideCanReplaceItem() { return ASH_Legacy.Slots() || ASH_IsVehicleCargo() || super.OnOverrideCanReplaceItem(); }
-	override bool OnOverrideCanRemoveItem() { return ASH_Legacy.Slots() || ASH_IsVehicleCargo() || super.OnOverrideCanRemoveItem(); }
+	override bool OnOverrideCanStoreItem() { return ASH_Legacy.RegisterChecks() || ASH_IsVehicleCargo() || super.OnOverrideCanStoreItem(); }
+	override bool OnOverrideCanStoreResource() { return ASH_Legacy.RegisterChecks() || ASH_IsVehicleCargo() || super.OnOverrideCanStoreResource(); }
+	override bool OnOverrideCanReplaceItem() { return ASH_Legacy.RegisterChecks() || ASH_IsVehicleCargo() || super.OnOverrideCanReplaceItem(); }
+	override bool OnOverrideCanRemoveItem() { return ASH_Legacy.RegisterChecks() || ASH_IsVehicleCargo() || super.OnOverrideCanRemoveItem(); }
 
 	protected override bool ShouldHideInVicinity()
 	{
