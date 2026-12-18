@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashfall / Building studies</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:1550px;background:#141a1a;color:#f3f0e2;padding:2vw 3vw;font:15px/1.5 system-ui}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #48514e;padding-bottom:15px}small{font:12px monospace;letter-spacing:2px;color:#edc58e;text-transform:uppercase}h1{font-size:clamp(28px,3vw,53px);letter-spacing:-.05em;line-height:1.04;margin:14px 0 25px}a{color:#edc58e;text-underline-offset:4px}button{background:none;border:1px solid #53605e;color:inherit;padding:8px 13px;cursor:pointer;border-radius:4px;font:inherit}button[aria-pressed=true]{background:#e2bb83;color:#131818}nav{justify-content:flex-start;margin:14px 0;gap:7px}article{display:grid;grid-template-columns: minmax(0,1.9fr) minmax(270px,1fr);gap:3vw}main{position:relative;background:#546370;cursor:ew-resize;touch-action:pan-y}img{width:100%;display:block}#top{position:absolute;inset:0;clip-path:inset(0 63% 0 0)}#bar{position:absolute;top:0;bottom:0;left:37%;border-left:2px solid #ffebad}input{width:100%;accent-color:#e5c992;cursor:ew-resize;margin:12px 0}p,footer{color:#bac5c1}footer{margin-top:24px;border-top:1px solid #44504a;padding-top:20px}aside img{max-height:26vh;object-fit:contain;background:#0e1212;margin-top:12px}aside{padding:1vw 0}main img{user-select:none;pointer-events:none}#stats{font:14px monospace;color:#c5cfca}.row{justify-content:flex-start}#links{margin:22px 0}#compare{max-width:92vh}#views{margin:0 0 12px}#items{margin:22px 0}#thumbs{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-top:18px}#thumbs button{padding:2px}button:hover{border-color:#edc58e}@media(max-width:850px){article{display:block}#thumbs{grid-template-columns:repeat(5,1fr)}aside img{max-height:none}}
+</style>
+<header><small>Ashfall &nbsp; / &nbsp; Building studies &nbsp; / &nbsp; 01–09</small><a href="Review.md">Sources and checks</a></header>
+<nav id="items"></nav>
+<article><section id="compare"><nav id="views"></nav><main><img id="rev" alt="Detailed building"><img id="top" alt="First blockout"><div id="bar"></div></main>
+<input type="range" min="0" max="100" value="0" aria-label="Blockout share of frame" id="slide">
+<div class="row"><button onclick="split(100)">Blockout</button><button onclick="split(50)">Split</button><button onclick="split(0)">Finished</button><a id="full">Full size ↗</a></div></section>
+<aside><small id="number"></small><h1 id="title"></h1><div id="stats"></div><p id="notes"></p>
+<div id="links" class="row"><a id="blend">Blender</a><a id="fbx">FBX</a><a id="base">Blockout scene</a><a id="detail">Detail render</a></div>
+<small>Origins reference</small><a id="source"><img id="ref" alt="Original wiki reference"></a><a id="second" href="References/nestedbuildings.jpg">Open hangar reference ↗</a>
+<p>Drag across the model to compare it with the first blockout. Front and rear views use matched cameras and lights.</p></aside></article>
+<section id="thumbs"></section><footer>Original Ashfall models · Static studies · Estimated scale and unseen surfaces</footer>
+<script>
+const data={"Mansion": ["L4 Mansion", "level4house", "Shared hero and bandit design. Blue garage doors, stilt deck, striped lookout shaft and covered upper terrace. The rear elevation and room layout are inferred.", "109,552 triangles \u00b7 14.79 \u00d7 11.47 \u00d7 13.58 m"], "ElectroNest": ["Electro Nest", "nestedhouse", "Three linked levels on a lattice pylon. The octagonal hangar is posed open, with eight separate leaves and an access hatch. Panel travel and aircraft clearance are untested.", "127,310 triangles \u00b7 20.01 \u00d7 20.01 \u00d7 24.51 m"], "SmallGarage": ["Small garage", "small_garage", "Low bay with red corner piers, two rows of pressed panels and a single roof obstacle. The rear shelving and trusses are inferred.", "24,724 triangles \u00b7 6.44 \u00d7 9.25 \u00d7 5.14 m"], "LargeGarage": ["Large garage", "garage_large", "Deep, high bay with dark piers, three rows of pressed panels and three roof obstacles. Separate left and right gate meshes use outer hinge origins.", "21,464 triangles \u00b7 8.34 \u00d7 13.28 \u00d7 7.54 m"], "Watchtower": ["Watchtower", "watchtower", "Rough timber legs, mismatched salvage boards and a crossed tyre shield. The ladder and rear bracing are inferred.", "10,080 triangles \u00b7 2.70 \u00d7 2.88 \u00d7 7.36 m"], "WT1": ["WT1", "wt1", "Exposed stairs lead to a single open platform with paired tilted shields. The reference shows only a dark underside view.", "10,928 triangles \u00b7 3.69 \u00d7 8.79 \u00d7 7.03 m"], "WT2": ["WT2", "wt2", "Patchwork green screening, timber platform and an internal ladder. Only the inside is visible in the reference, so the support frame is an interpretation.", "12,072 triangles \u00b7 4.92 \u00d7 4.92 \u00d7 8.17 m"], "WT3": ["WT3", "wt3", "Rust-red ladder screen, splayed steel legs and projecting window shields under a broad roof. The upper enclosure is inferred from below.", "17,444 triangles \u00b7 5.00 \u00d7 5.00 \u00d7 8.67 m"], "WT4": ["WT4", "wt4", "Two levels, an open parapet, mixed steel and timber deck, and a raised shield. The lower enclosure and supports are inferred.", "12,444 triangles \u00b7 4.60 \u00d7 5.60 \u00d7 8.97 m"]};
+const el=id=>document.getElementById(id);
+let model='Mansion',view='Front';
+function render(){
+ const [label,ref,note,stats]=data[model],base=model+'/Blockout',path=model+'/'+model;
+ el('title').textContent=label;el('number').textContent='Structure '+String(Object.keys(data).indexOf(model)+1).padStart(2,'0')+' / 09';
+ el('stats').textContent=stats;el('notes').textContent=note;
+ el('blend').href=path+'.blend';el('base').href=base+'.blend';el('fbx').href=path+'.fbx';
+ el('top').src=base+'-'+view+'.png';el('full').href=el('rev').src=path+'-'+view+'.png';
+ el('detail').href=path+'-Detail.png';el('source').href=el('ref').src='References/'+ref+'.jpg';el('second').hidden=model!='ElectroNest';
+ for(const id of ['items','views','thumbs'])for(const t of el(id).children)t.setAttribute('aria-pressed',String(t.value===(id=='views'?view:model)))
+}
+function add(parent,k,label){
+ const b=document.createElement('button');b.value=k;b.textContent=label;el(parent).append(b);
+ if(parent=='thumbs'){const img=document.createElement('img');img.src=k+'/'+k+'-Front.png';img.alt=label;b.textContent='';b.append(img)}
+ b.onclick=()=>{if(parent=='views')view=k;else model=k;render()}
+}
+for(const [k,v] of Object.entries(data)){add('items',k,v[0]);add('thumbs',k,v[0])}
+for(const k of ['Front','Rear'])add('views',k,k);
+function split(v){el('slide').value=v;el('top').style.clipPath='inset(0 '+(100-v)+'% 0 0)';el('bar').style.left=v+'%';el('bar').hidden=v==0||v==100}
+el('slide').oninput=e=>split(e.target.value);
+const pane=document.querySelector('main');
+function move(e){const rect=pane.getBoundingClientRect();split(Math.min(100,Math.max(0,100*(e.clientX-rect.left)/rect.width)))}
+pane.onpointerdown=e=>{pane.setPointerCapture(e.pointerId);move(e)};
+pane.onpointermove=e=>{if(pane.hasPointerCapture(e.pointerId))move(e)};
+pane.ondragstart=()=>false;
+render();split(0)
+</script></html>
