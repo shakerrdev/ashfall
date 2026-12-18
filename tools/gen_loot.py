@@ -45,6 +45,7 @@ TABLES = {
         ("M134 Belt", 1),
     ],
     "MILITARY": [
+        ("Radio ANPRC68", 2), ("Radio R148", 2),
         ("Hero Blueprint L2", 1), ("Bandit Blueprint L2", 1),
         ("Canteen Soviet 01", 3), ("FieldDressing US 01", 6), ("MorphineInjection 01", 3),
         ("Rifle AK74", 3, "Magazine 545x39 AK 30rnd Ball"), ("Rifle AKS74U", 2, "Magazine 545x39 AK 30rnd Ball"),

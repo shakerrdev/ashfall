@@ -1,0 +1,41 @@
+GenericEntity {
+ ID "C780553AF9A64146"
+ components {
+  MeshObject "{B0682D463FD2EDC7}" {
+   Object "{5043F460C7AF4BD4}Assets/Props/Military/AmmoBox/AmmoBox_545x39_2160rnd/AmmoBox_545x39_2160rnd.xob"
+  }
+  RigidBody "{462F6FE37294F83A}" {
+   Mass 10
+   ResponseIndex "TinyDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  ActionsManagerComponent "{1BB7151896AA910A}" {
+   ActionContexts {
+    UserActionContext "{BE9C881FCADC3B07}" {
+     ContextName "default"
+     Position PointInfo "{E46C8C79E57E4594}" {
+      Offset 0 0.15 0
+     }
+     Radius 2
+    }
+   }
+   additionalActions {
+    ASH_SearchCircuitCacheAction "{F69E4F358D45BFEF}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{FD0EEDA964CAB6F9}" {
+      Name "Search electronics cache"
+     }
+     VisibilityRange 3
+     Duration 2
+    }
+   }
+  }
+  RplComponent "{D4597F5E50D2644B}" {
+   "Parent Node From Parent Entity" 0
+  }
+ }
+ Flags 0x403 0
+}

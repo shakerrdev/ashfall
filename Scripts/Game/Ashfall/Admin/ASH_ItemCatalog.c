@@ -16,6 +16,7 @@ class ASH_ItemCatalog
 		"Ashfall|Mining Pick|{C96BCAF94E219008}Prefabs/Items/Building/MiningPick/ASH_MiningPick.et",
 		"Ashfall|Camping Tent|{4006A4C22792AE5D}Prefabs/Items/Building/CampingTent/ASH_CampingTent.et",
 		"Ashfall|Old Safe|{9874C246459ADFBD}Prefabs/Items/Building/OldSafe/ASH_OldSafe.et",
+		"Ashfall|Electrical Circuit|{E553418A61B65CBB}Prefabs/Items/Building/ElectricalCircuit/ASH_ElectricalCircuit.et",
 		"Ashfall|House Kit Large|{94E1D862A0658230}Prefabs/Items/Building/HouseKitLarge/ASH_HouseKitLarge.et",
 		"Ashfall|House Kit Medium|{8C11943517AE182A}Prefabs/Items/Building/HouseKitMedium/ASH_HouseKitMedium.et",
 		"Ashfall|House Kit Small|{4DA974FE53ACB081}Prefabs/Items/Building/HouseKitSmall/ASH_HouseKitSmall.et",

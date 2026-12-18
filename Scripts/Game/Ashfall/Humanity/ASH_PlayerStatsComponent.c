@@ -298,6 +298,20 @@ class ASH_PlayerStatsComponent : ScriptComponent
 		m_aStashMarkers.Insert(marker);
 	}
 
+	void SignalCircuitCache()
+	{
+		if (GetOwner() == GetGame().GetPlayerController())
+			RpcDo_SignalCircuitCache();
+		else
+			Rpc(RpcDo_SignalCircuitCache);
+	}
+
+	[RplRpc(RplChannel.Unreliable, RplRcver.Owner)]
+	protected void RpcDo_SignalCircuitCache()
+	{
+		SCR_UISoundEntity.SoundEvent(SCR_SoundEvent.SOUND_RADIO_SIGNAL_GAIN);
+	}
+
 	void ShowMessage(string title, string text)
 	{
 		if (GetOwner() == GetGame().GetPlayerController())

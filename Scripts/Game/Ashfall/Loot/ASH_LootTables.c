@@ -103,6 +103,8 @@ class ASH_LootTables
 	};
 
 	static const ref array<string> MILITARY = {
+		"2|{73950FBA2D7DB5C5}Prefabs/Items/Equipment/Radios/Radio_ANPRC68.et",
+		"2|{E1A5D4B878AA8980}Prefabs/Items/Equipment/Radios/Radio_R148.et",
 		"1|{0EFDA14C2768CF02}Prefabs/Items/Building/HeroBlueprintL2/ASH_HeroBlueprintL2.et",
 		"1|{99FBACD22DC0A8E1}Prefabs/Items/Building/BanditBlueprintL2/ASH_BanditBlueprintL2.et",
 		"3|{70BC751317551D9B}Prefabs/Items/Equipment/Canteens/Canteen_Soviet_01.et",

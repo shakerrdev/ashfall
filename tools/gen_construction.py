@@ -16,6 +16,8 @@ RECIPES = {
         (6, 45, 4, 4, 0, 1, 1), (7, 55, 4, 4, 0, 0, 0)],
 }
 SUPPLIES = [
+    ("ElectricalCircuit", "Electrical Circuit", "Salvaged electronics in a protective pouch.", 0.2, "12 3 8",
+     "{3BBDBC37E8C27129}Assets/Items/Equipment/Accessories/Pouch_ALICE_200rnd_M249/Pouch_ALICE_200rnd_M249_Item.xob"),
     ("RockSack", "Rock Sack", "Five rocks for a house foundation or walls.", 6, "30 20 24",
      "{5A8FB8F81E2ECC9D}Assets/Props/Civilian/SackUniversal_01/SackUniversal_01.xob"),
     ("CementBag", "Cement Bag", "Dry cement for a house mixer or foundation.", 5, "32 10 24",

@@ -140,6 +140,24 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 		m_mTables.Insert(ASH_ELootTable.MEDICAL, new ASH_LootTable(ASH_LootTables.MEDICAL));
 	}
 
+	protected ref ASH_CircuitCaches m_Caches;
+
+	void SearchCache(IEntity box, IEntity user)
+	{
+		if (Replication.IsServer() && m_Caches)
+			m_Caches.Search(box, user);
+	}
+
+	protected void StartCaches()
+	{
+		if (!m_bEnabled || m_Caches)
+			return;
+
+		m_Caches = new ASH_CircuitCaches();
+		m_Caches.Place();
+		GetGame().GetCallqueue().CallLater(m_Caches.Signal, 6000, true);
+	}
+
 	override void OnGameModeStart()
 	{
 		super.OnGameModeStart();
@@ -156,12 +174,16 @@ class ASH_LootManagerComponent : SCR_BaseGameModeComponent
 
 		GetGame().GetCallqueue().CallLater(OnScanTimer, m_fScanInterval * 1000, true);
 		GetGame().GetCallqueue().CallLater(AdoptExistingLoot, ADOPT_DELAY_MS, false);
+		GetGame().GetCallqueue().CallLater(StartCaches, ADOPT_DELAY_MS, false);
 	}
 
 	override void OnDelete(IEntity owner)
 	{
 		GetGame().GetCallqueue().Remove(OnScanTimer);
 		GetGame().GetCallqueue().Remove(AdoptExistingLoot);
+		GetGame().GetCallqueue().Remove(StartCaches);
+		if (m_Caches)
+			GetGame().GetCallqueue().Remove(m_Caches.Signal);
 		if (s_Instance == this)
 			s_Instance = null;
 

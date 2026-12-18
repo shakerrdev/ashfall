@@ -47,6 +47,19 @@ def main():
     scripts = ROOT / "Scripts/Game/Ashfall"
     loot = (scripts / "Loot/ASH_LootTables.c").read_text()
     catalog = (scripts / "Admin/ASH_ItemCatalog.c").read_text()
+    caches = (scripts / "Loot/ASH_CircuitCaches.c").read_text()
+    box, item = [re.search(rf'{key} = "([^"]+)"', caches)[1] for key in ("BOX", "CIRCUIT")]
+    crate = resolve(box)
+    assert re.fullmatch(r"\{[A-F0-9]{16}\}", field(crate, "MeshObject"))
+    assert field(crate, "Object").endswith(".xob")
+    assert "Persistence " not in crate and "RplComponent " in crate
+    assert crate.count("ASH_SearchCircuitCacheAction") == 1
+    assert field(resolve(item), "Name") == "Electrical Circuit"
+    assert item in catalog and item not in loot and box not in loot
+    radios = re.findall(r'"([^"]*?Prefabs/Items/Equipment/Radios/[^"]+)"', caches)
+    assert len(set(radios)) == 8 and all(r in catalog for r in radios)
+    assert sum(r in loot for r in radios) >= 2
+    print("Validated transient circuit crate, exclusive reward and radio sources.")
     materials = (scripts / "Houses/ASH_HouseMaterials.c").read_text()
     supplies = re.findall(r'"(\{[A-F0-9]{16}\}Prefabs/Items/[^"]+)"', materials)
     assert len(set(supplies)) == len(supplies) == 9
