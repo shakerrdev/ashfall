@@ -27,7 +27,7 @@ What Ashfall still needs to feel like Origins. Built 2026-12-13 by comparing `do
 
 | # | Item | Status | Effort | Source |
 |---|---|---|---|---|
-| 20 | Real house build flow: cement mixer item, blueprints per level, foundation stage, wait for restart, materials per stage into the house inventory, lock stage with 4-6 digit PIN, "Lock House, Close Doors" | partial (L1-L3 blueprints deploy a mixer, persistent deliveries, restart gate and 4-6 digit PIN. Separate mixer item, free-form inventory and automatic door closure open) | M-L | [O:Base Building] [S:steam-de] |
+| 20 | Real house build flow: cement mixer item, blueprints per level, foundation stage, wait for restart, materials per stage into the house inventory, lock stage with 4-6 digit PIN, "Lock House, Close Doors" | partial (L1-L3 blueprints deploy a mixer, persistent deliveries, restart gate and 4-6 digit PIN. Locking requests door and gate closure. Separate mixer item and free-form inventory open) | M-L | [O:Base Building] [S:steam-de] |
 | 21 | Building materials: rocks (mining sites), wood piles, cement bags, reinforcing material (has), cinder blocks, limestone/reinforced wood produced by L2 houses, short/long planks, scrap connectors, metal supports, screws, battery, code lock | partial (granite mining, firewood, cement, reinforcement, block packs, batteries and code locks. L2 production and L4 supplies open) | M | [O:Crafting Building Supplies] [F:en/Building Supplies] |
 | 22 | House storage capacities L1 500/15/5, L2 500/30/10, L3 500/55/15, L4 580/70/16 | missing | M | [O:Base Building] |
 | 23 | L2/L3 houses in game (exported, not seen in game yet), L3 garage extension (stages 5-8), L4 mansion | partial (L2 and L3 main-house paths wired, runtime checks pending) | L | [F:en/Houses] |

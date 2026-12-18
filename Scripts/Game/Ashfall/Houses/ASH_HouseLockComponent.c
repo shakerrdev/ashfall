@@ -266,9 +266,34 @@ class ASH_HouseLockComponent : ScriptComponent
 		return true;
 	}
 
+	// Only follow the house hierarchy. A radius query could close a neighbour's gate.
+	protected void CloseDoors(IEntity part, RplId instigator)
+	{
+		BaseDoorComponent door = BaseDoorComponent.Cast(part.FindComponent(BaseDoorComponent));
+		if (door)
+			door.SetControlValue(0, instigator);
+
+		IEntity child = part.GetChildren();
+		while (child)
+		{
+			CloseDoors(child, instigator);
+			child = child.GetSibling();
+		}
+	}
+
 	void SetLocked(bool locked)
 	{
 		m_bLocked = locked;
+		if (locked && Replication.IsServer() && GetNextStage().IsEmpty())
+		{
+			RplId instigator = RplId.Invalid();
+			RplComponent rpl = RplComponent.Cast(GetOwner().FindComponent(RplComponent));
+			if (rpl)
+				instigator = rpl.Id();
+
+			CloseDoors(GetOwner(), instigator);
+		}
+
 		m_iLastUse = System.GetUnixTime();
 		Replication.BumpMe();
 	}

@@ -89,6 +89,12 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 - [ ] Charcoal and purification tablets appear in houses and hospitals
 - [ ] Set `houseAbandonDays` to 0.0001, restart: houses not opened since are removed and logged; opening or locking a house resets its timer
 
+## House door closure
+
+- [ ] Open the front door and gate on two neighbouring houses. Lock one. Only its panels should close on both clients. Unlock it and verify that the panels stay closed.
+- [ ] Repeat with a door opening in the opposite direction and a partially open gate. Check an obstructed doorway, guest access, PIN changes and late joins.
+- [ ] Verify that locking a mixer or foundation does not move nearby doors.
+
 ## Construction and mining (2026-12-18)
 
 - [ ] Run `python tools/check_construction.py`. To regenerate after changing recipes, run `python tools/gen_construction.py`, then `python tools/gen_loot.py`.

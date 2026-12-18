@@ -173,7 +173,7 @@ L1 ends at stage 2. L2 and L3 end at stage 4. Only L3 uses blocks. Add one batte
 
 On dedicated servers, new foundations must wait for the next server restart before stage 2. Reconnecting does not count. Set `houseWaitForRestart` to 0 for immediate building, especially if your server runs continuously. Local play, forced admin placement and later stages skip the wait.
 
-Owners can change the initial four-digit door code to any 4 to 6 digits. Leading zeros count. Guests must enter the new code again.
+Owners can change the initial four-digit door code to any 4 to 6 digits. Leading zeros count. Guests must enter the new code again. Locking a finished house also tells its doors and gate to close. Check for obstructions before leaving. Unlocking leaves the panels in place.
 
 `houseAbandonDays` removes a player house nobody has opened, locked or supplied for that many days (checked at start and every hour). 0 keeps houses forever.
 

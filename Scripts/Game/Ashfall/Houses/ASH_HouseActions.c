@@ -84,7 +84,7 @@ class ASH_ToggleLockAction : ASH_HouseAction
 		if (lock && lock.IsLocked())
 			outName = "Unlock doors";
 		else
-			outName = "Lock doors";
+			outName = "Lock house and close doors";
 
 		return true;
 	}
