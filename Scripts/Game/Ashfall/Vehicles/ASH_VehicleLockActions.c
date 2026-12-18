@@ -139,7 +139,7 @@ modded class SCR_OpenVehicleStorageAction
 
 modded class SCR_UniversalInventoryStorageComponent
 {
-	// Override switches are cached. Only opt in the actual vehicle cargo component.
+	// Override switches are cached. Keep the original vehicle-only policy when Legacy inventory is off.
 	protected bool ASH_IsVehicleCargo()
 	{
 		IEntity owner = GetOwner();
@@ -148,17 +148,19 @@ modded class SCR_UniversalInventoryStorageComponent
 
 	protected bool ASH_CargoBlocked()
 	{
-		return ASH_IsVehicleCargo() && ASH_VehicleLockComponent.Blocks(GetOwner()) && !(Replication.IsServer() && SCR_PersistenceSystem.IsLoadInProgress(0));
+		if (ASH_Legacy.GuardStorage())
+			return !ASH_LegacyStorage.Restoring() && !ASH_LegacyStorage.Accessible(this);
+		return ASH_IsVehicleCargo() && ASH_VehicleLockComponent.Blocks(GetOwner()) && !ASH_LegacyStorage.Restoring();
 	}
 
-	override bool OnOverrideCanStoreItem() { return ASH_Legacy.RegisterChecks() || ASH_IsVehicleCargo() || super.OnOverrideCanStoreItem(); }
-	override bool OnOverrideCanStoreResource() { return ASH_Legacy.RegisterChecks() || ASH_IsVehicleCargo() || super.OnOverrideCanStoreResource(); }
-	override bool OnOverrideCanReplaceItem() { return ASH_Legacy.RegisterChecks() || ASH_IsVehicleCargo() || super.OnOverrideCanReplaceItem(); }
-	override bool OnOverrideCanRemoveItem() { return ASH_Legacy.RegisterChecks() || ASH_IsVehicleCargo() || super.OnOverrideCanRemoveItem(); }
+	override bool OnOverrideCanStoreItem() { return ASH_Legacy.RegisterAccess() || ASH_IsVehicleCargo() || super.OnOverrideCanStoreItem(); }
+	override bool OnOverrideCanStoreResource() { return ASH_Legacy.RegisterAccess() || ASH_IsVehicleCargo() || super.OnOverrideCanStoreResource(); }
+	override bool OnOverrideCanReplaceItem() { return ASH_Legacy.RegisterAccess() || ASH_IsVehicleCargo() || super.OnOverrideCanReplaceItem(); }
+	override bool OnOverrideCanRemoveItem() { return ASH_Legacy.RegisterAccess() || ASH_IsVehicleCargo() || super.OnOverrideCanRemoveItem(); }
 
 	protected override bool ShouldHideInVicinity()
 	{
-		return ASH_CargoBlocked() || (ASH_Legacy.Slots() && !ASH_LegacyStorage.Accessible(this)) || super.ShouldHideInVicinity();
+		return ASH_CargoBlocked() || super.ShouldHideInVicinity();
 	}
 
 	override bool CanStoreItem(IEntity item, int slotID)
@@ -190,7 +192,7 @@ modded class SCR_UniversalInventoryStorageComponent
 
 	override bool CanRemoveItem(IEntity item)
 	{
-		if (ASH_Legacy.Slots() && !ASH_LegacyStorage.Restoring() && (!ASH_LegacyStorage.Accessible(this) || !ASH_LegacyStorage.CanRelease(this, item)))
+		if (ASH_Legacy.Slots() && !ASH_LegacyStorage.Restoring() && !ASH_LegacyStorage.CanRelease(this, item))
 			return false;
 		return !ASH_CargoBlocked() && super.CanRemoveItem(item);
 	}

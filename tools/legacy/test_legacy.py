@@ -114,6 +114,16 @@ class Wiring(unittest.TestCase):
             self.assertIn('"legacy'+key+'"',code('Settings'))
         self.assertIn('RplProp',code('Authority'))
 
+    def test_native_access_independent_of_capacity(self):
+        self.assertIn('Settings().Enabled && (s_Settings.Gear || s_Settings.EnforceSlots)',code('Settings'))
+        stock=code('Storage').split('modded class SCR_InventoryStorageBaseUI')[1]
+        for method in ('Traverse(', 'GetAllItems(', 'OpenStorageAsContainer(', 'ASH_LostAccess()', 'Action_CloseInventory()'):
+            self.assertIn(method,stock)
+        self.assertNotIn('ASH_Legacy.Slots()',stock)
+        vehicle=(ROOT/'Scripts/Game/Ashfall/Vehicles/ASH_VehicleLockActions.c').read_text()
+        self.assertEqual(vehicle.count('ASH_Legacy.RegisterAccess()'),4)
+        self.assertIn('!ASH_LegacyStorage.Accessible(this)',vehicle)
+
     def test_input_and_menu(self):
         cfg=ROOT/'Configs/System'
         actions=(cfg/'chimeraInputCommon.conf').read_text()

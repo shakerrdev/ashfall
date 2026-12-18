@@ -377,6 +377,8 @@ modded class SCR_FilteredInventoryStorageComponent
 {
 	override bool CanStoreItem(IEntity item, int slotID)
 	{
+		if (ASH_Legacy.GuardStorage() && !ASH_LegacyStorage.Restoring() && !ASH_LegacyStorage.Accessible(this))
+			return false;
 		if (ASH_Legacy.Slots() && ASH_LegacyStorage.Managed(this) && !ASH_LegacyStorage.Restoring() && !ASH_LegacyStorage.Fits(this, ASH_Legacy.Prefab(item), item))
 			return false;
 		return super.CanStoreItem(item, slotID);
@@ -384,6 +386,8 @@ modded class SCR_FilteredInventoryStorageComponent
 
 	override bool CanStoreResource(ResourceName resourceName, int slotID)
 	{
+		if (ASH_Legacy.GuardStorage() && !ASH_LegacyStorage.Restoring() && !ASH_LegacyStorage.Accessible(this))
+			return false;
 		if (ASH_Legacy.Slots() && ASH_LegacyStorage.Managed(this) && !ASH_LegacyStorage.Restoring() && !ASH_LegacyStorage.Fits(this, resourceName))
 			return false;
 		return super.CanStoreResource(resourceName, slotID);
@@ -441,3 +445,70 @@ modded class SCR_CharacterInventoryStorageComponent
 		return ASH_AdmitLoadout(nextItem) && super.CanReplaceItem(nextItem, slotID);
 	}
 }
+
+// The stock menu can still be active with slot enforcement alone. Do not populate
+// inaccessible pages, including a pack below a newly locked vehicle or house.
+#ifndef DISABLE_INVENTORY
+modded class SCR_InventoryStorageBaseUI
+{
+	override void Traverse(BaseInventoryStorageComponent storage)
+	{
+		if (ASH_Legacy.GuardStorage() && (!storage || !ASH_LegacyStorage.Accessible(storage)))
+			return;
+		super.Traverse(storage);
+	}
+
+	override void GetAllItems(out notnull array<IEntity> pItemsInStorage, BaseInventoryStorageComponent pStorage = null)
+	{
+		BaseInventoryStorageComponent source = pStorage;
+		if (!source)
+			source = GetStorage();
+		if (ASH_Legacy.GuardStorage() && source && !ASH_LegacyStorage.Accessible(source))
+		{
+			pItemsInStorage.Clear();
+			return;
+		}
+		super.GetAllItems(pItemsInStorage, pStorage);
+	}
+
+	bool ASH_PageBlocked()
+	{
+		BaseInventoryStorageComponent root = GetStorage();
+		BaseInventoryStorageComponent page = GetCurrentNavigationStorage();
+		return (root && !ASH_LegacyStorage.Accessible(root)) || (page && page != root && !ASH_LegacyStorage.Accessible(page));
+	}
+}
+
+modded class SCR_InventoryMenuUI
+{
+	override void OpenStorageAsContainer(BaseInventoryStorageComponent storage, bool showVicinity = true, bool hideCloseButton = false)
+	{
+		if (ASH_Legacy.GuardStorage() && (!storage || !ASH_LegacyStorage.Accessible(storage)))
+			return;
+		super.OpenStorageAsContainer(storage, showVicinity, hideCloseButton);
+	}
+
+	// Close the whole menu on revocation so inspection, hover and drag state also end.
+	protected bool ASH_LostAccess()
+	{
+		if (m_pStorageLootUI && m_pStorageLootUI.ASH_PageBlocked())
+			return true;
+		foreach (SCR_InventoryOpenedStorageUI view : m_aOpenedStoragesUI)
+		{
+			if (view && (!view.GetStorage() || view.ASH_PageBlocked()))
+				return true;
+		}
+		return false;
+	}
+
+	override void OnMenuUpdate(float tDelta)
+	{
+		if (ASH_Legacy.GuardStorage() && ASH_LostAccess())
+		{
+			Action_CloseInventory();
+			return;
+		}
+		super.OnMenuUpdate(tDelta);
+	}
+}
+#endif

@@ -82,6 +82,17 @@ class ASH_Legacy
 		return Slots() || (!Replication.IsServer() && !s_Ready);
 	}
 
+	// Gear and native slot enforcement share access policy even when enabled separately.
+	static bool GuardStorage()
+	{
+		return Settings().Enabled && (s_Settings.Gear || s_Settings.EnforceSlots);
+	}
+
+	static bool RegisterAccess()
+	{
+		return GuardStorage() || (!Replication.IsServer() && !s_Ready);
+	}
+
 	static ASH_LegacySettings Settings()
 	{
 		if (s_Settings && (s_Ready || !GetGame().InPlayMode()))
