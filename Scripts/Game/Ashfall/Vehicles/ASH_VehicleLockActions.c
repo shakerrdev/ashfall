@@ -151,33 +151,47 @@ modded class SCR_UniversalInventoryStorageComponent
 		return ASH_IsVehicleCargo() && ASH_VehicleLockComponent.Blocks(GetOwner()) && !(Replication.IsServer() && SCR_PersistenceSystem.IsLoadInProgress(0));
 	}
 
-	override bool OnOverrideCanStoreItem() { return ASH_IsVehicleCargo() || super.OnOverrideCanStoreItem(); }
-	override bool OnOverrideCanStoreResource() { return ASH_IsVehicleCargo() || super.OnOverrideCanStoreResource(); }
-	override bool OnOverrideCanReplaceItem() { return ASH_IsVehicleCargo() || super.OnOverrideCanReplaceItem(); }
-	override bool OnOverrideCanRemoveItem() { return ASH_IsVehicleCargo() || super.OnOverrideCanRemoveItem(); }
+	override bool OnOverrideCanStoreItem() { return ASH_Legacy.Slots() || ASH_IsVehicleCargo() || super.OnOverrideCanStoreItem(); }
+	override bool OnOverrideCanStoreResource() { return ASH_Legacy.Slots() || ASH_IsVehicleCargo() || super.OnOverrideCanStoreResource(); }
+	override bool OnOverrideCanReplaceItem() { return ASH_Legacy.Slots() || ASH_IsVehicleCargo() || super.OnOverrideCanReplaceItem(); }
+	override bool OnOverrideCanRemoveItem() { return ASH_Legacy.Slots() || ASH_IsVehicleCargo() || super.OnOverrideCanRemoveItem(); }
 
 	protected override bool ShouldHideInVicinity()
 	{
-		return ASH_CargoBlocked() || super.ShouldHideInVicinity();
+		return ASH_CargoBlocked() || (ASH_Legacy.Slots() && !ASH_LegacyStorage.Accessible(this)) || super.ShouldHideInVicinity();
 	}
 
 	override bool CanStoreItem(IEntity item, int slotID)
 	{
-		return !ASH_CargoBlocked() && super.CanStoreItem(item, slotID);
+		if (ASH_CargoBlocked())
+			return false;
+		if (ASH_Legacy.Slots() && ASH_LegacyStorage.Managed(this))
+			return ASH_LegacyStorage.Restoring() || (item && item != GetOwner() && ASH_LegacyStorage.Fits(this, ASH_Legacy.Prefab(item), item));
+		return super.CanStoreItem(item, slotID);
 	}
 
 	override bool CanStoreResource(ResourceName resourceName, int slotID)
 	{
-		return !ASH_CargoBlocked() && super.CanStoreResource(resourceName, slotID);
+		if (ASH_CargoBlocked())
+			return false;
+		if (ASH_Legacy.Slots() && ASH_LegacyStorage.Managed(this))
+			return ASH_LegacyStorage.Restoring() || (ASH_LegacyStorage.Fits(this, resourceName));
+		return super.CanStoreResource(resourceName, slotID);
 	}
 
 	override bool CanReplaceItem(IEntity nextItem, int slotID)
 	{
-		return !ASH_CargoBlocked() && super.CanReplaceItem(nextItem, slotID);
+		if (ASH_CargoBlocked())
+			return false;
+		if (ASH_Legacy.Slots() && ASH_LegacyStorage.Managed(this))
+			return ASH_LegacyStorage.Restoring() || (nextItem && slotID >= 0 && slotID < GetSlotsCount() && ASH_LegacyStorage.Fits(this, ASH_Legacy.Prefab(nextItem), nextItem, Get(slotID)));
+		return super.CanReplaceItem(nextItem, slotID);
 	}
 
 	override bool CanRemoveItem(IEntity item)
 	{
+		if (ASH_Legacy.Slots() && !ASH_LegacyStorage.Restoring() && !ASH_LegacyStorage.Accessible(this))
+			return false;
 		return !ASH_CargoBlocked() && super.CanRemoveItem(item);
 	}
 }

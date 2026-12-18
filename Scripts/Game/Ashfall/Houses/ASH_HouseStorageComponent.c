@@ -4,6 +4,13 @@ class ASH_LimitedStorageComponentClass : SCR_UniversalInventoryStorageComponentC
 
 class ASH_LimitedStorageComponent : SCR_UniversalInventoryStorageComponent
 {
+	bool ASH_Accessible() { return Unlocked(); }
+
+	ASH_LegacyCapacity ASH_Capacity()
+	{
+		return new ASH_LegacyCapacity(m_iCargoLimit, m_iWeaponLimit, m_iPackLimit);
+	}
+
 	[Attribute("500", desc: "General cargo slots")]
 	protected int m_iCargoLimit;
 
