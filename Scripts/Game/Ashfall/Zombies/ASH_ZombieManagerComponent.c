@@ -471,6 +471,46 @@ class ASH_ZombieManagerComponent : SCR_BaseGameModeComponent
 		}
 	}
 
+	// The death entry doubles as the single claim shared by all three actions.
+	bool ClaimBody(IEntity body, out float diedAt)
+	{
+		if (!body || !m_mDeaths.Contains(body))
+			return false;
+
+		diedAt = m_mDeaths.Get(body);
+		m_mDeaths.Remove(body);
+		return true;
+	}
+
+	void ReleaseBody(IEntity body, float diedAt)
+	{
+		if (body)
+			m_mDeaths.Set(body, diedAt);
+	}
+
+	void FinishSalvage(IEntity body, IEntity actor)
+	{
+		m_aZombies.RemoveItem(body);
+		foreach (IEntity zombie : m_aZombies)
+		{
+			if (!zombie || m_mDeaths.Contains(zombie) || vector.DistanceSq(zombie.GetOrigin(), body.GetOrigin()) > 900)
+				continue;
+
+			ASH_ZombieComponent brain = ASH_ZombieComponent.Find(zombie);
+			if (brain)
+				brain.Alert(actor);
+		}
+
+		// Defer deletion until the current action has returned.
+		GetGame().GetCallqueue().CallLater(DeleteSalvagedBody, 1, false, body);
+	}
+
+	protected void DeleteSalvagedBody(IEntity body)
+	{
+		if (body)
+			SCR_EntityHelper.DeleteEntityAndChildren(body);
+	}
+
 	protected void RemoveBodies()
 	{
 		float now = GetGame().GetWorld().GetWorldTime();

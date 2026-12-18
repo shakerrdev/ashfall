@@ -47,6 +47,22 @@ def main():
     scripts = ROOT / "Scripts/Game/Ashfall"
     loot = (scripts / "Loot/ASH_LootTables.c").read_text()
     catalog = (scripts / "Admin/ASH_ItemCatalog.c").read_text()
+    salvage = (scripts / "Zombies/ASH_SalvageAction.c").read_text()
+    for variant in ("", "_US", "_USSR"):
+        zombie = (ROOT / f"Prefabs/Characters/Zombies/ASH_Zombie{variant}.et").read_text()
+        assert zombie.count("ASH_SalvageAction") == 3
+        assert re.findall(r"m_iMode (\d+)", zombie) == ["0", "1", "2"]
+    supplies = dict(re.findall(r'ResourceName (\w+) = "([^"]+)"', salvage))
+    assert set(supplies) == {"ARCHIVE", "BOOK", "BAG", "GLOVES", "RAGS", "PART", "SAMPLE"}
+    for kind, resource in supplies.items():
+        prefab = resolve(resource)
+        assert resource in catalog
+        assert (resource in loot) == (kind in {"ARCHIVE", "BOOK", "BAG", "GLOVES"})
+        if kind == "RAGS":
+            assert "FieldDressing_US_01.et" in prefab
+    blades = re.findall(r'"([^"]+Prefabs/Weapons/Attachments/Bayonets/[^"]+)"', salvage)
+    assert len(blades) == 5 and all(b in catalog for b in blades) and sum(b in loot for b in blades) >= 2
+    print("Validated three zombie variants, salvage prerequisites and exclusive drops.")
     caches = (scripts / "Loot/ASH_CircuitCaches.c").read_text()
     box, item = [re.search(rf'{key} = "([^"]+)"', caches)[1] for key in ("BOX", "CIRCUIT")]
     crate = resolve(box)

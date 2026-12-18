@@ -39,7 +39,7 @@ What Ashfall still needs to feel like Origins. Built 2026-12-13 by comparing `do
 | 29 | Electrical circuits in hidden crates, radio/walkie-talkie beeps near them | implemented, needs playtest (see [cache checks](circuit-caches.md)) | M | [F:en/Electrical Circuit] [J:379] |
 | 30 | Diseases: flu from cold (antibiotics), food poisoning (charcoal), blood infection from unsterile bandaging/transfusion (antiseptic prevents, blood bag with antibiotics cures), zombie virus, Ivan virus; illness tester | partial (one infection) | M-L | [J:400] [O:Healing Wounds & Broken Bones] |
 | 31 | Broken legs with morphine timer and splints (homemade/medical) | partial (vanilla) | M | [O:Healing Wounds & Broken Bones] |
-| 32 | Zombie body actions: cut cloths (rags as bandages), cut zombie, take blood sample | missing | M | [J:302] [O:Healing Wounds & Broken Bones] |
+| 32 | Zombie body actions: cut cloths (rags as bandages), cut zombie, take blood sample | partial ([three actions](salvage.md), carried books and bayonets, native dressing, playtest pending) | M | [J:302] [O:Healing Wounds & Broken Bones] |
 | 33 | Dr. Ivan / Patient Zero: rare tough zombie in a yellow coat, ~128k blood, drop table (tools, rare blueprints) | missing | M | [O:Dr. Ivan] [F:en/Doctor Ivan] |
 | 34 | Hero/bandit skins per level (all-in-one), female characters, character select (gender, hair) | partial (hero/bandit respawn perks only) | L | [O:Clothing System] [W:wikigg] |
 | 35 | Hunting: cows 6, sheep 4, goats 2, boars, rabbits; gut with knife; cook at fire | missing (no animals on Arland?) | M | [O:Hunting & Looking For Food] |

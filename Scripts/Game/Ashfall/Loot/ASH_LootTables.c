@@ -72,6 +72,10 @@ class ASH_LootTables
 	};
 
 	static const ref array<string> MEDICAL = {
+		"1|{C3CA1D21A6B36ED7}Prefabs/Items/Medicine/IvanArchive/ASH_IvanArchive.et",
+		"2|{DF3B0671FB10649B}Prefabs/Items/Medicine/BloodGroups/ASH_BloodGroups.et",
+		"5|{F4967F4917D247D9}Prefabs/Items/Medicine/EmptyBloodBag/ASH_EmptyBloodBag.et",
+		"4|{F47671032010BD25}Prefabs/Items/Medicine/MedicalGloves/ASH_MedicalGloves.et",
 		"10|{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et",
 		"8|{C98FCC6CA6C56069}Prefabs/Items/Medicine/AspirinBottle.et",
 		"5|{0D9A5DCF89AE7AA9}Prefabs/Items/Medicine/MorphineInjection_01/MorphineInjection_01.et",
@@ -103,6 +107,8 @@ class ASH_LootTables
 	};
 
 	static const ref array<string> MILITARY = {
+		"3|{558117556F3880A8}Prefabs/Weapons/Attachments/Bayonets/Bayonet_M9.et",
+		"3|{98C79F5FAE12F9B6}Prefabs/Weapons/Attachments/Bayonets/Bayonet_6Kh4.et",
 		"2|{73950FBA2D7DB5C5}Prefabs/Items/Equipment/Radios/Radio_ANPRC68.et",
 		"2|{E1A5D4B878AA8980}Prefabs/Items/Equipment/Radios/Radio_R148.et",
 		"1|{0EFDA14C2768CF02}Prefabs/Items/Building/HeroBlueprintL2/ASH_HeroBlueprintL2.et",

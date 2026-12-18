@@ -1,6 +1,43 @@
 SCR_ChimeraCharacter : "{2F912ED6E399FF47}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Unarmed.et" {
  ID "6E3A1C9B2D4F5882"
  components {
+  ActionsManagerComponent "{520EA1D2F659CE02}" {
+   additionalActions {
+    ASH_SalvageAction "{1A3C24A0083CD838}" {
+     ParentContextList {
+      "Chest"
+     }
+     UIInfo UIInfo "{8EB7A8BBB9C0F0C9}" {
+      Name "Cut cloths"
+     }
+     Duration 5
+     VisibilityRange 3
+     m_iMode 0
+    }
+    ASH_SalvageAction "{0F04ED2F3A2AEDCB}" {
+     ParentContextList {
+      "Chest"
+     }
+     UIInfo UIInfo "{DF62D25844D2F7A2}" {
+      Name "Cut zombie"
+     }
+     Duration 5
+     VisibilityRange 3
+     m_iMode 1
+    }
+    ASH_SalvageAction "{816E46EF7206C739}" {
+     ParentContextList {
+      "Chest"
+     }
+     UIInfo UIInfo "{C98A894562292FB0}" {
+      Name "Take a blood sample"
+     }
+     Duration 5
+     VisibilityRange 3
+     m_iMode 2
+    }
+   }
+  }
   ASH_ZombieComponent "{6E3A1C9B2D4F5872}" {
   }
  }

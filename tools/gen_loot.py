@@ -32,6 +32,7 @@ TABLES = {
         ("Backpack Kolobok", 2),
     ],
     "MEDICAL": [
+        ("Ivan Archive", 1), ("Blood Groups", 2), ("Empty Blood Bag", 5), ("Medical Gloves", 4),
         ("FieldDressing US 01", 10), ("AspirinBottle", 8), ("MorphineInjection 01", 5), ("Antibiotics", 5), ("Activated Charcoal", 5), ("Purification Tablets", 3),
         ("Blood Bag", 4), ("Heat Pack", 3),
     ],
@@ -45,6 +46,7 @@ TABLES = {
         ("M134 Belt", 1),
     ],
     "MILITARY": [
+        ("Bayonet M9", 3), ("Bayonet 6Kh4", 3),
         ("Radio ANPRC68", 2), ("Radio R148", 2),
         ("Hero Blueprint L2", 1), ("Bandit Blueprint L2", 1),
         ("Canteen Soviet 01", 3), ("FieldDressing US 01", 6), ("MorphineInjection 01", 3),

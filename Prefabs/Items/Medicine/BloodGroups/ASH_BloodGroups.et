@@ -1,0 +1,28 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "F52567A5792DD2EB"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Human Blood Groups"
+     Description "Carry this book to unlock Take a blood sample."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 12 2 17
+     ItemVolume 408
+     Weight 0.3
+    }
+   }
+  }
+  MeshObject "{9C9A8723C7ECFC6F}" {
+   Object "{508A225737173C2D}Assets/Props/Civilian/SheetMusicBook_01/SheetMusicBook_01_closed.xob"
+  }
+  RigidBody "{686E12512B89F8FE}" {
+   Mass 0.3
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+ }
+}
