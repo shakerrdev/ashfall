@@ -1,3 +1,4 @@
+[BaseContainerProps()]
 modded class SCR_ConsumableFlaskEffect
 {
 	override void ApplyEffect(notnull IEntity target, notnull IEntity user, IEntity item, ItemUseParameters animParams)

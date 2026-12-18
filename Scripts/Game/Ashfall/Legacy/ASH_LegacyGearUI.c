@@ -588,7 +588,7 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 		if (weapon)
 		{
 			mag = weapon.GetCurrentMagazine();
-			BaseWeaponManagerComponent weapons = BaseWeaponManagerComponent.Cast(m_Player.FindComponent(BaseWeaponManagerComponent));
+			BaseWeaponManagerComponent weapons = m_Player.GetCharacterController().GetWeaponManagerComponent();
 			if (weapons && weapons.GetCurrentWeapon() == weapon)
 				name = "* " + name;
 		}
@@ -626,8 +626,8 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 	{
 		m_UI.Begin();
 		m_MaxGrid = 0;
-		m_UI.Draw(-562,-347,1124,694,"",0xF0171D15);
-		m_UI.Draw(-562,-347,1124,39,"  GEAR",0xFF596540,"",-1,null,25);
+		m_UI.Draw(-562,-347,1124,694,"",0xF5090C07);
+		m_UI.Draw(-562,-347,1124,39,"  GEAR",0xFF303A1A,"",-1,null,25);
 		m_Medical.Clear();
 		if (m_Right.Actor && ASH_Legacy.Slots() && ASH_LegacyStorage.Medical(m_Right.Items, m_Medical))
 		{
@@ -637,7 +637,7 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 				if (k < m_Medical.Count())
 					Cell(m_Medical[k],214 + k * 56,-345,53,34);
 				else
-					m_UI.Draw(214 + k * 56,-345,53,34,"",0xFF333B2B);
+					m_UI.Draw(214 + k * 56,-345,53,34,"",0xFF161C0F);
 			}
 		}
 		if (m_Right.Store)
@@ -647,11 +647,11 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 			source = Summary(m_Left.Store);
 		else if (m_Left.Actor)
 			source = "Body";
-		m_UI.Draw(-549,-303,432,30,source,0xFF333B2B);
+		m_UI.Draw(-549,-303,432,30,source,0xFF161C0F);
 		string heading = "Kit";
 		if (m_Right.Store)
 			heading = "Bag";
-		m_UI.Draw(-113,-303,48,30,heading,0xFF333B2B);
+		m_UI.Draw(-113,-303,48,30,heading,0xFF161C0F);
 		int end = Math.Min(m_Rows.Count(), m_First + 17);
 		for (int n = m_First; n < end; n++)
 		{
@@ -660,39 +660,44 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 			if (!item)
 				continue;
 			int y = -271 + (n - m_First) * 29;
-			int tint = 0x88303927;
+			int tint = 0xCE141A0D;
 			if (item == m_Selected)
-				tint = 0xFF626F45;
+				tint = 0xFF334418;
 			m_UI.Draw(-482,y,350,28,NameOf(item),tint,"select",row.Focus);
 			if (row.Outside)
 			{
 				m_UI.Draw(-549,y,32,28,row.Outside.ToString(),tint,"select",row.Left);
 				if (!m_Pending && !(m_Right.Store && ASH_LegacyStorage.IsPack(item)))
-					m_UI.Draw(-131,y,34,28," >",0xFF52633C,"take",row.Left);
+					m_UI.Draw(-131,y,34,28," >",0xFF253317,"take",row.Left);
 			}
 			if (row.Carried)
 			{
 				m_UI.Draw(-96,y,31,28,row.Carried.ToString(),tint,"select",row.Right);
 				if (!m_Pending && (!m_Bag || item != m_Worn) && !(m_Left.Store && ASH_LegacyStorage.IsPack(m_Left.Store.GetOwner()) && ASH_LegacyStorage.IsPack(item)))
-					m_UI.Draw(-516,y,33,28," <",0xFF52633C,"give",row.Right);
+					m_UI.Draw(-516,y,33,28," <",0xFF253317,"give",row.Right);
 			}
 		}
 
 		string counts = string.Format("  %1 items     /     %2 carried", m_Left.Items.Count(), m_Right.Items.Count());
+		if (m_Left.Items.Count() == 1)
+			counts = string.Format("  1 item     /     %1 carried", m_Right.Items.Count());
 		if (m_Rows.Count() > 17)
 			counts += string.Format("       %1-%2 / %3", m_First + 1, end, m_Rows.Count());
-		m_UI.Draw(-549,225,484,28,counts,0xFF252E21);
+		m_UI.Draw(-549,225,484,28,counts,0xFF121A0D);
 		if (m_Right.Store)
 			Group(NameOf(m_Worn), "bag", -298, 8, 8);
 		else
 		{
-			m_UI.Draw(-48,-303,592,26,"EQUIPMENT",0xFF333B2B);
+			m_UI.Draw(-48,-303,592,26,"EQUIPMENT",0xFF161C0F);
 			Position("primary","Primary",-48,-274,242);
 			Position("sidearm","Sidearm",197,-274,157);
 			Position("pack","Pack",357,-274,187);
-			array<string> devices = {"map","compass","watch","gps","binoculars","nvg","medical"};
+			array<string> devices = {"map","compass","watch","binoculars","medical"};
+			array<string> titles = {"Map","Compass","Watch","Optics","Medical"};
 			foreach (int d, string device : devices)
-				Position(device,device,-48 + 85*d,-194,82);
+			{
+				Position(device,titles[d],-48 + 119*d,-194,116);
+			}
 			Group("UPPER","upper",-110,6,2);
 			Group("LOWER","lower",54,8,1);
 			Group("TOOLBELT","tool",150,12,1);
@@ -709,27 +714,27 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 			if (info && !info.GetDescription().IsEmpty())
 				detail += "    /    " + WidgetManager.Translate(info.GetDescription());
 		}
-		m_UI.Draw(-550,258,1096,36,detail,0xFF10150F);
+		m_UI.Draw(-550,258,1096,36,detail,0xFF080B06,"",-1,null,16);
 		if (Store(m_Worn))
 		{
 			string bag = "Open bag";
 			if (m_Bag)
 				bag = "Close bag";
-			m_UI.Draw(-550,300,152,36,bag,0xFF546141,"bag");
+			m_UI.Draw(-550,300,152,36,bag,0xFF263118,"bag");
 		}
 		if (m_Inside || m_FromGround)
-			m_UI.Draw(-390,300,110,36,"Back",0xFF546141,"back");
-		if (!verb.IsEmpty() && !m_Pending)
+			m_UI.Draw(-390,300,110,36,"Back",0xFF263118,"back");
+		if (!verb.IsEmpty() && !m_Pending && (verb != "Open bag" || m_Popup))
 		{
 			if (m_Popup)
-				m_UI.Draw(195,212,176,40,verb,0xFF889555,"use");
+				m_UI.Draw(195,212,176,40,verb,0xFF364518,"use");
 			else
-				m_UI.Draw(195,300,176,36,verb,0xFF546141,"use");
+				m_UI.Draw(195,300,176,36,verb,0xFF263118,"use");
 		}
 		IEntity part = Removable();
 		if (!m_Pending && part)
-			m_UI.Draw(-270,300,455,36,"Remove " + NameOf(part),0xFF546141,"detach");
-		m_UI.Draw(379,300,167,36,"Close",0xFF546141,"close");
+			m_UI.Draw(-270,300,455,36,"Remove " + NameOf(part),0xFF263118,"detach");
+		m_UI.Draw(379,300,167,36,"Close",0xFF263118,"close");
 		m_UI.End();
 	}
 
@@ -745,14 +750,14 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 			}
 		}
 		if (ASH_Legacy.Slots() && kind != "gps" && kind != "nvg")
-			m_UI.Draw(x,y,width,77,title,0xFF252B20,"",-1,null,16,0xFF949D82);
+			m_UI.Draw(x,y,width,77,title,0xFF13190F,"",-1,null,16,0xFF949D82);
 	}
 
 	protected void Cell(IEntity item, int x, int y, int width, int height)
 	{
 		int tint = 0xFF10150F;
 		if (item == m_Selected)
-			tint = 0xFF626F45;
+			tint = 0xFF334418;
 		m_UI.Draw(x,y,width,height,"",tint,"select",m_List.Find(item),item);
 	}
 
@@ -794,7 +799,7 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 		int skip = Math.Min(m_Grid, remainingRows);
 		if (remainingRows)
 			title += string.Format("      rows %1-%2", skip + 1, skip + rows);
-		m_UI.Draw(-48,y,592,26,title,0xFF333B2B,"",-2);
+		m_UI.Draw(-48,y,592,26,title,0xFF161C0F,"",-2);
 		int width = 594 / columns;
 		int stop = Math.Min(total, (skip + rows) * columns);
 		for (int n = skip * columns; n < stop; n++)
@@ -802,7 +807,7 @@ class ASH_LegacyGearUI : ChimeraMenuBase
 			int x = -48 + (n % columns) * width;
 			int top = y + 29 + (n / columns - skip) * 66;
 			if (!cells.IsIndexValid(n))
-				m_UI.Draw(x,top,width-3,63,"",0xFF242B20,"",-2);
+				m_UI.Draw(x,top,width-3,63,"",0xFF12170F,"",-2);
 			else if (reserved[n])
 				m_UI.Draw(x,top,width-3,63,"//",0xFF384032,"select",m_List.Find(cells[n]));
 			else

@@ -92,18 +92,24 @@ modded class SCR_InteractionHandlerComponent
 	protected void ASH_Switches(ChimeraCharacter character)
 	{
 		m_ASHWeapons.Clear();
-		BaseWeaponManagerComponent weapons = BaseWeaponManagerComponent.Cast(character.FindComponent(BaseWeaponManagerComponent));
-		if (!weapons || character.IsInVehicle())
+		if (character.IsInVehicle())
 			return;
-		array<BaseWeaponComponent> all = {};
-		weapons.GetWeapons(all);
-		foreach (BaseWeaponComponent weapon : all)
+		EquipedWeaponStorageComponent equipped = EquipedWeaponStorageComponent.Cast(character.FindComponent(EquipedWeaponStorageComponent));
+		if (!equipped)
+			return;
+		BaseWeaponManagerComponent weapons = character.GetCharacterController().GetWeaponManagerComponent();
+		array<IEntity> all = {};
+		equipped.GetAll(all, false);
+		foreach (IEntity item : all)
 		{
-			if (!weapon || weapon == weapons.GetCurrentWeapon())
+			if (!item || ASH_Legacy.Parent(item) != equipped)
 				continue;
-			ASH_LegacyRule rule = ASH_Legacy.Item(weapon.GetOwner());
-			if (rule && rule.Weapon())
-				m_ASHWeapons.Insert(weapon.GetOwner());
+			ASH_LegacyRule rule = ASH_Legacy.Item(item);
+			if (!rule || !rule.Weapon())
+				continue;
+			if (weapons && weapons.GetCurrentWeapon() && weapons.GetCurrentWeapon().GetOwner() == item)
+				continue;
+			m_ASHWeapons.Insert(item);
 		}
 	}
 
@@ -284,11 +290,16 @@ modded class SCR_InteractionHandlerComponent
 					ASH_LegacyRule rule = ASH_Legacy.Item(m_ASHWeapons[n - m_ASHRows.Count() - 1]);
 					if (!rule)
 						continue;
-					label = "Switch to " + rule.Kind;
+					IEntity gun = m_ASHWeapons[n - m_ASHRows.Count() - 1];
+					string weaponName = rule.Label;
+					InventoryItemComponent comp = InventoryItemComponent.Cast(gun.FindComponent(InventoryItemComponent));
+					if (comp && comp.GetAttributes() && comp.GetAttributes().GetUIInfo())
+						weaponName = WidgetManager.Translate(comp.GetAttributes().GetUIInfo().GetName());
+					label = "Switch to " + weaponName;
 				}
-				int tint = 0xA612190E;
+				int tint = 0xC2080B06;
 				if (n == m_ASHIndex)
-					tint = 0xDE72834B;
+					tint = 0xED263917;
 				m_ASHTiles.Draw(1, (n - first) * 28, 334, 28, label, tint, "", -1, null, 19, ink);
 			}
 		}

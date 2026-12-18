@@ -5,6 +5,10 @@ FrameWidgetClass {
    Name "Fill"
    Slot FrameWidgetSlot "{BE34E8200000111D}" {
     Anchor 0 0 1 1
+    OffsetLeft 0
+    OffsetRight 0
+    OffsetTop 0
+    OffsetBottom 0
    }
    "Ignore Cursor" 1
   }
@@ -12,16 +16,21 @@ FrameWidgetClass {
    Name "Preview"
    Slot FrameWidgetSlot "{BE34E8200000111F}" {
     Anchor 0 0 1 1
+    OffsetLeft 0
+    OffsetRight 0
+    OffsetTop 0
+    OffsetBottom 0
    }
    "Ignore Cursor" 1
-   Visible 0
   }
   TextWidgetClass "{BE34E82000001120}" {
    Name "Label"
    Slot FrameWidgetSlot "{BE34E82000001121}" {
     Anchor 0 0 1 1
-    OffsetLeft 5
-    OffsetRight 5
+    OffsetLeft 0
+    OffsetRight 0
+    OffsetTop 0
+    OffsetBottom 0
    }
    "Ignore Cursor" 1
    "Font Size" 19

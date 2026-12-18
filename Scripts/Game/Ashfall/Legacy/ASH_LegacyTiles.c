@@ -22,6 +22,10 @@ class ASH_LegacyTile : ScriptedWidgetEventHandler
 		Fill.SetFlags(WidgetFlags.IGNORE_CURSOR);
 		Label.SetFlags(WidgetFlags.IGNORE_CURSOR);
 		Preview.SetFlags(WidgetFlags.IGNORE_CURSOR);
+		Preview.SetVisible(false);
+		FrameSlot.SetOffsets(Fill, 0, 0, 0, 0);
+		FrameSlot.SetOffsets(Preview, 2, 2, 2, 2);
+		FrameSlot.SetOffsets(Label, 5, 0, 5, 0);
 		Menu = menu;
 		if (menu)
 			Root.AddHandler(this);
@@ -44,7 +48,7 @@ class ASH_LegacyTile : ScriptedWidgetEventHandler
 	{
 		int color = RestColor;
 		if (Hover && !Command.IsEmpty())
-			color = 0xFF738451;
+			color = 0xFF374C1E;
 		Fill.SetColor(Color.FromInt(color));
 	}
 
@@ -102,7 +106,7 @@ class ASH_LegacyTiles
 		m_Next = 0;
 	}
 
-	void Draw(float x, float y, float width, float height, string label, int tint = 0x00141711, string command = "", int index = -1, IEntity item = null, int font = 19, int ink = 0xFFE9EDDA)
+	void Draw(float x, float y, float width, float height, string label, int tint = 0x00141711, string command = "", int index = -1, IEntity item = null, int font = 19, int ink = 0xFFFFFFFF)
 	{
 		if (m_Next == m_Tiles.Count())
 			m_Tiles.Insert(new ASH_LegacyTile(m_Root, m_Menu));
@@ -122,7 +126,9 @@ class ASH_LegacyTiles
 		tile.RestColor = tint;
 		tile.Label.SetText(label);
 		tile.Label.SetColor(Color.FromInt(ink));
-		tile.Label.SetExactFontSize(font * Scale);
+		tile.Label.SetDesiredFontSize(font * Scale);
+		tile.Label.SetMinFontSize(Math.Min(14, font) * Scale);
+		tile.Label.SetTextWrapping(y == 258);
 		tile.Command = command;
 		tile.Tint();
 		tile.Index = index;
