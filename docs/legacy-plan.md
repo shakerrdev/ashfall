@@ -1,5 +1,7 @@
 # Ashfall  /  Legacy interaction & Gear
-Design proposal · Ashfall · Browser prototype
+Native v1 engineering build and browser reference
+
+**Status** — The initial implementation is compiled and packaged, with the master off. Read the [current checklist, configuration and limitations](legacy-status.md), [catalog coverage](legacy-coverage.md) and [evidence register](legacy-reference.md). The walkthrough below describes the browser prototype. Unchecked production tests remain release gates.
 
 **Replace inventory gameplay with server-enforced Legacy slots.** A client preference can change the controls, but all clients on an Ashfall Legacy server follow the same economy. On foot, a small action symbol tells you what a wheel click will do. Scroll for other actions. G opens one Gear window. A player should be able to loot a wreck, put supplies straight into a bag, eat from their pockets and open a house without learning a second set of controls.
 
@@ -129,7 +131,7 @@ The [historical DayZ inventory breakdown](https://github.com/sfscriv/DayZ-Improv
 
 ### Ashfall integration checklist
 
-- [ ] Create Scripts/Game/Ashfall/Legacy/ with separate input, action list, Gear view model and transfer adapter classes. Put original layouts under UI. Register through Configs/System/chimeraMenus.conf, chimeraInputCommon.conf and keyBindingMenu.conf. These are proposed edits.
+- [x] Create Scripts/Game/Ashfall/Legacy/ with separate input, action list, Gear view model and transfer adapter classes. Put original layouts under UI. Register through Configs/System/chimeraMenus.conf, chimeraInputCommon.conf and keyBindingMenu.conf. These resources now ship in the experimental build.
 - [ ] Give focus to the active modal first, then placement, then Gear, then the action list, then gameplay. Check ASH_HousePlacement.c, PIN UI, admin menu, map, chat, optics, vehicle controls and existing G / middle mouse bindings. Suspend custom listeners when a conflicting mode owns input. Restore them once on exit. Clear stale state on death, respawn, possession change and disconnect.
 - [ ] Reuse ASH_OpenHouseStorageAction in Houses/ASH_HouseStorageComponent.c and the safe subclass in ASH_SafeActions.c. Preserve house lock reasons. Vehicles/ASH_VehicleLockActions.c filters opening and cargo visibility and checks storage operations. Preserve every check. The trunk animation in Scripts/Game/UserActions/SCR_CarTrunkUserAction.c is distinct from cargo access.
 - [ ] Verify ordinary doors, water, wreck salvage, house actions and vehicle seats through the handler. Add personal Gear and weapon commands separately if absent. Keep existing timers and interruption rules. A PIN prompt hands control to the existing dialog.
@@ -148,4 +150,4 @@ The [historical DayZ inventory breakdown](https://github.com/sfscriv/DayZ-Improv
 
 Default to Legacy controls for the replacement build once checks pass. Offer native control fallback only when the server enforces identical outcomes. Keep key mappings, text scale and timing client-configurable. Version server rules independently. Restoring the previous economy requires a verified save rollback or reverse migration.
 
-**Validation boundary.** This is a design and offline interaction study. No game code, dependencies, prefabs or saves were changed. Public API signatures and project scripts were reviewed. Engine input ownership, actual dispatch, storage lifecycle and multiplayer behavior remain unverified.
+**Validation boundary.** The original study was offline. The native implementation has since compiled in silent Workbench and passed offline checks. The browser does not verify game dispatch, server execution or saves. The [release checklist](legacy-status.md#test-record-and-remaining-release-gates) remains open.

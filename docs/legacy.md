@@ -1,6 +1,14 @@
 # Legacy Mode
 
-**Browser prototype for Ashfall.** Try the Arma 2 OA and DayZ mod style of interaction with a mouse and keyboard. The controls and slot rules are still being tested. This feature is not available in the Reforger build.
+**Experimental Reforger implementation, off by default.** The native wheel, Gear menu and storage rules compile and pack. In-game behavior, dedicated-server enforcement and save recovery still require verification. Use a disposable profile.
+
+## Server switch
+
+Set `legacyEnabled` to 1 in the server's `Ashfall/settings.json` and restart to opt in. Set it to 0 and restart to turn Legacy off. With the master enabled, `legacyInteraction`, `legacyGear` and `legacyEnforceSlots` control the wheel, Gear and storage rules separately. `legacyOpenCargoPacks` defaults to 0. See the [operator guide and verification record](legacy-status.md) for all settings and known gaps.
+
+## Browser walkthrough
+
+The following demo uses sample inventories and simulated effects. Its controls and examples are a reference for testing.
 
 **[Open the interactive prototype](../tools/wiki/static/legacy.html)** · [Read the implementation plan](legacy-plan.md)
 
@@ -50,4 +58,4 @@ Navigation equipment, binoculars and night vision have dedicated slots. Close Ge
 
 ## Development status
 
-The demo runs locally in the browser. Refreshing resets the scenario. It does not simulate firing, driving, persistent saves or multiplayer. The planned in-game version must enforce slots on the server, including transfers made with native controls. See the [implementation and test plan](legacy-plan.md) for release criteria.
+Refreshing resets the browser scenario. The native implementation uses real entities and existing gameplay effects. The [evidence register](legacy-reference.md) records where the prototype differs from documented behavior. See the [implementation and test plan](legacy-plan.md) for release criteria.

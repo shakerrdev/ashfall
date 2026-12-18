@@ -231,6 +231,10 @@ Arland runs at 6x throughout the day and night. One full day takes four real hou
 
 `restartEveryHours` (dedicated servers only, 0 = off) warns players 30, 15, 5 and 1 minutes ahead and then shuts the server down. Run the server under a tool that starts it again (a service, a scheduled task or your host's panel).
 
+## Legacy Mode
+
+The experimental wheel, Gear and inventory rules are off by default. For a test profile set `legacyEnabled` to 1 in `Ashfall/settings.json` and restart. Set it back to 0 and restart to disable. The [operator guide](legacy-status.md) covers independent switches, slot counts, cargo access, controls and rollback. Use a disposable save until multiplayer and persistence tests pass.
+
 ## Tuning in Workbench
 
 Everything below lives as attributes on the game mode entity in `Worlds/Ashfall_Arland_Layers/default.layer` and can be changed in Workbench:

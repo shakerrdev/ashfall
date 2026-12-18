@@ -2,6 +2,10 @@
 
 Everything below compiles, but most of it was written without a playtest. Tick items off as you try them in game (`Play Ashfall.cmd`). F6 opens the dev menu, `#ash help` lists chat commands.
 
+## Legacy Mode
+
+- [ ] Complete the [Legacy test matrix](legacy-status.md#test-record-and-remaining-release-gates) on a disposable two-client server. Keep it disabled in production until access, item conservation and migration are proven.
+
 ## Survival
 
 - [ ] Eat each food and drink, use the heat pack, antibiotics and a vanilla canteen

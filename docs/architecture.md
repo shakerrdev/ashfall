@@ -1,5 +1,9 @@
 # How Ashfall is put together
 
+## Legacy interaction and inventory
+
+The [Legacy v1 guide](legacy-status.md) covers opt-in server policy, player-controller requests, storage hooks, Gear and the wheel. The [catalog](legacy-coverage.md) records prefab coverage. Engine verification remains open.
+
 ## Entities and components
 
 | Where | Component | Job |
