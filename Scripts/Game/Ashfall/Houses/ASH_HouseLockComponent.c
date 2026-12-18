@@ -277,6 +277,10 @@ class ASH_HouseLockComponent : ScriptComponent
 
 	void Setup(string owner, string code, array<string> allowed, bool locked, bool waitingForRestart = false)
 	{
+		ASH_HouseStorageComponent storage = ASH_HouseStorageComponent.Cast(GetOwner().FindComponent(ASH_HouseStorageComponent));
+		if (storage)
+			storage.TrackHouse();
+
 		m_bWaitingForRestart = waitingForRestart;
 		m_sOwner = owner;
 		m_sCode = code;
@@ -336,7 +340,8 @@ class ASH_HouseLockComponent : ScriptComponent
 		IEntity child = part.GetChildren();
 		while (child)
 		{
-			CloseDoors(child, instigator);
+			if (!child.FindComponent(InventoryItemComponent))
+				CloseDoors(child, instigator);
 			child = child.GetSibling();
 		}
 	}

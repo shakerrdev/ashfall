@@ -19,7 +19,11 @@ class ASH_WorldUtils
 					continue;
 
 				IEntity hit = trace.TraceEnt;
-				if (ChimeraCharacter.Cast(hit.GetRootParent()) || hit.FindComponent(InventoryItemComponent))
+				if (ChimeraCharacter.Cast(hit.GetRootParent()))
+					continue;
+
+				// A finished house also has an inventory component for its storage.
+				if (hit.FindComponent(InventoryItemComponent) && !hit.FindComponent(ASH_HouseStorageComponent))
 					continue;
 
 				return DescribeEntity(hit);

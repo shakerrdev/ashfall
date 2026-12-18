@@ -21,6 +21,21 @@ GenericEntity {
    m_iStageCount 2
    m_vYardHalfSize 5.3 0 5.3
   }
+  ASH_HouseStorageComponent "{0ADA603DD4BA3AD2}" {
+   Attributes SCR_ItemAttributeCollection "{F3B3FBE0C2928BFD}" {
+    ItemDisplayName SCR_InventoryUIInfo "{D1C3A9FF1C6B8D97}" {
+     Name "Level 1 house storage"
+     Description "Unlock the house to move items."
+    }
+   }
+   Priority 1000
+   UseCapacityCoefficient 0
+   MaxCumulativeVolume 100000000
+   m_fMaxWeight 100000
+   m_iCargoLimit 500
+   m_iWeaponLimit 15
+   m_iPackLimit 5
+  }
   ActionsManagerComponent "{7E9FEEF40E5B31CC}" {
    ActionContexts {
     UserActionContext "{81874F20C45D540A}" {
@@ -39,6 +54,15 @@ GenericEntity {
     }
    }
    additionalActions {
+    ASH_OpenHouseStorageAction "{12C85E7625ABA034}" {
+     ParentContextList {
+      "ash_house"
+     }
+     UIInfo UIInfo "{8358C4123189382F}" {
+      Name "Open house storage"
+     }
+     VisibilityRange 4
+    }
     ASH_EnterCodeAction "{F17DEE2229561862}" {
      ParentContextList {
       "ash_gate"

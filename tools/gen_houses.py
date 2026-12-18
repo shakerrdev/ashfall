@@ -507,6 +507,30 @@ CONTEXTS = [
 ]
 
 
+STORAGE_LIMITS = {1: (500, 15, 5), 2: (500, 30, 10), 3: (500, 55, 15), 4: (580, 70, 16)}
+
+
+def storage_lines(owner, level):
+    cargo, weapons, packs = STORAGE_LIMITS[level]
+    return [
+        f'  ASH_HouseStorageComponent "{{{hex_id(owner, "storage")}}}" {{',
+        f'   Attributes SCR_ItemAttributeCollection "{{{hex_id(owner, "storage_attrs")}}}" {{',
+        f'    ItemDisplayName SCR_InventoryUIInfo "{{{hex_id(owner, "storage_label")}}}" {{',
+        f'     Name "Level {level} house storage"',
+        '     Description "Unlock the house to move items."',
+        '    }',
+        '   }',
+        '   Priority 1000',
+        '   UseCapacityCoefficient 0',
+        '   MaxCumulativeVolume 100000000',
+        '   m_fMaxWeight 100000',
+        f'   m_iCargoLimit {cargo}',
+        f'   m_iWeaponLimit {weapons}',
+        f'   m_iPackLimit {packs}',
+        '  }',
+    ]
+
+
 def root(owner, house, stage, stages, fenced):
     next_stage = ref(stage_name(house, stage + 1, stages)) if stage < stages else ""
     if house.get("recipe"):
@@ -541,8 +565,10 @@ def root(owner, house, stage, stages, fenced):
     if fenced:
         hx, hz = house.get("yard_half", (FENCE_X + 0.8, FENCE_Z + 0.8))
         lines.append(f"   m_vYardHalfSize {hx:g} 0 {hz:g}")
+    lines.append("  }")
+    if stage == stages:
+        lines += storage_lines(owner, int(house["type"][-1]))
     lines += [
-        "  }",
         f'  ActionsManagerComponent "{{{hex_id(owner, "actions")}}}" {{',
         "   ActionContexts {",
     ]
@@ -563,9 +589,14 @@ def root(owner, house, stage, stages, fenced):
         actions = ACTIONS + [("ASH_DeliverMaterialsAction", "Deliver building supplies")]
     elif stage == stages and house["type"] in ("HeroL2", "BanditL2"):
         actions = ACTIONS + [("ASH_CraftBlocksAction", "Make five cinder blocks")]
+    if stage == stages:
+        actions = actions + [("ASH_OpenHouseStorageAction", "Open house storage")]
     for cls, label in actions:
         lines += [f'    {cls} "{{{hex_id(owner, cls)}}}" {{', "     ParentContextList {"]
-        lines += [f'      "{name}"' for name, _, _ in contexts]
+        names = [name for name, _, _ in contexts]
+        if cls == "ASH_OpenHouseStorageAction":
+            names = ["ash_house"]
+        lines += [f'      "{name}"' for name in names]
         lines += [
             "     }",
             f'     UIInfo UIInfo "{{{hex_id(owner, cls, "ui")}}}" {{',

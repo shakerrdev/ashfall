@@ -154,6 +154,18 @@ Origins-style diseases can each be turned off or tuned:
 
 Zombies can knock you out (`zombieKnockout*`): below `zombieKnockoutBloodBelow` blood each hit has a `zombieKnockoutChance` chance. This only works if the game mode allows unconsciousness.
 
+### House storage
+
+At a finished house entrance, unlock the house and choose **Open storage**. Anyone nearby can access an unlocked house. Lock it again after use. The limits apply to direct inventory entries. A loaded backpack takes one pack slot and its contents stay inside it. Normal engine fit checks still apply.
+
+| House | General items | Weapons | Backpacks |
+|---|---:|---:|---:|
+| L1 | 500 | 15 | 5 |
+| L2 | 500 | 30 | 10 |
+| L3 | 500 | 55 | 15 |
+
+House contents use the native mission save. Keep the world save and `profile/Ashfall/houses.json` together. The JSON file alone restores ownership, PINs, deliveries and workshop counts but cannot restore stored gear. Restarting into a fresh world or replacing a destroyed house can lose inventory. Test a save and reload before storing valuable gear. Scheduled shutdown alone does not guarantee a world save.
+
 ### Building a house
 
 A blueprint places a mixer and reserves one house slot for its level. It includes the mixer. L1 plans spawn in residential loot, L2 in military loot and L3 at helicopter crashes. Hero and bandit plans require the matching humanity rank. Finish the preceding level first. Old kits and their foundations keep their original build path and remain available to admins.

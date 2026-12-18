@@ -452,6 +452,14 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		int playerId = GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user);
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
 
+		if (!m_bLoaded)
+		{
+			if (stats)
+				stats.ShowMessage("Houses", "House data is still loading. Try again shortly.");
+
+			return false;
+		}
+
 		string identity = GetIdentity(playerId);
 		if (identity.IsEmpty())
 			return false;
@@ -634,6 +642,13 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 
 	protected void Load()
 	{
+		// Native storage restoration can spawn the house root. Adopt it after world load.
+		if (SCR_PersistenceSystem.IsLoadInProgress())
+		{
+			GetGame().GetCallqueue().CallLater(Load, 500, false);
+			return;
+		}
+
 		m_bLoaded = true;
 		if (!FileIO.FileExists(HOUSES_FILE))
 			return;
@@ -719,6 +734,20 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 
 	protected IEntity FindExisting(ResourceName prefab, vector position)
 	{
+		// Registered roots may be absent from physics queries (e.g. unloaded colliders).
+		foreach (ASH_HouseLockComponent candidate : m_aHouses)
+		{
+			if (!candidate || candidate.HasOwner())
+				continue;
+
+			IEntity root = candidate.GetOwner();
+			if (!root || !root.GetPrefabData() || root.GetPrefabData().GetPrefabName() != prefab)
+				continue;
+
+			if (vector.DistanceSq(root.GetOrigin(), position) <= 1)
+				return root;
+		}
+
 		m_sAdoptPrefab = prefab;
 		m_Adopted = null;
 		GetGame().GetWorld().QueryEntitiesBySphere(position, 1, OnAdoptCandidate, null, EQueryEntitiesFlags.ALL);
@@ -729,6 +758,10 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 	{
 		EntityPrefabData data = entity.GetPrefabData();
 		if (!data || data.GetPrefabName() != m_sAdoptPrefab)
+			return true;
+
+		ASH_HouseLockComponent lock = ASH_HouseLockComponent.FindFor(entity);
+		if (!lock || lock.HasOwner() || lock.GetOwner() != entity)
 			return true;
 
 		m_Adopted = entity;

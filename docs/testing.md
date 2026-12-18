@@ -89,6 +89,14 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 - [ ] Charcoal and purification tablets appear in houses and hospitals
 - [ ] Set `houseAbandonDays` to 0.0001, restart: houses not opened since are removed and logged; opening or locking a house resets its timer
 
+## Finished house inventory
+
+- [ ] Run `python tools/check_construction.py`. Check one hero and one bandit house at each level, both legacy L1 kit variants and an unfinished foundation. Only finished houses should offer storage at the house entrance.
+- [ ] Fill each category independently, check one over the limit, swap within a full category and try swapping across categories. Remove one item and refill. Verify that a loaded pack counts as one pack.
+- [ ] Open storage as a second player while unlocked. Relock from the first client. Try moving, replacing and removing items in the open window, including items inside a pack. Check the vicinity list and a late join. Unlock and reopen.
+- [ ] Save the world with a partially loaded magazine, a weapon with attachments and a filled backpack. Restore that save with its matching houses.json. Check one root per address, contents, PIN, access and locks. Repeat after withdrawing items. Test an old houses.json without native storage. Check the server log for inventory tracking warnings.
+- [ ] Confirm a completed house still blocks overlapping placement and that closing the gate leaves stored gear alone. Check an abandoned house and a deliberately removed house after save and reload.
+
 ## L2 workshop
 
 - [ ] Load finished hero and bandit L2 homes from an older save. Expect 2/1 and 1/2 limestone/wood. Reconnect and rebuild during the session without adding stock. Restart again for 4/2 and 2/4.

@@ -16,7 +16,30 @@ def resolve(resource):
     return path.read_text()
 
 
+def check_storage():
+    from gen_houses import HOUSES, STORAGE_LIMITS, storage_lines
+
+    limits = {1: (500, 15, 5), 2: (500, 30, 10), 3: (500, 55, 15), 4: (580, 70, 16)}
+    assert STORAGE_LIMITS == limits
+    folder = ROOT / "Prefabs/Structures/Ashfall"
+    for house in HOUSES:
+        name = house["name"]
+        level = int(house["type"][-1])
+        finished = (folder / f"{name}.et").read_text()
+        assert "\n".join(storage_lines(name, level)) in finished, name
+        assert finished.count("ASH_HouseStorageComponent") == 1
+        assert finished.count("ASH_OpenHouseStorageAction") == 1
+        action = finished.split("ASH_OpenHouseStorageAction")[1].split("UIInfo")[0]
+        assert '"ash_house"' in action and '"ash_gate"' not in action
+        for key, value in zip(("Cargo", "Weapon", "Pack"), limits[level]):
+            assert f"m_i{key}Limit {value}\n" in finished
+    for site in [*folder.glob("ASH_House_*_S*.et"), *folder.glob("ASH_Site_*.et")]:
+        assert "ASH_HouseStorageComponent" not in site.read_text(), site
+    print(f"Checked storage on {len(HOUSES)} finished houses and excluded construction sites.")
+
+
 def main():
+    check_storage()
     scripts = ROOT / "Scripts/Game/Ashfall"
     loot = (scripts / "Loot/ASH_LootTables.c").read_text()
     catalog = (scripts / "Admin/ASH_ItemCatalog.c").read_text()
