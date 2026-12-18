@@ -89,6 +89,12 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 - [ ] Charcoal and purification tablets appear in houses and hospitals
 - [ ] Set `houseAbandonDays` to 0.0001, restart: houses not opened since are removed and logged; opening or locking a house resets its timer
 
+## L2 workshop
+
+- [ ] Load finished hero and bandit L2 homes from an older save. Expect 2/1 and 1/2 limestone/wood. Reconnect and rebuild during the session without adding stock. Restart again for 4/2 and 2/4.
+- [ ] Check the 20 cap on each resource. With 10 of each, test locked access, an outsider and a full inventory. Each should retain all stock. An authorized player at an unlocked house should receive one five-block pack and spend ten of each. Restart to check the balance.
+- [ ] Confirm the action is absent on mixers, unfinished sites, L1 and L3. Deliver the pack to an L3 mixer.
+
 ## House door closure
 
 - [ ] Open the front door and gate on two neighbouring houses. Lock one. Only its panels should close on both clients. Unlock it and verify that the panels stay closed.

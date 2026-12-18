@@ -233,6 +233,33 @@ modded class SCR_DoorUserAction
 	}
 }
 
+class ASH_CraftBlocksAction : ASH_HouseAction
+{
+	override bool CanBeShownScript(IEntity user)
+	{
+		ASH_HouseLockComponent lock = GetLock();
+		return lock && lock.HasWorkshop() && lock.IsAllowed(GetPlayerId(user));
+	}
+
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		if (!Replication.IsServer())
+			return;
+
+		ASH_HouseLockComponent lock = GetLock();
+		ASH_HouseManagerComponent manager = ASH_HouseManagerComponent.GetInstance();
+		if (!lock || !manager)
+			return;
+
+		string before = lock.WorkshopStock();
+		string result = lock.CraftBlocks(pUserEntity);
+		if (before != lock.WorkshopStock())
+			manager.Save();
+
+		Tell(pUserEntity, "Workshop", result);
+	}
+}
+
 class ASH_SleepAction : ASH_HouseAction
 {
 	override bool CanBeShownScript(IEntity user)

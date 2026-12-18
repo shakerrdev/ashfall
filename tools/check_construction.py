@@ -1,6 +1,5 @@
 """Validate generated construction chains without launching Reforger."""
 import re
-from pathlib import Path
 
 from gen_construction import ROOT, recipes
 
@@ -46,6 +45,7 @@ def main():
                 assert current not in visited
                 visited.add(current)
                 site = resolve(current)
+                assert "ASH_CraftBlocksAction" not in site
                 assert field(site, "m_sHouseType") == f"{faction}L{level}"
                 assert f"m_iStage {index}\n" in site and f"m_iStageCount {len(expected)}\n" in site
                 assert ("ConcreteMixer_01.xob" in site) == (index == 0)
@@ -56,6 +56,7 @@ def main():
                 current = field(site, "m_sNextStage")
             assert current == field(item, "m_sPreviewPrefab")
             finished = resolve(current)
+            assert finished.count("ASH_CraftBlocksAction") == int(level == 2)
             assert field(finished, "m_sHouseType") == f"{faction}L{level}"
             assert "m_sNextStage" not in finished and "m_sRecipe" not in finished
             assert totals == {1: [8, 60, 6, 6, 0, 1, 1], 2: [21, 160, 14, 14, 0, 1, 1],

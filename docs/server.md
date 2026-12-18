@@ -171,6 +171,8 @@ Industrial loot supplies the tools, cement, reinforcing material, masonry, batte
 
 L1 ends at stage 2. L2 and L3 end at stage 4. Only L3 uses blocks. Add one battery and one code lock at stage 2 for L1 and hero L3, or stage 3 for L2 and bandit L3. L3 uses estimated main-house costs based on L2 and excludes the garage. Intermediate stages share the foundation model. Several supply items use temporary prop models.
 
+A finished L2 house stores up to 20 limestone and 20 reinforced wood in its workshop. Each server start adds two limestone and one reinforced wood for heroes, or one limestone and two reinforced wood for bandits. These are site counters. Unlock the house and use **Make five cinder blocks** to spend ten of each for one pack. The official recipe in [Building materials](origins-wiki/materials.md) uses two of each per block. A full inventory leaves the stock untouched.
+
 On dedicated servers, new foundations must wait for the next server restart before stage 2. Reconnecting does not count. Set `houseWaitForRestart` to 0 for immediate building, especially if your server runs continuously. Local play, forced admin placement and later stages skip the wait.
 
 Owners can change the initial four-digit door code to any 4 to 6 digits. Leading zeros count. Guests must enter the new code again. Locking a finished house also tells its doors and gate to close. Check for obstructions before leaving. Unlocking leaves the panels in place.

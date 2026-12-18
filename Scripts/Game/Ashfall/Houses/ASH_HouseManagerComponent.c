@@ -107,6 +107,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		house.Setup(snapshot.m_sOwner, snapshot.m_sCode, snapshot.m_aAllowed, snapshot.m_bLocked, snapshot.m_bWaitingForRestart);
 		house.SetLastUse(snapshot.m_iLastUse);
 		house.SetDelivered(snapshot.m_sDelivered);
+		house.RestoreWorkshop(snapshot.m_sWorkshop, false);
 		Register(house);
 		Save();
 	}
@@ -583,6 +584,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		array<bool> locked = {};
 		array<int> lastUse = {};
 		array<string> delivered = {};
+		array<string> workshops = {};
 
 		foreach (ASH_HouseLockComponent house : m_aHouses)
 		{
@@ -607,6 +609,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 			locked.Insert(house.IsLocked());
 			lastUse.Insert(house.GetLastUse());
 			delivered.Insert(house.GetDelivered());
+			workshops.Insert(house.WorkshopStock());
 		}
 
 		if (!FileIO.FileExists(ASH_ServerSettings.DIRECTORY))
@@ -624,6 +627,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		context.WriteValue("locked", locked);
 		context.WriteValue("lastUse", lastUse);
 		context.WriteValue("delivered", delivered);
+		context.WriteValue("workshops", workshops);
 		if (!context.SaveToFile(HOUSES_FILE))
 			Print("[Ashfall] could not write " + HOUSES_FILE, LogLevel.WARNING);
 	}
@@ -660,7 +664,10 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		context.ReadValue("lastUse", lastUse);
 		array<string> delivered = {};
 		context.ReadValue("delivered", delivered);
+		array<string> workshops = {};
+		context.ReadValue("workshops", workshops);
 
+		bool produced;
 		int restored;
 		for (int i = 0; i < prefabs.Count(); i++)
 		{
@@ -687,12 +694,24 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 			house.Setup(owners[i], codes[i], identities, isLocked);
 			if (i < delivered.Count())
 				house.SetDelivered(delivered[i]);
+			string stock = string.Empty;
+			if (i < workshops.Count())
+				stock = workshops[i];
+
+			house.RestoreWorkshop(stock, true);
+			if (house.HasWorkshop())
+				produced = true;
+
 			if (i < lastUse.Count() && lastUse[i] > 0)
 				house.SetLastUse(lastUse[i]);
 
 			Register(house);
 			restored++;
 		}
+
+		// Never overwrite unread rows if a prefab failed to restore.
+		if (produced && restored == prefabs.Count())
+			Save();
 
 		Print(string.Format("[Ashfall] restored %1 player houses", restored), LogLevel.NORMAL);
 		GetGame().GetCallqueue().CallLater(RemoveAbandoned, 5000, false);
@@ -739,6 +758,7 @@ class ASH_HouseSnapshot
 	string m_sOwner;
 	string m_sCode;
 	string m_sDelivered;
+	string m_sWorkshop;
 	ref array<string> m_aAllowed = {};
 	bool m_bLocked;
 	bool m_bWaitingForRestart;
@@ -757,6 +777,7 @@ class ASH_HouseSnapshot
 		snapshot.m_sOwner = house.GetOwnerIdentity();
 		snapshot.m_sCode = house.GetCode();
 		snapshot.m_sDelivered = house.GetDelivered();
+		snapshot.m_sWorkshop = house.WorkshopStock();
 		snapshot.m_aAllowed.InsertAll(house.GetAllowedIdentities());
 		snapshot.m_bLocked = house.IsLocked();
 		snapshot.m_bWaitingForRestart = house.IsWaitingForRestart();

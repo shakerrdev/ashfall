@@ -20,6 +20,8 @@ class ASH_HouseLockComponent : ScriptComponent
 	protected string m_sRecipe;
 
 	protected string m_sDelivered;
+	protected int m_iLimestone;
+	protected int m_iReinforcedWood;
 
 	[Attribute("0 0 0", desc: "Half size of the fenced yard around the root; zero when there is no fence yet")]
 	protected vector m_vYardHalfSize;
@@ -130,6 +132,64 @@ class ASH_HouseLockComponent : ScriptComponent
 	bool ReadMaterials(ASH_HouseMaterials materials)
 	{
 		return materials.Load(m_sRecipe, m_sDelivered);
+	}
+
+	bool HasWorkshop()
+	{
+		return GetNextStage().IsEmpty() && (m_sHouseType == "HeroL2" || m_sHouseType == "BanditL2");
+	}
+
+	string WorkshopStock()
+	{
+		return string.Format("%1,%2", m_iLimestone, m_iReinforcedWood);
+	}
+
+	void RestoreWorkshop(string stock, bool produce)
+	{
+		if (!HasWorkshop())
+			return;
+
+		array<string> counts = {};
+		stock.Split(",", counts, false);
+		m_iLimestone = 0;
+		m_iReinforcedWood = 0;
+		if (counts.Count() == 2)
+		{
+			m_iLimestone = Math.ClampInt(counts[0].ToInt(), 0, 20);
+			m_iReinforcedWood = Math.ClampInt(counts[1].ToInt(), 0, 20);
+		}
+
+		// Only the profile load produces supplies. Reconnects and repairs restore stock as-is.
+		if (!produce)
+			return;
+
+		int stone = 1;
+		if (m_sHouseType == "HeroL2")
+			stone = 2;
+
+		m_iLimestone = Math.Min(20, m_iLimestone + stone);
+		m_iReinforcedWood = Math.Min(20, m_iReinforcedWood + 3 - stone);
+	}
+
+	string CraftBlocks(IEntity user)
+	{
+		if (!Replication.IsServer() || !HasWorkshop() || !user || !IsAllowed(GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user)))
+			return "No workshop access.";
+
+		if (IsLocked() || vector.Distance(user.GetOrigin(), GetOwner().GetOrigin()) > 10)
+			return "Stand near the unlocked workshop.";
+
+		if (m_iLimestone < 10 || m_iReinforcedWood < 10)
+			return string.Format("Five blocks need 10 of each. Stock: %1 limestone, %2 reinforced wood.", m_iLimestone, m_iReinforcedWood);
+
+		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(user.FindComponent(SCR_InventoryStorageManagerComponent));
+		if (!storage || !storage.TrySpawnPrefabToStorage("{9228E0C66BA5EFDF}Prefabs/Items/Building/CinderBlocks/ASH_CinderBlocks.et"))
+			return "Make room in your inventory. Workshop stock unchanged.";
+
+		m_iLimestone -= 10;
+		m_iReinforcedWood -= 10;
+		SetLastUse(System.GetUnixTime());
+		return string.Format("Made five blocks. Remaining: %1 limestone, %2 reinforced wood.", m_iLimestone, m_iReinforcedWood);
 	}
 
 	int GetStage()

@@ -561,6 +561,8 @@ def root(owner, house, stage, stages, fenced):
     actions = ACTIONS
     if house.get("recipe"):
         actions = ACTIONS + [("ASH_DeliverMaterialsAction", "Deliver building supplies")]
+    elif stage == stages and house["type"] in ("HeroL2", "BanditL2"):
+        actions = ACTIONS + [("ASH_CraftBlocksAction", "Make five cinder blocks")]
     for cls, label in actions:
         lines += [f'    {cls} "{{{hex_id(owner, cls)}}}" {{', "     ParentContextList {"]
         lines += [f'      "{name}"' for name, _, _ in contexts]

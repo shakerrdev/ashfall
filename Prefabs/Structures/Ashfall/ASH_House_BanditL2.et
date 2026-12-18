@@ -59,6 +59,16 @@ GenericEntity {
      }
      VisibilityRange 4
     }
+    ASH_CraftBlocksAction "{4736C2B2EE1495E7}" {
+     ParentContextList {
+      "ash_gate"
+      "ash_house"
+     }
+     UIInfo UIInfo "{E082D3978BB23FDA}" {
+      Name "Make five cinder blocks"
+     }
+     VisibilityRange 4
+    }
     ASH_SleepAction "{DBB6D069897D9A8A}" {
      ParentContextList {
       "ash_gate"
