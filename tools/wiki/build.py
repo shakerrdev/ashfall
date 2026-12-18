@@ -28,11 +28,12 @@ NAV = [
     ("Building", [("building", "Building basics"), ("houses", "Houses and garages"), ("materials", "Materials"), ("bases", "Electro nests, strongholds"), ("fortifications", "Fences, gates, towers"), ("storage", "Tents, storage, sleeping")]),
     ("Vehicles", [("vehicles", "All vehicles"), ("vehicles-data", "Vehicle data tables")]),
     ("Taviana", [("map", "Map"), ("places", "Places"), ("traders", "Traders and gunsmiths"), ("missions", "Missions"), ("lore", "Story and characters")]),
-    ("Ashfall mod", [("ashfall", "About Ashfall"), ("roadmap", "Roadmap"), ("server", "Running a server"), ("house-references", "House references")]),
+    ("Ashfall mod", [("ashfall", "About Ashfall"), ("legacy", "Legacy Mode"), ("roadmap", "Roadmap"), ("server", "Running a server"), ("house-references", "House references")]),
     ("About", [("japanese", "Japanese Origins notes"), ("sources", "Sources")]),
 ]
 FILES = {
     "ashfall": "README.md",
+    "legacy": "docs/legacy.md",
     "roadmap": "docs/roadmap.md",
     "server": "docs/server.md",
     "house-references": "docs/references/houses.md",
@@ -251,6 +252,8 @@ class Site:
             stem = "house-references"
         elif target == "README.md" and page["path"].startswith("docs/origins-wiki"):
             stem = "overview"
+        if target == "../tools/wiki/static/legacy.html":
+            return root + "static/legacy.html" + anchor
         if stem in self.pages:
             return root + self.url(stem) + anchor
         base = pathlib.PurePosixPath(page["path"]).parent
@@ -640,6 +643,13 @@ def main():
         after = ""
         if pid == "vehicles":
             before += vehicle_browser(site, vpages, root)
+        if pid == "legacy":
+            preview = (
+                f'<a href="{root}static/legacy.html"><img src="{root}static/legacy-gear.png" '
+                'alt="Open the Legacy Gear demo with the loot list, equipped weapons and inventory slots" '
+                'width="942" style="max-width:100%;height:auto"></a>'
+            )
+            body = body.replace("<h2 ", preview + "<h2 ", 1)
         if pid == "houses":
             before += planner()
         if pid == "roadmap":

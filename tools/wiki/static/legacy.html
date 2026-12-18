@@ -1,0 +1,297 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=1040"><title>Ashfall • Legacy control study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111510;color:#e5e6db;font:15px Arial,sans-serif}main{max-width:1340px;margin:auto;padding:2vh 3vw}header,footer,nav,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{margin-bottom:16px}b{letter-spacing:3px}small{color:#b8c2aa;letter-spacing:1.6px}i{flex:1}button{background:#272e25;color:inherit;border:1px solid #59614e;padding:7px 12px;cursor:pointer;font:inherit}button:hover,.on{background:#74814d;color:white}button:disabled{opacity:.28;cursor:default}#world{position:relative;height:74vh;min-height:555px;overflow:hidden;background:linear-gradient(#899994,#dfd8b7 48%,#727451 49%,#343728);user-select:none}#scene{width:100%;height:100%;position:absolute}#hint,#actions,#notice{position:absolute;text-shadow:1px 2px 3px #10160f;font-weight:bold}#hint{top:46%;left:50%;transform:translateX(-50%);text-align:center;color:#c1e690}#actions{left:4%;top:33%;min-width:215px;background:#11180eb8;padding:4px}#actions button{display:block;width:100%;text-align:left;background:none;border:0;text-shadow:inherit;padding:5px 10px}#actions .on{background:#899954d9}#notice{bottom:6%;width:100%;text-align:center;color:white;pointer-events:none}
+#gear{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(745px,99%);background:#181e16ed;border:1px solid #afb69d;box-shadow:0 12px 50px #0006;font:15px 'Arial Narrow',Arial} .bar{background:#666f49;padding:7px 11px;font-weight:bold}.cols{display:grid;grid-template-columns:45% 55%}.cols>div{padding:9px}.line{display:grid;grid-template-columns:30px 26px auto 26px 30px;align-items:center;text-align:center;height:30px}.line span{text-align:left;padding-left:6px;cursor:pointer}.line button{padding:3px;border:0;background:transparent;color:#dfeab1}.line button:enabled:hover{background:#899954}.sel{background:#606c43}.tag{color:#c8d1b3;font-size:12px;padding:5px 0;text-transform:uppercase;letter-spacing:1px}.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}.slots button{height:48px;padding:1px;background:#0c100cbf;border:1px solid #636952;position:relative}.slots button:hover,.slots .chosen{border-color:#e0eab3;background:#515b3b}.slots svg{height:100%;width:100%}.slots em{position:absolute;bottom:2px;right:4px;font:11px Arial;color:#ddd}#pop{position:absolute;z-index:3;box-shadow:0 4px 16px #0008}nav{padding:8px;background:#080c0866}footer{margin-top:14px;line-height:1.7;color:#c4cabd}kbd{border:1px solid #606b57;padding:3px 6px;color:white}#detail{height:55px;padding:9px;background:#080b0866;color:#d5dcba} [hidden]{display:none!important}
+dialog{background:#191f17;color:white;border:1px solid #afb69d;padding:0;width:315px}dialog::backdrop{background:#0007}form{padding:16px}input{width:100%;background:#10150e;color:white;font:22px monospace;letter-spacing:6px;padding:8px;margin:12px 0;border:1px solid #75815c}#err{color:#ffb699;margin-bottom:10px}#hint{cursor:pointer}#gear{width:min(810px,99%)}.slots button{height:36px}.slots{gap:2px}.tag{padding:4px 0}.line{height:28px}.line span{font-size:14px}.packrow{border-top:1px solid #667052;margin-top:3px;height:34px}.packrow span{color:#e1e9b5}.packrow button{cursor:grab}#list{min-height:250px}#detail{height:49px;font-size:14px}.slots .extra{background:repeating-linear-gradient(135deg,#31382b,#31382b 5px,#3c4234 5px,#3c4234 10px);opacity:1;color:#a8ae99}.dropzone{outline:2px dashed #c3d79a}.tag strong{color:#edf4bc}#bagMove{padding:7px 9px}#list .line button{padding:3px 0}#sources{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}#sources button{font-size:14px;color:#e3efbc;padding:6px}#options{display:flex;align-items:center;gap:7px;color:#b9c3aa;font-size:14px;margin-top:9px}#nested{accent-color:#74814d}#pair{letter-spacing:.5px}#list{min-height:0}#kit .weapon{grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:3px;font-size:13px}#kit .weapon svg{width:48%;height:28px}#kit .held{background:#465333;border:1px solid #d5ef8c;color:#edffb3}#kit .weapon small{font-size:10px;display:block;letter-spacing:1px;color:inherit}#kit .weapon:disabled{opacity:.6}#list .line{height:26px}#list .packrow{height:31px}
+#gear{width:min(942px,99%)}.cols{grid-template-columns:44% 56%;height:398px}.cols>div{min-width:0;min-height:0;padding:6px 10px}.cols>div:first-child{display:flex;flex-direction:column;border-right:1px solid #49503c}#list,#kit{overflow-y:auto;scrollbar-color:#87916c #242a1e;scrollbar-width:thin;overscroll-behavior:contain}
+#list{flex:1}#list .line{height:24px}#list .packrow{height:28px}#list .line span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sources:empty{display:none}.slots button{height:30px}.tag{padding:3px 0;font-size:11px}.slots .weapon,#kit .pack{height:43px}#kit .weapon svg{width:37%}.slots .device{font-size:11px;height:40px;line-height:13px}.device svg{height:23px;display:block}.device:disabled{opacity:.55}.slots button small{font-size:10px;letter-spacing:0}.slots .device.enabled{background:#565f37;border-color:#cdd894}#detail{height:55px;display:flex;align-items:center;gap:8px;line-height:1.35}#detail span{flex:1}#detail button{padding:6px 8px}#actions{top:22%}#status{font-size:12px;letter-spacing:.6px}#info{position:absolute;bottom:4%;left:3%;color:white;text-shadow:1px 2px 3px #111;font-weight:bold;max-width:90%;pointer-events:none}#gear nav{padding:6px}#world{min-height:558px}#kit .compact{grid-template-columns:repeat(12,1fr)}#kit .compact button{height:32px}.bar{padding:6px 10px}#targets button{padding:6px 9px}#targets{display:flex;flex-wrap:wrap;gap:3px}#gear .tag strong{color:#e6eeae}#gear .slots .chosen{border-color:#f6efa9}#gear .bar{background:#56633f}#kit .weapon small{font-size:10px}#pop{max-width:175px}#world.night #scene{filter:grayscale(1) sepia(1) hue-rotate(52deg) brightness(1.08)}#world.zoom #scene{transform:scale(1.65)}#world.zoom:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 42% 58%,transparent 93%,#10150dfc 96%);pointer-events:none}#world>*:not(svg){z-index:2}#world #pop{z-index:5}#gear #list .line span:hover{color:#eaf69a}
+#nested{width:auto;margin:0}#list::-webkit-scrollbar{width:8px}#list::-webkit-scrollbar-thumb{background:#849167}#sources{justify-content:space-between;align-items:center;margin-top:3px}#sources:after{content:"↕ Scroll items";color:#afb99a;font-size:12px;margin-left:auto}#sources:empty{display:flex}#chart{position:absolute;left:4%;bottom:16%;width:225px;box-shadow:0 6px 22px #1118;border:2px solid #444a35}#gear{z-index:4!important}#world #chart{z-index:1;pointer-events:none}#kit .device{cursor:pointer}#actions{max-height:76%;overflow:auto}#actions button{padding:4px 10px}#kit .device:disabled{cursor:default}#list .line{height:25px}#kit .weapon{height:44px}#world.zoom #chart{display:none}</style><main><header><a style="color:inherit;text-decoration:none" href="../legacy/" title="Back to Legacy Mode">‹ <b>ASHFALL</b></a><small> / LEGACY &nbsp; • &nbsp; CONTROL STUDY</small><i></i><small>LOOK AT</small><div id=targets></div><button id=reset>Reset</button></header>
+<section id=world><svg id=scene viewBox="0 0 1200 670" preserveAspectRatio="xMidYMid slice">
+<defs><filter id=grain><feTurbulence baseFrequency=".58" numOctaves="3" stitchTiles="stitch"/></filter>
+<g id=fir><path fill="#343a2d" d="M-2 0v-110h4V0"/><path fill="currentColor" d="M0-145l-14 40 7-5-16 29 10-4-16 31 12-6-21 34 31-8 7 6 36 4-20-33 13 5-18-35 11 6-16-30 6 5Z"/></g></defs>
+<circle cx="850" cy="147" r="52" fill="#fff3cd" opacity=".62"/>
+<path fill="#818d78" d="M0 217Q145 145 380 241T780 210T1200 215V371H0"/>
+<g id=woods></g><path fill="#928c66" d="M730 320Q450 419 162 670H1040Q478 438 760 320Z"/>
+<g id=grass></g><g id=prop></g><g id="heldRifle"><path fill="#191f18" d="M1200 670H784L685 525l-16-49-32-37 14-13 48 32 59 14 48 42 100-7 54 46 132 28Z"/><path fill="#343b31" d="M703 468l80 37 59 72-52-12zM845 525l58-4 38 41-53 4z"/>
+</g><g id="heldSide" visibility="hidden"><path fill="#171c19" d="M653 466l29-13 116 38 11 43-22 8 55 128H739l-16-121-62-39Z"/><path fill="#383f36" d="M655 467l27-14 116 38-35 15Z"/><path fill="#424434" d="M720 546l57-14 51 49 91 89H758l-42-87Z"/></g><rect width="1200" height="670" filter="url(#grain)" opacity=".15"/></svg>
+<div id=hint></div><div id=actions hidden></div><div id=notice></div>
+<svg id=chart viewBox="0 0 220 166" style="display:none"><defs><pattern id=grid width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#57634c" stroke-width=".7" fill="none"/></pattern></defs><rect width="220" height="166" fill="#d2cca5"/><path fill="#94a278" d="M0 0H134L99 56L17 83L0 66ZM220 80L177 90L142 166H220Z"/><path d="M0 133L82 96L99 96L143 46L220 46" stroke="#fff9dd" stroke-width="8" fill="none"/><path d="M142 0Q180 40 122 90T84 166" stroke="#64999e" stroke-width="5" fill="none"/><rect width="220" height="166" fill="url(#grid)"/><g fill="#283124" font-family="Arial" font-size="12"><text x="15" y="23">N ↑</text><text x="32" y="85">Field camp</text><text x="149" y="35">North road</text></g><circle cx="92" cy="96" r="6" fill="#9e412f" stroke="#fff"/></svg><div id=info></div><div id=gear hidden><div class=bar>Gear<i></i><span id=status></span></div><div class=cols><div><div class=tag id=pair></div><div id=list></div><div id=sources></div></div><div id=kit></div></div><div id=detail></div><nav><button id=bag>Open bag</button><button id=bagMove></button><i></i><button id=closeGear>Close</button></nav><button id=pop hidden></button></div></section>
+<footer><kbd>Wheel</kbd> actions <kbd>Middle click</kbd> default / confirm <kbd>Left click</kbd> confirm <kbd>Right click</kbd> cancel <kbd>G</kbd> Gear <kbd>R</kbd> reload <kbd>Esc</kbd> back</footer>
+<label id=options><input type=checkbox id=nested> Allow opening packs inside cargo · experimental</label><footer id=help>Press G. Select an item for its action, or right-click its icon. Try the carbine at the pile and the GPS on the corpse. Slot limits are provisional.</footer></main>
+<dialog id="pin"><div class="bar" id="operation"></div><form id="codeForm"><label for="code">Enter vehicle PIN · Demo code <strong>1234</strong></label><input id="code" type="password" inputmode="numeric" autocomplete="off" maxlength="6" autofocus><div id="err" role="alert"></div><button class="on">Confirm</button> <button type="button" onclick="$('pin').close()">Cancel</button></form></dialog><script>
+const $=id=>document.getElementById(id),world=$('world'),actions=$('actions'),gear=$('gear'),pop=$('pop');
+let seed=37,rnd=()=> (seed=seed*16807%2147483647)/2147483647;
+for(let j=0;j<3;j++)for(let i=0;i<118;i++){
+let x=rnd()*1200,y=270+j*38+rnd()*24;
+$('woods').insertAdjacentHTML('beforeend','<use href="#fir" color="'+['#75806a','#545f48','#303e2e'][j]+'" transform="translate('+x+' '+y+') scale('+(.16+rnd()*(.65+j*.34)*(.3+Math.abs(x-700)/400))+')"/>')}
+for(let i=0;i<1150;i++){let x=rnd()*1200,y=360+rnd()*320;if(Math.abs(x-670+(y-360)*.23)<(y-330)*.95)continue;
+$('grass').insertAdjacentHTML('beforeend','<path stroke="'+(rnd()<.5?'#999165':'#3b412a')+'" d="M'+x+' '+y+'l'+(rnd()*16-8)+' -'+rnd()*32+'"/>')}
+const names=['Water bottle','Baked beans','Bandage','Compass','Toolbox','Scrap metal'],verbs=['Drink','Eat','Apply bandage'],icons=[
+'<path fill="#829a87" d="M22 4h12v8l6 8v22H16V20l6-8Z"/><path d="M22 6h12M16 24h24M16 33h24" stroke="#ddd"/>',
+'<rect x="15" y="7" width="26" height="34" rx="4" fill="#c1bba6"/><path fill="#9d5337" d="M15 13h26v22H15z"/><ellipse cx="28" cy="24" rx="9" ry="5" fill="#e1cda1"/>',
+'<rect x="10" y="11" width="36" height="27" rx="6" fill="#d2cdb4"/><path stroke="#90503d" stroke-width="5" d="M28 16v17m-8-8h16"/>',
+'<circle cx="28" cy="24" r="17" fill="#273737" stroke="#aa9b68" stroke-width="4"/><path fill="#e6e2c6" d="M35 10l-4 16-10 12 3-16Z"/>',
+'<path stroke="#998" stroke-width="4" fill="none" d="M19 18V9h18v9"/><rect x="5" y="15" width="46" height="24" fill="#97573d"/><path stroke="#c2ab81" stroke-width="3" d="M5 24h46M28 20v10"/>',
+'<path fill="#a8987e" d="M5 19l30-8 16 21-33 6Z"/><path stroke="#614d39" stroke-width="3" d="M14 18l10 17m-1-20 11 18m-2-20 12 18"/>']
+const svg=(body,w=56)=>'<svg viewBox="0 0 '+w+' 48">'+body+'</svg>';
+names.push('Rifle','Sidearm');
+icons.push('<path fill="#b8b59f" d="M1 22h15l4-4h16v3h18v3H31l4 10h-6l-4-9h-5l-3 9h-4l1-9-13 6Z"/>','<path fill="#b8b59f" d="M6 14h42v9H27l-4 8h-7l-2 8H5l5-16H6Z"/><path fill="#222820" d="M18 23h6l-2 5h-5Z"/>');
+
+names.push('Carbine','Rifle mag · 30/30','Pistol mag · 15/15','Optic','Map','GPS','Watch','Binoculars','Night vision','Medical pouch','Dressing','Painkillers','Spare wheel','Rifle mag · 12/30','Pistol mag · 6/15','Rifle mag · 8/30');
+const art=[
+'<path fill="#bec3ad" d="M2 21h41v3h12v3H32l5 11h-7l-6-11h-4l-3 9h-5l1-9-11 5Z"/><path d="M16 19h12" stroke="#969c7a" stroke-width="5"/>',
+'<path d="M17 7h17q0 17 10 29l-15 6Q17 28 17 7" fill="#96988a"/><path d="M20 6h12" stroke="#dec78b" stroke-width="5"/>',
+'<path d="M20 6h15v35H20z" fill="#868878"/><path d="M21 6h12" stroke="#dbc58e" stroke-width="5"/>',
+'<path fill="#a5a890" d="M4 13h8l10 5h23v-3h7v17h-7v-3H22l-10 5H4z"/><path d="M26 13h8v23h-8z" fill="#727560"/>',
+'<path fill="#d2cd9e" d="M5 10l15-4 15 5 15-5v31l-15 5-15-5-15 5Z"/><path d="M20 6v31m15-26v31M7 25l12-5 14 7 12-10" fill="none" stroke="#607c67" stroke-width="3"/>',
+'<rect x="14" y="3" width="28" height="43" rx="5" fill="#868a74"/><path fill="#253b2d" d="M18 8h20v24H18z"/><path fill="#e1dfac" d="M28 11l-7 16 7-4 7 4zM25 36h6v5h-6z"/>',
+'<path fill="#8f8058" d="M20 0h16v48H20z"/><circle cx="28" cy="24" r="15" fill="#25352e" stroke="#c6c4ac" stroke-width="3"/><path d="M28 12v12l7 4" stroke="white" fill="none" stroke-width="2"/>',
+'<path fill="#929984" d="M10 8h11v7h14V8h11l7 32H33v-9H23v9H3z"/>',
+'<rect x="3" y="12" width="50" height="25" rx="9" fill="#888d70"/><g fill="#283928" stroke="#adcd77" stroke-width="3"><circle cx="16" cy="25" r="9"/><circle cx="40" cy="25" r="9"/></g>',
+'<rect x="6" y="8" width="44" height="32" fill="#777d55"/><path d="M28 13v22M17 24h22" stroke="white" stroke-width="6"/>',icons[2],
+'<rect x="16" y="11" width="24" height="32" rx="6" fill="#c9954d"/><path stroke="#eee" stroke-width="7" d="M17 8h22M16 26h24"/>',
+'<circle cx="28" cy="24" r="17" stroke="#777b74" stroke-width="11" fill="#21231c"/><circle cx="28" cy="24" r="7" fill="#b9b9ae"/>'];
+icons.push(...art,art[1],art[2],art[1]);
+const guns=[6,7,8],devices=[12,3,14,13,15,16],medical=[17,18,19],dedicated=[...devices,...medical],magRounds={9:30,10:15,21:12,22:6,23:8},magTypes=i=>i===7?[10,22]:[9,21,23];
+let loaded,optic,seat,fixed,active,health,held=6;
+const primary=()=>stock[0][8]?8:6;
+const currentMag=i=>magRounds[loaded[i]]+'/'+(i===7?15:30);
+const gunCount=v=>guns.reduce((t,i)=>t+v[i],0);
+const loose=v=>used(v)-guns.reduce((t,i)=>t+cost[i]*v[i],0);
+function fillInventory(){
+ for(const v of [...stock,packs[1].items])while(v.length<names.length)v.push(0);
+ stock[6]=Array(names.length).fill(0);
+ for(const [k,ids] of [[0,[10,12,14,15,17,18]],[2,[8,9,9,11,16,19,20]],[4,[9,10,20]],[6,[0,2,9,13,18,19]]])for(const i of ids)stock[k][i]++;
+ loaded={6:21,7:22,8:23};optic=-1;seat='';fixed=false;active=new Set();health={water:55,food:55,bleeding:true,hurt:true,pain:true}
+}
+function report(msg){
+ if(!gear.hidden){warn(msg);return}
+ clearTimeout(tm);$('notice').textContent=msg;tm=setTimeout(()=>$('notice').textContent='',2400)
+}
+function updateWorld(){
+ $('chart').style.display=active.has(12)&&gear.hidden?'block':'none';world.classList.toggle('night',active.has(16));world.classList.toggle('zoom',active.has(15)&&gear.hidden);
+ $('info').textContent=[target===3&&!locked?'SUV · '+(fixed?'Repaired':'Damaged wheel')+' · '+(seat||'Outside'):'',...[...active].map(i=>({3:'NE · 045°',12:'Map · North road / field camp',13:'GPS · 042 071',14:'14:36',15:'Binoculars',16:'NVG'})[i])].filter(Boolean).join('     /     ')
+}
+function reload(i=held,m){
+ if(!guns.includes(i)||!stock[0][i])return report('Select a weapon first.');
+ const spare=m??magTypes(i).find(j=>stock[0][j]&&magRounds[j]>magRounds[loaded[i]]);
+ if(!stock[0][spare]||!magTypes(i).includes(spare))return report('No fuller compatible magazine in your pockets.');
+ stock[0][spare]--;stock[0][loaded[i]]++;loaded[i]=spare;sel=i;
+ if(!gear.hidden)render();report(names[i]+' · '+currentMag(i)+' rounds. Previous magazine returned to pockets.')
+}
+function repair(){
+ if(target!==3||locked||seat||fixed)return;
+ if(!stock[0][4]||!stock[0][20])return report('Carry a toolbox and spare wheel. Check the pile and your ALICE pack.');
+ stock[0][20]--;fixed=true;updateWorld();if(!gear.hidden)render();report('SUV repaired. Spare wheel used, toolbox retained.')
+}
+function command(i){
+ if(!stock[0][i])return '';
+ if(i in magRounds)return magTypes(held).includes(i)&&held!==-1?'Load magazine':'';
+ if(guns.includes(i))return 'Reload';
+ if(devices.includes(i))return active.has(i)?'Put away':'Use '+names[i];
+ if(i===11&&stock[0][primary()])return 'Attach optic';
+ if(i===20&&target===3&&!locked&&!seat&&!fixed)return 'Repair wheel';
+ return verbs[i]||({18:'Treat wound',19:'Relieve pain'})[i]||''
+}
+function perform(i){
+ if(!command(i))return;
+ if(i in magRounds)return reload(held,i);
+ if(guns.includes(i))return reload(i);
+ if(i===20)return repair();
+ if(i===11){optic=primary();stock[0][11]--;sel=optic}
+ else if(devices.includes(i)){active.has(i)?active.delete(i):active.add(i);updateWorld()}
+ else{
+ const key={0:'water',1:'food',2:'bleeding',18:'hurt',19:'pain'}[i];
+ if(i<2)health[key]=Math.min(100,health[key]+35);
+ else if(!health[key])return warn('Already treated.');
+ else health[key]=false;
+ stock[0][i]--
+ }
+ render()
+}
+function detach(){
+ if(optic<0||!stock[0][optic])return;
+ if(used(stock[0],0)>=12)return warn('Free an upper pocket first.');
+ stock[0][11]++;optic=-1;sel=11;render()
+}
+
+function syncHeld(){
+ if(!stock[0][held])held=stock[0][primary()]?primary():stock[0][7]?7:-1;
+ $('heldRifle').setAttribute('visibility',held===6||held===8?'visible':'hidden');
+ $('heldSide').setAttribute('visibility',held===7?'visible':'hidden')
+}
+function switches(){return guns.filter(i=>stock[0][i]&&held!==i).map(i=>'Switch to '+names[i].toLowerCase())}
+function equip(i){
+ if(!stock[0][i])return;
+ held=i;syncHeld();clearTimeout(tm);
+ if(!gear.hidden){selectItem(i);return}
+ $('notice').textContent=names[i]+' selected';tm=setTimeout(()=>$('notice').textContent='',1400)
+}
+function weapon(i){
+ const full=stock[0][i],active=held===i;
+ return '<button class="weapon '+(active?'held':'')+'" '+(full?'onclick="equip('+i+')"':'disabled')+' title="'+(full?'Select ':'Empty ')+names[i]+'">'+(full?svg(icons[i]):'')+'<span>'+names[i]+'<small>'+(full?(active?'HELD ':'')+currentMag(i)+(optic===i?' ◉':''):'EMPTY')+'</small></span></button>'
+}
+let target=0,opened=false,sel=0,idx=0,door=false,stock,tm;
+const labels=['Loot pile','Clear ground','House door','Locked SUV','Corpse'];
+let locked=true;
+function pinPrompt(){
+ $('operation').textContent=locked?'Unlock vehicle':'Lock vehicle';
+ $('code').value='';$('err').textContent='';$('pin').showModal()
+}
+$('codeForm').onsubmit=e=>{
+ e.preventDefault();
+ if($('code').value!=='1234'){$('err').textContent='Incorrect PIN. Try again.';$('code').select();return}
+ $('pin').close();locked=!locked;choose(3)
+};
+$('hint').onclick=e=>{if(gear.hidden&&actions.hidden&&(target!==1||nearby().length)){e.stopPropagation();act(0)}};
+let packs,external=null;
+function nearby(){return packs.filter(p=>p.at===(target===0?2:target===1?3:-1))}
+function canOpen(p){return !!p&&(nearby().includes(p)||(target===3&&!locked&&p.at===4&&$('nested').checked))}
+function enterPack(id){
+ const p=packs[id];if(!canOpen(p))return;
+ external=p;stock[5]=p.items;loc[5]=p.name;opened=false;sel=p.items.findIndex(Boolean);show()
+}
+function backToSource(){external=null;stock[5]=null;opened=false;sel=0;render()}
+$('nested').onchange=()=>{if(!gear.hidden){if(external&&!canOpen(external))backToSource();else render()}}
+
+const worn=()=>packs.find(p=>p.at===0),cost=[1,1,1,1,1,3,10,5],zone=[0,0,1,2,2,0,3,4],zones=['Upper pockets','Lower pockets','Toolbelt'],limits=[12,8,12];zone[3]=5;zone.push(3,0,1,0,5,5,5,5,5,5,5,5,0,0,1,0);cost.push(10,1,1,1,1,1,1,1,1,1,1,1,6,1,1,1);
+function used(items,z=-1){return items.reduce((t,n,i)=>t+(z<0||zone[i]===z?n*cost[i]:0),0)}
+function reset(){$('nested').checked=false;locked=true;stock=[[1,1,1,1,0,0],[0,2,1,0,1,0],[2,1,0,0,0,3],[0,0,0,0,0,0],[1,0,2,0,1,4]];
+packs=[{name:'ALICE',max:24,at:0,items:stock[1]},{name:'Patrol pack',max:16,at:2,items:[1,0,0,0,0,0]}];stock.forEach((v,i)=>v.push(i===0?1:0,i===0?1:0));packs[1].items.push(0,0);fillInventory();door=false;held=6;syncHeld();sel=0;choose(0);$('notice').textContent=''}
+function choose(t){clearTimeout(tm);$('notice').textContent='';if(t!==3)seat='';target=t;hide();labels[3]=locked?'Locked SUV':'Unlocked SUV';if(t===4)$('help').textContent='Search the body for a GPS, medical supplies and a spare magazine.';if(t===3)$('help').textContent=locked?'Click Unlock vehicle or press the wheel. Demo PIN 1234. G opens personal Gear while locked.':'Scroll to enter, repair or lock the SUV. Repairs require a toolbox and a spare wheel in personal gear.';$('targets').innerHTML=labels.map((n,i)=>'<button class="'+(i===t?'on':'')+'" onclick="choose('+i+')">'+n+'</button>').join(' ');refreshScene()}
+function scene(){
+$('prop').innerHTML=['<ellipse cx="604" cy="419" rx="119" ry="18" opacity=".26"/><path fill="#57563c" d="M508 369h177v49H508z"/><path fill="#353c2e" d="M508 369l32-25h158l-13 25M685 369l13-25v58l-13 16"/><path stroke="#242b20" stroke-width="10" d="M537 369v49m119-49v49"/><text x="559" y="399" fill="#bbb68c" font-family="monospace">SUPPLIES</text>','',
+'<path fill="#867960" d="M260 450V100L635 0l299 110v340Z"/><path fill="#1e251c" d="M512 450V130h186v320Z"/><rect x="513" y="131" width="'+(door?30:182)+'" height="318" fill="#514832"/><circle cx="675" cy="300" r="6" fill="#b9a56d"/>',
+'<path fill="#29302c" d="M348 420V309l86-13 72-114h270l64 114 44 14v110Z"/><path fill="#65736d" d="M460 286l59-90h109v90Zm187 0v-90h116l46 90Z"/><circle cx="467" cy="416" r="61"/><circle cx="778" cy="416" r="61"/>'][target];
+$('hint').innerHTML=['◇<br>Gear',nearby().length?'◇<br>Open '+nearby()[0].name:'·',door?'◇<br>Close door':'◇<br>Open door',locked?'◇<br>Unlock vehicle':'◇<br>SUV cargo'][target]}
+const baseScene=scene;
+function refreshScene(){
+ baseScene();updateWorld();
+ if(target===4){$('hint').innerHTML='◇<br>Search body';$('prop').innerHTML='<ellipse cx="604" cy="437" rx="180" ry="18" fill="#171c1860"/><path d="M454 425l95-24 98-5 104 22m-296 16 104-9 95-1 75 13" fill="none" stroke="#323831" stroke-width="22"/><rect x="577" y="382" width="123" height="50" rx="20" fill="#55593e"/><circle cx="720" cy="401" r="23" fill="#41412e"/><path stroke="#777454" stroke-width="15" fill="none" d="M661 388l-39-22-52 15"/>'}
+ if(seat)$('hint').innerHTML='◇<br>Get out · '+seat;
+ nearby().forEach((p,i)=>{let x=(target===0?744:600)+i*88;
+ $('prop').insertAdjacentHTML('beforeend','<g transform="translate('+x+' 410)"><ellipse rx="47" ry="10" fill="#141c1670"/><rect x="-36" y="-81" width="72" height="80" rx="15" fill="#444830" stroke="#262b1e" stroke-width="3"/><rect x="-31" y="-76" width="62" height="26" rx="8" fill="#767954"/><rect x="-26" y="-40" width="52" height="32" rx="5" fill="#636648"/><path d="M-19-78v39M19-78v39" stroke="#2c3126" stroke-width="7"/></g>')})
+}
+function rows(){const list=baseRows();if(held!==-1&&magTypes(held).some(i=>stock[0][i]&&magRounds[i]>magRounds[loaded[held]]))list.push('Reload '+names[held]);return list}
+function baseRows(){
+ if(target===4)return ['Search body',...switches()];
+ if(target===3&&seat)return ['Get out','SUV cargo','Move to '+(seat==='Driver'?'Passenger':'Driver'),...switches()];
+ if(target===3&&!locked)return ['SUV cargo','Lock vehicle','Get in as Driver','Get in as Passenger',...(fixed?[]:['Repair wheel']),...switches()];
+ if(target===3)return [...(locked?['Unlock vehicle','Gear']:['SUV cargo','Lock vehicle']),...switches()];if(target===0||target===1){
+ const opts=nearby().flatMap(p=>['Open '+p.name,'Take '+p.name]);
+ return [...(target===0?['Gear',...opts]:[...opts,'Gear']),...switches()]
+}return [...(target===2?[door?'Close door':'Open door']:[]),'Gear',...switches()]}
+function menu(){actions.hidden=false;actions.innerHTML=rows().map((n,i)=>'<button class="'+(idx===i?'on':'')+'" onclick="act('+i+')">'+n+'</button>').join('')}
+function act(i){actions.hidden=true;let a=rows()[i];if(!a)return;
+if(a==='Search body')return show();
+if(a.startsWith('Reload '))return reload();
+if(a==='Repair wheel')return repair();
+if(/^(Get in|Move to|Get out)/.test(a)){seat=a==='Get out'?'':a.split(' ').pop();refreshScene();return}
+const p=nearby().find(p=>a==='Open '+p.name||a==='Take '+p.name);
+if(p){if(a.startsWith('Open '))enterPack(packs.indexOf(p));else{show();transferPack(packs.indexOf(p))}return}
+if(a.endsWith('vehicle'))pinPrompt();else if(a==='Gear'||a==='SUV cargo')show();else if(a.includes('door')){door=!door;scene()}else if(a.startsWith('Switch to '))equip(guns.find(j=>a==='Switch to '+names[j].toLowerCase()))}
+const initialHelp=help.textContent;function hide(){external=null;stock[5]=null;help.textContent=initialHelp;gear.hidden=actions.hidden=pop.hidden=true;opened=false;updateWorld()}
+function show(){actions.hidden=true;gear.hidden=false;$('list').scrollTop=0;updateWorld();render()}
+function pair(){if(external)return [5,opened?1:0];if(target===4)return [6,opened?1:0];if(target===3&&!locked)return [4,opened?1:0];return target===0?[2,opened?1:0]:[opened?1:3,0]}
+const loc=['Pockets','Backpack','Loot pile','Ground','SUV cargo','External pack','Corpse'];
+function warn(msg){$('detail').textContent=msg;pop.hidden=true}
+function move(i,d){
+ const p=pair(),dest=p[1-d],from=stock[p[d]],to=stock[dest],z=zone[i];
+ if(!from[i])return;
+ const weaponItem=guns.includes(i),special=dedicated.includes(i);
+ if(dest===0&&special&&to[i])return warn('Dedicated slot occupied.');
+ if(dest===0&&(i===18||i===19)&&!to[17])return warn('Equip a medical pouch first.');
+ if(p[d]===0&&i===17&&(from[18]||from[19]))return warn('Empty the medical pouch first.');
+ if(dest===0&&weaponItem&&i!==7&&to[primary()]){
+  const old=primary();from[old]++;to[old]--;if(held===old)held=i;
+ }else if(dest===0&&weaponItem&&to[i])return warn('Weapon slot occupied.');
+ if(dest===4&&weaponItem&&gunCount(to)>=2)return warn('Both SUV weapon slots are occupied.');
+ const max=dest===0?limits[z]:dest===1?worn().max:dest===4?24:dest===5?external.max:Infinity;
+ const free=max-(dest===4?loose(to):used(to,dest===0?z:-1));
+ if(!(dest===0&&(weaponItem||special))&&!(dest===4&&weaponItem)&&free<cost[i])return warn((dest===0?zones[z]:loc[dest])+' • '+names[i]+' needs '+cost[i]+' slots. '+free+' free. Nothing moved.');
+ if(dest===0&&z===2&&to[i])return warn('Already on your toolbelt. Store the extra in your bag.');
+ from[i]--;to[i]++;if(!stock[0][i])active.delete(i);updateWorld();syncHeld();sel=i;render()
+}
+function transferPack(id){
+ const bag=packs[id],left=pair()[0],old=worn();
+ if(external||opened||!bag||![0,left].includes(bag.at))return;
+ let msg;
+ if(bag===old){
+ if(left===4&&packs.some(p=>p.at===4))return warn('SUV backpack bay full. Select the stored pack and press ▶ to swap.');
+ bag.at=left;msg=bag.name+' moved to '+loc[left];
+ }else{
+ if(old)old.at=left;bag.at=0;msg=bag.name+' equipped'+(old?' • '+old.name+' left in '+loc[left]:'')
+ }
+ stock[1]=worn()?.items||Array(names.length).fill(0);sel=0;refreshScene();render();warn(msg+'. Contents preserved.')
+}
+function packSelect(id){
+ const p=packs[id];if(canOpen(p))return enterPack(id);if(p.at===4)return warn('Stored pack. Equip it or enable experimental cargo access.');sel=names.length+id;render();
+ warn(p.name+' ('+used(p.items)+'/'+p.max+') • '+(p.items.map((n,i)=>n?n+' × '+names[i]:'').filter(Boolean).join(', ')||'Empty'))
+}
+function dragPack(e,id){e.dataTransfer.setData('text/plain','pack-'+id);e.dataTransfer.effectAllowed='move'}
+for(let [el,dest] of [[$('list'),1],[$('kit'),0]]){
+ el.ondragover=e=>{if(!opened&&!external){e.preventDefault();el.classList.add('dropzone')}};
+ el.ondragleave=()=>el.classList.remove('dropzone');
+ el.ondrop=e=>{e.preventDefault();el.classList.remove('dropzone');let m=/^pack-(\d+)$/.exec(e.dataTransfer.getData('text/plain'));if(m&&packs[m[1]]?.at===(dest?0:pair()[0]))transferPack(+m[1])}
+}
+function selectItem(i){sel=i;render()}
+function use(e,i){e.preventDefault();e.stopPropagation();selectItem(i);if(pair()[1]!==0||!command(i))return;
+let r=gear.getBoundingClientRect();pop.style.left=Math.min(e.clientX-r.left,r.width-180)+'px';pop.style.top=Math.min(e.clientY-r.top,r.height-45)+'px';pop.textContent=command(i);pop.hidden=false;pop.onclick=()=>perform(i)}
+function deviceSlot(i){
+ const full=stock[0][i],n=names[i];
+ return '<button class="device '+(active.has(i)?'enabled':'')+'" title="'+n+'" '+(full?'onclick="selectItem('+i+')" oncontextmenu="use(event,'+i+')"':'disabled')+'>'+(full?svg(icons[i]):'–<br>')+n+'</button>'
+}
+function describe(i){
+ if(guns.includes(i))return (i===7?'Sidearm':'Primary')+' · '+currentMag(i)+' rounds · '+cost[i]+' packed slots'+(optic===i?' · Optic mounted':'')+(i!==7&&stock[0][primary()]&&!stock[0][i]&&pair()[1]===0?' · ▶ exchanges primaries':'');
+ if(i in magRounds)return (zone[i]===1?'Sidearm':'Rifle / carbine')+' · '+magRounds[i]+' rounds · '+zones[zone[i]];
+ return ['Restores 35 water.','Restores 35 food.','Stops bleeding.','Bearing indicator.','Required for repairs. Kept after use.','Building material. Three adjacent cells shown.',,,, , ,'Fits the equipped primary.','Show the field location.','Read grid coordinates.','Check local time.','Magnify the view outside Gear.','Toggle low-light view.','Holds one dressing and one painkiller.','Treat a wound. Requires a pouch.','Relieve pain. Requires a pouch.','SUV repair part. Requires a toolbox.'][i]+' · '+cost[i]+' packed slot'+(cost[i]===1?'':'s')
+}
+function details(i,available){
+ const a=pair()[1]===0&&available?command(i):'';
+ $('detail').innerHTML=available?'<span><strong>'+names[i]+'</strong> · '+describe(i)+'</span>'+(a?'<button id="verb" onclick="perform('+i+')">'+a+'</button>':'')+(optic===i&&stock[0][i]&&pair()[1]===0?'<button id="detach" onclick="detach()">Remove optic</button>':''):'Select an item';
+ if(target===3&&locked)$('detail').insertAdjacentHTML('beforeend','<small>Vehicle locked</small>')
+}
+function render(){pop.hidden=true;
+ $('status').textContent='Water '+health.water+' · Food '+health.food+' · '+([health.bleeding?'Bleeding':'',health.hurt?'Wounded':'',health.pain?'Pain':''].filter(Boolean).join(' / ')||'Stable');
+let [l,r]=pair(),labels=loc.slice(),a=stock[l],b=stock[r];
+labels[0]='Gear';$('pair').textContent=labels[l]+'   ◀   /   ▶   '+labels[r];$('bag').textContent=opened?'Close bag':'Open bag';
+$('list').innerHTML=names.map((n,i)=>a[i]+b[i]?'<div class="line '+(sel===i?'sel':'')+'">'+(a[i]||'–')+'<button '+(!b[i]?'disabled':'')+' onclick="move('+i+',1)">◀</button><span onclick="selectItem('+i+')">'+n+(guns.includes(i)?' · '+currentMag(i)+(optic===i?' ◉':''):'')+'</span><button '+(!a[i]?'disabled':'')+' onclick="move('+i+',0)">▶</button>'+(b[i]||'–')+'</div>':'').join('');
+const pack=worn(),pid=packs.indexOf(pack);
+$('bag').disabled=!pack;
+$('bagMove').hidden=!!external||opened||!pack;
+$('sources').innerHTML=external?'<button id="backSource" onclick="backToSource()">‹ Back to '+loc[external.at]+'</button>':!opened?packs.map((p,id)=>canOpen(p)?'<button onclick="enterPack('+id+')">Open '+p.name+'</button>':'').join(''):'';
+if(external){
+ $('pair').textContent=external.name+' '+used(a)+'/'+external.max+'   /   '+(opened?pack.name:'Gear');
+ $('bag').textContent=opened?'Close bag':'Open bag'+(pack?' · '+pack.name:'')
+}
+$('bagMove').textContent=l===4?'Store backpack':'Drop backpack';
+$('bagMove').onclick=()=>transferPack(pid);
+if(!opened&&!external)packs.forEach((p,id)=>{
+ if(![l,0].includes(p.at))return;
+ let own=p.at===0;
+ $('list').insertAdjacentHTML('beforeend','<div draggable="true" ondragstart="dragPack(event,'+id+')" class="line packrow '+(sel===names.length+id?'sel':'')+'">'+(own?'–':'1')+'<button title="Move backpack left" '+(!own?'disabled':'')+' onclick="transferPack('+id+')">◀</button><span onclick="packSelect('+id+')">'+p.name+(p.at===4&&!canOpen(p)?'':' · '+used(p.items)+'/'+p.max)+'</span><button title="Equip or swap" '+(own?'disabled':'')+' onclick="transferPack('+id+')">▶</button>'+(own?'1':'–')+'</div>')
+});
+function group(title,z,max){
+ let items=[];
+ b.forEach((n,i)=>{if(z>=0&&zone[i]!==z)return;
+ for(let j=0;j<n;j++){
+ items.push('<button title="'+names[i]+'" class="'+(sel===i?'chosen':'')+'" onclick="selectItem('+i+')" oncontextmenu="use(event,'+i+')">'+svg(icons[i])+'</button>');
+ for(let k=1;k<cost[i];k++)items.push('<button class="extra" title="'+names[i]+' • reserved" onclick="selectItem('+i+')">↤</button>')
+ }});
+ return '<div class=tag>'+title+' &nbsp; <strong>'+items.length+' / '+max+'</strong></div><div class=slots style="grid-template-columns:repeat('+(z===1?8:z===2?12:6)+',1fr)">'+items.join('')+'<button disabled></button>'.repeat(max-items.length)+'</div>'
+}
+$('kit').innerHTML=r?group(pack.name,-1,pack.max):
+'<div class=tag>Equipment</div><div class=slots>'+weapon(primary())+weapon(7)+(pack?'<button class="pack" draggable="true" ondragstart="dragPack(event,'+pid+')" style="grid-column:span 2" title="Open bag" onclick="toggleBag()">'+pack.name+' '+used(pack.items)+'/'+pack.max+'</button>':'<button disabled style="grid-column:span 2">No pack</button>')+'</div><div class=tag>Navigation & optics</div><div class=slots>'+devices.map(deviceSlot).join('')+'</div>'+group(zones[0],0,12)+group(zones[1],1,8)+group(zones[2],2,12)+'<div class=tag>Medical storage</div><div class=slots style="grid-template-columns:repeat(3,1fr)">'+medical.map(deviceSlot).join('')+'</div>';
+if(l===1)$('pair').textContent=pack.name+' '+used(a)+'/'+pack.max+'   ◀ / ▶   Gear';
+if(l===4)$('pair').textContent='SUV · Items '+loose(a)+'/24 · Weapons '+gunCount(a)+'/2 · Packs '+packs.filter(p=>p.at===4).length+'/1  /  '+labels[r];
+details(sel,a[sel]+b[sel]);
+$('help').textContent=external?(opened?'◀ moves into '+external.name+'. ▶ moves into '+pack.name+'. Neither pack changes location.':pack?'▶ takes items into your pockets. Choose Open bag to transfer directly into '+pack.name+'.':'▶ takes items into your pockets. Go back to equip the pack.'):opened?'Close the bag to move it. Striped cells belong to multi-slot items.':'Use ◀ to drop or store a pack and ▶ to equip or swap. Drag between the list and equipment, or use Open to access a nearby pack.'}
+function toggleBag(){if(!worn())return;opened=!opened;render()}
+$('bag').onclick=toggleBag;$('closeGear').onclick=hide;$('reset').onclick=reset;
+world.onwheel=e=>{if(!gear.hidden)return;e.preventDefault();let n=rows().length;idx=actions.hidden?0:(idx+(e.deltaY>0?1:-1)+n)%n;menu()};
+world.onmousedown=e=>{if(e.button===1){e.preventDefault();if(gear.hidden){if(!actions.hidden)act(idx);else if(target!==1||nearby().length)act(0)}}};
+world.onclick=e=>{if(!actions.hidden&&!actions.contains(e.target))act(idx);if(e.target!==pop)pop.hidden=true};
+world.oncontextmenu=e=>{e.preventDefault();actions.hidden=true;if(!e.target.closest('.slots button'))pop.hidden=true};
+window.onkeydown=e=>{if($('pin').open||e.repeat)return;if(e.code==='KeyR'){actions.hidden=true;reload();return}if(e.code==='KeyG')gear.hidden?show():hide();if(e.key==='Escape'){if(gear.hidden&&actions.hidden&&active.has(15)){active.delete(15);updateWorld();return}if(!pop.hidden)pop.hidden=true;else if(external)backToSource();else hide()}};
+reset()
+</script></html>
