@@ -103,7 +103,7 @@ class ASH_AdminComponent : ScriptComponent
 		{
 			foreach (ASH_HouseLockComponent house : houses.GetHouses())
 			{
-				if (house)
+				if (house && !house.IsSafe())
 					AddPoint(kinds, names, xs, zs, "house", "House", house.GetOwner().GetOrigin());
 			}
 		}

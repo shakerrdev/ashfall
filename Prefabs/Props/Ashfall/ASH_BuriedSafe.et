@@ -1,0 +1,94 @@
+GenericEntity {
+ ID "C4FBFC7A973B4E0B"
+ components {
+  Persistence "{24B0DCB5FFB6877D}" {
+  }
+  RplComponent "{37B359267F260CDD}" {
+   Enabled 1
+  }
+  Hierarchy "{A2F78A59F5223FAE}" {
+  }
+  MeshObject "{C27F73178E3ADFF2}" {
+   Object "{1F6036B9FB4B03A8}Assets/Structures/Military/Fortifications/DirtMounds/DirtPile_01_small.xob"
+  }
+  RigidBody "{22057EE4E498397F}" {
+   Static 1
+   ModelGeometry 1
+   ResponseIndex "Normal"
+  }
+  ASH_HouseLockComponent "{B67BDD9F1C937BF2}" {
+   m_sHouseType "Safe"
+  }
+  ASH_HouseStorageComponent "{AD409D453C2A6FCA}" {
+   Attributes SCR_ItemAttributeCollection "{537C6EE547703CBA}" {
+    ItemDisplayName SCR_InventoryUIInfo "{8EF6674D51B8A5E7}" {
+     Name "Old Safe"
+     Description "Public while exposed. Lock and bury it before leaving."
+    }
+   }
+   Priority 1000
+   UseCapacityCoefficient 0
+   MaxCumulativeVolume 10000000
+   m_fMaxWeight 10000
+   m_iCargoLimit 150
+   m_iWeaponLimit 7
+   m_iPackLimit 2
+  }
+  ActionsManagerComponent "{D8D99B201D463AA1}" {
+   ActionContexts {
+    UserActionContext "{535FEA7E8C640695}" {
+     ContextName "default"
+     Position PointInfo "{E5C8CECF20920B60}" {
+      Offset 0 0.35 0
+     }
+     Radius 1.4
+    }
+   }
+   additionalActions {
+    ASH_SafePinAction "{1B3C588BC3DD9B00}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{4CCE61DAB75DC2AE}" {
+      Name "Dig up safe"
+     }
+     VisibilityRange 3
+    }
+    ASH_SafeOpenAction "{12DAD7A26FF9E1FC}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{92B65510A2B2EEF4}" {
+      Name "Open safe (150 / 7 / 2)"
+     }
+     VisibilityRange 3
+    }
+    ASH_ChangeSafePinAction "{0ECE2275118874BD}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{9C9BF417DFCA4277}" {
+      Name "Change safe PIN"
+     }
+     VisibilityRange 3
+    }
+   }
+  }
+ }
+ Flags 0x80403 0
+ {
+  GenericEntity {
+   ID "8E5C8FF599AEBDEB"
+   components {
+    Hierarchy "{43720B8D7AD4AE1A}" {
+     Enabled 1
+    }
+    MeshObject "{AEC627361304BBB4}" {
+     Object "{4CD9B977F230E7DF}Assets/Props/Furniture/Safe_01/Safe_01.xob"
+    }
+   }
+   coords 0 0.21 0
+   placement none
+  }
+ }
+}

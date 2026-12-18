@@ -281,7 +281,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		float best = range * range;
 		foreach (ASH_HouseLockComponent house : m_aHouses)
 		{
-			if (!house)
+			if (!house || house.IsSafe())
 				continue;
 
 			float distance = vector.DistanceSq(house.GetOwner().GetOrigin(), position);
@@ -331,7 +331,7 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		array<ASH_HouseLockComponent> abandoned = {};
 		foreach (ASH_HouseLockComponent house : m_aHouses)
 		{
-			if (house && house.HasOwner() && house.GetLastUse() > 0 && house.GetLastUse() < cutoff)
+			if (house && !house.IsSafe() && house.HasOwner() && house.GetLastUse() > 0 && house.GetLastUse() < cutoff)
 				abandoned.Insert(house);
 		}
 
@@ -348,7 +348,10 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 			return;
 
 		m_aRemoving.Insert(house);
-		DeleteHouseEntity(house.GetOwner());
+		if (house.IsSafe())
+			SCR_EntityHelper.DeleteEntityAndChildren(house.GetOwner());
+		else
+			DeleteHouseEntity(house.GetOwner());
 		GetGame().GetCallqueue().CallLater(Save, 100, false);
 	}
 
@@ -465,6 +468,9 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 			return false;
 
 		string houseType = ASH_HouseLockComponent.HouseTypeOf(prefab);
+		if (houseType == "Safe")
+			return false;
+
 		if (!force && OwnsHouse(identity, houseType))
 		{
 			if (stats)
@@ -576,10 +582,20 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		return code;
 	}
 
+	bool IsHouseDataLoaded()
+	{
+		return m_bLoaded;
+	}
+
 	void Save()
 	{
+		SaveNow();
+	}
+
+	bool SaveNow()
+	{
 		if (!Replication.IsServer() || !m_bLoaded)
-			return;
+			return false;
 
 		array<string> prefabs = {};
 		array<float> xs = {};
@@ -636,8 +652,11 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		context.WriteValue("lastUse", lastUse);
 		context.WriteValue("delivered", delivered);
 		context.WriteValue("workshops", workshops);
-		if (!context.SaveToFile(HOUSES_FILE))
-			Print("[Ashfall] could not write " + HOUSES_FILE, LogLevel.WARNING);
+		if (context.SaveToFile(HOUSES_FILE))
+			return true;
+
+		Print("[Ashfall] could not write " + HOUSES_FILE, LogLevel.WARNING);
+		return false;
 	}
 
 	protected void Load()
@@ -649,13 +668,18 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 			return;
 		}
 
-		m_bLoaded = true;
 		if (!FileIO.FileExists(HOUSES_FILE))
+		{
+			m_bLoaded = true;
 			return;
+		}
 
 		JsonLoadContext context = new JsonLoadContext(false);
 		if (!context.LoadFromFile(HOUSES_FILE))
+		{
+			Print("[Ashfall] Cannot load houses.json. Keeping the original file and disabling saves.", LogLevel.ERROR);
 			return;
+		}
 
 		array<string> prefabs = {};
 		array<float> xs = {};
@@ -667,7 +691,11 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		array<string> allowed = {};
 		array<bool> locked = {};
 		array<int> lastUse = {};
-		context.ReadValue("prefabs", prefabs);
+		if (!context.ReadValue("prefabs", prefabs))
+		{
+			Print("[Ashfall] Missing house prefab list. Saves disabled.", LogLevel.ERROR);
+			return;
+		}
 		context.ReadValue("x", xs);
 		context.ReadValue("y", ys);
 		context.ReadValue("z", zs);
@@ -682,13 +710,17 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 		array<string> workshops = {};
 		context.ReadValue("workshops", workshops);
 
+		int rows = prefabs.Count();
+		if (xs.Count() != rows || ys.Count() != rows || zs.Count() != rows || yaws.Count() != rows || codes.Count() != rows || owners.Count() != rows)
+		{
+			Print("[Ashfall] Incomplete house positions, owners or codes. Saves disabled.", LogLevel.ERROR);
+			return;
+		}
+
 		bool produced;
 		int restored;
 		for (int i = 0; i < prefabs.Count(); i++)
 		{
-			if (i >= xs.Count() || i >= ys.Count() || i >= zs.Count() || i >= yaws.Count() || i >= codes.Count() || i >= owners.Count())
-				break;
-
 			vector position = Vector(xs[i], ys[i], zs[i]);
 			IEntity building = FindExisting(prefabs[i], position);
 			if (!building)
@@ -724,8 +756,15 @@ class ASH_HouseManagerComponent : SCR_BaseGameModeComponent
 			restored++;
 		}
 
-		// Never overwrite unread rows if a prefab failed to restore.
-		if (produced && restored == prefabs.Count())
+		// This gate covers periodic saves too. Never discard an unread house or safe.
+		if (restored != rows)
+		{
+			Print(string.Format("[Ashfall] Restored %1 of %2 buildings. Check missing prefabs before saving.", restored, rows), LogLevel.ERROR);
+			return;
+		}
+
+		m_bLoaded = true;
+		if (produced)
 			Save();
 
 		Print(string.Format("[Ashfall] restored %1 player houses", restored), LogLevel.NORMAL);

@@ -149,19 +149,19 @@ class ASH_PlayerRequestsComponent : ScriptComponent
 	protected static const float CODE_TRY_COOLDOWN_MS = 3000;
 	protected float m_fNextCodeTry;
 
-	void RequestHouseCode(RplId houseId, string code, bool change)
+	void RequestHouseCode(RplId houseId, string code, bool change, int safeOperation = 0)
 	{
 		if (Replication.IsServer())
 		{
-			RpcAsk_HouseCode(houseId, code, change);
+			RpcAsk_HouseCode(houseId, code, change, safeOperation);
 			return;
 		}
 
-		Rpc(RpcAsk_HouseCode, houseId, code, change);
+		Rpc(RpcAsk_HouseCode, houseId, code, change, safeOperation);
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
-	protected void RpcAsk_HouseCode(RplId houseId, string code, bool change)
+	protected void RpcAsk_HouseCode(RplId houseId, string code, bool change, int safeOperation)
 	{
 		float now = GetGame().GetWorld().GetWorldTime();
 		if (now < m_fNextCodeTry)
@@ -175,12 +175,21 @@ class ASH_PlayerRequestsComponent : ScriptComponent
 			return;
 
 		IEntity building = rpl.GetEntity();
-		ASH_HouseLockComponent lock = ASH_HouseLockComponent.FindFor(building);
-		if (!lock || vector.Distance(building.GetOrigin(), character.GetOrigin()) > 30)
-			return;
-
 		int playerId = controller.GetPlayerId();
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(playerId);
+		if (safeOperation != 0)
+		{
+			string result = ASH_Safe.Submit(building, character, code, safeOperation);
+			if (stats)
+				stats.ShowMessage("Safe", result);
+
+			return;
+		}
+
+		ASH_HouseLockComponent lock = ASH_HouseLockComponent.FindFor(building);
+		if (!lock || lock.IsSafe() || vector.Distance(building.GetOrigin(), character.GetOrigin()) > 30)
+			return;
+
 		if (!IsValidHouseCode(code))
 		{
 			if (stats)

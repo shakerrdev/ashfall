@@ -28,7 +28,7 @@ class ASH_HouseLockComponent : ScriptComponent
 
 	protected static ref array<ASH_HouseLockComponent> s_aAll = {};
 
-	[RplProp()]
+	[RplProp(onRplName: "ApplySafeVisibility")]
 	protected bool m_bLocked = true;
 
 	// Session only. Rebuilds carry this flag, loading houses.json clears it.
@@ -211,12 +211,18 @@ class ASH_HouseLockComponent : ScriptComponent
 	{
 		super.OnPostInit(owner);
 		s_aAll.Insert(this);
+		if (IsSafe())
+			GetGame().GetCallqueue().CallLater(ApplySafeVisibility, 0, false);
+
 		if (GetGame().InPlayMode() && Replication.IsServer())
 			GetGame().GetCallqueue().CallLater(RegisterWithManager, 0, false);
 	}
 
 	override void OnDelete(IEntity owner)
 	{
+		if (IsSafe())
+			GetGame().GetCallqueue().Remove(ApplySafeVisibility);
+
 		s_aAll.RemoveItem(this);
 		ASH_HouseManagerComponent manager = ASH_HouseManagerComponent.GetInstance();
 		if (manager)
@@ -230,6 +236,32 @@ class ASH_HouseLockComponent : ScriptComponent
 		ASH_HouseManagerComponent manager = ASH_HouseManagerComponent.GetInstance();
 		if (manager)
 			manager.Register(this);
+	}
+
+	bool IsSafe()
+	{
+		return m_sHouseType == "Safe";
+	}
+
+	protected void ApplySafeVisibility()
+	{
+		if (!IsSafe())
+			return;
+
+		// The mound stays interactive. Only change the decorative child, never stored items.
+		IEntity child = GetOwner().GetChildren();
+		while (child)
+		{
+			if (!child.FindComponent(InventoryItemComponent))
+			{
+				if (m_bLocked)
+					child.ClearFlags(EntityFlags.VISIBLE, false);
+				else
+					child.SetFlags(EntityFlags.VISIBLE, false);
+			}
+
+			child = child.GetSibling();
+		}
 	}
 
 	bool IsLocked()
@@ -292,6 +324,7 @@ class ASH_HouseLockComponent : ScriptComponent
 			m_aAllowedIdentities.Insert(owner);
 
 		m_bLocked = locked;
+		ApplySafeVisibility();
 		if (m_iLastUse == 0)
 			m_iLastUse = System.GetUnixTime();
 
@@ -349,7 +382,9 @@ class ASH_HouseLockComponent : ScriptComponent
 	void SetLocked(bool locked)
 	{
 		m_bLocked = locked;
-		if (locked && Replication.IsServer() && GetNextStage().IsEmpty())
+		if (IsSafe())
+			ApplySafeVisibility();
+		else if (locked && Replication.IsServer() && GetNextStage().IsEmpty())
 		{
 			RplId instigator = RplId.Invalid();
 			RplComponent rpl = RplComponent.Cast(GetOwner().FindComponent(RplComponent));

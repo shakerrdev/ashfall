@@ -1,0 +1,50 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "7396F2F515E61297"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {
+     Name "Old Safe"
+     Description "Drop on dry, flat ground. Carry a camp shovel and a lock battery, then choose Set PIN and bury. Remember the PIN and the location."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     SizeSetupStrategy Manual
+     ItemDimensions 38 26 30
+     ItemVolume 29640
+     Weight 40
+    }
+   }
+  }
+  MeshObject "{24BA920FAF5A50F7}" {
+   Object "{4CD9B977F230E7DF}Assets/Props/Furniture/Safe_01/Safe_01.xob"
+  }
+  RigidBody "{13899E71E677E80E}" {
+   Mass 40
+   LinearDamping 0.5
+   AngularDamping 0.5
+   ModelGeometry 1
+  }
+  ActionsManagerComponent "{508AB5952B584B2E}" {
+   additionalActions {
+    SCR_PickUpItemAction "{51EC842E3A187379}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo SCR_ActionUIInfo "{51EC842E413D3E1D}" {
+      Name "#AR-Inventory_PickUp"
+      m_sIconName "pick-up"
+     }
+    }
+    ASH_SafePinAction "{1B3C588BC3DD9B00}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{4CCE61DAB75DC2AE}" {
+      Name "Set PIN and bury"
+     }
+     VisibilityRange 3
+    }
+   }
+  }
+ }
+}

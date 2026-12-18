@@ -26,6 +26,7 @@ TABLES = {
         ("AmmoBox ShotgunShells Slug (mod)", 2),
     ],
     "COMMERCIAL": [
+        ("Old Safe", 1),
         ("Baked Beans", 10), ("Canned Pasta", 10), ("Sardines", 10), ("Soda", 14), ("Canteen US 01", 3),
         ("Heat Pack", 3), ("Firewood", 2), ("Flashlight Soviet 01", 2), ("PaperMap 01 folded", 2), ("Watch Vostok", 2),
         ("Backpack Kolobok", 2),

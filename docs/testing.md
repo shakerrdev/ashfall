@@ -89,6 +89,15 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 - [ ] Charcoal and purification tablets appear in houses and hospitals
 - [ ] Set `houseAbandonDays` to 0.0001, restart: houses not opened since are removed and logged; opening or locking a house resets its timer
 
+## Buried safes
+
+- [ ] In a disposable profile, test unreadable JSON, mismatched position arrays and a missing prefab. Check that the original file survives the five-minute autosave. Restore the backup and check that normal saving resumes after restarting.
+
+- [ ] Drop an Old Safe on open ground. Check cancellation, invalid PIN, missing shovel, missing battery, moving out of reach, pickup during PIN entry and a second safe for one owner. Failed placement should leave the kit and supplies intact.
+- [ ] Set 001234. Confirm the kit and one battery are consumed, the shovel remains and only the mound is visible. Join late and repeat the visibility check. Verify wrong PIN, missing tools and the regular house code request cannot unlock it.
+- [ ] Dig it up, store items up to 150/7/2, test public access and change the PIN as owner. Check non-owner changes fail. Bury with the new PIN while another player has the inventory open. Check direct transfers and nested containers. Send the same action twice and confirm the second request cannot reverse the first.
+- [ ] Save and reload a buried and an exposed safe with their matching houses.json. Check contents, ownership, visibility and access. Verify house cleanup skips both. Check that `#ash safe remove` refuses non-admins, multiple nearby safes and occupied inventories, then removes only a single empty safe.
+
 ## Night rest and campfires
 
 - [ ] At night, start a 10-second rest near a lit fire while a zombie is chasing you. Check that the zombie loses its target, ignores pack alerts for you and can pursue another nearby awake survivor. Verify normal targeting after waking.

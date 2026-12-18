@@ -169,6 +169,14 @@ With `sleepCampfireProtection` enabled, Ashfall zombies ignore a resting player 
 
 Tent sleep uses the same diminishing recovery and cooldown as house sleep. Set `tentSleepEnabled` to 0 to disable tent sleep independently. Resting at full blood leaves the next recovery available.
 
+### Buried safes
+
+Old Safes are rare commercial loot. Drop one on flat, dry ground away from other safes. Carry a camp shovel and a lock battery, choose **Set PIN and bury**, then enter 4 to 6 digits. Placement consumes the battery and keeps the shovel. Each player can place one safe. Remember its location and use a game-only PIN. Server files contain these codes in plain text.
+
+At the mound, use **Dig up and unlock safe** with the shovel and PIN. An exposed safe is public. It stores 150 items, 7 weapons and 2 backpacks. The owner can change the PIN while exposed. Anyone with the PIN and shovel can lock and bury it again. Each operation requires a fresh PIN entry. No house guest access carries over.
+
+Safes use the same paired world save and ownership file as houses. House expiry and house cleanup commands skip safes. An in-game admin can use `#ash safe remove` within 2 m of a single empty safe. Safes cannot be packed.
+
 ### House storage
 
 At a finished house entrance, unlock the house and choose **Open storage**. Anyone nearby can access an unlocked house. Lock it again after use. The limits apply to direct inventory entries. A loaded backpack takes one pack slot and its contents stay inside it. Normal engine fit checks still apply.

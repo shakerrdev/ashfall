@@ -57,6 +57,7 @@ class ASH_LootTables
 	};
 
 	static const ref array<string> COMMERCIAL = {
+		"1|{9874C246459ADFBD}Prefabs/Items/Building/OldSafe/ASH_OldSafe.et",
 		"10|{A04CA91AD9B6DEBA}Prefabs/Items/Food/BakedBeans/ASH_BakedBeans.et",
 		"10|{A3777AC56EA2E59B}Prefabs/Items/Food/CannedPasta/ASH_CannedPasta.et",
 		"10|{DC043B491F666521}Prefabs/Items/Food/Sardines/ASH_Sardines.et",

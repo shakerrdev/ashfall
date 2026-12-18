@@ -71,6 +71,24 @@ def main():
     assert kit in loot and kit in catalog and "ASH_PitchTentAction" in resolve(kit)
     assert "ASH_TentSleepAction" in resolve(re.search(r'TENT = "([^"]+)"', tent)[1])
     print("Validated stash and tent quotas, actions and packed tent loot.")
+    safe_actions = (scripts / "Houses/ASH_SafeActions.c").read_text()
+    kit = re.search(r'KIT = "([^"]+)"', safe_actions)[1]
+    placed = re.search(r'PLACED = "([^"]+)"', safe_actions)[1]
+    assert kit in loot.split(" COMMERCIAL = {")[1].split("};")[0] and kit in catalog
+    assert "ASH_SafePinAction" in resolve(kit)
+    safe = resolve(placed)
+    assert field(safe, "m_sHouseType") == "Safe"
+    assert safe.count('  Persistence "') == 1 and safe.count('  ASH_HouseStorageComponent "') == 1
+    for label, count in zip(("Cargo", "Weapon", "Pack"), (150, 7, 2)):
+        assert f"m_i{label}Limit {count}\n" in safe
+    for action in ("ASH_SafePinAction", "ASH_SafeOpenAction", "ASH_ChangeSafePinAction"):
+        assert action in safe and f"class {action} " in safe_actions
+    for forbidden in ("ASH_ToggleLockAction", "ASH_PackStashAction", "ASH_EnterCodeAction", "ASH_ShowCodeAction"):
+        assert forbidden not in safe
+    for key in ("SHOVEL", "BATTERY"):
+        supply = re.search(key + r' = "([^"]+)"', safe_actions)[1]
+        assert supply in loot and resolve(supply)
+    print("Validated safe placement supplies, inventory, PIN actions and loot.")
     visited = set()
     for faction in ("Hero", "Bandit"):
         for level, table in enumerate(("RESIDENTIAL", "MILITARY", "CRASH"), 1):

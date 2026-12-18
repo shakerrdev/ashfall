@@ -2,10 +2,11 @@ class ASH_CodeLockMenuUI : ChimeraMenuBase
 {
 	protected static RplId s_HouseId = RplId.Invalid();
 	protected static bool s_bChange;
+	protected static int s_iSafeOperation;
 
 	protected SCR_EditBoxComponent m_Code;
 
-	static void OpenFor(IEntity house, bool change)
+	static void OpenFor(IEntity house, bool change, int safeOperation = 0)
 	{
 		RplComponent rpl = RplComponent.Cast(house.GetRootParent().FindComponent(RplComponent));
 		if (!rpl)
@@ -13,6 +14,7 @@ class ASH_CodeLockMenuUI : ChimeraMenuBase
 
 		s_HouseId = rpl.Id();
 		s_bChange = change;
+		s_iSafeOperation = safeOperation;
 		GetGame().GetMenuManager().OpenMenu(ChimeraMenuPreset.ASH_CodeLockMenu);
 	}
 
@@ -28,7 +30,15 @@ class ASH_CodeLockMenuUI : ChimeraMenuBase
 		TextWidget title = TextWidget.Cast(root.FindAnyWidget("Title"));
 		if (title)
 		{
-			if (s_bChange)
+			if (s_iSafeOperation == ASH_Safe.PLACE)
+				title.SetText("SET PIN AND BURY SAFE");
+			else if (s_iSafeOperation == ASH_Safe.DIG)
+				title.SetText("DIG UP SAFE");
+			else if (s_iSafeOperation == ASH_Safe.BURY)
+				title.SetText("LOCK AND BURY SAFE");
+			else if (s_iSafeOperation == ASH_Safe.CHANGE)
+				title.SetText("CHANGE SAFE PIN");
+			else if (s_bChange)
 				title.SetText("CHANGE DOOR CODE");
 			else
 				title.SetText("DOOR CODE");
@@ -37,7 +47,11 @@ class ASH_CodeLockMenuUI : ChimeraMenuBase
 		TextWidget hint = TextWidget.Cast(root.FindAnyWidget("Hint"));
 		if (hint)
 		{
-			if (s_bChange)
+			if (s_iSafeOperation == ASH_Safe.PLACE || s_iSafeOperation == ASH_Safe.CHANGE)
+				hint.SetText("Choose 4 to 6 digits. Remember the PIN to dig up this safe.");
+			else if (s_iSafeOperation != 0)
+				hint.SetText("Enter the safe PIN. You need a camp shovel.   Esc closes");
+			else if (s_bChange)
 				hint.SetText("Use 4 to 6 digits. Guests must enter the new code.   Esc closes");
 			else
 				hint.SetText("Enter the 4 to 6 digit code.   Esc closes");
@@ -58,7 +72,11 @@ class ASH_CodeLockMenuUI : ChimeraMenuBase
 		SCR_ButtonTextComponent button = SCR_ButtonTextComponent.FindButtonTextComponent(buttonRoot);
 		if (button)
 		{
-			if (s_bChange)
+			if (s_iSafeOperation == ASH_Safe.PLACE || s_iSafeOperation == ASH_Safe.BURY)
+				button.SetText("Bury");
+			else if (s_iSafeOperation == ASH_Safe.DIG)
+				button.SetText("Dig up");
+			else if (s_bChange)
 				button.SetText("Set code");
 			else
 				button.SetText("Unlock");
@@ -104,7 +122,7 @@ class ASH_CodeLockMenuUI : ChimeraMenuBase
 
 		ASH_PlayerRequestsComponent requests = ASH_PlayerRequestsComponent.GetLocal();
 		if (requests)
-			requests.RequestHouseCode(s_HouseId, code, s_bChange);
+			requests.RequestHouseCode(s_HouseId, code, s_bChange, s_iSafeOperation);
 
 		Close();
 	}

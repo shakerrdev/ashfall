@@ -572,6 +572,40 @@ class ASH_AdminActions
 		return Ok(string.Format("Message sent to %1 players", sent));
 	}
 
+	static ASH_AdminResult RemoveEmptySafe(int issuerId)
+	{
+		if (!Replication.IsServer() || issuerId <= 0 || !IsAdmin(issuerId))
+			return Fail("In-game admin required.");
+
+		IEntity admin = GetCharacter(issuerId);
+		ASH_HouseManagerComponent manager = ASH_HouseManagerComponent.GetInstance();
+		if (!admin || !manager || !manager.IsHouseDataLoaded())
+			return NoTarget();
+
+		ASH_HouseLockComponent selected;
+		foreach (ASH_HouseLockComponent house : manager.GetHouses())
+		{
+			if (!house || !house.IsSafe() || vector.DistanceSq(admin.GetOrigin(), house.GetOwner().GetOrigin()) > 4)
+				continue;
+
+			if (selected)
+				return Fail("Move closer to just one safe.");
+
+			selected = house;
+		}
+
+		if (!selected)
+			return Fail("No safe within 2 m.");
+
+		ASH_HouseStorageComponent storage = ASH_HouseStorageComponent.Cast(selected.GetOwner().FindComponent(ASH_HouseStorageComponent));
+		array<IEntity> items = {};
+		if (!storage || storage.GetAll(items) > 0)
+			return Fail("Only an empty safe can be removed.");
+
+		manager.RemoveHouse(selected);
+		return Ok("Removed empty safe.");
+	}
+
 	static ASH_AdminResult RemoveHouse(int targetId)
 	{
 		ASH_HouseManagerComponent houses = ASH_HouseManagerComponent.GetInstance();
@@ -683,7 +717,7 @@ class ASH_AdminActions
 		array<ASH_HouseLockComponent> nearby = {};
 		foreach (ASH_HouseLockComponent house : houses.GetHouses())
 		{
-			if (house && vector.Distance(house.GetOwner().GetOrigin(), character.GetOrigin()) <= range)
+			if (house && !house.IsSafe() && vector.Distance(house.GetOwner().GetOrigin(), character.GetOrigin()) <= range)
 				nearby.Insert(house);
 		}
 

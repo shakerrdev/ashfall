@@ -34,7 +34,7 @@ What Ashfall still needs to feel like Origins. Built 2026-12-13 by comparing `do
 | 24 | Garages (small after L1, large after L3) that store vehicles | missing | L | [F:en/Garages] |
 | 25 | Fences and gates: wooden, reinforced, dirt fence with firing hole (excavator), upgraded dirt fence, gate with PIN, upgraded gate; green/red silhouette placement | partial (house yard fence only) | M-L | [O:Base Building] [F:en/Fortifications] |
 | 26 | Excavator: build dirt fences/gates, demolish buildings with a wrecking-ball marker | missing | L | [O:Base Building] [S:survival-sandbox] |
-| 27 | Safe (4-6 digit PIN, lock and bury / dig out), storage box (75/20/7), camping tent (sleep, 50/10/5) | partial (public box and tent limits, pitching, packing and shared sleep. Buried PIN safe remains open) | M | [O:Placing a Safe/Storage Box] [O:Sleeping] |
+| 27 | Safe (4-6 digit PIN, lock and bury / dig out), storage box (75/20/7), camping tent (sleep, 50/10/5) | implemented (public crate, tent, sleep and PIN safe with burial. Multiplayer and native save checks pending) | M | [O:Placing a Safe/Storage Box] [O:Sleeping] |
 | 28 | Vehicle locks: install locker (battery, code lock, electrical circuit), PIN, lock/unlock; decoder cracks it | missing | M | [O:Locking/Unlocking Vehicles] |
 | 29 | Electrical circuits in hidden crates, radio/walkie-talkie beeps near them | missing | M | [F:en/Electrical Circuit] [J:379] |
 | 30 | Diseases: flu from cold (antibiotics), food poisoning (charcoal), blood infection from unsterile bandaging/transfusion (antiseptic prevents, blood bag with antibiotics cures), zombie virus, Ivan virus; illness tester | partial (one infection) | M-L | [J:400] [O:Healing Wounds & Broken Bones] |
