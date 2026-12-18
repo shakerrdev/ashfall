@@ -19,7 +19,7 @@ TABLES = {
     ],
     "INDUSTRIAL": [
         ("Baked Beans", 3), ("Soda", 4), ("Canteen US 01", 2), ("Firewood", 6), ("Wood Saw", 3), ("ETool ALICE", 3),
-        ("Jerrycan 01 item", 4), ("RepairKit 01 wrench", 4), ("Barbed Tape", 2), ("Old Rope", 3), ("Stash Crate", 1), ("Reinforcing Material", 3),
+        ("Jerrycan 01 item", 4), ("RepairKit 01 wrench", 4), ("Barbed Tape", 2), ("Old Rope", 3), ("Stash Crate", 1), ("Camping Tent", 2), ("Reinforcing Material", 3),
         ("Mining Pick", 3), ("Rock Sack", 2), ("Cement Bag", 5), ("Cinder Blocks", 4), ("Lock Battery", 2), ("Code Lock", 2),
         ("Flashlight Soviet 01", 3), ("Binoculars B8", 1), ("Backpack Veshmeshok", 1),
         ("Shotgun HarrySingleShot (mod)", 3, "AmmoBox ShotgunShells Buckshot (mod)"), ("AmmoBox ShotgunShells Buckshot (mod)", 3),

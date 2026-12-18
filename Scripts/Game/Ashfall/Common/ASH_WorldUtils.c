@@ -22,8 +22,8 @@ class ASH_WorldUtils
 				if (ChimeraCharacter.Cast(hit.GetRootParent()))
 					continue;
 
-				// A finished house also has an inventory component for its storage.
-				if (hit.FindComponent(InventoryItemComponent) && !hit.FindComponent(ASH_HouseStorageComponent))
+				// Houses and deployed camp storage are static obstacles.
+				if (hit.FindComponent(InventoryItemComponent) && !hit.FindComponent(ASH_LimitedStorageComponent))
 					continue;
 
 				return DescribeEntity(hit);

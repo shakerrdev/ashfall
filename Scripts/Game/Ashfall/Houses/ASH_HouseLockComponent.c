@@ -279,7 +279,7 @@ class ASH_HouseLockComponent : ScriptComponent
 	{
 		ASH_HouseStorageComponent storage = ASH_HouseStorageComponent.Cast(GetOwner().FindComponent(ASH_HouseStorageComponent));
 		if (storage)
-			storage.TrackHouse();
+			storage.TrackStorage();
 
 		m_bWaitingForRestart = waitingForRestart;
 		m_sOwner = owner;

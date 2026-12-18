@@ -111,6 +111,7 @@ On first start the server writes `profile/Ashfall/settings.json` with every tuna
  "houseAbandonDays": 14,
  "houseTownDistance": 150,
  "houseTownMinBuildings": 8,
+ "tentSleepEnabled": 1,
  "houseSleepEnabled": 1,
  "houseSleepNeedsLock": 1,
  "houseSleepBlood": 6000,
@@ -153,6 +154,14 @@ Origins-style diseases can each be turned off or tuned:
 - **Food**: each Ashfall food or drink has its own `foodPoisonChance<Item>` (0 to 1). Defaults follow the Origins food table: closed cans 1-3%, ration 0%.
 
 Zombies can knock you out (`zombieKnockout*`): below `zombieKnockoutBloodBelow` blood each hit has a `zombieKnockoutChance` chance. This only works if the game mode allows unconsciousness.
+
+### Tents and stash crates
+
+Look for packed tents and stash crates in industrial loot. Drop the tent, face a flat clearing and choose **Pitch tent**. Carry a camp shovel, wrench and one firewood. Pitching spends the wood. Empty the tent or crate before packing it. If the kit does not fit, it drops at your feet.
+
+Anyone can use either container. A tent holds 50 general items, 10 weapons and 5 packs. A crate holds 75, 20 and 7. Both use the native world save. Previously placed crates keep their old prefab. Empty, pack and place one again to switch to the new limits.
+
+Tent sleep uses the same diminishing recovery and cooldown as house sleep. Set `tentSleepEnabled` to 0 to disable tent sleep independently. Resting at full blood leaves the next recovery available.
 
 ### House storage
 

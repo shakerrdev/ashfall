@@ -34,7 +34,7 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 	[Attribute("0", desc: "Sets up a storage crate in front of the user", category: "Ashfall")]
 	protected bool m_bPlacesStash;
 
-	protected static const ResourceName STASH_PREFAB = "{7C3D9E1A5B2F4080}Prefabs/Props/Ashfall/ASH_StashBox.et";
+	protected static const ResourceName STASH_PREFAB = "{F0007C87B28AA07E}Prefabs/Props/Ashfall/ASH_CampCrate.et";
 
 	[Attribute("0", desc: "Cuts firewood when used next to a tree", category: "Ashfall")]
 	protected bool m_bCutsWood;
@@ -126,8 +126,17 @@ class ASH_ConsumableEffect : SCR_ConsumableEffectHealthItems
 		{
 			IEntity stash = SpawnInFront(user, STASH_PREFAB, 1.2);
 			ASH_PlayerStatsComponent owner = ASH_PlayerStatsComponent.Find(GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(user));
-			if (stash && owner)
-				owner.SetStashMarker(stash.GetOrigin(), true);
+			if (stash)
+			{
+				ASH_CampStorageComponent camp = ASH_CampStorageComponent.Cast(stash.FindComponent(ASH_CampStorageComponent));
+				if (camp)
+					camp.TrackStorage();
+
+				if (owner)
+					owner.SetStashMarker(stash.GetOrigin(), true);
+			}
+			else
+				GetGame().GetCallqueue().CallLater(ReturnKit, 500, false, user, ASH_PackStashAction.CRATE_ITEM);
 		}
 
 		ASH_SurvivalComponent survival = ASH_SurvivalComponent.Find(target);

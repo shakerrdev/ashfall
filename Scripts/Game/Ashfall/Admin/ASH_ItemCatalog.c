@@ -14,6 +14,7 @@ class ASH_ItemCatalog
 		"Ashfall|Lock Battery|{0D124CDBF168F06F}Prefabs/Items/Building/LockBattery/ASH_LockBattery.et",
 		"Ashfall|Rock Sack|{76738431BFF17518}Prefabs/Items/Building/RockSack/ASH_RockSack.et",
 		"Ashfall|Mining Pick|{C96BCAF94E219008}Prefabs/Items/Building/MiningPick/ASH_MiningPick.et",
+		"Ashfall|Camping Tent|{4006A4C22792AE5D}Prefabs/Items/Building/CampingTent/ASH_CampingTent.et",
 		"Ashfall|House Kit Large|{94E1D862A0658230}Prefabs/Items/Building/HouseKitLarge/ASH_HouseKitLarge.et",
 		"Ashfall|House Kit Medium|{8C11943517AE182A}Prefabs/Items/Building/HouseKitMedium/ASH_HouseKitMedium.et",
 		"Ashfall|House Kit Small|{4DA974FE53ACB081}Prefabs/Items/Building/HouseKitSmall/ASH_HouseKitSmall.et",

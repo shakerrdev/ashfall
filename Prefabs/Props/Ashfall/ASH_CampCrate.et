@@ -1,0 +1,66 @@
+GenericEntity {
+ ID "C82537C3847DAC7E"
+ components {
+  MeshObject "{6530845A09309E37}" {
+   Object "{9E1DFF036BCE913E}Assets/Props/Military/AmmoBox/EquipmentBoxWooden_01/EquipmentBoxWooden_Ammunition_01.xob"
+  }
+  RigidBody "{6530845A09309E5A}" {
+   Mass 10
+   ResponseIndex "TinyDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  ASH_CampStorageComponent "{6530845A09302DE0}" {
+   Attributes SCR_ItemAttributeCollection "{6530845A09302DFF}" {
+    ItemDisplayName SCR_InventoryUIInfo "{6530845A09302D03}" {
+     Name "Stash crate"
+     Description "Public storage. Empty before packing."
+    }
+   }
+   Priority 1000
+   UseCapacityCoefficient 0
+   MaxCumulativeVolume 10000000
+   m_fMaxWeight 10000
+   m_iCargoLimit 75
+   m_iWeaponLimit 20
+   m_iPackLimit 7
+  }
+  ActionsManagerComponent "{6530845A09302A13}" {
+   ActionContexts {
+    UserActionContext "{6530845A09302C44}" {
+     ContextName "default"
+     Position PointInfo "{6530845A09302C4A}" {
+      Offset 0 0.2 0
+     }
+     Radius 0.8
+    }
+   }
+   additionalActions {
+    SCR_OpenStorageAction "{017B13DA988CA18D}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{088C0CAC6CB2CF48}" {
+      Name "Open stash crate (75 / 20 / 7)"
+     }
+     VisibilityRange 3
+     Duration 0
+    }
+    ASH_PackStashAction "{B826165F0EC7EF50}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{704FBC7BBDC49C5B}" {
+      Name "Pack up crate"
+     }
+     VisibilityRange 3
+     Duration 3
+    }
+   }
+  }
+  RplComponent "{6530845A09302A0A}" {
+   "Parent Node From Parent Entity" 0
+  }
+ }
+ Flags 0x403 0
+}

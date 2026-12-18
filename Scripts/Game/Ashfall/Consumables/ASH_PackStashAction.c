@@ -15,15 +15,25 @@ class ASH_PackStashAction : ScriptedUserAction
 
 	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
 	{
-		if (!Replication.IsServer() || !IsEmpty(pOwnerEntity))
+		if (!Replication.IsServer() || !pOwnerEntity || !pUserEntity || !IsEmpty(pOwnerEntity))
 			return;
 
+		if (vector.Distance(pOwnerEntity.GetOrigin(), pUserEntity.GetOrigin()) > 4 || !pOwnerEntity.GetPrefabData())
+			return;
+
+		ResourceName packed = CRATE_ITEM;
+		if (pOwnerEntity.GetPrefabData().GetPrefabName() == ASH_PitchTentAction.TENT)
+			packed = ASH_PitchTentAction.KIT;
+
 		SCR_InventoryStorageManagerComponent storage = SCR_InventoryStorageManagerComponent.Cast(pUserEntity.FindComponent(SCR_InventoryStorageManagerComponent));
-		if (!storage || !storage.TrySpawnPrefabToStorage(CRATE_ITEM))
-			ASH_WorldUtils.SpawnPrefab(CRATE_ITEM, pOwnerEntity.GetOrigin() + Vector(0, 0.3, 0));
+		if (!storage || !storage.TrySpawnPrefabToStorage(packed))
+		{
+			if (!ASH_WorldUtils.SpawnPrefab(packed, pUserEntity.GetOrigin() + Vector(0, 0.3, 0)))
+				return;
+		}
 
 		ASH_PlayerStatsComponent stats = ASH_PlayerStatsComponent.Find(GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(pUserEntity));
-		if (stats)
+		if (stats && packed == CRATE_ITEM)
 			stats.SetStashMarker(pOwnerEntity.GetOrigin(), false);
 
 		SCR_EntityHelper.DeleteEntityAndChildren(pOwnerEntity);
@@ -33,7 +43,7 @@ class ASH_PackStashAction : ScriptedUserAction
 	{
 		BaseInventoryStorageComponent storage = BaseInventoryStorageComponent.Cast(box.FindComponent(BaseInventoryStorageComponent));
 		if (!storage)
-			return true;
+			return false;
 
 		array<IEntity> items = {};
 		storage.GetAll(items);

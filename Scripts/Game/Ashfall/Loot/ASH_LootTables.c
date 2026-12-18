@@ -40,6 +40,7 @@ class ASH_LootTables
 		"2|{2997FA6F521B519C}Prefabs/Items/Misc/BarbedTape/Barbed_Tape.et",
 		"3|{2502FDF949A9BCA3}Prefabs/Items/Misc/OldRope/ASH_OldRope.et",
 		"1|{5C44D8777DE0AB0B}Prefabs/Items/Misc/StashCrate/ASH_StashCrate.et",
+		"2|{4006A4C22792AE5D}Prefabs/Items/Building/CampingTent/ASH_CampingTent.et",
 		"3|{6F0B2C9E4A7D1835}Prefabs/Items/Misc/ReinforcingMaterial/ASH_ReinforcingMaterial.et",
 		"3|{C96BCAF94E219008}Prefabs/Items/Building/MiningPick/ASH_MiningPick.et",
 		"2|{76738431BFF17518}Prefabs/Items/Building/RockSack/ASH_RockSack.et",

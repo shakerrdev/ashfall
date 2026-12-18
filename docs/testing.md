@@ -89,6 +89,12 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 - [ ] Charcoal and purification tablets appear in houses and hospitals
 - [ ] Set `houseAbandonDays` to 0.0001, restart: houses not opened since are removed and logged; opening or locking a house resets its timer
 
+## Camping and storage boxes
+
+- [ ] Find a camping tent in industrial loot. Drop it and try pitching on a slope, beside an obstacle, without tools and without firewood. Keep the kit and materials on failure. Face a clear patch with the camp shovel, wrench and firewood. Expect one tent, both tools retained and one firewood spent.
+- [ ] Check 50/10/5 tent and 75/20/7 crate limits. Try packing while full, empty and with no space for the returned kit. Check that packing a tent preserves the crate marker. Check world save and load with both occupied and a pre-update crate.
+- [ ] Sleep in a tent just below full blood. Check the recovery message against the actual gain and try sleeping in a house immediately. Check full blood, cooldown, falloff and tentSleepEnabled independently.
+
 ## Finished house inventory
 
 - [ ] Run `python tools/check_construction.py`. Check one hero and one bandit house at each level, both legacy L1 kit variants and an unfinished foundation. Only finished houses should offer storage at the house entrance.

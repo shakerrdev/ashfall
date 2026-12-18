@@ -52,6 +52,20 @@ def main():
             resolve(resource)
     assert "ASH_MiningPick.et" in loot and "ASH_HouseKit" not in loot
     assert "m_bMinesRock 1" in resolve(re.search(r'\{[A-F0-9]{16}\}Prefabs/[^"|]+/ASH_MiningPick.et', loot)[0])
+    for key, limits in (("CampCrate", (75, 20, 7)), ("PitchedTent", (50, 10, 5))):
+        camp = resolve(field((ROOT / f"Prefabs/Props/Ashfall/ASH_{key}.et.meta").read_text(), "Name"))
+        assert camp.count("ASH_CampStorageComponent") == 1
+        assert "ASH_PackStashAction" in camp and "SCR_OpenStorageAction" in camp
+        assert ("ASH_TentSleepAction" in camp) == (key == "PitchedTent")
+        for label, count in zip(("Cargo", "Weapon", "Pack"), limits):
+            assert f"m_i{label}Limit {count}\n" in camp
+    stash = (scripts / "Consumables/ASH_ConsumableEffect.c").read_text()
+    assert "m_iCargoLimit 75" in resolve(re.search(r'STASH_PREFAB = "([^"]+)"', stash)[1])
+    tent = (scripts / "Consumables/ASH_TentActions.c").read_text()
+    kit = re.search(r'KIT = "([^"]+)"', tent)[1]
+    assert kit in loot and kit in catalog and "ASH_PitchTentAction" in resolve(kit)
+    assert "ASH_TentSleepAction" in resolve(re.search(r'TENT = "([^"]+)"', tent)[1])
+    print("Validated stash and tent quotas, actions and packed tent loot.")
     visited = set()
     for faction in ("Hero", "Bandit"):
         for level, table in enumerate(("RESIDENTIAL", "MILITARY", "CRASH"), 1):

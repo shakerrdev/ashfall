@@ -1,8 +1,8 @@
-class ASH_HouseStorageComponentClass : SCR_UniversalInventoryStorageComponentClass
+class ASH_LimitedStorageComponentClass : SCR_UniversalInventoryStorageComponentClass
 {
 }
 
-class ASH_HouseStorageComponent : SCR_UniversalInventoryStorageComponent
+class ASH_LimitedStorageComponent : SCR_UniversalInventoryStorageComponent
 {
 	[Attribute("500", desc: "General cargo slots")]
 	protected int m_iCargoLimit;
@@ -25,8 +25,7 @@ class ASH_HouseStorageComponent : SCR_UniversalInventoryStorageComponent
 
 	protected bool Unlocked()
 	{
-		ASH_HouseLockComponent house = ASH_HouseLockComponent.FindFor(GetOwner());
-		return house && !house.IsLocked() && house.GetNextStage().IsEmpty();
+		return false;
 	}
 
 	protected override bool ShouldHideInVicinity()
@@ -39,15 +38,15 @@ class ASH_HouseStorageComponent : SCR_UniversalInventoryStorageComponent
 		return Replication.IsServer() && SCR_PersistenceSystem.IsLoadInProgress(0);
 	}
 
-	void TrackHouse()
+	void TrackStorage()
 	{
 		if (!Replication.IsServer())
 			return;
 
 		PersistenceSystem persistence = PersistenceSystem.GetInstance();
-		IEntity house = GetOwner();
-		if (!persistence || (!persistence.IsTracked(house) && !persistence.StartTracking(house, false)))
-			Print("[Ashfall] House inventory is not tracked. Check the mission persistence configuration.", LogLevel.WARNING);
+		IEntity container = GetOwner();
+		if (!persistence || (!persistence.IsTracked(container) && !persistence.StartTracking(container, false)))
+			Print("[Ashfall] Storage inventory is not tracked. Check the mission persistence configuration.", LogLevel.WARNING);
 	}
 
 	protected static bool IsPack(ResourceName prefab)
@@ -138,6 +137,31 @@ class ASH_HouseStorageComponent : SCR_UniversalInventoryStorageComponent
 	override bool CanRemoveItem(IEntity item)
 	{
 		return Unlocked() && super.CanRemoveItem(item);
+	}
+}
+
+class ASH_CampStorageComponentClass : ASH_LimitedStorageComponentClass
+{
+}
+
+class ASH_CampStorageComponent : ASH_LimitedStorageComponent
+{
+	protected override bool Unlocked()
+	{
+		return true;
+	}
+}
+
+class ASH_HouseStorageComponentClass : ASH_LimitedStorageComponentClass
+{
+}
+
+class ASH_HouseStorageComponent : ASH_LimitedStorageComponent
+{
+	protected override bool Unlocked()
+	{
+		ASH_HouseLockComponent house = ASH_HouseLockComponent.FindFor(GetOwner());
+		return house && !house.IsLocked() && house.GetNextStage().IsEmpty();
 	}
 
 	string CapacityLabel()

@@ -239,11 +239,22 @@ class ASH_SurvivalComponent : ScriptComponent
 		if (now < m_fNextSleep)
 			return string.Format("You can't sleep yet. Try again in %1 min.", Math.Ceil((m_fNextSleep - now) / 60000));
 
+		float before = GetBlood();
+		if (before >= BLOOD_UNITS)
+			return "Your blood is already full.";
+
 		float blood = ASH_ServerSettings.GetFloat("houseSleepBlood", 6000) * Math.Pow(ASH_ServerSettings.GetFloat("houseSleepFalloff", 0.6), m_iSleeps);
+		if (blood <= 0)
+			return "Sleep cannot restore any more blood.";
+
+		AddBlood(blood);
+		float restored = GetBlood() - before;
+		if (restored <= 0)
+			return "No blood recovered.";
+
 		m_iSleeps++;
 		m_fNextSleep = now + ASH_ServerSettings.GetFloat("houseSleepCooldownMinutes", 30) * 60000;
-		AddBlood(blood);
-		return string.Format("You slept and recovered %1 blood. Each sleep this life helps a little less.", Math.Round(blood));
+		return string.Format("You slept and recovered %1 blood. Each sleep this life helps a little less.", Math.Round(restored));
 	}
 
 	bool IsRestrained()

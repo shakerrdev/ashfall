@@ -1,0 +1,76 @@
+GenericEntity {
+ ID "D3E52C9430B5E2B0"
+ components {
+  MeshObject "{A5586C07F50C7502}" {
+   Object "{850DE8CCCEF0C587}Assets/Props/Recreation/Camp/TentSmall_02/TentSmall_02.xob"
+  }
+  RigidBody "{A0FE9C0EAB33A2ED}" {
+   Mass 10
+   ResponseIndex "TinyDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  ASH_CampStorageComponent "{46AC7FBCCF6F6A07}" {
+   Attributes SCR_ItemAttributeCollection "{EA6EAE2C29F8D0E9}" {
+    ItemDisplayName SCR_InventoryUIInfo "{B0F958E11E84A721}" {
+     Name "Camping tent"
+     Description "Public storage. Empty before packing."
+    }
+   }
+   Priority 1000
+   UseCapacityCoefficient 0
+   MaxCumulativeVolume 10000000
+   m_fMaxWeight 10000
+   m_iCargoLimit 50
+   m_iWeaponLimit 10
+   m_iPackLimit 5
+  }
+  ActionsManagerComponent "{8B0626DEE1A94C6C}" {
+   ActionContexts {
+    UserActionContext "{27FA36852AD9E654}" {
+     ContextName "default"
+     Position PointInfo "{59E80AD9523F03BB}" {
+      Offset 0 0.6 0
+     }
+     Radius 2
+    }
+   }
+   additionalActions {
+    SCR_OpenStorageAction "{17524B90CD09DEE9}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{D6A31CDEC0D85F1F}" {
+      Name "Open camping tent (50 / 10 / 5)"
+     }
+     VisibilityRange 3
+     Duration 0
+    }
+    ASH_TentSleepAction "{4F17DCFD72D79442}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{A997338CCBAE6E76}" {
+      Name "Sleep"
+     }
+     VisibilityRange 3
+     Duration 5
+    }
+    ASH_PackStashAction "{D1CCA280560E6CFF}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{87B1CE5EC44E2BF0}" {
+      Name "Pack up tent"
+     }
+     VisibilityRange 3
+     Duration 3
+    }
+   }
+  }
+  RplComponent "{A0564256CF7DBAB0}" {
+   "Parent Node From Parent Entity" 0
+  }
+ }
+ Flags 0x403 0
+}
