@@ -71,7 +71,7 @@ class ASH_CircuitCaches
 			{
 				int slot = (sector * 7 + probe * 5) % 16;
 				int band = slot / 4;
-				float x = mins[0] + (maxs[0] - mins[0]) * (column * 4 + slot % 4 + 0.5) / 20;
+				float x = mins[0] + (maxs[0] - mins[0]) * (column * 4 + (slot - band * 4) + 0.5) / 20;
 				float z = mins[2] + (maxs[2] - mins[2]) * (row * 4 + band + 0.5) / 20;
 				vector pos = Vector(x, world.GetSurfaceY(x, z), z);
 				if (Near(pos, 220) || !ASH_HouseManagerComponent.CheckSite(world, pos, 1.875).IsEmpty())
