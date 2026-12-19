@@ -2,7 +2,7 @@
 
 ## Legacy interaction and inventory
 
-The [Legacy v1 guide](legacy-status.md) covers opt-in server policy, player-controller requests, storage hooks, Gear and the wheel. The [catalog](legacy-coverage.md) records prefab coverage. Engine verification remains open.
+The [Legacy v1 guide](legacy-status.md) covers opt-in server policy, player-controller requests, storage hooks, Gear and the wheel. The [catalog](legacy-coverage.md) records prefab coverage. A scripted local Arland run exercised both master settings. Dedicated-server behavior and save recovery remain open.
 
 ## Entities and components
 

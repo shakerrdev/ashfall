@@ -1,7 +1,7 @@
 # Ashfall  /  Legacy interaction & Gear
 Native v1 engineering build and browser reference
 
-**Status** — The initial implementation is compiled and packaged, with the master off. Read the [current checklist, configuration and limitations](legacy-status.md), [catalog coverage](legacy-coverage.md) and [evidence register](legacy-reference.md). The walkthrough below describes the browser prototype. Unchecked production tests remain release gates.
+**Status** — The packaged addon passed a scripted local Arland test. The master defaults to off. Read the [current checklist, configuration and limitations](legacy-status.md), [catalog coverage](legacy-coverage.md) and [evidence register](legacy-reference.md). The walkthrough below describes the browser prototype. Unchecked production tests remain release gates.
 
 **Replace inventory gameplay with server-enforced Legacy slots.** A client preference can change the controls, but all clients on an Ashfall Legacy server follow the same economy. On foot, a small action symbol tells you what a wheel click will do. Scroll for other actions. G opens one Gear window. A player should be able to loot a wreck, put supplies straight into a bag, eat from their pockets and open a house without learning a second set of controls.
 
@@ -150,4 +150,4 @@ The [historical DayZ inventory breakdown](https://github.com/sfscriv/DayZ-Improv
 
 Default to Legacy controls for the replacement build once checks pass. Offer native control fallback only when the server enforces identical outcomes. Keep key mappings, text scale and timing client-configurable. Version server rules independently. Restoring the previous economy requires a verified save rollback or reverse migration.
 
-**Validation boundary.** The original study was offline. The native implementation has since compiled in silent Workbench and passed offline checks. The browser does not verify game dispatch, server execution or saves. The [release checklist](legacy-status.md#test-record-and-remaining-release-gates) remains open.
+**Validation boundary.** The original study was offline. The native implementation has since compiled in silent Workbench and passed offline checks and a local Arland playtest. The browser does not verify game dispatch, server execution or saves. The [release checklist](legacy-status.md#test-record-and-remaining-release-gates) remains open.

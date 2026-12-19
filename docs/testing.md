@@ -4,6 +4,7 @@ Everything below compiles, but most of it was written without a playtest. Tick i
 
 ## Legacy Mode
 
+- [x] Run a local scripted Arland check with Legacy enabled and disabled. Confirm Gear, backpack exchange, transfers, slot refusal, drink and ration use, and native inventory fallback.
 - [ ] Complete the [Legacy test matrix](legacy-status.md#test-record-and-remaining-release-gates) on a disposable two-client server. Keep it disabled in production until access, item conservation and migration are proven.
 
 ## Survival

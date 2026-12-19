@@ -1,6 +1,6 @@
 # Legacy Mode
 
-**Experimental Reforger implementation, off by default.** The native wheel, Gear menu and storage rules compile and pack. In-game behavior, dedicated-server enforcement and save recovery still require verification. Use a disposable profile.
+**Experimental Reforger implementation, off by default.** A local Arland test verified the wheel, Gear transfers, slot refusal, item use and the return to native inventory. Dedicated-server enforcement, simultaneous transfers and save recovery still require verification. Use a disposable profile.
 
 ## Server switch
 
