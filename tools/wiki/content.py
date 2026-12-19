@@ -86,6 +86,21 @@ ORIG = {
 }
 
 VISUALS = {
+    "legacy": [
+        {"at": "Browser walkthrough", "kind": "legacy-demo", "title": "Browser preview"},
+        {"at": "top", "kind": "arland", "title": "Gear on Arland", "items": [
+            ("gear", "Ground loot, equipped weapons and the three groups of personal slots.", False),
+        ]},
+        {"at": "Arland playtest", "kind": "arland", "title": "Watch the inventory actions", "items": [
+            ("backpack", "Swap packs and move a soda into the ALICE pack.", True),
+            ("limit", "Fill 12 slots and try to take a fifth cement bag.", True),
+            ("drink", "Choose Drink and raise the canteen.", True),
+            ("ration", "Choose Eat and use the field ration.", True),
+        ]},
+        {"at": "Server switch", "kind": "arland", "title": "With Legacy disabled", "items": [
+            ("native", "The same addon opens the standard Reforger inventory after a restart with Legacy off.", False),
+        ]},
+    ],
     "overview": [
         {"at": "end", "kind": "videos", "title": "Watch Origins", "items": [WORLD_VIDEOS[2], HOUSE_VIDEOS[0], WORLD_VIDEOS[0], MISSION_VIDEOS[2]], "note": VIDEO_SRC},
     ],

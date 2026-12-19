@@ -1,6 +1,6 @@
 # Ashfall roadmap
 
-Updated 18 December 2026. **Done** means the feature is implemented in code. In-game and multiplayer checks are still pending unless noted. **Partial** means some work remains. **Missing** means the feature is still open.
+Updated 19 December 2026. **Done** means the feature is implemented in code. In-game and multiplayer checks are still pending unless noted. **Partial** means some work remains. **Missing** means the feature is still open.
 
 P1 covers quick wins, P2 covers core systems and P3 covers larger additions. Effort ranges from S for a small code change to M for work involving prefabs or UI and L for larger systems or models. See the [source guide](origins-wiki/sources.md) for reference tags.
 
@@ -51,6 +51,7 @@ P1 covers quick wins, P2 covers core systems and P3 covers larger additions. Eff
 | 39 | Carry weight bar: heavy load causes passing out or broken legs | missing | M | [O:New to Origins] |
 | 40 | Medical box (6 medical items), two primary weapons, armour plates (police vest, ceramic/steel/Kevlar -33/-44/-55%) | missing | L | [O:New to Origins] [F:en/Building Supplies] |
 | 41 | Helmets: 95% headshot protection from pistols/SMGs | missing | S-M | [O:Clothing System] |
+| 42 | [Legacy Mode](legacy.md) with an action wheel, Gear window and configurable slot limits | partial (local Arland checks passed with Legacy on and off. Dedicated multiplayer, simultaneous transfers and save recovery remain open) | L | [Arland playtest](legacy.md#arland-playtest) · [Test record](legacy-status.md#test-record-and-remaining-release-gates) |
 
 ## P3 bigger content
 

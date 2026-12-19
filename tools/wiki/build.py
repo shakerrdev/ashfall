@@ -28,12 +28,13 @@ NAV = [
     ("Building", [("building", "Building basics"), ("houses", "Houses and garages"), ("materials", "Materials"), ("bases", "Electro nests, strongholds"), ("fortifications", "Fences, gates, towers"), ("storage", "Tents, storage, sleeping")]),
     ("Vehicles", [("vehicles", "All vehicles"), ("vehicles-data", "Vehicle data tables")]),
     ("Taviana", [("map", "Map"), ("places", "Places"), ("traders", "Traders and gunsmiths"), ("missions", "Missions"), ("lore", "Story and characters")]),
-    ("Ashfall mod", [("ashfall", "About Ashfall"), ("legacy", "Legacy Mode"), ("roadmap", "Roadmap"), ("server", "Running a server"), ("house-references", "House references")]),
+    ("Ashfall mod", [("ashfall", "About Ashfall"), ("legacy", "Legacy Mode"), ("legacy-status", "Legacy server settings"), ("roadmap", "Roadmap"), ("server", "Running a server"), ("house-references", "House references")]),
     ("About", [("japanese", "Japanese Origins notes"), ("sources", "Sources")]),
 ]
 FILES = {
     "ashfall": "README.md",
     "legacy": "docs/legacy.md",
+    "legacy-status": "docs/legacy-status.md",
     "roadmap": "docs/roadmap.md",
     "server": "docs/server.md",
     "house-references": "docs/references/houses.md",
@@ -314,6 +315,13 @@ class Site:
         note = v.get("note", "")
         if kind == "origs":
             inner = self.gallery(v["items"], root, refs)
+        elif kind == "legacy-demo":
+            inner = (
+                f'<a href="{root}static/legacy.html"><img src="{root}static/legacy-gear.png" '
+                'alt="Open the browser demo with sample loot and inventory slots" width="942" loading="lazy"></a>'
+            )
+        elif kind == "arland":
+            inner = arland_gallery(v["items"], root)
         elif kind == "videos":
             inner = videos(v["items"])
             note = ""
@@ -347,6 +355,7 @@ class Site:
             "description": e(description),
             "root": root,
             "site": SITE,
+            "social_image": "static/arland/gear.jpg" if page["id"] in ("legacy", "legacy-status") else "img/orig_en_stronghold.jpg",
             "repo": REPO,
             "url": self.url(page["id"]),
             "id": page["id"],
@@ -357,6 +366,28 @@ class Site:
         }
         template = (HERE / "page.html").read_text(encoding="utf-8")
         return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m[1]], template)
+
+
+def arland_gallery(items, root):
+    figures = []
+    for name, caption, animated in items:
+        path = f"{root}static/arland/{name}"
+        credit = "Ashfall · Arland · Reforger 1.9.0.42"
+        still = (
+            f'<a class="shot" href="{path}.jpg" data-caption="{e(caption)}" data-credit="{credit}">'
+            f'<img src="{path}.jpg" width="1280" height="720" alt="{e(caption)}" loading="lazy"></a>'
+        )
+        play = ""
+        if animated:
+            play = (
+                f' <a class="shot" style="display:inline;background:none" href="{path}.gif" '
+                f'data-caption="{e(caption)}" data-credit="{credit} · Selected frames" '
+                f'aria-label="Play GIF — {e(caption)}">Play GIF</a>'
+            )
+        figures.append(f'<figure style="--r:1.778;margin:0">{still}<figcaption>{e(caption)}{play}</figcaption></figure>')
+    if len(figures) == 1:
+        return figures[0]
+    return f'<div class="gallery">{"".join(figures)}</div>'
 
 
 def videos(items):
@@ -644,12 +675,9 @@ def main():
         if pid == "vehicles":
             before += vehicle_browser(site, vpages, root)
         if pid == "legacy":
-            preview = (
-                f'<a href="{root}static/legacy.html"><img src="{root}static/legacy-gear.png" '
-                'alt="Open the Legacy Gear demo with the loot list, equipped weapons and inventory slots" '
-                'width="942" style="max-width:100%;height:auto"></a>'
-            )
-            body = body.replace("<h2 ", preview + "<h2 ", 1)
+            page["description"] = "See Ashfall’s Gear window and inventory limits on Arland, watch transfers and try the Legacy browser demo."
+        if pid == "legacy-status":
+            page["description"] = "Enable Legacy in Ashfall, configure the wheel and slot limits, and check local test results and outstanding multiplayer tests."
         if pid == "houses":
             before += planner()
         if pid == "roadmap":

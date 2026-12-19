@@ -233,7 +233,7 @@ Arland runs at 6x throughout the day and night. One full day takes four real hou
 
 ## Legacy Mode
 
-The experimental wheel, Gear and inventory rules are off by default. For a test profile set `legacyEnabled` to 1 in `Ashfall/settings.json` and restart. Set it back to 0 and restart to disable. The [operator guide](legacy-status.md) covers independent switches, slot counts, cargo access, controls and rollback. Use a disposable save until multiplayer and persistence tests pass.
+The experimental wheel, Gear and inventory rules are off by default. For a test profile set `legacyEnabled` to 1 in `Ashfall/settings.json` and restart. Set it back to 0 and restart to disable. The [operator guide](legacy-status.md#enable-disable-or-tune) covers independent switches, slot counts, cargo access, controls and rollback. See [the Arland playtest](legacy.md#arland-playtest) for the in-game results with Legacy on and off. Use a disposable save until multiplayer and persistence tests pass.
 
 ## Tuning in Workbench
 

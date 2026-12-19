@@ -1,4 +1,6 @@
-# Legacy v1 operator and developer notes
+# Legacy server settings and tests
+
+See [Legacy Mode](legacy.md) for player controls, in-game captures and the interactive browser demo.
 
 **Experimental, off by default.** Silent Workbench packaging and a scripted local Arland playtest passed. Dedicated multiplayer and real save recovery remain unverified. Use a disposable profile for the first deployment.
 

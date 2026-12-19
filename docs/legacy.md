@@ -1,10 +1,42 @@
 # Legacy Mode
 
-**Experimental Reforger implementation, off by default.** A local Arland test verified the wheel, Gear transfers, slot refusal, item use and the return to native inventory. Dedicated-server enforcement, simultaneous transfers and save recovery still require verification. Use a disposable profile.
+**Legacy is experimental and off by default.** It adds a scroll-wheel action list, a Gear window and inventory slot limits to Ashfall. The server can switch each feature on independently. [Configure a test server](legacy-status.md#enable-disable-or-tune) or [try the browser demo](../tools/wiki/static/legacy.html).
+
+## Using Gear in Reforger
+
+Scroll to highlight an action. Left-click to confirm or right-click to cancel. Middle-click selects the default action. Press **G** to open Gear. These are the default bindings under **Controls → Ashfall**. The Arland run triggered actions by script, so physical input and conflicts with existing bindings still need checking.
+
+- **Pick up an item.** Select the arrow beside it in the ground list. Check the counter above the matching group of slots.
+- **Pack an item.** Choose **Open bag** with no other container selected. The worn pack appears on the left. Move an item into it, then use the opposite arrow to take it back.
+- **Use supplies.** Right-click a carried item and choose an available action such as **Drink** or **Eat**. Gear closes while the character uses the item.
+
+## Arland playtest
+
+On 19 December 2026, two local runs used the same packaged addon on Reforger 1.9.0.42. One enabled the wheel, Gear and slot limits. The other disabled Legacy and opened Reforger’s standard inventory. The screenshots and GIFs below come from the engine. The GIFs use selected frames with adjusted timing.
+
+| Action | Observed result |
+|---|---|
+| Scroll the wheel | Gear, the AK-74 and the PM appeared in the list. |
+| Swap backpacks | The ALICE pack replaced the worn bag. The soda moved into the pack and back. |
+| Fill the upper slots | Four cement bags used all 12 slots. The fifth stayed on the ground. Dropping one freed three slots. |
+| Use a soda and a field ration | Both items left the inventory. Food and water started full, so the amount restored remains unmeasured. |
 
 ## Server switch
 
-Set `legacyEnabled` to 1 in the server's `Ashfall/settings.json` and restart to opt in. Set it to 0 and restart to turn Legacy off. With the master enabled, `legacyInteraction`, `legacyGear` and `legacyEnforceSlots` control the wheel, Gear and storage rules separately. `legacyOpenCargoPacks` defaults to 0. See the [operator guide and verification record](legacy-status.md) for all settings and known gaps.
+Stop the test server, back up its profile and edit `Ashfall/settings.json` in that profile. Keep one property per line. Set `legacyEnabled` to `1` to opt in or `0` to return to stock inventory, then restart. The other switches only apply when the master is on.
+
+| Setting | Default | What it controls |
+|---|---|---|
+| `legacyInteraction` | 1 | Scroll-wheel action list |
+| `legacyGear` | 1 | Gear window |
+| `legacyEnforceSlots` | 1 | Slot limits, including when using the stock inventory |
+| `legacyOpenCargoPacks` | 0 | Opening a backpack inside accessible cargo |
+
+The default personal limits are **12 upper slots, 8 lower slots and 12 toolbelt slots**. See the [server settings and examples](legacy-status.md#enable-disable-or-tune) for capacities, wheel timeout, interface scale and vehicle overrides.
+
+## What still needs testing
+
+Use a disposable profile. Dedicated multiplayer, simultaneous transfers, locked storage and recovery after a restart still need verification. The local runs used 1280 × 720 at 30 FPS with sound off. An earlier uncapped 1440 × 810 run hit a GPU device hang. Drinks temporarily show a canteen, and the ration uses a generic treatment gesture. See the [test record](legacy-status.md#test-record-and-remaining-release-gates) for remaining checks.
 
 ## Browser walkthrough
 
@@ -12,7 +44,7 @@ The following demo uses sample inventories and simulated effects. Its controls a
 
 **[Open the interactive prototype](../tools/wiki/static/legacy.html)** · [Read the implementation plan](legacy-plan.md)
 
-## Try it in a minute
+### Try it in a minute
 
 1. Start at **Loot pile**. Roll the wheel over the scene and left-click **Open Patrol pack**. You can look inside without wearing it.
 2. Select **Open bag · ALICE**. The Patrol pack stays on the left and your equipped pack appears on the right. Press **▶** beside the water bottle to move it straight into the ALICE.
@@ -21,7 +53,7 @@ The following demo uses sample inventories and simulated effects. Its controls a
 
 The buttons above the scene simulate looking at different objects. Choose **Clear ground** to manage your own equipment. Scroll inside the item list to reach the lower rows.
 
-## Controls
+### Controls
 
 | Input | Result |
 |---|---|
@@ -34,7 +66,7 @@ The buttons above the scene simulate looking at different objects. Choose **Clea
 | R | Reload the held weapon from a fuller compatible magazine |
 | Esc | Close a popup, return from a pack or leave Gear |
 
-## How slots work
+### How slots work
 
 Striped cells belong to a larger item. Try taking three pieces of scrap metal from the starting pile. Your upper pockets will have one free slot, too little for another three-slot piece. Open your backpack to change the destination.
 
@@ -50,7 +82,7 @@ Striped cells belong to a larger item. Try taking three pieces of scrap metal fr
 
 Navigation equipment, binoculars and night vision have dedicated slots. Close Gear to see the effect of using a device. These capacities and readouts are examples. Exact values for late DayZ Origins still need verification.
 
-## Other things to try
+### Other things to try
 
 - **Corpse** — Search the body for a GPS, medical supplies and ammunition. Bandages stop bleeding, dressings treat wounds and painkillers relieve pain.
 - **Locked SUV** — Choose Unlock vehicle and enter the demo PIN **1234**. Take the toolbox and spare wheel from cargo, close Gear and choose Repair wheel. Scroll to enter as driver, change seats or get out.
